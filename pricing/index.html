@@ -3,22 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pricing & Plans — AtlasVerse Digitalia Group Ltd</title>
+  <title>Pricing — AtlasVerse Digitalia Group Ltd</title>
   <style>
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #09111e; color: #e2e8f0; line-height: 1.6; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
     .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 32px; }
     .pill { padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,0.12); }
     .pill.active { background: #2563eb; border-color: #2563eb; }
-    h1 { text-align: center; font-size: 28px; margin-bottom: 8px; color: #fff; }
-    .sub { text-align: center; color: #94a3b8; max-width: 640px; margin: 0 auto 32px; font-size: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
-    .card { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .price { font-size: 32px; font-weight: 800; color: #38bdf8; margin: 12px 0; }
-    .price span { font-size: 13px; color: #94a3b8; font-weight: 500; }
-    ul { padding-left: 18px; color: #cbd5e1; font-size: 13px; margin: 0 0 20px; }
+    .header { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    h1 { font-size: 28px; margin-bottom: 10px; color: #fff; }
+    .sub { font-size: 14px; color: #94a3b8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.featured { border-color: #38bdf8; box-shadow: 0 0 24px rgba(56, 189, 248, 0.12); }
+    .plan { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .price { font-size: 32px; font-weight: 800; color: #38bdf8; margin-bottom: 14px; }
+    .price span { font-size: 13px; font-weight: 400; color: #94a3b8; }
+    ul { padding-left: 18px; margin: 0 0 22px; font-size: 13px; color: #cbd5e1; }
     li { margin-bottom: 8px; }
-    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 12px; color: #94a3b8; }
+    .btn { display: block; text-align: center; padding: 11px 16px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .card.featured .btn { background: #2563eb; }
+    footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 12px; color: #94a3b8; }
   </style>
 </head>
 <body>
@@ -30,52 +35,59 @@
       <a href="/privacy" class="pill">Privacy Policy</a>
       <a href="/refund" class="pill">Refund Policy</a>
     </nav>
-    <h1>Software Plans & Pricing</h1>
-    <p class="sub">Transparent cloud SaaS licensing by AtlasVerse Digitalia Group Ltd. All orders are processed securely by our Merchant of Record, Paddle.com, with automatic tax/VAT calculation at checkout.</p>
+
+    <div class="header">
+      <h1>Software Plans &amp; Pricing</h1>
+      <p class="sub">Transparent cloud-based SaaS licensing by AtlasVerse Digitalia Group Ltd. All orders are securely processed by our Merchant of Record, Paddle.com, with automatic tax/VAT calculation at checkout.</p>
+    </div>
+
     <div class="grid">
       <div class="card">
         <div>
-          <h3 style="margin:0;">Starter Cloud License</h3>
-          <div class="price">$9 <span>/ month</span></div>
+          <div class="plan">Starter Cloud License</div>
+          <div class="price">£9 <span>/ month</span></div>
           <ul>
-            <li>Access to AtlasVerse web productivity apps</li>
-            <li>Cloud workspace sync & standard exports</li>
-            <li>Email customer support</li>
-            <li>Cancel anytime in one click</li>
-          </ul>
-        </div>
-        <a href="/terms" class="pill" style="text-align:center;">Select Plan</a>
-      </div>
-      <div class="card" style="border-color: #38bdf8;">
-        <div>
-          <h3 style="margin:0;">Pro Ecosystem Suite</h3>
-          <div class="price">$79 <span>/ year</span></div>
-          <ul>
-            <li>Unlimited access across Digitalia SaaS web apps</li>
-            <li>Multi-language workspace & priority API features</li>
-            <li>Priority support & automated backups</li>
+            <li>Access to core AtlasVerse web productivity applications</li>
+            <li>Cloud workspace synchronization &amp; standard exports</li>
+            <li>Email customer support via atlas@atlasverse.co.uk</li>
             <li>14-day money-back guarantee</li>
           </ul>
         </div>
-        <a href="/terms" class="pill active" style="text-align:center;">Choose Pro Suite</a>
+        <a href="mailto:atlas@atlasverse.co.uk?subject=Starter%20Cloud%20License" class="btn">Select Plan</a>
       </div>
+
+      <div class="card featured">
+        <div>
+          <div class="plan">Pro Ecosystem Suite</div>
+          <div class="price">£79 <span>/ year</span></div>
+          <ul>
+            <li>Unlimited access across Digitalia SaaS web applications</li>
+            <li>Multi-language workspace &amp; priority API features</li>
+            <li>Priority support &amp; automated backups</li>
+            <li>14-day money-back guarantee</li>
+          </ul>
+        </div>
+        <a href="mailto:atlas@atlasverse.co.uk?subject=Pro%20Ecosystem%20Suite" class="btn">Select Pro Suite</a>
+      </div>
+
       <div class="card">
         <div>
-          <h3 style="margin:0;">Team & Commercial</h3>
-          <div class="price">$199 <span>/ year</span></div>
+          <div class="plan">Team &amp; Commercial</div>
+          <div class="price">£199 <span>/ year</span></div>
           <ul>
             <li>Up to 10 team member seats</li>
-            <li>Centralized billing & commercial usage rights</li>
+            <li>Centralized billing &amp; commercial usage rights</li>
             <li>Dedicated onboarding assistance</li>
             <li>14-day money-back guarantee</li>
           </ul>
         </div>
-        <a href="/terms" class="pill" style="text-align:center;">Select Business</a>
+        <a href="mailto:atlas@atlasverse.co.uk?subject=Team%20%26%20Commercial" class="btn">Select Business</a>
       </div>
     </div>
+
     <footer>
-      <strong>ATLASVERSE DIGITALIA GROUP LTD</strong> • Company Number: 17450225 (England & Wales)<br/>
-      Registered Office: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom • Contact: info@atlasverse.co.uk
+      <strong>ATLASVERSE DIGITALIA GROUP LTD</strong> • Company Number: 17450225 (England &amp; Wales)<br/>
+      Registered Office: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom • Contact: atlas@atlasverse.co.uk
     </footer>
   </div>
 </body>
