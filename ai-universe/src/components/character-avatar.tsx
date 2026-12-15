@@ -3,12 +3,12 @@ import type { CSSProperties } from 'react';
 interface CharacterAvatarProps {
   name: string;
   accentColor: string;
-  size?: 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
 }
 
 /** Decorative monogram avatar; the character's name is always shown as text next to it. */
 export function CharacterAvatar({ name, accentColor, size = 'md' }: CharacterAvatarProps) {
-  const dimension = size === 'lg' ? 'h-20 w-20 text-3xl' : 'h-12 w-12 text-lg';
+  const dimension = size === 'lg' ? 'h-20 w-20 text-3xl' : size === 'sm' ? 'h-8 w-8 text-sm' : 'h-12 w-12 text-lg';
   const style = { '--accent': accentColor } as CSSProperties;
 
   return (

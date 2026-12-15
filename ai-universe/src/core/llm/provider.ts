@@ -1,9 +1,10 @@
 import type { Locale } from '@/i18n/locales';
+import type { TokenUsage } from './pricing';
 
 /**
  * Provider-neutral contract between the orchestrator and a language model.
- * Phase 2 adds the Anthropic implementation behind this interface; the
- * orchestrator and character runtime depend only on these types.
+ * The orchestrator and character runtime depend only on these types, so the
+ * model provider can be replaced without touching them.
  */
 
 export type ModelTier = 'primary' | 'fast';
@@ -25,10 +26,9 @@ export interface CharacterReplyRequest {
 
 export type CharacterReplyEvent =
   | { type: 'text_delta'; text: string }
-  | { type: 'tool_call'; name: string; input: unknown }
-  | { type: 'done'; usage: { inputTokens: number; outputTokens: number } }
+  | { type: 'done'; model: string; usage: TokenUsage; truncated: boolean }
   /** Model declined; the UI shows a localized message chosen by `code`. */
-  | { type: 'declined'; code: 'safety' | 'unknown' };
+  | { type: 'declined'; code: 'safety' };
 
 export interface LanguageModelProvider {
   streamCharacterReply(request: CharacterReplyRequest): AsyncIterable<CharacterReplyEvent>;

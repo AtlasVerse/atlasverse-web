@@ -1,10 +1,10 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import { type ReactNode, useId, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { type ReactNode, useActionState, useState } from 'react';
 import type { CharacterCard } from '@/core/characters/registry';
+import { startSession, type StartSessionState } from '@/server/session-actions';
 import { CharacterAvatar } from './character-avatar';
-import { PreviewNotice } from './preview-notice';
 
 interface CharacterGalleryProps {
   coordinator: CharacterCard;
@@ -13,8 +13,11 @@ interface CharacterGalleryProps {
 
 export function CharacterGallery({ coordinator, specialists }: CharacterGalleryProps) {
   const t = useTranslations('universe');
+  const locale = useLocale();
   const [invited, setInvited] = useState<ReadonlySet<string>>(new Set());
-  const startHintId = useId();
+  const [startState, startAction, starting] = useActionState<StartSessionState, FormData>(startSession, {
+    status: 'idle',
+  });
 
   const toggle = (slug: string) => {
     setInvited((current) => {
@@ -62,27 +65,32 @@ export function CharacterGallery({ coordinator, specialists }: CharacterGalleryP
         })}
       </ul>
 
-      <div className="sticky bottom-4 mt-10 rounded-2xl border border-white/10 bg-space-900/95 p-4 shadow-2xl shadow-black/50 backdrop-blur">
+      <form
+        action={startAction}
+        className="sticky bottom-4 mt-10 rounded-2xl border border-white/10 bg-space-900/95 p-4 shadow-2xl shadow-black/50 backdrop-blur"
+      >
+        <input type="hidden" name="locale" value={locale} />
+        {[...invited].map((slug) => (
+          <input key={slug} type="hidden" name="specialist" value={slug} />
+        ))}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p aria-live="polite" className="text-sm font-semibold text-white">
             {t('selection', { count: invited.size })}
           </p>
           <button
-            type="button"
-            disabled
-            aria-describedby={startHintId}
-            className="cursor-not-allowed rounded-xl bg-gold-400/30 px-5 py-2.5 text-sm font-bold text-space-950/70"
+            type="submit"
+            disabled={starting}
+            className="rounded-xl bg-gold-400 px-5 py-2.5 text-sm font-bold text-space-950 transition hover:bg-gold-300 disabled:opacity-60"
           >
-            {t('start')}
+            {starting ? t('starting') : t('start')}
           </button>
         </div>
-        <p id={startHintId} className="sr-only">
-          {t('startUnavailable')}
-        </p>
-        <div className="mt-3">
-          <PreviewNotice />
-        </div>
-      </div>
+        {startState.status === 'error' && (
+          <p role="alert" className="mt-3 text-sm text-red-300">
+            {t(`startErrors.${startState.code}`)}
+          </p>
+        )}
+      </form>
     </>
   );
 }

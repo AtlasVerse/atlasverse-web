@@ -7,14 +7,17 @@
     "home": "Ana sayfa",
     "universe": "Evren",
     "brand": "AtlasVerse AI Universe",
-    "primaryLabel": "Ana gezinme"
+    "primaryLabel": "Ana gezinme",
+    "sessions": "Oturumlarım",
+    "signIn": "Giriş yap",
+    "signOut": "Çıkış yap"
   },
   "languageSwitcher": {
     "label": "Dil seçimi"
   },
   "preview": {
     "badge": "Önizleme",
-    "notice": "Canlı sohbet ve sesli görüşme bir sonraki geliştirme aşamasında etkinleşecek."
+    "notice": "ALBIOS ile yazılı sohbet açık. Uzman karakterlerin sohbete katılması ve sesli konuşma sonraki aşamalarda gelecek."
   },
   "home": {
     "eyebrow": "ALBIOS seni karşılıyor",
@@ -69,7 +72,11 @@
     "expertiseLabel": "Uzmanlık alanları",
     "selection": "{count, plural, =0 {Henüz uzman seçmedin} other {# uzman seçildi}}",
     "start": "Oturumu başlat",
-    "startUnavailable": "Oturum başlatma bir sonraki aşamada etkinleşecek."
+    "starting": "Başlatılıyor…",
+    "startErrors": {
+      "not_configured": "Oturum hizmeti henüz yapılandırılmadı.",
+      "failed": "Oturum başlatılamadı. Lütfen tekrar deneyin."
+    }
   },
   "policy": {
     "approval_required": "Bu adım için onayın gerekiyor.",
@@ -86,5 +93,53 @@
   "footer": {
     "company": "AtlasVerse Digitalia Group Ltd",
     "rights": "© {year} AtlasVerse. Tüm hakları saklıdır."
+  },
+  "auth": {
+    "title": "Giriş yap",
+    "intro": "E-posta adresini yaz; sana tek kullanımlık bir giriş bağlantısı gönderelim. Şifre gerekmez.",
+    "emailLabel": "E-posta adresi",
+    "emailPlaceholder": "ornek@eposta.com",
+    "ageConfirm": "16 yaşından büyük olduğumu onaylıyorum.",
+    "submit": "Giriş bağlantısı gönder",
+    "sending": "Gönderiliyor…",
+    "sentTitle": "E-postanı kontrol et",
+    "sentBody": "{email} adresine bir giriş bağlantısı gönderdik. Bağlantıyı bu tarayıcıda aç.",
+    "privacyNote": "Sohbetlerin yalnızca senin hesabına bağlı olarak saklanır ve istediğin zaman silebilirsin.",
+    "errors": {
+      "invalid_email": "Lütfen geçerli bir e-posta adresi yaz.",
+      "age_required": "Devam etmek için 16 yaş onayı gerekiyor.",
+      "not_configured": "Giriş hizmeti henüz yapılandırılmadı.",
+      "send_failed": "Bağlantı gönderilemedi. Biraz bekleyip tekrar dene.",
+      "link_invalid": "Giriş bağlantısı geçersiz ya da süresi dolmuş. Yeni bir bağlantı iste."
+    }
+  },
+  "sessions": {
+    "title": "Oturumlarım",
+    "new": "Yeni oturum",
+    "empty": "Henüz bir oturumun yok. Evrene gidip ekibini seçerek başlayabilirsin.",
+    "untitled": "Yeni oturum"
+  },
+  "session": {
+    "untitled": "Yeni oturum",
+    "participantsLabel": "Oturumdaki karakterler",
+    "messagesLabel": "Mesajlar",
+    "specialistsLater": "Davet ettiğin uzmanlar oturuma kaydedildi; sohbete bir sonraki aşamada katılacaklar. Şimdilik ALBIOS yanıt veriyor.",
+    "you": "Sen",
+    "thinking": "Düşünüyor…",
+    "inputLabel": "Mesajın",
+    "inputPlaceholder": "Mesajını yaz…",
+    "inputHint": "Göndermek için Enter, yeni satır için Shift+Enter",
+    "send": "Gönder",
+    "sending": "Yanıtlanıyor…",
+    "archived": "Bu oturum arşivlendi.",
+    "errors": {
+      "unauthorized": "Oturumun sona ermiş. Lütfen tekrar giriş yap.",
+      "not_found": "Bu oturum bulunamadı.",
+      "invalid_input": "Mesaj boş ya da çok uzun.",
+      "rate_limited": "Çok hızlı mesaj gönderiyorsun. Biraz bekleyip tekrar dene.",
+      "not_configured": "Yapay zekâ hizmeti henüz yapılandırılmadı.",
+      "declined": "ALBIOS bu isteğe yanıt veremiyor. Başka bir şekilde sormayı dene.",
+      "unknown": "Bir şeyler ters gitti. Lütfen tekrar dene."
+    }
   }
 }

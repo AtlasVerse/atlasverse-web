@@ -7,14 +7,17 @@
     "home": "Home",
     "universe": "Universe",
     "brand": "AtlasVerse AI Universe",
-    "primaryLabel": "Main navigation"
+    "primaryLabel": "Main navigation",
+    "sessions": "My sessions",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
   },
   "languageSwitcher": {
     "label": "Choose language"
   },
   "preview": {
     "badge": "Preview",
-    "notice": "Live chat and voice conversations will be enabled in the next development phase."
+    "notice": "Text chat with ALBIOS is live. Specialists joining the conversation and voice chat arrive in the next phases."
   },
   "home": {
     "eyebrow": "ALBIOS welcomes you",
@@ -69,7 +72,11 @@
     "expertiseLabel": "Areas of expertise",
     "selection": "{count, plural, =0 {No specialists selected yet} one {# specialist selected} other {# specialists selected}}",
     "start": "Start session",
-    "startUnavailable": "Starting a session will be enabled in the next phase."
+    "starting": "Starting…",
+    "startErrors": {
+      "not_configured": "The session service is not configured yet.",
+      "failed": "The session could not be started. Please try again."
+    }
   },
   "policy": {
     "approval_required": "This step needs your approval.",
@@ -86,5 +93,53 @@
   "footer": {
     "company": "AtlasVerse Digitalia Group Ltd",
     "rights": "© {year} AtlasVerse. All rights reserved."
+  },
+  "auth": {
+    "title": "Sign in",
+    "intro": "Enter your e-mail address and we will send you a one-time sign-in link. No password needed.",
+    "emailLabel": "E-mail address",
+    "emailPlaceholder": "you@example.com",
+    "ageConfirm": "I confirm that I am at least 16 years old.",
+    "submit": "Send sign-in link",
+    "sending": "Sending…",
+    "sentTitle": "Check your e-mail",
+    "sentBody": "We sent a sign-in link to {email}. Open it in this browser.",
+    "privacyNote": "Your conversations are stored only in your account, and you can delete them at any time.",
+    "errors": {
+      "invalid_email": "Please enter a valid e-mail address.",
+      "age_required": "You must confirm you are at least 16 to continue.",
+      "not_configured": "Sign-in is not configured yet.",
+      "send_failed": "The link could not be sent. Please wait a moment and try again.",
+      "link_invalid": "The sign-in link is invalid or has expired. Request a new one."
+    }
+  },
+  "sessions": {
+    "title": "My sessions",
+    "new": "New session",
+    "empty": "You have no sessions yet. Go to the universe and choose your team to start.",
+    "untitled": "New session"
+  },
+  "session": {
+    "untitled": "New session",
+    "participantsLabel": "Characters in this session",
+    "messagesLabel": "Messages",
+    "specialistsLater": "The specialists you invited are saved to this session and will join the conversation in the next phase. For now ALBIOS replies.",
+    "you": "You",
+    "thinking": "Thinking…",
+    "inputLabel": "Your message",
+    "inputPlaceholder": "Write to {name}…",
+    "inputHint": "Enter to send, Shift+Enter for a new line",
+    "send": "Send",
+    "sending": "Replying…",
+    "archived": "This session is archived.",
+    "errors": {
+      "unauthorized": "You have been signed out. Please sign in again.",
+      "not_found": "This session could not be found.",
+      "invalid_input": "The message is empty or too long.",
+      "rate_limited": "You are sending messages too quickly. Please wait a moment.",
+      "not_configured": "The AI service is not configured yet.",
+      "declined": "ALBIOS cannot respond to this request. Try asking differently.",
+      "unknown": "Something went wrong. Please try again."
+    }
   }
 }

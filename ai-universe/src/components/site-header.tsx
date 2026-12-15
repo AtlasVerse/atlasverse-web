@@ -1,10 +1,14 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { getCurrentUser } from '@/lib/supabase/server';
+import { signOut } from '@/server/auth-actions';
 import { LanguageSwitcher } from './language-switcher';
 
 export async function SiteHeader() {
   const t = await getTranslations('nav');
   const tPreview = await getTranslations('preview');
+  const locale = await getLocale();
+  const user = await getCurrentUser();
 
   return (
     <header className="border-b border-white/5 bg-space-950/70 backdrop-blur">
@@ -26,7 +30,24 @@ export async function SiteHeader() {
             <Link href="/universe" className="hover:text-white">
               {t('universe')}
             </Link>
+            {user && (
+              <Link href="/sessions" className="hover:text-white">
+                {t('sessions')}
+              </Link>
+            )}
           </nav>
+          {user ? (
+            <form action={signOut}>
+              <input type="hidden" name="locale" value={locale} />
+              <button type="submit" className="text-sm text-slate-300 hover:text-white">
+                {t('signOut')}
+              </button>
+            </form>
+          ) : (
+            <Link href="/login" className="text-sm font-semibold text-gold-300 hover:text-gold-200">
+              {t('signIn')}
+            </Link>
+          )}
           <LanguageSwitcher />
         </div>
       </div>
