@@ -1,0 +1,39 @@
+name: AI Universe CI
+
+# Runs only when the AtlasVerse AI Universe app changes; the static site is untouched.
+on:
+  push:
+    paths:
+      - 'ai-universe/**'
+      - '.github/workflows/ai-universe.yml'
+  pull_request:
+    paths:
+      - 'ai-universe/**'
+      - '.github/workflows/ai-universe.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-universe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ai-universe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ai-universe/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

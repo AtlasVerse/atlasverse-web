@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "AtlasVerse AI Universe",
+    "description": "A multilingual, multi-character AI universe coordinated by ALBIOS."
+  },
+  "nav": {
+    "home": "Home",
+    "universe": "Universe",
+    "brand": "AtlasVerse AI Universe",
+    "primaryLabel": "Main navigation"
+  },
+  "languageSwitcher": {
+    "label": "Choose language"
+  },
+  "preview": {
+    "badge": "Preview",
+    "notice": "Live chat and voice conversations will be enabled in the next development phase."
+  },
+  "home": {
+    "eyebrow": "ALBIOS welcomes you",
+    "headline": "Build your own team of AI characters.",
+    "intro": "In AtlasVerse AI Universe every character has its own identity, expertise, personality and controlled memory. ALBIOS welcomes you, and you choose your team.",
+    "albiosSays": "ALBIOS says",
+    "ctaPrimary": "Explore the universe",
+    "ctaSecondary": "How does it work?",
+    "howTitle": "How it works",
+    "steps": {
+      "welcome": {
+        "title": "ALBIOS welcomes you",
+        "body": "It listens to what you want to achieve and suggests the specialists who fit."
+      },
+      "choose": {
+        "title": "You choose your team",
+        "body": "You always decide which characters are invited."
+      },
+      "collaborate": {
+        "title": "You work together",
+        "body": "Talk by text or by voice, while the characters collaborate with each other."
+      }
+    },
+    "pillarsTitle": "Core principles",
+    "pillars": {
+      "multilingual": {
+        "title": "Multilingual",
+        "body": "Starts with Turkish and English; new languages are added without changing the core."
+      },
+      "memory": {
+        "title": "Controlled memory",
+        "body": "Each character remembers only what you allow. You can review and delete your memories."
+      },
+      "autonomy": {
+        "title": "Authorised autonomy",
+        "body": "Characters can work on their own within the time, budget and approval limits you set."
+      }
+    }
+  },
+  "universe": {
+    "title": "Characters of the universe",
+    "intro": "Choose the characters you want on your team. ALBIOS joins every session as coordinator.",
+    "roles": {
+      "coordinator": "Coordinator",
+      "specialist": "Specialist"
+    },
+    "alwaysPresent": "Present in every session",
+    "invite": "Invite",
+    "invited": "Invited",
+    "inviteAria": "Invite {name} to your team",
+    "removeAria": "Remove {name} from your team",
+    "expertiseLabel": "Areas of expertise",
+    "selection": "{count, plural, =0 {No specialists selected yet} one {# specialist selected} other {# specialists selected}}",
+    "start": "Start session",
+    "startUnavailable": "Starting a session will be enabled in the next phase."
+  },
+  "policy": {
+    "approval_required": "This step needs your approval.",
+    "grant_revoked": "Permission for autonomous work was revoked.",
+    "grant_expired": "Permission for autonomous work has expired.",
+    "character_not_authorized": "This character is not permitted to work on this task.",
+    "turn_limit_reached": "The allowed number of steps has been reached.",
+    "token_budget_exceeded": "The budget for this task has been used up."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  },
+  "footer": {
+    "company": "AtlasVerse Digitalia Group Ltd",
+    "rights": "© {year} AtlasVerse. All rights reserved."
+  }
+}

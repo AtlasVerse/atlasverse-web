@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "AtlasVerse AI Universe",
+    "description": "ALBIOS'un koordine ettiği, çok dilli ve çok karakterli yapay zekâ evreni."
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "universe": "Evren",
+    "brand": "AtlasVerse AI Universe",
+    "primaryLabel": "Ana gezinme"
+  },
+  "languageSwitcher": {
+    "label": "Dil seçimi"
+  },
+  "preview": {
+    "badge": "Önizleme",
+    "notice": "Canlı sohbet ve sesli görüşme bir sonraki geliştirme aşamasında etkinleşecek."
+  },
+  "home": {
+    "eyebrow": "ALBIOS seni karşılıyor",
+    "headline": "Yapay zekâ karakterlerinden oluşan kendi ekibini kur.",
+    "intro": "AtlasVerse AI Universe'te her karakterin kendi kimliği, uzmanlığı, kişiliği ve kontrollü hafızası var. ALBIOS seni karşılar ve ekibini sen seçersin.",
+    "albiosSays": "ALBIOS diyor ki",
+    "ctaPrimary": "Evreni keşfet",
+    "ctaSecondary": "Nasıl çalışır?",
+    "howTitle": "Nasıl çalışır?",
+    "steps": {
+      "welcome": {
+        "title": "ALBIOS seni karşılar",
+        "body": "Ne başarmak istediğini dinler ve sana uygun uzmanları önerir."
+      },
+      "choose": {
+        "title": "Ekibini sen seçersin",
+        "body": "Hangi karakterlerin davet edileceğine her zaman sen karar verirsin."
+      },
+      "collaborate": {
+        "title": "Birlikte çalışırsınız",
+        "body": "Yazarak ya da konuşarak sohbet edersin; karakterler de birbirleriyle iş birliği yapar."
+      }
+    },
+    "pillarsTitle": "Temel ilkeler",
+    "pillars": {
+      "multilingual": {
+        "title": "Çok dilli",
+        "body": "Türkçe ve İngilizce ile başlar; yeni diller çekirdeği değiştirmeden eklenir."
+      },
+      "memory": {
+        "title": "Kontrollü hafıza",
+        "body": "Her karakter yalnızca izin verdiğin bilgiyi hatırlar. Hafızanı görebilir ve silebilirsin."
+      },
+      "autonomy": {
+        "title": "Yetkili otonomi",
+        "body": "Karakterler senin verdiğin süre, bütçe ve onay sınırları içinde kendi başına çalışabilir."
+      }
+    }
+  },
+  "universe": {
+    "title": "Evrenin karakterleri",
+    "intro": "Ekibine katmak istediğin karakterleri seç. ALBIOS her oturumda koordinatör olarak yanında olur.",
+    "roles": {
+      "coordinator": "Koordinatör",
+      "specialist": "Uzman"
+    },
+    "alwaysPresent": "Her oturumda hazır",
+    "invite": "Davet et",
+    "invited": "Davet edildi",
+    "inviteAria": "{name} karakterini ekibe davet et",
+    "removeAria": "{name} karakterini ekipten çıkar",
+    "expertiseLabel": "Uzmanlık alanları",
+    "selection": "{count, plural, =0 {Henüz uzman seçmedin} other {# uzman seçildi}}",
+    "start": "Oturumu başlat",
+    "startUnavailable": "Oturum başlatma bir sonraki aşamada etkinleşecek."
+  },
+  "policy": {
+    "approval_required": "Bu adım için onayın gerekiyor.",
+    "grant_revoked": "Otonom çalışma izni geri alındı.",
+    "grant_expired": "Otonom çalışma izninin süresi doldu.",
+    "character_not_authorized": "Bu karakterin bu görevde çalışma izni yok.",
+    "turn_limit_reached": "İzin verilen adım sayısına ulaşıldı.",
+    "token_budget_exceeded": "Bu görev için ayrılan bütçe doldu."
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "back": "Ana sayfaya dön"
+  },
+  "footer": {
+    "company": "AtlasVerse Digitalia Group Ltd",
+    "rights": "© {year} AtlasVerse. Tüm hakları saklıdır."
+  }
+}
