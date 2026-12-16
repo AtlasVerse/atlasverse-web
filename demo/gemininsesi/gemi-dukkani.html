@@ -782,7 +782,7 @@ function closeModal(){
 document.getElementById('prodModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
 
 // ── INIT ──
-renderProducts();
+window.addEventListener('DOMContentLoaded',function(){renderProducts();});
 </script>
 
 <script>
