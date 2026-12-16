@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giriş / Kayıt — GemininSesi</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--ocean:#0077B6;--ocean-lt:#00B4D8;--ocean-dk:#023E8A;--sun:#FFB703;--green:#16A34A;--green-lt:#DCFCE7;--white:#fff;--foam:#F0F8FF;--mist:#E8F4FD;--slate:#64748B;--ink:#1E293B;--border:#CBD5E1;--radius:14px}
+    body{font-family:'Inter',sans-serif;background:linear-gradient(160deg,var(--mist) 0%,#fff 55%,#FFF9E6 100%);min-height:100vh;display:flex;flex-direction:column}
+    nav{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+    .nav-logo{display:flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.15rem;color:var(--ocean-dk);text-decoration:none}
+    .lang-toggle{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;overflow:hidden}
+    .lang-btn{background:transparent;border:none;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--slate);transition:all .18s}
+    .lang-btn.active{background:var(--ocean);color:var(--white)}
+    .lang-sep{width:1px;background:var(--border);height:26px}
+    .main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+    .auth-card{background:var(--white);border:1px solid var(--border);border-radius:24px;padding:36px;width:100%;max-width:460px;box-shadow:0 8px 40px rgba(0,119,182,.10)}
+    /* LOGO SVG */
+    .auth-logo{text-align:center;margin-bottom:24px}
+    .auth-logo svg{width:72px;height:72px;margin-bottom:10px}
+    .auth-logo h1{font-family:'DM Sans',sans-serif;font-size:1.4rem;font-weight:700;color:var(--ocean-dk);margin-bottom:4px}
+    .auth-logo p{font-size:.82rem;color:var(--slate)}
+    /* TABS */
+    .auth-tabs{display:flex;background:var(--foam);border-radius:10px;padding:4px;margin-bottom:24px;gap:4px}
+    .auth-tab{flex:1;padding:9px;border:none;background:transparent;border-radius:8px;font-size:.85rem;font-weight:600;color:var(--slate);cursor:pointer;transition:all .18s}
+    .auth-tab.active{background:var(--white);color:var(--ocean-dk);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    /* SOCIAL BUTTONS */
+    .social-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+    .social-btn{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:13px;font-size:.88rem;font-weight:600;cursor:pointer;background:var(--white);display:flex;align-items:center;justify-content:center;gap:12px;transition:all .18s;color:var(--ink);font-family:'Inter',sans-serif}
+    .social-btn:hover{border-color:var(--ocean-lt);background:var(--mist);transform:translateY(-1px)}
+    .social-btn .sb-icon{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    /* Google */
+    .social-btn.google:hover{border-color:#4285F4;background:#EEF3FF}
+    /* Apple */
+    .social-btn.apple:hover{border-color:#000;background:#F5F5F7}
+    /* Phone */
+    .social-btn.phone{background:var(--ocean);color:var(--white);border-color:var(--ocean)}
+    .social-btn.phone:hover{background:var(--ocean-dk);border-color:var(--ocean-dk)}
+    /* DIVIDER */
+    .divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--slate);font-size:.78rem}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+    /* FORM */
+    .auth-panel{display:none}
+    .auth-panel.active{display:block}
+    .form-row{margin-bottom:14px}
+    .form-row label{display:block;font-size:.78rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+    .form-row input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:.88rem;color:var(--ink);outline:none;transition:border-color .2s;background:var(--white)}
+    .form-row input:focus{border-color:var(--ocean)}
+    .pw-wrap{position:relative}
+    .pw-wrap input{padding-right:44px}
+    .pw-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--slate)}
+    .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+    .role-card{border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;background:var(--white)}
+    .role-card:hover{border-color:var(--ocean-lt);background:var(--mist)}
+    .role-card.active{border-color:var(--ocean);background:var(--mist)}
+    .role-card .ri{font-size:1.8rem;margin-bottom:4px}
+    .role-card .rl{font-size:.82rem;font-weight:700;color:var(--ink)}
+    .role-card .rs{font-size:.7rem;color:var(--slate)}
+    .forgot{display:block;text-align:right;font-size:.75rem;color:var(--ocean);text-decoration:none;margin-top:-8px;margin-bottom:14px}
+    .submit-btn{width:100%;background:var(--ocean);color:var(--white);border:none;border-radius:12px;padding:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;margin-bottom:14px;font-family:'Inter',sans-serif}
+    .submit-btn:hover{background:var(--ocean-dk);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,119,182,.3)}
+    .switch-link{text-align:center;font-size:.8rem;color:var(--slate)}
+    .switch-link a{color:var(--ocean);font-weight:600;text-decoration:none}
+    /* PHONE OTP PANEL */
+    .phone-panel{display:none}
+    .phone-panel.active{display:block}
+    .otp-grid{display:flex;gap:10px;justify-content:center;margin:16px 0}
+    .otp-input{width:48px;height:56px;border:2px solid var(--border);border-radius:10px;text-align:center;font-size:1.3rem;font-weight:700;font-family:'DM Sans',sans-serif;color:var(--ink);outline:none;transition:border-color .2s}
+    .otp-input:focus{border-color:var(--ocean)}
+    /* TERMS CHECK */
+    .terms-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+    .terms-row input[type=checkbox]{width:18px;height:18px;min-width:18px;accent-color:var(--ocean);margin-top:2px;cursor:pointer}
+    .terms-row label{font-size:.76rem;color:var(--ink);cursor:pointer;line-height:1.5}
+    .terms-row a{color:var(--ocean);text-decoration:none;font-weight:600}
+    /* SUCCESS */
+    .success-msg{display:none;text-align:center;padding:16px 0}
+    .success-msg .si{font-size:3rem;margin-bottom:12px}
+    .success-msg h2{font-family:'DM Sans',sans-serif;font-size:1.2rem;font-weight:700;color:var(--green);margin-bottom:8px}
+    .success-msg p{font-size:.84rem;color:var(--slate);margin-bottom:20px;line-height:1.6}
+    .go-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ocean);color:var(--white);border-radius:12px;padding:12px 24px;font-size:.9rem;font-weight:700;text-decoration:none;transition:all .2s}
+    .go-btn:hover{background:var(--ocean-dk)}
+    /* BACK BTN */
+    .back-btn{background:none;border:none;color:var(--ocean);font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;margin-bottom:14px;padding:0}
+    .back-btn:hover{text-decoration:underline}
+    @media(max-width:480px){.auth-card{padding:24px 20px;border-radius:16px}.otp-input{width:42px;height:50px}}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+  /* ===== 5 DİLLİ SİSTEM (TR / EN / JA / ZH / AR) ===== */
+  .lang-toggle{flex-wrap:wrap;max-width:100%}
+  .lang-btn{padding:6px 8px!important;font-size:.72rem!important;line-height:1.15;white-space:nowrap}
+  .lang-btn[data-code="ja"],.lang-btn[data-code="zh"]{font-size:.7rem!important;letter-spacing:0}
+  html[data-lang="ja"] body,html[data-lang="ja"] button,html[data-lang="ja"] input,html[data-lang="ja"] select,html[data-lang="ja"] textarea,.lang-btn[data-code="ja"]{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+  html[data-lang="zh"] body,html[data-lang="zh"] button,html[data-lang="zh"] input,html[data-lang="zh"] select,html[data-lang="zh"] textarea,.lang-btn[data-code="zh"]{font-family:'Inter','Noto Sans SC',system-ui,sans-serif}
+  html[data-lang="ar"] body,html[data-lang="ar"] button,html[data-lang="ar"] input,html[data-lang="ar"] select,html[data-lang="ar"] textarea{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif;letter-spacing:0}
+  html[dir="rtl"] body{direction:rtl;text-align:right}
+  html[dir="rtl"] nav{direction:rtl}
+  html[dir="rtl"] .nav-links{flex-direction:row-reverse}
+  html[dir="rtl"] .steps,html[dir="rtl"] .step,html[dir="rtl"] .step-text,html[dir="rtl"] .footer-col,html[dir="rtl"] .footer-legal,html[dir="rtl"] .legal-text{text-align:right}
+  html[dir="rtl"] .price-input,html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=tel],html[dir="rtl"] #iban-input,html[dir="rtl"] #ibanInput{direction:ltr;text-align:left}
+  html[dir="rtl"] .breadcrumb,html[dir="rtl"] .num,html[dir="rtl"] .stat,html[dir="rtl"] .prod-price{direction:ltr;unicode-bidi:embed}
+  </style>
+</head>
+<body>
+<script>/* erken setLang köprüsü (sayfa içi otomatik dil sezgisi için) */window.setLang=function(l){try{document.documentElement.setAttribute("data-lang",l);}catch(e){}};</script>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="14" fill="#0077B6"/>
+      <text x="14" y="19" text-anchor="middle" font-size="14" fill="#FFB703">🚢</text>
+    </svg>
+    GemininSesi
+  </a>
+  <div class="lang-toggle" role="group" aria-label="Dil / Language / 言語 / 语言 / اللغة">
+      <button class="lang-btn active" data-code="tr" id="btn-tr" onclick="setLang('tr')" title="Türkçe">TR</button>
+      <span class="lang-sep"></span>
+      <button class="lang-btn" data-code="en" id="btn-en" onclick="setLang('en')" title="English">EN</button>
+      <button class="lang-btn" data-code="ja" id="btn-ja" onclick="setLang('ja')" title="日本語">日本語</button>
+      <button class="lang-btn" data-code="zh" id="btn-zh" onclick="setLang('zh')" title="中文">中文</button>
+      <button class="lang-btn" data-code="ar" id="btn-ar" onclick="setLang('ar')" title="العربية">العربية</button>
+    </div>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="auth-card">
+    <!-- LOGO -->
+    <div class="auth-logo">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="40" fill="#E8F4FD"/>
+        <!-- Ship hull -->
+        <path d="M14 48 Q40 56 66 48 L62 38 Q40 44 18 38 Z" fill="#0077B6"/>
+        <!-- Ship body -->
+        <rect x="26" y="26" width="28" height="14" rx="3" fill="#023E8A"/>
+        <!-- Chimney -->
+        <rect x="36" y="18" width="6" height="10" rx="2" fill="#023E8A"/>
+        <rect x="35" y="16" width="8" height="4" rx="2" fill="#0077B6"/>
+        <!-- Mic on deck -->
+        <circle cx="50" cy="30" r="4" fill="#FFB703"/>
+        <rect x="49" y="34" width="2" height="4" fill="#FFB703"/>
+        <path d="M47 38 Q50 40 53 38" stroke="#FFB703" stroke-width="1.5" fill="none"/>
+        <!-- Stars/sound waves -->
+        <circle cx="56" cy="26" r="1.5" fill="#FFB703" opacity=".7"/>
+        <circle cx="59" cy="22" r="1" fill="#FFB703" opacity=".5"/>
+        <circle cx="61" cy="28" r="1" fill="#FFB703" opacity=".4"/>
+        <!-- Water wave -->
+        <path d="M10 52 Q25 56 40 52 Q55 48 70 52" stroke="#00B4D8" stroke-width="2" fill="none" opacity=".6"/>
+        <path d="M8 56 Q24 60 40 56 Q56 52 72 56" stroke="#00B4D8" stroke-width="1.5" fill="none" opacity=".3"/>
+      </svg>
+      <h1>GemininSesi</h1>
+      <p data-tr="Sesinizi dünyayla paylaşın" data-ja="あなたの声を世界へ" data-zh="把您的声音分享给世界" data-ar="شاركوا صوتكم مع العالم" data-ja="あなたの声を世界へ" data-zh="把您的声音分享给世界" data-ar="شاركوا صوتكم مع العالم" data-ja="あなたの声を世界へ" data-zh="把您的声音分享给世界" data-ar="شاركوا صوتكم مع العالم" data-en="Share your voice with the world">Sesinizi dünyayla paylaşın</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchTab('login')" data-tr="Giriş Yap" data-ja="ログイン" data-zh="登录" data-ar="تسجيل الدخول" data-ja="ログイン" data-zh="登录" data-ar="تسجيل الدخول" data-ja="ログイン" data-zh="登录" data-ar="تسجيل الدخول" data-en="Sign In">Giriş Yap</button>
+      <button class="auth-tab" id="tab-register" onclick="switchTab('register')" data-tr="Kayıt Ol" data-ja="新規登録" data-zh="注册" data-ar="إنشاء حساب" data-ja="新規登録" data-zh="注册" data-ar="إنشاء حساب" data-ja="新規登録" data-zh="注册" data-ar="إنشاء حساب" data-en="Register">Kayıt Ol</button>
+    </div>
+
+    <!-- ═══ LOGIN PANEL ═══ -->
+    <div class="auth-panel active" id="panel-login">
+      <!-- Social login -->
+      <div class="social-grid">
+        <button class="social-btn google" onclick="socialLogin('google')">
+          <div class="sb-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          </div>
+          <span data-tr="Google ile Giriş Yap" data-ja="Googleでログイン" data-zh="使用 Google 登录" data-ar="الدخول عبر Google" data-ja="Googleでログイン" data-zh="使用 Google 登录" data-ar="الدخول عبر Google" data-ja="Googleでログイン" data-zh="使用 Google 登录" data-ar="الدخول عبر Google" data-en="Continue with Google">Google ile Giriş Yap</span>
+        </button>
+        <button class="social-btn apple" onclick="socialLogin('apple')">
+          <div class="sb-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.39.07 2.35.74 3.17.78 1.2-.24 2.36-.93 3.63-.84 1.54.12 2.7.72 3.47 1.84-3.15 1.9-2.4 5.77.64 6.9-.57 1.56-1.32 3.1-2.91 4.2zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          </div>
+          <span data-tr="Apple ile Giriş Yap" data-ja="Appleでログイン" data-zh="使用 Apple 登录" data-ar="الدخول عبر Apple" data-ja="Appleでログイン" data-zh="使用 Apple 登录" data-ar="الدخول عبر Apple" data-ja="Appleでログイン" data-zh="使用 Apple 登录" data-ar="الدخول عبر Apple" data-en="Continue with Apple">Apple ile Giriş Yap</span>
+        </button>
+        <button class="social-btn phone" onclick="showPhoneLogin()">
+          <div class="sb-icon">📱</div>
+          <span data-tr="Telefon Numarası ile Giriş" data-ja="電話番号でログイン" data-zh="使用手机号登录" data-ar="الدخول برقم الهاتف" data-ja="電話番号でログイン" data-zh="使用手机号登录" data-ar="الدخول برقم الهاتف" data-ja="電話番号でログイン" data-zh="使用手机号登录" data-ar="الدخول برقم الهاتف" data-en="Continue with Phone Number">Telefon Numarası ile Giriş</span>
+        </button>
+      </div>
+
+      <div class="divider" data-tr="veya e-posta ile" data-ja="またはメールで" data-zh="或使用邮箱" data-ar="أو بالبريد الإلكتروني" data-ja="またはメールで" data-zh="或使用邮箱" data-ar="أو بالبريد الإلكتروني" data-ja="またはメールで" data-zh="或使用邮箱" data-ar="أو بالبريد الإلكتروني" data-en="or with email">veya e-posta ile</div>
+
+      <div class="form-row">
+        <label data-tr="E-posta" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-en="Email">E-posta</label>
+        <input type="email" data-placeholder-tr="ornek@email.com" data-ja-placeholder="example@email.com" data-zh-placeholder="example@email.com" data-ar-placeholder="example@email.com" data-placeholder-en="example@email.com" placeholder="ornek@email.com"/>
+      </div>
+      <div class="form-row">
+        <label data-tr="Şifre" data-ja="パスワード" data-zh="密码" data-ar="كلمة المرور" data-ja="パスワード" data-zh="密码" data-ar="كلمة المرور" data-ja="パスワード" data-zh="密码" data-ar="كلمة المرور" data-en="Password">Şifre</label>
+        <div class="pw-wrap">
+          <input type="password" id="pw-login" data-placeholder-tr="Şifreniz" data-ja-placeholder="パスワード" data-zh-placeholder="您的密码" data-ar-placeholder="كلمة المرور" data-placeholder-en="Your password" placeholder="Şifreniz"/>
+          <button class="pw-eye" onclick="togglePw('pw-login',this)">👁</button>
+        </div>
+      </div>
+      <a href="#" class="forgot" data-tr="Şifremi Unuttum →" data-ja="パスワードを忘れた →" data-zh="忘记密码 →" data-ar="← نسيت كلمتي" data-ja="パスワードを忘れた →" data-zh="忘记密码 →" data-ar="← نسيت كلمتي" data-ja="パスワードを忘れた →" data-zh="忘记密码 →" data-ar="← نسيت كلمتي" data-en="Forgot Password →">Şifremi Unuttum →</a>
+      <button class="submit-btn" onclick="doLogin()" data-tr="🚢 Giriş Yap" data-ja="🚢 ログイン" data-zh="🚢 登录" data-ar="🚢 تسجيل الدخول" data-ja="🚢 ログイン" data-zh="🚢 登录" data-ar="🚢 تسجيل الدخول" data-ja="🚢 ログイン" data-zh="🚢 登录" data-ar="🚢 تسجيل الدخول" data-en="🚢 Sign In">🚢 Giriş Yap</button>
+      <div class="switch-link">
+        <span data-tr="Hesabın yok mu?" data-ja="アカウントをお持ちでないですか？" data-zh="还没有账号？" data-ar="ليس لديك حساب؟" data-ja="アカウントをお持ちでないですか？" data-zh="还没有账号？" data-ar="ليس لديك حساب؟" data-ja="アカウントをお持ちでないですか？" data-zh="还没有账号？" data-ar="ليس لديك حساب؟" data-en="No account?">Hesabın yok mu?</span>
+        <a href="#" onclick="switchTab('register')" data-tr=" Kayıt Ol" data-ja=" 新規登録" data-zh=" 注册" data-ar=" إنشاء حساب" data-ja=" 新規登録" data-zh=" 注册" data-ar=" إنشاء حساب" data-ja=" 新規登録" data-zh=" 注册" data-ar=" إنشاء حساب" data-en=" Register"> Kayıt Ol</a>
+      </div>
+    </div>
+
+    <!-- ═══ PHONE LOGIN PANEL ═══ -->
+    <div class="phone-panel" id="panel-phone">
+      <button class="back-btn" onclick="showEmailLogin()">← <span data-tr="Geri" data-ja="戻る" data-zh="返回" data-ar="رجوع" data-ja="戻る" data-zh="返回" data-ar="رجوع" data-ja="戻る" data-zh="返回" data-ar="رجوع" data-en="Back">Geri</span></button>
+      <div id="phone-step-1">
+        <div class="form-row">
+          <label data-tr="Telefon Numarası" data-ja="電話番号" data-zh="手机号码" data-ar="رقم الهاتف" data-ja="電話番号" data-zh="手机号码" data-ar="رقم الهاتف" data-ja="電話番号" data-zh="手机号码" data-ar="رقم الهاتف" data-en="Phone Number">Telefon Numarası</label>
+          <input type="tel" id="phone-input" placeholder="+90 5xx xxx xx xx" style="font-size:1rem;letter-spacing:.04em"/>
+        </div>
+        <button class="submit-btn" onclick="sendOTP()" data-tr="📱 Doğrulama Kodu Gönder" data-ja="📱 認証コードを送信" data-zh="📱 发送验证码" data-ar="📱 إرسال رمز التحقق" data-ja="📱 認証コードを送信" data-zh="📱 发送验证码" data-ar="📱 إرسال رمز التحقق" data-ja="📱 認証コードを送信" data-zh="📱 发送验证码" data-ar="📱 إرسال رمز التحقق" data-en="📱 Send Verification Code">📱 Doğrulama Kodu Gönder</button>
+      </div>
+      <div id="phone-step-2" style="display:none;text-align:center;">
+        <p style="font-size:.84rem;color:var(--slate);margin-bottom:16px;">
+          <span data-tr="Kodunuz gönderildi:" data-ja="コードを送信しました：" data-zh="您的验证码已发送：" data-ar="تم إرسال رمزك:" data-ja="コードを送信しました：" data-zh="您的验证码已发送：" data-ar="تم إرسال رمزك:" data-ja="コードを送信しました：" data-zh="您的验证码已发送：" data-ar="تم إرسال رمزك:" data-en="Code sent to:">Kodunuz gönderildi:</span>
+          <strong id="phone-display"></strong>
+        </p>
+        <div class="otp-grid">
+          <input class="otp-input" maxlength="1" oninput="otpMove(this,0)"/>
+          <input class="otp-input" maxlength="1" oninput="otpMove(this,1)"/>
+          <input class="otp-input" maxlength="1" oninput="otpMove(this,2)"/>
+          <input class="otp-input" maxlength="1" oninput="otpMove(this,3)"/>
+          <input class="otp-input" maxlength="1" oninput="otpMove(this,4)"/>
+          <input class="otp-input" maxlength="1" oninput="otpMove(this,5)"/>
+        </div>
+        <button class="submit-btn" onclick="verifyOTP()" data-tr="✅ Kodu Doğrula" data-ja="✅ コードを確認" data-zh="✅ 验证代码" data-ar="✅ تحقّق من الرمز" data-ja="✅ コードを確認" data-zh="✅ 验证代码" data-ar="✅ تحقّق من الرمز" data-ja="✅ コードを確認" data-zh="✅ 验证代码" data-ar="✅ تحقّق من الرمز" data-en="✅ Verify Code">✅ Kodu Doğrula</button>
+        <p style="font-size:.75rem;color:var(--slate);cursor:pointer;" onclick="sendOTP()" data-tr="Kodu tekrar gönder →" data-ja="コードを再送 →" data-zh="重新发送代码 →" data-ar="← إعادة إرسال الرمز" data-ja="コードを再送 →" data-zh="重新发送代码 →" data-ar="← إعادة إرسال الرمز" data-ja="コードを再送 →" data-zh="重新发送代码 →" data-ar="← إعادة إرسال الرمز" data-en="Resend code →">Kodu tekrar gönder →</p>
+      </div>
+    </div>
+
+    <!-- ═══ REGISTER PANEL ═══ -->
+    <div class="auth-panel" id="panel-register">
+      <div class="social-grid">
+        <button class="social-btn google" onclick="socialLogin('google')">
+          <div class="sb-icon"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+          <span data-tr="Google ile Kayıt Ol" data-ja="Googleで登録" data-zh="使用 Google 注册" data-ar="التسجيل عبر Google" data-ja="Googleで登録" data-zh="使用 Google 注册" data-ar="التسجيل عبر Google" data-ja="Googleで登録" data-zh="使用 Google 注册" data-ar="التسجيل عبر Google" data-en="Sign up with Google">Google ile Kayıt Ol</span>
+        </button>
+        <button class="social-btn apple" onclick="socialLogin('apple')">
+          <div class="sb-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.39.07 2.35.74 3.17.78 1.2-.24 2.36-.93 3.63-.84 1.54.12 2.7.72 3.47 1.84-3.15 1.9-2.4 5.77.64 6.9-.57 1.56-1.32 3.1-2.91 4.2zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg></div>
+          <span data-tr="Apple ile Kayıt Ol" data-ja="Appleで登録" data-zh="使用 Apple 注册" data-ar="التسجيل عبر Apple" data-ja="Appleで登録" data-zh="使用 Apple 注册" data-ar="التسجيل عبر Apple" data-ja="Appleで登録" data-zh="使用 Apple 注册" data-ar="التسجيل عبر Apple" data-en="Sign up with Apple">Apple ile Kayıt Ol</span>
+        </button>
+        <button class="social-btn phone" onclick="showPhoneLogin()">
+          <div class="sb-icon">📱</div>
+          <span data-tr="Telefon ile Kayıt Ol" data-ja="電話番号で登録" data-zh="使用手机号注册" data-ar="التسجيل بالهاتف" data-ja="電話番号で登録" data-zh="使用手机号注册" data-ar="التسجيل بالهاتف" data-ja="電話番号で登録" data-zh="使用手机号注册" data-ar="التسجيل بالهاتف" data-en="Sign up with Phone">Telefon ile Kayıt Ol</span>
+        </button>
+      </div>
+      <div class="divider" data-tr="veya e-posta ile" data-ja="またはメールで" data-zh="或使用邮箱" data-ar="أو بالبريد الإلكتروني" data-ja="またはメールで" data-zh="或使用邮箱" data-ar="أو بالبريد الإلكتروني" data-ja="またはメールで" data-zh="或使用邮箱" data-ar="أو بالبريد الإلكتروني" data-en="or with email">veya e-posta ile</div>
+
+      <div class="role-grid">
+        <div class="role-card active" id="reg-anne" onclick="pickRegRole('anne')">
+          <div class="ri">👩</div>
+          <div class="rl" data-tr="Anne" data-ja="お母さん" data-zh="妈妈" data-ar="أم" data-ja="お母さん" data-zh="妈妈" data-ar="أم" data-ja="お母さん" data-zh="妈妈" data-ar="أم" data-en="Mother">Anne</div>
+          <div class="rs" data-tr="Ebeveyn / Anlatıcı" data-ja="保護者／語り手" data-zh="家长／讲述者" data-ar="والد / راوٍ" data-ja="保護者／語り手" data-zh="家长／讲述者" data-ar="والد / راوٍ" data-ja="保護者／語り手" data-zh="家长／讲述者" data-ar="والد / راوٍ" data-en="Parent / Storyteller">Ebeveyn / Anlatıcı</div>
+        </div>
+        <div class="role-card" id="reg-baba" onclick="pickRegRole('baba')">
+          <div class="ri">👨</div>
+          <div class="rl" data-tr="Baba" data-ja="お父さん" data-zh="爸爸" data-ar="أب" data-ja="お父さん" data-zh="爸爸" data-ar="أب" data-ja="お父さん" data-zh="爸爸" data-ar="أب" data-en="Father">Baba</div>
+          <div class="rs" data-tr="Ebeveyn / Anlatıcı" data-ja="保護者／語り手" data-zh="家长／讲述者" data-ar="والد / راوٍ" data-ja="保護者／語り手" data-zh="家长／讲述者" data-ar="والد / راوٍ" data-ja="保護者／語り手" data-zh="家长／讲述者" data-ar="والد / راوٍ" data-en="Parent / Storyteller">Ebeveyn / Anlatıcı</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <label data-tr="Ad Soyad" data-ja="氏名" data-zh="姓名" data-ar="الاسم الكامل" data-ja="氏名" data-zh="姓名" data-ar="الاسم الكامل" data-ja="氏名" data-zh="姓名" data-ar="الاسم الكامل" data-en="Full Name">Ad Soyad</label>
+        <input type="text" data-placeholder-tr="Ayşe Yılmaz" data-ja-placeholder="山田 花子" data-zh-placeholder="张美丽" data-ar-placeholder="محمد أحمد" data-placeholder-en="Jane Smith" placeholder="Ayşe Yılmaz"/>
+      </div>
+      <div class="form-row">
+        <label data-tr="E-posta" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-en="Email">E-posta</label>
+        <input type="email" placeholder="ornek@email.com"/>
+      </div>
+      <div class="form-row">
+        <label data-tr="Şifre" data-ja="パスワード" data-zh="密码" data-ar="كلمة المرور" data-ja="パスワード" data-zh="密码" data-ar="كلمة المرور" data-ja="パスワード" data-zh="密码" data-ar="كلمة المرور" data-en="Password">Şifre</label>
+        <div class="pw-wrap">
+          <input type="password" id="pw-reg" data-placeholder-tr="En az 8 karakter" data-ja-placeholder="8文字以上" data-zh-placeholder="至少 8 个字符" data-ar-placeholder="8 أحرف على الأقل" data-placeholder-en="At least 8 characters" placeholder="En az 8 karakter"/>
+          <button class="pw-eye" onclick="togglePw('pw-reg',this)">👁</button>
+        </div>
+      </div>
+      <div class="terms-row">
+        <input type="checkbox" id="terms-check"/>
+        <label for="terms-check">
+          <a href="gizlilik.html" target="_blank" data-tr="Gizlilik Politikası" data-ja="プライバシーポリシー" data-zh="隐私政策" data-ar="سياسة الخصوصية" data-ja="プライバシーポリシー" data-zh="隐私政策" data-ar="سياسة الخصوصية" data-ja="プライバシーポリシー" data-zh="隐私政策" data-ar="سياسة الخصوصية" data-en="Privacy Policy">Gizlilik Politikası</a>
+          <span data-tr="'nı ve" data-ja="および" data-zh="以及" data-ar="و" data-ja="および" data-zh="以及" data-ar="و" data-ja="および" data-zh="以及" data-ar="و" data-en=" and ">'nı ve </span>
+          <a href="kosullar.html" target="_blank" data-tr="Kullanım Koşulları" data-ja="利用規約" data-zh="使用条款" data-ar="شروط الاستخدام" data-ja="利用規約" data-zh="使用条款" data-ar="شروط الاستخدام" data-ja="利用規約" data-zh="使用条款" data-ar="شروط الاستخدام" data-en="Terms of Use">Kullanım Koşulları</a>
+          <span data-tr="'nı okudum ve kabul ediyorum." data-ja="を読み、同意します。" data-zh="，我已阅读并同意。" data-ar="، وقد قرأتها وأوافق عليها." data-ja="を読み、同意します。" data-zh="，我已阅读并同意。" data-ar="، وقد قرأتها وأوافق عليها." data-ja="を読み、同意します。" data-zh="，我已阅读并同意。" data-ar="، وقد قرأتها وأوافق عليها." data-en="'nı okudum ve kabul ediyorum.">'nı okudum ve kabul ediyorum.</span>
+        </label>
+      </div>
+      <button class="submit-btn" onclick="doRegister()" data-tr="🚢 Hesap Oluştur" data-ja="🚢 アカウントを作成" data-zh="🚢 创建账号" data-ar="🚢 إنشاء الحساب" data-ja="🚢 アカウントを作成" data-zh="🚢 创建账号" data-ar="🚢 إنشاء الحساب" data-ja="🚢 アカウントを作成" data-zh="🚢 创建账号" data-ar="🚢 إنشاء الحساب" data-en="🚢 Create Account">🚢 Hesap Oluştur</button>
+      <div class="switch-link">
+        <span data-tr="Zaten hesabın var mı?" data-ja="すでにアカウントをお持ちですか？" data-zh="已有账号？" data-ar="لديك حساب بالفعل؟" data-ja="すでにアカウントをお持ちですか？" data-zh="已有账号？" data-ar="لديك حساب بالفعل؟" data-ja="すでにアカウントをお持ちですか？" data-zh="已有账号？" data-ar="لديك حساب بالفعل؟" data-en="Already have an account?">Zaten hesabın var mı?</span>
+        <a href="#" onclick="switchTab('login')" data-tr=" Giriş Yap" data-ja=" ログイン" data-zh=" 登录" data-ar=" تسجيل الدخول" data-ja=" ログイン" data-zh=" 登录" data-ar=" تسجيل الدخول" data-ja=" ログイン" data-zh=" 登录" data-ar=" تسجيل الدخول" data-en=" Sign In"> Giriş Yap</a>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-msg" id="success-msg">
+      <div class="si">🎉</div>
+      <h2 data-tr="Hoş Geldiniz!" data-ja="ようこそ！" data-zh="欢迎！" data-ar="مرحبًا بكم!" data-ja="ようこそ！" data-zh="欢迎！" data-ar="مرحبًا بكم!" data-ja="ようこそ！" data-zh="欢迎！" data-ar="مرحبًا بكم!" data-en="Welcome Aboard!">Hoş Geldiniz!</h2>
+      <p data-tr="Hesabınız oluşturuldu. Profilinize yönlendiriliyorsunuz..." data-ja="アカウントを作成しました。プロフィールへ移動します…" data-zh="您的账号已创建。正在跳转到个人资料…" data-ar="تم إنشاء حسابكم. يتم تحويلكم إلى ملفكم الشخصي..." data-ja="アカウントを作成しました。プロフィールへ移動します…" data-zh="您的账号已创建。正在跳转到个人资料…" data-ar="تم إنشاء حسابكم. يتم تحويلكم إلى ملفكم الشخصي..." data-ja="アカウントを作成しました。プロフィールへ移動します…" data-zh="您的账号已创建。正在跳转到个人资料…" data-ar="تم إنشاء حسابكم. يتم تحويلكم إلى ملفكم الشخصي..." data-en="Account created. Redirecting to your profile...">Hesabınız oluşturuldu. Profilinize yönlendiriliyorsunuz...</p>
+      <a href="profil.html" class="go-btn">⚓ <span data-tr="Profilime Git" data-ja="プロフィールへ" data-zh="前往我的主页" data-ar="إلى ملفي الشخصي" data-ja="プロフィールへ" data-zh="前往我的主页" data-ar="إلى ملفي الشخصي" data-ja="プロフィールへ" data-zh="前往我的主页" data-ar="إلى ملفي الشخصي" data-en="Go to My Profile">Profilime Git</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+function setLangBase(lang){
+  document.documentElement.setAttribute('data-lang',lang);
+  document.getElementById('btn-tr').classList.toggle('active',lang==='tr');
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.querySelectorAll('[data-tr]').forEach(el=>{if(el.children.length===0){const v=el.getAttribute('data-'+lang);if(v!==null)el.textContent=v;}});
+  document.querySelectorAll('[data-placeholder-tr]').forEach(el=>{const v=el.getAttribute('data-placeholder-'+lang);if(v)el.placeholder=v;});
+}
+(function(){const l=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';if(l==='en')setLang('en');})();
+
+function switchTab(tab){
+  ['login','register'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('panel-'+t).classList.toggle('active',t===tab);
+  });
+  document.getElementById('panel-phone').classList.remove('active');
+}
+function showPhoneLogin(){
+  document.querySelectorAll('.auth-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-phone').classList.add('active');
+}
+function showEmailLogin(){
+  document.getElementById('panel-phone').classList.remove('active');
+  document.getElementById('panel-login').classList.add('active');
+}
+function pickRegRole(r){
+  document.getElementById('reg-anne').classList.toggle('active',r==='anne');
+  document.getElementById('reg-baba').classList.toggle('active',r==='baba');
+}
+function togglePw(id,btn){
+  const inp=document.getElementById(id);
+  inp.type=inp.type==='password'?'text':'password';
+  btn.textContent=inp.type==='password'?'👁':'🙈';
+}
+function sendOTP(){
+  const ph=document.getElementById('phone-input').value;
+  if(!ph){alert('Lütfen telefon numaranızı girin.');return;}
+  document.getElementById('phone-display').textContent=' '+ph;
+  document.getElementById('phone-step-1').style.display='none';
+  document.getElementById('phone-step-2').style.display='block';
+  document.querySelectorAll('.otp-input')[0].focus();
+}
+function otpMove(el,idx){
+  if(el.value.length===1){
+    const inputs=document.querySelectorAll('.otp-input');
+    if(idx<5) inputs[idx+1].focus();
+    else verifyOTP();
+  }
+}
+function verifyOTP(){showSuccess();}
+function socialLogin(provider){showSuccess();}
+function doLogin(){showSuccess();}
+function doRegister(){
+  if(!document.getElementById('terms-check').checked){
+    alert(document.documentElement.getAttribute('data-lang')==='tr'?'Lütfen koşulları kabul edin.':'Please accept the terms.');
+    return;
+  }
+  showSuccess();
+}
+function showSuccess(){
+  document.querySelectorAll('.auth-panel,.phone-panel').forEach(p=>{p.classList.remove('active');p.style.display='none';});
+  document.querySelectorAll('.auth-tabs,.divider').forEach(el=>el.style.display='none');
+  document.getElementById('success-msg').style.display='block';
+  setTimeout(()=>window.location.href='profil.html',2200);
+}
+</script>
+
+<script>
+/* ===================================================================
+   GemininSesi — 5 dilli i18n motoru (TR / EN / JA / ZH / AR)
+   Nitelik tabanlı: data-tr / data-tr-html / data-placeholder-tr
+   =================================================================== */
+const GS_LEGAL = {"en": "We have <strong>no organic connection or commercial partnership</strong> with the AI product <strong>Gemini</strong> in any business capacity. We are a modest content creator whose founding purpose is to be of benefit to humanity and society.", "ja": "私たちはAI製品<strong>Gemini</strong>と、事業上の<strong>有機的なつながりや商業的提携は一切ありません。</strong>社会と人類の役に立つことを使命とする、ささやかなコンテンツ制作者です。", "zh": "我们与人工智能产品<strong>Gemini</strong>在商业领域<strong>没有任何有机联系或商业合作关系。</strong>我们是一家以服务社会、造福人类为宗旨的普通内容创作者。", "ar": "لا توجد لنا <strong>أي صلة عضوية أو شراكة تجارية</strong> مع منتج الذكاء الاصطناعي <strong>Gemini</strong> في أي مجال من مجالات العمل. نحن منتج محتوى متواضع هدفه الأساسي خدمة المجتمع والإنسانية."};
+const GS_LANGS = ['tr','en','ja','zh','ar'];
+
+function gsLang(){ return document.documentElement.getAttribute('data-lang') || 'tr'; }
+
+/* Sözlük/nesne tabanlı metinler için güvenli seçici (EN'e, sonra TR'ye düşer) */
+function gsT(obj){
+  if (!obj) return '';
+  const l = gsLang();
+  return obj[l] !== undefined ? obj[l] : (obj.en !== undefined ? obj.en : obj.tr);
+}
+/* Ürün gibi alan tabanlı veriler: name_tr / name_en ... */
+function gsPick(obj, field, lang){
+  const l = lang || gsLang();
+  return obj[field + '_' + l] || obj[field + '_en'] || obj[field + '_tr'] || '';
+}
+
+function gsApply(lang){
+  if (GS_LANGS.indexOf(lang) === -1) lang = 'tr';
+  const html = document.documentElement;
+  html.setAttribute('data-lang', lang);
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-code') === lang);
+  });
+
+  document.querySelectorAll('[data-tr]').forEach(function(el){
+    if (el.children.length === 0) {
+      const v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    }
+  });
+  document.querySelectorAll('[data-tr-html]').forEach(function(el){
+    const v = el.getAttribute('data-' + lang + '-html');
+    if (v !== null) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-placeholder-tr]').forEach(function(el){
+    const v = el.getAttribute('data-placeholder-' + lang);
+    if (v !== null) el.placeholder = v;
+  });
+  const lt = document.getElementById('legalText');
+  if (lt && GS_LEGAL[lang]) lt.innerHTML = GS_LEGAL[lang];
+  try { localStorage.setItem('gs_lang', lang); } catch(e){}
+}
+
+function setLang(lang){
+  gsApply(lang);
+  try {
+    if (typeof setLangBase === 'function') setLangBase(lang);
+    else if (typeof renderProducts === 'function') renderProducts();
+  } catch(e){ console.warn('setLang hook:', e); }
+}
+
+/* Öncelik: ?lang=xx > kayıtlı tercih > tarayıcı dili */
+(function(){
+  const q = new URLSearchParams(location.search).get('lang');
+  let want = null;
+  if (q && GS_LANGS.indexOf(q.toLowerCase()) > -1) want = q.toLowerCase();
+  if (!want) { try { want = localStorage.getItem('gs_lang'); } catch(e){} }
+  if (!want || GS_LANGS.indexOf(want) === -1) {
+    const nav = (navigator.language || 'tr').toLowerCase();
+    want = nav.startsWith('tr') ? 'tr'
+         : nav.startsWith('ja') ? 'ja'
+         : nav.startsWith('zh') ? 'zh'
+         : nav.startsWith('ar') ? 'ar' : 'en';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setLang(want); });
+  } else { setLang(want); }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#023E8A;color:#fff;font:600 12px/1.4 system-ui,sans-serif;text-align:center;padding:6px 10px;opacity:.94">DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz</div></body>
+</html>

@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GemininSesi — Masal Pazaryeri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ocean:   #0077B6;
+      --ocean-lt:#00B4D8;
+      --ocean-dk:#023E8A;
+      --sun:     #FFB703;
+      --sun-lt:  #FFDD57;
+      --green:   #16A34A;
+      --green-lt:#DCFCE7;
+      --red:     #DC2626;
+      --white:   #FFFFFF;
+      --foam:    #F0F8FF;
+      --mist:    #E8F4FD;
+      --slate:   #64748B;
+      --ink:     #1E293B;
+      --border:  #CBD5E1;
+      --radius:  14px;
+      --shadow:  0 4px 24px rgba(0,119,182,.10);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--foam); color: var(--ink); line-height: 1.6; min-height: 100vh; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5vw; display: flex; align-items: center;
+      justify-content: space-between; height: 64px; gap: 16px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ocean-dk); text-decoration: none; }
+    .nav-tabs { display: flex; gap: 4px; }
+    .nav-tab { padding: 7px 18px; border-radius: 8px; border: none; background: transparent; font-size: .85rem; font-weight: 600; color: var(--slate); cursor: pointer; transition: all .18s; }
+    .nav-tab:hover { background: var(--mist); color: var(--ocean); }
+    .nav-tab.active { background: var(--ocean); color: var(--white); }
+    .lang-toggle { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .lang-btn { background: transparent; border: none; padding: 6px 12px; font-size: .78rem; font-weight: 700; cursor: pointer; color: var(--slate); transition: all .18s; }
+    .lang-btn.active { background: var(--ocean); color: var(--white); }
+    .lang-sep { width: 1px; background: var(--border); height: 26px; }
+
+    /* ── VIEWS ── */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: linear-gradient(135deg, var(--ocean-dk) 0%, var(--ocean) 60%, var(--ocean-lt) 100%);
+      color: var(--white); padding: 56px 5vw 44px;
+    }
+    .page-hero-inner { max-width: 720px; }
+    .hero-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-bottom: 12px; }
+    .page-hero h1 { font-family: 'DM Sans', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; margin-bottom: 12px; }
+    .page-hero h1 em { font-style: normal; color: var(--sun); }
+    .page-hero p { font-size: .975rem; opacity: .85; max-width: 560px; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 16px 5vw; display: flex; gap: 32px; flex-wrap: wrap;
+    }
+    .stat-item { display: flex; flex-direction: column; }
+    .stat-num { font-family: 'DM Sans', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--ocean-dk); }
+    .stat-label { font-size: .73rem; color: var(--slate); font-weight: 500; }
+
+    /* ── MAIN LAYOUT ── */
+    .main-wrap { padding: 40px 5vw; display: grid; grid-template-columns: 280px 1fr; gap: 28px; max-width: 1280px; margin: 0 auto; }
+
+    /* ── SIDEBAR FILTERS ── */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .filter-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .filter-title { font-family: 'DM Sans', sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ocean-dk); margin-bottom: 14px; }
+    .filter-btn { display: block; width: 100%; text-align: left; padding: 8px 12px; border-radius: 8px; border: none; background: transparent; font-size: .85rem; color: var(--slate); cursor: pointer; transition: all .15s; margin-bottom: 4px; font-family: 'Inter', sans-serif; }
+    .filter-btn:hover { background: var(--mist); color: var(--ocean); }
+    .filter-btn.active { background: var(--mist); color: var(--ocean); font-weight: 600; }
+    .filter-btn .filter-count { float: right; background: var(--border); color: var(--slate); border-radius: 99px; padding: 1px 8px; font-size: .72rem; }
+    .filter-btn.active .filter-count { background: var(--ocean-lt); color: var(--white); }
+
+    .price-range { display: flex; gap: 8px; align-items: center; }
+    .price-input { flex: 1; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: .85rem; color: var(--ink); outline: none; font-family: 'Inter', sans-serif; }
+    .price-input:focus { border-color: var(--ocean); }
+
+    .commission-info-box {
+      background: linear-gradient(135deg, #EFF6FF, #FFF9E6);
+      border: 1.5px solid var(--sun); border-radius: var(--radius); padding: 16px;
+    }
+    .comm-title { font-size: .78rem; font-weight: 700; color: var(--ocean-dk); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .comm-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .comm-label { font-size: .78rem; color: var(--slate); display: flex; align-items: center; gap: 6px; }
+    .comm-pill { font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
+    .comm-pill.platform { background: rgba(0,119,182,.12); color: var(--ocean); }
+    .comm-pill.storyteller { background: var(--green-lt); color: var(--green); }
+    .comm-divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+    /* ── STORY GRID ── */
+    .content-area { min-width: 0; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; }
+    .result-count { font-size: .85rem; color: var(--slate); }
+    .result-count strong { color: var(--ink); }
+    .sort-select { padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: .83rem; color: var(--ink); outline: none; font-family: 'Inter', sans-serif; background: var(--white); cursor: pointer; }
+    .search-bar { display: flex; align-items: center; gap: 8px; flex: 1; max-width: 300px; }
+    .search-input { flex: 1; padding: 8px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: .85rem; outline: none; font-family: 'Inter', sans-serif; }
+    .search-input:focus { border-color: var(--ocean); }
+
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+
+    /* ── STORY CARD ── */
+    .story-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; transition: box-shadow .2s, transform .2s; cursor: pointer;
+    }
+    .story-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+
+    .card-thumb {
+      height: 120px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .card-thumb-gradient { position: absolute; inset: 0; }
+    .card-thumb-emoji { font-size: 3rem; position: relative; z-index: 1; }
+    .card-thumb-play {
+      position: absolute; bottom: 10px; right: 10px; z-index: 2;
+      width: 34px; height: 34px; background: rgba(255,255,255,.9);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+      transition: transform .15s;
+    }
+    .story-card:hover .card-thumb-play { transform: scale(1.1); }
+
+    .card-badge {
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      font-size: .68rem; font-weight: 700; padding: 3px 10px; border-radius: 99px;
+      letter-spacing: .04em;
+    }
+    .badge-new { background: var(--sun); color: #7a4a00; }
+    .badge-top { background: var(--ocean); color: var(--white); }
+    .badge-premium { background: linear-gradient(135deg, #7C3AED, #4F46E5); color: var(--white); }
+
+    .card-body { padding: 16px; }
+    .card-parent-role {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .73rem; color: var(--slate); margin-bottom: 8px;
+    }
+    .role-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .role-dot.anne { background: #EC4899; }
+    .role-dot.baba { background: var(--ocean); }
+    .card-title { font-family: 'DM Sans', sans-serif; font-size: .98rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.3; }
+    .card-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .card-duration { font-size: .75rem; color: var(--slate); background: var(--foam); border-radius: 6px; padding: 2px 8px; }
+    .card-stars { font-size: .75rem; color: var(--sun); }
+    .card-lang { font-size: .72rem; color: var(--slate); background: var(--mist); border-radius: 99px; padding: 2px 8px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .card-price { font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--ocean-dk); }
+    .card-price span { font-size: .72rem; color: var(--slate); font-weight: 400; font-family: 'Inter', sans-serif; }
+    .buy-btn {
+      background: var(--ocean); color: var(--white); border: none;
+      border-radius: 8px; padding: 8px 16px; font-size: .8rem; font-weight: 700;
+      cursor: pointer; transition: all .18s;
+    }
+    .buy-btn:hover { background: var(--ocean-dk); }
+    .buy-btn.free { background: var(--green); }
+    .buy-btn.free:hover { background: #15803D; }
+
+    /* ── AUDIO PLAYER ── */
+    .preview-player {
+      background: var(--mist); border: 1px solid var(--ocean-lt);
+      border-radius: 10px; padding: 10px 14px; margin: 8px 0 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .play-toggle { width: 34px; height: 34px; background: var(--ocean); border: none; border-radius: 50%; color: var(--white); font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .waveform { flex: 1; height: 24px; background: linear-gradient(90deg, var(--ocean-lt) 0%, var(--ocean) 40%, var(--border) 40%); border-radius: 4px; opacity: .5; }
+    .preview-label { font-size: .72rem; color: var(--slate); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(2,62,138,.35); backdrop-filter: blur(4px);
+      z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 20px; padding: 36px;
+      max-width: 540px; width: 100%; box-shadow: 0 24px 80px rgba(0,0,0,.2);
+      position: relative; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-close { position: absolute; top: 16px; right: 16px; background: var(--foam); border: none; border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer; color: var(--slate); }
+    .modal-close:hover { background: var(--border); }
+    .modal h2 { font-family: 'DM Sans', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--ocean-dk); margin-bottom: 6px; }
+    .modal-sub { font-size: .83rem; color: var(--slate); margin-bottom: 24px; }
+    .modal-section-title { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ocean); margin: 20px 0 10px; }
+
+    /* Commission breakdown in modal */
+    .comm-breakdown {
+      background: var(--foam); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px;
+    }
+    .comm-breakdown-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: .88rem; }
+    .comm-breakdown-row:not(:last-child) { border-bottom: 1px dashed var(--border); }
+    .comm-breakdown-row .label { color: var(--slate); }
+    .comm-breakdown-row .amount { font-weight: 700; }
+    .comm-breakdown-row .amount.total { color: var(--ocean-dk); font-size: 1rem; }
+    .comm-breakdown-row .amount.platform { color: var(--red); }
+    .comm-breakdown-row .amount.earn { color: var(--green); }
+
+    .form-row { margin-bottom: 14px; }
+    .form-row label { display: block; font-size: .8rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: 'Inter', sans-serif; font-size: .88rem; color: var(--ink); background: var(--white); outline: none; transition: border-color .2s;
+    }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--ocean); }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .payment-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .pay-tab { flex: 1; padding: 10px; border: 2px solid var(--border); border-radius: 10px; background: transparent; font-size: .83rem; font-weight: 600; cursor: pointer; transition: all .18s; text-align: center; color: var(--slate); }
+    .pay-tab:hover { border-color: var(--ocean-lt); color: var(--ocean); }
+    .pay-tab.active { border-color: var(--ocean); background: var(--mist); color: var(--ocean-dk); }
+
+    .pay-panel { display: none; }
+    .pay-panel.active { display: block; }
+
+    .iban-display {
+      font-family: 'DM Sans', sans-serif; font-size: .92rem; font-weight: 600;
+      background: var(--mist); border: 1.5px solid var(--ocean-lt); border-radius: 10px;
+      padding: 12px 16px; letter-spacing: .06em; color: var(--ocean-dk);
+      word-break: break-all;
+    }
+
+    .sell-btn {
+      width: 100%; background: linear-gradient(135deg, var(--green), #15803D);
+      color: var(--white); border: none; border-radius: 12px;
+      padding: 14px; font-size: .95rem; font-weight: 700;
+      cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .sell-btn:hover { opacity: .9; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(22,163,74,.3); }
+
+    .buy-modal-btn {
+      width: 100%; background: var(--ocean);
+      color: var(--white); border: none; border-radius: 12px;
+      padding: 14px; font-size: .95rem; font-weight: 700;
+      cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px;
+    }
+    .buy-modal-btn:hover { background: var(--ocean-dk); transform: translateY(-1px); }
+
+    .success-box { background: var(--green-lt); border: 1.5px solid var(--green); border-radius: 12px; padding: 16px; margin-top: 16px; text-align: center; display: none; }
+    .success-box .check { font-size: 2rem; margin-bottom: 8px; }
+    .success-box p { font-size: .88rem; color: var(--green); font-weight: 600; }
+
+    .note-box { background: #FFF8E1; border: 1px solid var(--sun); border-radius: 10px; padding: 12px 14px; font-size: .78rem; color: #7a4a00; line-height: 1.55; margin-top: 12px; }
+
+    /* ── SELL MODAL (from parent panel) ── */
+    .sell-section { background: var(--white); border: 2px solid var(--green); border-radius: 16px; padding: 24px; margin-top: 20px; }
+    .sell-section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .sell-section-header h3 { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; color: var(--green); }
+    .sell-section-header .sell-badge { background: var(--green-lt); color: var(--green); font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+
+    /* ── EBEVEYN SATICI PANELI (view) ── */
+    .dashboard-wrap { padding: 40px 5vw; max-width: 1200px; margin: 0 auto; }
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+    .dash-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .dash-card-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .dash-card-num { font-family: 'DM Sans', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--ocean-dk); margin-bottom: 4px; }
+    .dash-card-label { font-size: .8rem; color: var(--slate); }
+    .dash-card.earn { border-color: var(--green); }
+    .dash-card.earn .dash-card-num { color: var(--green); }
+
+    .stories-table { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .table-header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .table-header h3 { font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 700; color: var(--ocean-dk); }
+    .add-btn { background: var(--ocean); color: var(--white); border: none; border-radius: 8px; padding: 8px 18px; font-size: .83rem; font-weight: 700; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: var(--foam); padding: 12px 20px; text-align: left; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--slate); }
+    td { padding: 14px 20px; border-bottom: 1px solid var(--border); font-size: .85rem; }
+    tr:last-child td { border-bottom: none; }
+    .status-pill { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+    .status-live { background: var(--green-lt); color: var(--green); }
+    .status-review { background: #FEF9C3; color: #713F12; }
+    .status-draft { background: var(--foam); color: var(--slate); }
+    .action-btns { display: flex; gap: 8px; }
+    .action-btn { padding: 5px 12px; border-radius: 7px; border: 1.5px solid var(--border); background: transparent; font-size: .75rem; font-weight: 600; cursor: pointer; color: var(--slate); transition: all .18s; }
+    .action-btn:hover { border-color: var(--ocean); color: var(--ocean); }
+    .action-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+    .earnings-card { background: linear-gradient(135deg, var(--ocean-dk), var(--ocean)); color: var(--white); border-radius: var(--radius); padding: 28px; margin-top: 24px; }
+    .earnings-card h3 { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; opacity: .8; margin-bottom: 8px; }
+    .earnings-card .big-num { font-family: 'DM Sans', sans-serif; font-size: 2.4rem; font-weight: 700; margin-bottom: 4px; }
+    .earnings-card .sub { font-size: .78rem; opacity: .65; margin-bottom: 20px; }
+    .withdraw-btn { background: var(--sun); color: #7a4a00; border: none; border-radius: 8px; padding: 10px 24px; font-size: .88rem; font-weight: 700; cursor: pointer; transition: opacity .18s; }
+    .withdraw-btn:hover { opacity: .9; }
+    .comm-breakdown-mini { display: flex; gap: 20px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); }
+    .comm-mini-item { flex: 1; }
+    .comm-mini-item .mini-num { font-family: 'DM Sans', sans-serif; font-size: 1.2rem; font-weight: 700; }
+    .comm-mini-item .mini-label { font-size: .72rem; opacity: .65; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) { .main-wrap { grid-template-columns: 1fr; } .sidebar { display: none; } .dashboard-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .nav-tabs { display: none; } .dashboard-grid { grid-template-columns: 1fr; } .form-grid-2 { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+  
+  <meta name="theme-color" content="#0077B6"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+  /* ===== 5 DİLLİ SİSTEM (TR / EN / JA / ZH / AR) ===== */
+  .lang-toggle{flex-wrap:wrap;max-width:100%}
+  .lang-btn{padding:6px 8px!important;font-size:.72rem!important;line-height:1.15;white-space:nowrap}
+  .lang-btn[data-code="ja"],.lang-btn[data-code="zh"]{font-size:.7rem!important;letter-spacing:0}
+  html[data-lang="ja"] body,html[data-lang="ja"] button,html[data-lang="ja"] input,html[data-lang="ja"] select,html[data-lang="ja"] textarea,.lang-btn[data-code="ja"]{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+  html[data-lang="zh"] body,html[data-lang="zh"] button,html[data-lang="zh"] input,html[data-lang="zh"] select,html[data-lang="zh"] textarea,.lang-btn[data-code="zh"]{font-family:'Inter','Noto Sans SC',system-ui,sans-serif}
+  html[data-lang="ar"] body,html[data-lang="ar"] button,html[data-lang="ar"] input,html[data-lang="ar"] select,html[data-lang="ar"] textarea{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif;letter-spacing:0}
+  html[dir="rtl"] body{direction:rtl;text-align:right}
+  html[dir="rtl"] nav{direction:rtl}
+  html[dir="rtl"] .nav-links{flex-direction:row-reverse}
+  html[dir="rtl"] .steps,html[dir="rtl"] .step,html[dir="rtl"] .step-text,html[dir="rtl"] .footer-col,html[dir="rtl"] .footer-legal,html[dir="rtl"] .legal-text{text-align:right}
+  html[dir="rtl"] .price-input,html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=tel],html[dir="rtl"] #iban-input,html[dir="rtl"] #ibanInput{direction:ltr;text-align:left}
+  html[dir="rtl"] .breadcrumb,html[dir="rtl"] .num,html[dir="rtl"] .stat,html[dir="rtl"] .prod-price{direction:ltr;unicode-bidi:embed}
+  </style>
+</head>
+<body>
+<script>/* erken setLang köprüsü (sayfa içi otomatik dil sezgisi için) */window.setLang=function(l){try{document.documentElement.setAttribute("data-lang",l);}catch(e){}};</script>
+
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">🚢 GemininSesi</a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showView('marketplace')">🎪 <span data-tr="Masal Pazaryeri" data-ja="おはなしマーケットプレイス" data-zh="故事集市" data-ar="سوق الحكايات" data-ja="おはなしマーケットプレイス" data-zh="故事集市" data-ar="سوق الحكايات" data-ja="おはなしマーケットプレイス" data-zh="故事集市" data-ar="سوق الحكايات" data-en="Story Marketplace">Masal Pazaryeri</span></button>
+    <button class="nav-tab" onclick="showView('sell')">💰 <span data-tr="Masalımı Sat" data-ja="おはなしを販売する" data-zh="出售我的故事" data-ar="بِع حكايتي" data-ja="おはなしを販売する" data-zh="出售我的故事" data-ar="بِع حكايتي" data-ja="おはなしを販売する" data-zh="出售我的故事" data-ar="بِع حكايتي" data-en="Sell My Story">Masalımı Sat</span></button>
+    <button class="nav-tab" onclick="showView('dashboard')">📊 <span data-tr="Satıcı Paneli" data-ja="出品者パネル" data-zh="卖家面板" data-ar="لوحة البائع" data-ja="出品者パネル" data-zh="卖家面板" data-ar="لوحة البائع" data-ja="出品者パネル" data-zh="卖家面板" data-ar="لوحة البائع" data-en="Seller Dashboard">Satıcı Paneli</span></button>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <div class="lang-toggle" role="group" aria-label="Dil / Language / 言語 / 语言 / اللغة">
+      <button class="lang-btn active" data-code="tr" id="btn-tr" onclick="setLang('tr')" title="Türkçe">TR</button>
+      <span class="lang-sep"></span>
+      <button class="lang-btn" data-code="en" id="btn-en" onclick="setLang('en')" title="English">EN</button>
+      <button class="lang-btn" data-code="ja" id="btn-ja" onclick="setLang('ja')" title="日本語">日本語</button>
+      <button class="lang-btn" data-code="zh" id="btn-zh" onclick="setLang('zh')" title="中文">中文</button>
+      <button class="lang-btn" data-code="ar" id="btn-ar" onclick="setLang('ar')" title="العربية">العربية</button>
+    </div>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- VIEW 1: MARKETPLACE -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="view active" id="view-marketplace">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="hero-eyebrow" data-tr="🎪 Masal Pazaryeri" data-ja="🎪 おはなしマーケットプレイス" data-zh="🎪 故事集市" data-ar="🎪 سوق الحكايات" data-ja="🎪 おはなしマーケットプレイス" data-zh="🎪 故事集市" data-ar="🎪 سوق الحكايات" data-ja="🎪 おはなしマーケットプレイス" data-zh="🎪 故事集市" data-ar="🎪 سوق الحكايات" data-en="🎪 Story Marketplace">🎪 Masal Pazaryeri</div>
+      <h1 data-tr-html="Ebeveynlerin Sesiyle<br><em>Gerçek Masallar</em>" data-ja-html="保護者の声で<br><em>本当のおはなし</em>" data-zh-html="用父母的声音<br><em>真实的故事</em>" data-ar-html="بأصوات الوالدين<br><em>حكايات حقيقية</em>" data-en-html="Real Stories in<br><em>Parents' Voices</em>">Ebeveynlerin Sesiyle<br><em>Gerçek Masallar</em></h1>
+      <p data-tr="Anne ve babaların kendi sesleriyle anlattığı masalları keşfedin. Her masal, gerçek bir ailenin sevgisini taşır." data-ja="お母さん・お父さんが自分の声で語るおはなしを探しましょう。どのおはなしにも、本当の家族の愛情が込められています。" data-zh="探索爸爸妈妈用自己的声音讲述的故事。每个故事都承载着一个真实家庭的爱。" data-ar="اكتشفوا حكايات يحكيها الأمهات والآباء بأصواتهم. كل حكاية تحمل حب عائلة حقيقية." data-ja="お母さん・お父さんが自分の声で語るおはなしを探しましょう。どのおはなしにも、本当の家族の愛情が込められています。" data-zh="探索爸爸妈妈用自己的声音讲述的故事。每个故事都承载着一个真实家庭的爱。" data-ar="اكتشفوا حكايات يحكيها الأمهات والآباء بأصواتهم. كل حكاية تحمل حب عائلة حقيقية." data-ja="お母さん・お父さんが自分の声で語るおはなしを探しましょう。どのおはなしにも、本当の家族の愛情が込められています。" data-zh="探索爸爸妈妈用自己的声音讲述的故事。每个故事都承载着一个真实家庭的爱。" data-ar="اكتشفوا حكايات يحكيها الأمهات والآباء بأصواتهم. كل حكاية تحمل حب عائلة حقيقية." data-en="Discover stories told by mothers and fathers in their own voices. Every story carries the love of a real family.">Anne ve babaların kendi sesleriyle anlattığı masalları keşfedin. Her masal, gerçek bir ailenin sevgisini taşır.</p>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">1.240</div><div class="stat-label" data-tr="Satışa Çıkan Masal" data-ja="販売中のおはなし" data-zh="在售故事" data-ar="حكاية معروضة للبيع" data-ja="販売中のおはなし" data-zh="在售故事" data-ar="حكاية معروضة للبيع" data-ja="販売中のおはなし" data-zh="在售故事" data-ar="حكاية معروضة للبيع" data-en="Stories for Sale">Satışa Çıkan Masal</div></div>
+    <div class="stat-item"><div class="stat-num">847</div><div class="stat-label" data-tr="Aktif Anlatıcı" data-ja="アクティブな語り手" data-zh="活跃讲述者" data-ar="راوٍ نشط" data-ja="アクティブな語り手" data-zh="活跃讲述者" data-ar="راوٍ نشط" data-ja="アクティブな語り手" data-zh="活跃讲述者" data-ar="راوٍ نشط" data-en="Active Storytellers">Aktif Anlatıcı</div></div>
+    <div class="stat-item"><div class="stat-num">38</div><div class="stat-label" data-tr="Ülkeden Anlatıcı" data-ja="か国の語り手" data-zh="个国家的讲述者" data-ar="راوٍ من دولة" data-ja="か国の語り手" data-zh="个国家的讲述者" data-ar="راوٍ من دولة" data-ja="か国の語り手" data-zh="个国家的讲述者" data-ar="راوٍ من دولة" data-en="Countries Represented">Ülkeden Anlatıcı</div></div>
+    <div class="stat-item"><div class="stat-num">₺12.400</div><div class="stat-label" data-tr="Bu Ay Ödenen Kazanç" data-ja="今月の支払済み報酬" data-zh="本月已付收益" data-ar="أرباح مدفوعة هذا الشهر" data-ja="今月の支払済み報酬" data-zh="本月已付收益" data-ar="أرباح مدفوعة هذا الشهر" data-ja="今月の支払済み報酬" data-zh="本月已付收益" data-ar="أرباح مدفوعة هذا الشهر" data-en="Earnings Paid This Month">Bu Ay Ödenen Kazanç</div></div>
+  </div>
+
+  <div class="main-wrap">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="filter-card">
+        <div class="filter-title" data-tr="Kategori" data-ja="カテゴリー" data-zh="分类" data-ar="الفئة" data-ja="カテゴリー" data-zh="分类" data-ar="الفئة" data-ja="カテゴリー" data-zh="分类" data-ar="الفئة" data-en="Category">Kategori</div>
+        <button class="filter-btn active" onclick="setFilter(this)"><span data-tr="Tümü" data-ja="すべて" data-zh="全部" data-ar="الكل" data-ja="すべて" data-zh="全部" data-ar="الكل" data-ja="すべて" data-zh="全部" data-ar="الكل" data-en="All">Tümü</span> <span class="filter-count">1240</span></button>
+        <button class="filter-btn" onclick="setFilter(this)"><span data-tr="👩 Anne Masalları" data-ja="👩 お母さんのおはなし" data-zh="👩 妈妈的故事" data-ar="👩 حكايات الأمهات" data-ja="👩 お母さんのおはなし" data-zh="👩 妈妈的故事" data-ar="👩 حكايات الأمهات" data-ja="👩 お母さんのおはなし" data-zh="👩 妈妈的故事" data-ar="👩 حكايات الأمهات" data-en="👩 Mother's Stories">👩 Anne Masalları</span> <span class="filter-count">681</span></button>
+        <button class="filter-btn" onclick="setFilter(this)"><span data-tr="👨 Baba Masalları" data-ja="👨 お父さんのおはなし" data-zh="👨 爸爸的故事" data-ar="👨 حكايات الآباء" data-ja="👨 お父さんのおはなし" data-zh="👨 爸爸的故事" data-ar="👨 حكايات الآباء" data-ja="👨 お父さんのおはなし" data-zh="👨 爸爸的故事" data-ar="👨 حكايات الآباء" data-en="👨 Father's Stories">👨 Baba Masalları</span> <span class="filter-count">559</span></button>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-title" data-tr="Tür" data-ja="ジャンル" data-zh="类型" data-ar="النوع" data-ja="ジャンル" data-zh="类型" data-ar="النوع" data-ja="ジャンル" data-zh="类型" data-ar="النوع" data-en="Genre">Tür</div>
+        <button class="filter-btn active" onclick="setFilter(this)"><span data-tr="Tümü" data-ja="すべて" data-zh="全部" data-ar="الكل" data-ja="すべて" data-zh="全部" data-ar="الكل" data-ja="すべて" data-zh="全部" data-ar="الكل" data-en="All">Tümü</span></button>
+        <button class="filter-btn" onclick="setFilter(this)"><span data-tr="🧚 Peri Masalı" data-ja="🧚 妖精のおはなし" data-zh="🧚 仙子故事" data-ar="🧚 حكاية جنيّات" data-ja="🧚 妖精のおはなし" data-zh="🧚 仙子故事" data-ar="🧚 حكاية جنيّات" data-ja="🧚 妖精のおはなし" data-zh="🧚 仙子故事" data-ar="🧚 حكاية جنيّات" data-en="🧚 Fairy Tale">🧚 Peri Masalı</span></button>
+        <button class="filter-btn" onclick="setFilter(this)"><span data-tr="🚢 Deniz Macerası" data-ja="🚢 海の冒険" data-zh="🚢 海洋冒险" data-ar="🚢 مغامرة بحرية" data-ja="🚢 海の冒険" data-zh="🚢 海洋冒险" data-ar="🚢 مغامرة بحرية" data-ja="🚢 海の冒険" data-zh="🚢 海洋冒险" data-ar="🚢 مغامرة بحرية" data-en="🚢 Sea Adventure">🚢 Deniz Macerası</span></button>
+        <button class="filter-btn" onclick="setFilter(this)"><span data-tr="🦁 Hayvan Masalı" data-ja="🦁 動物のおはなし" data-zh="🦁 动物故事" data-ar="🦁 حكاية حيوانات" data-ja="🦁 動物のおはなし" data-zh="🦁 动物故事" data-ar="🦁 حكاية حيوانات" data-ja="🦁 動物のおはなし" data-zh="🦁 动物故事" data-ar="🦁 حكاية حيوانات" data-en="🦁 Animal Tale">🦁 Hayvan Masalı</span></button>
+        <button class="filter-btn" onclick="setFilter(this)"><span data-tr="⭐ Uzay Macerası" data-ja="⭐ 宇宙の冒険" data-zh="⭐ 太空冒险" data-ar="⭐ مغامرة فضائية" data-ja="⭐ 宇宙の冒険" data-zh="⭐ 太空冒险" data-ar="⭐ مغامرة فضائية" data-ja="⭐ 宇宙の冒険" data-zh="⭐ 太空冒险" data-ar="⭐ مغامرة فضائية" data-en="⭐ Space Adventure">⭐ Uzay Macerası</span></button>
+        <button class="filter-btn" onclick="setFilter(this)"><span data-tr="🌙 Ninni & Nefes" data-ja="🌙 子守唄と呼吸" data-zh="🌙 摇篮曲与呼吸" data-ar="🌙 تهويدة وتنفّس" data-ja="🌙 子守唄と呼吸" data-zh="🌙 摇篮曲与呼吸" data-ar="🌙 تهويدة وتنفّس" data-ja="🌙 子守唄と呼吸" data-zh="🌙 摇篮曲与呼吸" data-ar="🌙 تهويدة وتنفّس" data-en="🌙 Lullaby & Calm">🌙 Ninni & Nefes</span></button>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-title" data-tr="Fiyat Aralığı" data-ja="価格帯" data-zh="价格区间" data-ar="نطاق السعر" data-ja="価格帯" data-zh="价格区间" data-ar="نطاق السعر" data-ja="価格帯" data-zh="价格区间" data-ar="نطاق السعر" data-en="Price Range">Fiyat Aralığı</div>
+        <div class="price-range">
+          <input type="number" class="price-input" placeholder="₺0" min="0" />
+          <span style="color:var(--slate);font-size:.8rem;">—</span>
+          <input type="number" class="price-input" placeholder="₺200" max="500" />
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-title" data-tr="Dil" data-ja="言語" data-zh="语言" data-ar="اللغة" data-ja="言語" data-zh="语言" data-ar="اللغة" data-ja="言語" data-zh="语言" data-ar="اللغة" data-en="Language">Dil</div>
+        <button class="filter-btn active" onclick="setFilter(this)"><span data-tr="Tümü" data-ja="すべて" data-zh="全部" data-ar="الكل" data-ja="すべて" data-zh="全部" data-ar="الكل" data-ja="すべて" data-zh="全部" data-ar="الكل" data-en="All">Tümü</span></button>
+        <button class="filter-btn" onclick="setFilter(this)">🇹🇷 Türkçe</button>
+        <button class="filter-btn" onclick="setFilter(this)">🇬🇧 English</button>
+        <button class="filter-btn" onclick="setFilter(this)">🇩🇪 Deutsch</button>
+        <button class="filter-btn" onclick="setFilter(this)">🇫🇷 Français</button>
+        <button class="filter-btn" onclick="setFilter(this)">🇦🇪 العربية</button>
+      </div>
+
+      <!-- COMMISSION BOX -->
+      <div class="commission-info-box">
+        <div class="comm-title">💰 <span data-tr="Komisyon Yapısı" data-ja="手数料体系" data-zh="佣金结构" data-ar="هيكل العمولة" data-ja="手数料体系" data-zh="佣金结构" data-ar="هيكل العمولة" data-ja="手数料体系" data-zh="佣金结构" data-ar="هيكل العمولة" data-en="Commission Structure">Komisyon Yapısı</span></div>
+        <div class="comm-row">
+          <span class="comm-label">🚢 <span data-tr="GemininSesi Platformu" data-ja="GemininSesi プラットフォーム" data-zh="GemininSesi 平台" data-ar="منصة GemininSesi" data-ja="GemininSesi プラットフォーム" data-zh="GemininSesi 平台" data-ar="منصة GemininSesi" data-ja="GemininSesi プラットフォーム" data-zh="GemininSesi 平台" data-ar="منصة GemininSesi" data-en="GemininSesi Platform">GemininSesi</span></span>
+          <span class="comm-pill platform">%40</span>
+        </div>
+        <div class="comm-divider"></div>
+        <div class="comm-row">
+          <span class="comm-label">🎙 <span data-tr="Hikâye Anlatıcısı" data-ja="語り手" data-zh="故事讲述者" data-ar="راوي الحكاية" data-ja="語り手" data-zh="故事讲述者" data-ar="راوي الحكاية" data-ja="語り手" data-zh="故事讲述者" data-ar="راوي الحكاية" data-en="Storyteller">Anlatıcı</span></span>
+          <span class="comm-pill storyteller">%60</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--slate);margin-top:8px;line-height:1.5;" data-tr="Satış gerçekleştiğinde %60'ı anlatıcının IBAN/hesabına otomatik aktarılır." data-ja="販売されると60%が語り手のIBAN／口座に自動送金されます。" data-zh="成交后 60% 自动转入讲述者的 IBAN／账户。" data-ar="عند البيع يُحوَّل 60% تلقائيًا إلى IBAN/حساب الراوي." data-ja="販売されると60%が語り手のIBAN／口座に自動送金されます。" data-zh="成交后 60% 自动转入讲述者的 IBAN／账户。" data-ar="عند البيع يُحوَّل 60% تلقائيًا إلى IBAN/حساب الراوي." data-ja="販売されると60%が語り手のIBAN／口座に自動送金されます。" data-zh="成交后 60% 自动转入讲述者的 IBAN／账户。" data-ar="عند البيع يُحوَّل 60% تلقائيًا إلى IBAN/حساب الراوي." data-en="Upon sale, 60% is automatically transferred to the storyteller's IBAN/account.">Satış gerçekleştiğinde %60'ı anlatıcının IBAN/hesabına otomatik aktarılır.</div>
+      </div>
+    </div>
+
+    <!-- STORY GRID -->
+    <div class="content-area">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="result-count"><strong>1.240</strong> <span data-tr="masal bulundu" data-ja="件のおはなし" data-zh="个故事" data-ar="حكاية موجودة" data-ja="件のおはなし" data-zh="个故事" data-ar="حكاية موجودة" data-ja="件のおはなし" data-zh="个故事" data-ar="حكاية موجودة" data-en="stories found">masal bulundu</span></div>
+          <select class="sort-select">
+            <option data-tr="En Yeni" data-ja="新着順" data-zh="最新" data-ar="الأحدث" data-ja="新着順" data-zh="最新" data-ar="الأحدث" data-ja="新着順" data-zh="最新" data-ar="الأحدث" data-en="Newest">En Yeni</option>
+            <option data-tr="En Çok Satan" data-ja="売れ筋順" data-zh="最畅销" data-ar="الأكثر مبيعًا" data-ja="売れ筋順" data-zh="最畅销" data-ar="الأكثر مبيعًا" data-ja="売れ筋順" data-zh="最畅销" data-ar="الأكثر مبيعًا" data-en="Best Selling">En Çok Satan</option>
+            <option data-tr="En Düşük Fiyat" data-ja="価格の安い順" data-zh="价格最低" data-ar="الأقل سعرًا" data-ja="価格の安い順" data-zh="价格最低" data-ar="الأقل سعرًا" data-ja="価格の安い順" data-zh="价格最低" data-ar="الأقل سعرًا" data-en="Lowest Price">En Düşük Fiyat</option>
+            <option data-tr="En Yüksek Puan" data-ja="評価の高い順" data-zh="评分最高" data-ar="الأعلى تقييمًا" data-ja="評価の高い順" data-zh="评分最高" data-ar="الأعلى تقييمًا" data-ja="評価の高い順" data-zh="评分最高" data-ar="الأعلى تقييمًا" data-en="Highest Rated">En Yüksek Puan</option>
+          </select>
+        </div>
+        <div class="search-bar">
+          <input type="text" class="search-input" data-placeholder-tr="Masal ara..." data-ja-placeholder="おはなしを検索…" data-zh-placeholder="搜索故事…" data-ar-placeholder="ابحث عن حكاية..." data-placeholder-en="Search stories..." placeholder="Masal ara..." />
+        </div>
+      </div>
+
+      <div class="story-grid" id="storyGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- VIEW 2: MASALIMI SAT -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="view" id="view-sell">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="hero-eyebrow" data-tr="💰 Masalımı Sat" data-ja="💰 おはなしを販売する" data-zh="💰 出售我的故事" data-ar="💰 بِع حكايتي" data-ja="💰 おはなしを販売する" data-zh="💰 出售我的故事" data-ar="💰 بِع حكايتي" data-ja="💰 おはなしを販売する" data-zh="💰 出售我的故事" data-ar="💰 بِع حكايتي" data-en="💰 Sell My Story">💰 Masalımı Sat</div>
+      <h1 data-tr-html="Sesinizi <em>Gelire</em><br>Dönüştürün" data-ja-html="あなたの声を<em>収益に</em><br>変えよう" data-zh-html="把您的声音<br>变成<em>收益</em>" data-ar-html="حوّلوا صوتكم<br>إلى <em>دخل</em>" data-en-html="Turn Your Voice<br>into <em>Income</em>">Sesinizi <em>Gelire</em><br>Dönüştürün</h1>
+      <p data-tr="3 dk 33 sn'lik masalınızı platforma yükleyin, fiyatını belirleyin, %60'ını kazanın. Satış olduğunda ödeme otomatik IBAN'ınıza aktarılır." data-ar="ارفع حكايتك التي تبلغ 3 د 33 ث، حدّد السعر، واكسب 60%. عند البيع يُحوَّل المبلغ تلقائيًا إلى IBAN الخاص بك." data-zh="上传您 3 分 33 秒的故事，设定价格，赚取 60%。成交后款项自动转入您的 IBAN。" data-ja="3分33秒のおはなしをアップロードし、価格を決めて、60%を手にしましょう。販売されると報酬は自動でIBANに送金されます。" data-ja="3分33秒のおはなしをアップロードし、価格を決めて、60%を手にしましょう。販売されると報酬は自動でIBANに送金されます。" data-ja="3分33秒のおはなしをアップロードし、価格を決めて、60%を手にしましょう。販売されると報酬は自動でIBANに送金されます。" data-ja="3分33秒のおはなしをアップロードし、価格を決めて、60%を手にしましょう。販売されると報酬は自動でIBANに送金されます。" data-en="Upload your 3 min 33 sec story, set your price, earn 60%. When a sale happens, payment is automatically transferred to your IBAN.">3 dk 33 sn'lik masalınızı platforma yükleyin, fiyatını belirleyin, %60'ını kazanın. Satış olduğunda ödeme otomatik IBAN'ınıza aktarılır.</p>
+    </div>
+  </div>
+
+  <div style="padding:40px 5vw; max-width:860px; margin:0 auto;">
+
+    <!-- Step indicator -->
+    <div style="display:flex;align-items:center;gap:0;margin-bottom:36px;">
+      <div class="step-ind active" id="step-ind-1">
+        <span>1</span><em data-tr="Masal Bilgileri" data-ja="おはなしの情報" data-zh="故事信息" data-ar="معلومات الحكاية" data-ja="おはなしの情報" data-zh="故事信息" data-ar="معلومات الحكاية" data-ja="おはなしの情報" data-zh="故事信息" data-ar="معلومات الحكاية" data-en="Story Info">Masal Bilgileri</em>
+      </div>
+      <div style="flex:1;height:2px;background:var(--border);"></div>
+      <div class="step-ind" id="step-ind-2">
+        <span>2</span><em data-tr="Fiyat & Komisyon" data-ja="価格と手数料" data-zh="价格与佣金" data-ar="السعر والعمولة" data-ja="価格と手数料" data-zh="价格与佣金" data-ar="السعر والعمولة" data-ja="価格と手数料" data-zh="价格与佣金" data-ar="السعر والعمولة" data-en="Price & Commission">Fiyat & Komisyon</em>
+      </div>
+      <div style="flex:1;height:2px;background:var(--border);"></div>
+      <div class="step-ind" id="step-ind-3">
+        <span>3</span><em data-tr="Ödeme Bilgileri" data-ja="お支払い情報" data-zh="收款信息" data-ar="معلومات الدفع" data-ja="お支払い情報" data-zh="收款信息" data-ar="معلومات الدفع" data-ja="お支払い情報" data-zh="收款信息" data-ar="معلومات الدفع" data-en="Payment Details">Ödeme Bilgileri</em>
+      </div>
+    </div>
+
+    <style>
+      .step-ind { display:flex;flex-direction:column;align-items:center;gap:4px; }
+      .step-ind span { width:32px;height:32px;border-radius:50%;background:var(--border);color:var(--slate);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;transition:all .2s; }
+      .step-ind em { font-style:normal;font-size:.7rem;color:var(--slate);white-space:nowrap; }
+      .step-ind.active span { background:var(--ocean);color:var(--white); }
+      .step-ind.done span { background:var(--green);color:var(--white); }
+    </style>
+
+    <!-- STEP 1: Masal Bilgileri -->
+    <div id="sell-step-1">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:20px;padding:32px;">
+        <div style="font-family:'DM Sans',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ocean-dk);margin-bottom:20px;">📖 <span data-tr="Masal Bilgileri" data-ja="おはなしの情報" data-zh="故事信息" data-ar="معلومات الحكاية" data-ja="おはなしの情報" data-zh="故事信息" data-ar="معلومات الحكاية" data-ja="おはなしの情報" data-zh="故事信息" data-ar="معلومات الحكاية" data-en="Story Information">Masal Bilgileri</span></div>
+
+        <!-- Role selector -->
+        <div style="display:flex;gap:12px;margin-bottom:20px;">
+          <div class="role-btn-sell" id="sell-role-anne" onclick="selectSellRole('anne')" style="flex:1;border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;">
+            <div style="font-size:1.8rem;">👩</div>
+            <div style="font-size:.88rem;font-weight:700;margin-top:4px;" data-tr="Anne" data-ja="お母さん" data-zh="妈妈" data-ar="أم" data-ja="お母さん" data-zh="妈妈" data-ar="أم" data-ja="お母さん" data-zh="妈妈" data-ar="أم" data-en="Mother">Anne</div>
+          </div>
+          <div class="role-btn-sell" id="sell-role-baba" onclick="selectSellRole('baba')" style="flex:1;border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;">
+            <div style="font-size:1.8rem;">👨</div>
+            <div style="font-size:.88rem;font-weight:700;margin-top:4px;" data-tr="Baba" data-ja="お父さん" data-zh="爸爸" data-ar="أب" data-ja="お父さん" data-zh="爸爸" data-ar="أب" data-ja="お父さん" data-zh="爸爸" data-ar="أب" data-en="Father">Baba</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label data-tr="Masalın Başlığı *" data-ja="おはなしのタイトル *" data-zh="故事标题 *" data-ar="عنوان الحكاية *" data-ja="おはなしのタイトル *" data-zh="故事标题 *" data-ar="عنوان الحكاية *" data-ja="おはなしのタイトル *" data-zh="故事标题 *" data-ar="عنوان الحكاية *" data-en="Story Title *">Masalın Başlığı *</label>
+          <input type="text" id="sell-title" data-placeholder-tr="Uyuyan Güzel, Denizci ve Ejder..." data-ja-placeholder="眠れる森の美女、船乗りと竜…" data-zh-placeholder="睡美人、船员与龙…" data-ar-placeholder="الجميلة النائمة، البحّار والتنين..." data-placeholder-en="Sleeping Beauty, The Sailor and the Dragon..." placeholder="Uyuyan Güzel, Denizci ve Ejder..." />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label data-tr="Tür" data-ja="ジャンル" data-zh="类型" data-ar="النوع" data-ja="ジャンル" data-zh="类型" data-ar="النوع" data-ja="ジャンル" data-zh="类型" data-ar="النوع" data-en="Genre">Tür</label>
+            <select>
+              <option data-tr="🧚 Peri Masalı" data-ja="🧚 妖精のおはなし" data-zh="🧚 仙子故事" data-ar="🧚 حكاية جنيّات" data-ja="🧚 妖精のおはなし" data-zh="🧚 仙子故事" data-ar="🧚 حكاية جنيّات" data-ja="🧚 妖精のおはなし" data-zh="🧚 仙子故事" data-ar="🧚 حكاية جنيّات" data-en="🧚 Fairy Tale">🧚 Peri Masalı</option>
+              <option data-tr="🚢 Deniz Macerası" data-ja="🚢 海の冒険" data-zh="🚢 海洋冒险" data-ar="🚢 مغامرة بحرية" data-ja="🚢 海の冒険" data-zh="🚢 海洋冒险" data-ar="🚢 مغامرة بحرية" data-ja="🚢 海の冒険" data-zh="🚢 海洋冒险" data-ar="🚢 مغامرة بحرية" data-en="🚢 Sea Adventure">🚢 Deniz Macerası</option>
+              <option data-tr="🦁 Hayvan Masalı" data-ja="🦁 動物のおはなし" data-zh="🦁 动物故事" data-ar="🦁 حكاية حيوانات" data-ja="🦁 動物のおはなし" data-zh="🦁 动物故事" data-ar="🦁 حكاية حيوانات" data-ja="🦁 動物のおはなし" data-zh="🦁 动物故事" data-ar="🦁 حكاية حيوانات" data-en="🦁 Animal Tale">🦁 Hayvan Masalı</option>
+              <option data-tr="⭐ Uzay" data-ja="⭐ 宇宙" data-zh="⭐ 太空" data-ar="⭐ فضاء" data-ja="⭐ 宇宙" data-zh="⭐ 太空" data-ar="⭐ فضاء" data-ja="⭐ 宇宙" data-zh="⭐ 太空" data-ar="⭐ فضاء" data-en="⭐ Space">⭐ Uzay</option>
+              <option data-tr="🌙 Ninni" data-ja="🌙 子守唄" data-zh="🌙 摇篮曲" data-ar="🌙 تهويدة" data-ja="🌙 子守唄" data-zh="🌙 摇篮曲" data-ar="🌙 تهويدة" data-ja="🌙 子守唄" data-zh="🌙 摇篮曲" data-ar="🌙 تهويدة" data-en="🌙 Lullaby">🌙 Ninni</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label data-tr="Yaş Grubu" data-ja="対象年齢" data-zh="年龄组" data-ar="الفئة العمرية" data-ja="対象年齢" data-zh="年龄组" data-ar="الفئة العمرية" data-ja="対象年齢" data-zh="年龄组" data-ar="الفئة العمرية" data-en="Age Group">Yaş Grubu</label>
+            <select>
+              <option data-tr="2-4 Yaş" data-ja="2〜4歳" data-zh="2-4 岁" data-ar="2-4 سنوات" data-ja="2〜4歳" data-zh="2-4 岁" data-ar="2-4 سنوات" data-ja="2〜4歳" data-zh="2-4 岁" data-ar="2-4 سنوات" data-en="Ages 2-4">2-4 Yaş</option>
+              <option data-tr="4-7 Yaş" data-ja="4〜7歳" data-zh="4-7 岁" data-ar="4-7 سنوات" data-ja="4〜7歳" data-zh="4-7 岁" data-ar="4-7 سنوات" data-ja="4〜7歳" data-zh="4-7 岁" data-ar="4-7 سنوات" data-en="Ages 4-7">4-7 Yaş</option>
+              <option data-tr="7-10 Yaş" data-ja="7〜10歳" data-zh="7-10 岁" data-ar="7-10 سنوات" data-ja="7〜10歳" data-zh="7-10 岁" data-ar="7-10 سنوات" data-ja="7〜10歳" data-zh="7-10 岁" data-ar="7-10 سنوات" data-en="Ages 7-10">7-10 Yaş</option>
+              <option data-tr="Tüm Yaşlar" data-ja="全年齢" data-zh="全部年龄" data-ar="كل الأعمار" data-ja="全年齢" data-zh="全部年龄" data-ar="كل الأعمار" data-ja="全年齢" data-zh="全部年龄" data-ar="كل الأعمار" data-en="All Ages">Tüm Yaşlar</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label data-tr="Kısa Açıklama" data-ja="短い説明" data-zh="简短说明" data-ar="وصف قصير" data-ja="短い説明" data-zh="简短说明" data-ar="وصف قصير" data-ja="短い説明" data-zh="简短说明" data-ar="وصف قصير" data-en="Short Description">Kısa Açıklama</label>
+          <textarea rows="3" data-placeholder-tr="Masalınız hakkında birkaç cümle yazın..." data-ja-placeholder="おはなしについて数行書いてください…" data-zh-placeholder="写几句话介绍您的故事…" data-ar-placeholder="اكتبوا بضعة أسطر عن حكايتكم..." data-placeholder-en="Write a few sentences about your story..." placeholder="Masalınız hakkında birkaç cümle yazın..." style="resize:vertical;"></textarea>
+        </div>
+
+        <!-- Upload zone -->
+        <div class="upload-zone-sell" style="border:2px dashed var(--ocean-lt);border-radius:12px;background:var(--mist);padding:30px;text-align:center;cursor:pointer;margin-bottom:20px;" onmouseover="this.style.borderColor='var(--ocean)'" onmouseout="this.style.borderColor='var(--ocean-lt)'">
+          <div style="font-size:2.2rem;margin-bottom:8px;">🎙</div>
+          <p style="font-size:.88rem;color:var(--ink);font-weight:600;" data-tr="Ses dosyanızı yükleyin" data-ja="音声ファイルをアップロード" data-zh="上传您的音频文件" data-ar="ارفع ملف الصوت" data-ja="音声ファイルをアップロード" data-zh="上传您的音频文件" data-ar="ارفع ملف الصوت" data-ja="音声ファイルをアップロード" data-zh="上传您的音频文件" data-ar="ارفع ملف الصوت" data-en="Upload your audio file">Ses dosyanızı yükleyin</p>
+          <p style="font-size:.78rem;color:var(--slate);" data-tr="MP3, M4A — Maks. 3 dk 33 sn / 15 MB" data-ja="MP3・M4A — 最大3分33秒 / 15MB" data-zh="MP3、M4A — 最长 3 分 33 秒 / 15 MB" data-ar="MP3، M4A — بحد أقصى 3 د 33 ث / 15 ميغابايت" data-ja="MP3・M4A — 最大3分33秒 / 15MB" data-zh="MP3、M4A — 最长 3 分 33 秒 / 15 MB" data-ar="MP3، M4A — بحد أقصى 3 د 33 ث / 15 ميغابايت" data-ja="MP3・M4A — 最大3分33秒 / 15MB" data-zh="MP3、M4A — 最长 3 分 33 秒 / 15 MB" data-ar="MP3، M4A — بحد أقصى 3 د 33 ث / 15 ميغابايت" data-en="MP3, M4A — Max. 3 min 33 sec / 15 MB">MP3, M4A — Maks. 3 dk 33 sn / 15 MB</p>
+        </div>
+
+        <button onclick="goSellStep(2)" style="width:100%;background:var(--ocean);color:var(--white);border:none;border-radius:12px;padding:14px;font-size:.95rem;font-weight:700;cursor:pointer;" data-tr="Devam Et →" data-ja="次へ →" data-zh="继续 →" data-ar="← متابعة" data-ja="次へ →" data-zh="继续 →" data-ar="← متابعة" data-ja="次へ →" data-zh="继续 →" data-ar="← متابعة" data-en="Continue →">Devam Et →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Fiyat & Komisyon -->
+    <div id="sell-step-2" style="display:none;">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:20px;padding:32px;">
+        <div style="font-family:'DM Sans',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ocean-dk);margin-bottom:20px;">💰 <span data-tr="Fiyat Belirleyin" data-ja="価格を設定" data-zh="设定价格" data-ar="حدّد السعر" data-ja="価格を設定" data-zh="设定价格" data-ar="حدّد السعر" data-ja="価格を設定" data-zh="设定价格" data-ar="حدّد السعر" data-en="Set Your Price">Fiyat Belirleyin</span></div>
+
+        <div class="form-row">
+          <label data-tr="Satış Fiyatı (₺)" data-ja="販売価格（₺）" data-zh="售价（₺）" data-ar="سعر البيع (₺)" data-ja="販売価格（₺）" data-zh="售价（₺）" data-ar="سعر البيع (₺)" data-ja="販売価格（₺）" data-zh="售价（₺）" data-ar="سعر البيع (₺)" data-en="Sale Price (₺)">Satış Fiyatı (₺)</label>
+          <input type="number" id="price-input" min="5" max="500" value="29" oninput="calcCommission()" style="font-size:1.1rem;font-weight:700;" />
+        </div>
+
+        <!-- Live commission calculator -->
+        <div class="comm-breakdown" id="comm-breakdown">
+          <div style="font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ocean);margin-bottom:12px;" data-tr="💰 Komisyon Hesabı (Canlı)" data-ja="💰 手数料計算（リアルタイム）" data-zh="💰 佣金计算（实时）" data-ar="💰 حساب العمولة (مباشر)" data-ja="💰 手数料計算（リアルタイム）" data-zh="💰 佣金计算（实时）" data-ar="💰 حساب العمولة (مباشر)" data-ja="💰 手数料計算（リアルタイム）" data-zh="💰 佣金计算（实时）" data-ar="💰 حساب العمولة (مباشر)" data-en="💰 Commission Calculator (Live)">💰 Komisyon Hesabı (Canlı)</div>
+          <div class="comm-breakdown-row">
+            <span class="label" data-tr="Satış Fiyatı" data-ja="販売価格" data-zh="售价" data-ar="سعر البيع" data-ja="販売価格" data-zh="售价" data-ar="سعر البيع" data-ja="販売価格" data-zh="售价" data-ar="سعر البيع" data-en="Sale Price">Satış Fiyatı</span>
+            <span class="amount total" id="calc-total">₺29</span>
+          </div>
+          <div class="comm-breakdown-row">
+            <span class="label" data-tr="🚢 Platform Komisyonu (%40)" data-ja="🚢 プラットフォーム手数料（40%）" data-zh="🚢 平台佣金（40%）" data-ar="🚢 عمولة المنصة (40%)" data-ja="🚢 プラットフォーム手数料（40%）" data-zh="🚢 平台佣金（40%）" data-ar="🚢 عمولة المنصة (40%)" data-ja="🚢 プラットフォーム手数料（40%）" data-zh="🚢 平台佣金（40%）" data-ar="🚢 عمولة المنصة (40%)" data-en="🚢 Platform Commission (40%)">🚢 Platform Komisyonu (%40)</span>
+            <span class="amount platform" id="calc-platform">−₺11.60</span>
+          </div>
+          <div class="comm-breakdown-row">
+            <span class="label" data-tr="🎙 Sizin Kazancınız (%60)" data-ja="🎙 あなたの収益（60%）" data-zh="🎙 您的收益（60%）" data-ar="🎙 أرباحكم (60%)" data-ja="🎙 あなたの収益（60%）" data-zh="🎙 您的收益（60%）" data-ar="🎙 أرباحكم (60%)" data-ja="🎙 あなたの収益（60%）" data-zh="🎙 您的收益（60%）" data-ar="🎙 أرباحكم (60%)" data-en="🎙 Your Earnings (60%)">🎙 Sizin Kazancınız (%60)</span>
+            <span class="amount earn" id="calc-earn">₺17.40</span>
+          </div>
+        </div>
+
+        <div class="note-box" data-tr="Satış gerçekleştiği anda %60'lık kazancınız 3 iş günü içinde kayıtlı IBAN veya hesap numaranıza havale edilir. Ödeme bildirimi e-posta ile iletilir." data-ja="販売と同時に、収益の60%が3営業日以内にご登録のIBANまたは口座番号へ振り込まれます。お支払いの通知はメールで届きます。" data-zh="成交的同时，您 60% 的收益将在 3 个工作日内汇入登记的 IBAN 或账户，付款通知将通过邮件发送。" data-ar="لحظة البيع يُحوَّل 60% من أرباحكم خلال 3 أيام عمل إلى IBAN أو رقم الحساب المسجّل، ويُرسل إشعار الدفع بالبريد الإلكتروني." data-ja="販売と同時に、収益の60%が3営業日以内にご登録のIBANまたは口座番号へ振り込まれます。お支払いの通知はメールで届きます。" data-zh="成交的同时，您 60% 的收益将在 3 个工作日内汇入登记的 IBAN 或账户，付款通知将通过邮件发送。" data-ar="لحظة البيع يُحوَّل 60% من أرباحكم خلال 3 أيام عمل إلى IBAN أو رقم الحساب المسجّل، ويُرسل إشعار الدفع بالبريد الإلكتروني." data-ja="販売と同時に、収益の60%が3営業日以内にご登録のIBANまたは口座番号へ振り込まれます。お支払いの通知はメールで届きます。" data-zh="成交的同时，您 60% 的收益将在 3 个工作日内汇入登记的 IBAN 或账户，付款通知将通过邮件发送。" data-ar="لحظة البيع يُحوَّل 60% من أرباحكم خلال 3 أيام عمل إلى IBAN أو رقم الحساب المسجّل، ويُرسل إشعار الدفع بالبريد الإلكتروني." data-en="Once a sale occurs, your 60% earnings are transferred within 3 business days to your registered IBAN or account number. A payment notification is sent via email.">Satış gerçekleştiği anda %60'lık kazancınız 3 iş günü içinde kayıtlı IBAN veya hesap numaranıza havale edilir. Ödeme bildirimi e-posta ile iletilir.</div>
+
+        <div style="display:flex;gap:12px;margin-top:20px;">
+          <button onclick="goSellStep(1)" style="flex:1;background:transparent;border:2px solid var(--border);border-radius:12px;padding:13px;font-size:.9rem;font-weight:600;cursor:pointer;color:var(--slate);" data-tr="← Geri" data-ja="← 戻る" data-zh="← 返回" data-ar="رجوع →" data-ja="← 戻る" data-zh="← 返回" data-ar="رجوع →" data-ja="← 戻る" data-zh="← 返回" data-ar="رجوع →" data-en="← Back">← Geri</button>
+          <button onclick="goSellStep(3)" style="flex:2;background:var(--ocean);color:var(--white);border:none;border-radius:12px;padding:14px;font-size:.95rem;font-weight:700;cursor:pointer;" data-tr="Ödeme Bilgilerini Gir →" data-ja="お支払い情報を入力 →" data-zh="填写收款信息 →" data-ar="← أدخل معلومات الدفع" data-ja="お支払い情報を入力 →" data-zh="填写收款信息 →" data-ar="← أدخل معلومات الدفع" data-ja="お支払い情報を入力 →" data-zh="填写收款信息 →" data-ar="← أدخل معلومات الدفع" data-en="Enter Payment Details →">Ödeme Bilgilerini Gir →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Ödeme Bilgileri -->
+    <div id="sell-step-3" style="display:none;">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:20px;padding:32px;">
+        <div style="font-family:'DM Sans',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ocean-dk);margin-bottom:20px;">🏦 <span data-tr="Ödeme Bilgileriniz" data-ja="お支払い情報" data-zh="您的收款信息" data-ar="معلومات الدفع الخاصة بكم" data-ja="お支払い情報" data-zh="您的收款信息" data-ar="معلومات الدفع الخاصة بكم" data-ja="お支払い情報" data-zh="您的收款信息" data-ar="معلومات الدفع الخاصة بكم" data-en="Your Payment Details">Ödeme Bilgileriniz</span></div>
+
+        <div class="payment-tabs">
+          <button class="pay-tab active" onclick="setPayTab('iban',this)" data-tr="🏦 IBAN ile" data-ja="🏦 IBANで" data-zh="🏦 使用 IBAN" data-ar="🏦 عبر IBAN" data-ja="🏦 IBANで" data-zh="🏦 使用 IBAN" data-ar="🏦 عبر IBAN" data-ja="🏦 IBANで" data-zh="🏦 使用 IBAN" data-ar="🏦 عبر IBAN" data-en="🏦 via IBAN">🏦 IBAN ile</button>
+          <button class="pay-tab" onclick="setPayTab('hesap',this)" data-tr="📋 Hesap No ile" data-ja="📋 口座番号で" data-zh="📋 使用账户号" data-ar="📋 عبر رقم الحساب" data-ja="📋 口座番号で" data-zh="📋 使用账户号" data-ar="📋 عبر رقم الحساب" data-ja="📋 口座番号で" data-zh="📋 使用账户号" data-ar="📋 عبر رقم الحساب" data-en="📋 Account Number">📋 Hesap No ile</button>
+        </div>
+
+        <div class="pay-panel active" id="pay-iban">
+          <div class="form-row">
+            <label data-tr="Ad Soyad (Hesap Sahibi)" data-ja="氏名（口座名義）" data-zh="姓名（账户持有人）" data-ar="الاسم الكامل (صاحب الحساب)" data-ja="氏名（口座名義）" data-zh="姓名（账户持有人）" data-ar="الاسم الكامل (صاحب الحساب)" data-ja="氏名（口座名義）" data-zh="姓名（账户持有人）" data-ar="الاسم الكامل (صاحب الحساب)" data-en="Full Name (Account Holder)">Ad Soyad (Hesap Sahibi)</label>
+            <input type="text" data-placeholder-tr="Ayşe Yılmaz" data-ja-placeholder="山田 花子" data-zh-placeholder="张美丽" data-ar-placeholder="محمد أحمد" data-placeholder-en="Jane Smith" placeholder="Ayşe Yılmaz" />
+          </div>
+          <div class="form-row">
+            <label data-tr="IBAN Numarası" data-ja="IBAN番号" data-zh="IBAN 号码" data-ar="رقم IBAN" data-ja="IBAN番号" data-zh="IBAN 号码" data-ar="رقم IBAN" data-ja="IBAN番号" data-zh="IBAN 号码" data-ar="رقم IBAN" data-en="IBAN Number">IBAN Numarası</label>
+            <input type="text" id="iban-input" placeholder="TR00 0000 0000 0000 0000 0000 00" oninput="formatIBAN(this)" style="font-family:'DM Sans',sans-serif;font-size:.95rem;letter-spacing:.04em;" />
+          </div>
+          <div class="form-row">
+            <label data-tr="Banka Adı" data-ja="銀行名" data-zh="银行名称" data-ar="اسم البنك" data-ja="銀行名" data-zh="银行名称" data-ar="اسم البنك" data-ja="銀行名" data-zh="银行名称" data-ar="اسم البنك" data-en="Bank Name">Banka Adı</label>
+            <select>
+              <option data-tr="Seçiniz" data-ja="選択してください" data-zh="请选择" data-ar="اختر" data-ja="選択してください" data-zh="请选择" data-ar="اختر" data-ja="選択してください" data-zh="请选择" data-ar="اختر" data-en="Select">Seçiniz</option>
+              <option>Ziraat Bankası</option>
+              <option>İş Bankası</option>
+              <option>Garanti BBVA</option>
+              <option>Akbank</option>
+              <option>Yapı Kredi</option>
+              <option>Halkbank</option>
+              <option>Vakıfbank</option>
+              <option data-tr="Diğer" data-ja="その他" data-zh="其他" data-ar="أخرى" data-ja="その他" data-zh="其他" data-ar="أخرى" data-ja="その他" data-zh="其他" data-ar="أخرى" data-en="Other">Diğer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pay-panel" id="pay-hesap">
+          <div class="form-row">
+            <label data-tr="Ad Soyad" data-ja="氏名" data-zh="姓名" data-ar="الاسم الكامل" data-ja="氏名" data-zh="姓名" data-ar="الاسم الكامل" data-ja="氏名" data-zh="姓名" data-ar="الاسم الكامل" data-en="Full Name">Ad Soyad</label>
+            <input type="text" data-placeholder-tr="Mehmet Kaya" data-ja-placeholder="山田 太郎" data-zh-placeholder="张伟" data-ar-placeholder="أحمد علي" data-placeholder-en="John Smith" placeholder="Mehmet Kaya" />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label data-tr="Şube Kodu" data-ja="支店コード" data-zh="分行代码" data-ar="رمز الفرع" data-ja="支店コード" data-zh="分行代码" data-ar="رمز الفرع" data-ja="支店コード" data-zh="分行代码" data-ar="رمز الفرع" data-en="Branch Code">Şube Kodu</label>
+              <input type="text" placeholder="1234" />
+            </div>
+            <div class="form-row">
+              <label data-tr="Hesap Numarası" data-ja="口座番号" data-zh="账户号码" data-ar="رقم الحساب" data-ja="口座番号" data-zh="账户号码" data-ar="رقم الحساب" data-ja="口座番号" data-zh="账户号码" data-ar="رقم الحساب" data-en="Account Number">Hesap Numarası</label>
+              <input type="text" placeholder="0001234567" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label data-tr="Banka Adı" data-ja="銀行名" data-zh="银行名称" data-ar="اسم البنك" data-ja="銀行名" data-zh="银行名称" data-ar="اسم البنك" data-ja="銀行名" data-zh="银行名称" data-ar="اسم البنك" data-en="Bank Name">Banka Adı</label>
+            <select>
+              <option data-tr="Seçiniz" data-ja="選択してください" data-zh="请选择" data-ar="اختر" data-ja="選択してください" data-zh="请选择" data-ar="اختر" data-ja="選択してください" data-zh="请选择" data-ar="اختر" data-en="Select">Seçiniz</option>
+              <option>Ziraat Bankası</option><option>İş Bankası</option><option>Garanti BBVA</option><option>Akbank</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="note-box" style="margin-bottom:20px;" data-tr="Ödeme bilgileriniz şifreli olarak saklanır. Satış komisyonunuz (%60) satış gerçekleştikten sonra 3 iş günü içinde bu hesaba havale edilir." data-ja="お支払い情報は暗号化して保存されます。販売報酬（60%）は販売完了後3営業日以内にこの口座へ振り込まれます。" data-zh="您的收款信息将加密保存。销售佣金（60%）在成交后 3 个工作日内汇入此账户。" data-ar="تُحفظ معلومات الدفع مشفّرة. وتُحوَّل عمولتكم (60%) إلى هذا الحساب خلال 3 أيام عمل بعد البيع." data-ja="お支払い情報は暗号化して保存されます。販売報酬（60%）は販売完了後3営業日以内にこの口座へ振り込まれます。" data-zh="您的收款信息将加密保存。销售佣金（60%）在成交后 3 个工作日内汇入此账户。" data-ar="تُحفظ معلومات الدفع مشفّرة. وتُحوَّل عمولتكم (60%) إلى هذا الحساب خلال 3 أيام عمل بعد البيع." data-ja="お支払い情報は暗号化して保存されます。販売報酬（60%）は販売完了後3営業日以内にこの口座へ振り込まれます。" data-zh="您的收款信息将加密保存。销售佣金（60%）在成交后 3 个工作日内汇入此账户。" data-ar="تُحفظ معلومات الدفع مشفّرة. وتُحوَّل عمولتكم (60%) إلى هذا الحساب خلال 3 أيام عمل بعد البيع." data-en="Your payment details are stored securely. Your commission (60%) will be transferred to this account within 3 business days after a sale.">Ödeme bilgileriniz şifreli olarak saklanır. Satış komisyonunuz (%60) satış gerçekleştikten sonra 3 iş günü içinde bu hesaba havale edilir.</div>
+
+        <!-- ══ MASAL ANLATI YEMİNİ ══ -->
+        <div id="oath-box" style="
+          background: linear-gradient(135deg, #0A1628 0%, #0C2340 100%);
+          border: 2px solid #1E4D8C;
+          border-radius: 16px;
+          padding: 28px 28px 24px;
+          margin-bottom: 20px;
+          position: relative;
+          overflow: hidden;
+        ">
+          <!-- Subtle glow top -->
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0077B6,#FFB703,#0077B6);"></div>
+
+          <!-- Header -->
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+            <div style="font-size:2rem;">⚓</div>
+            <div>
+              <div style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;color:#FFB703;letter-spacing:.04em;" data-tr="MASAL ANLATI YEMİNİ" data-ja="おはなしの語り手の誓い" data-zh="故事讲述者誓约" data-ar="قَسَم راوي الحكايات" data-ja="おはなしの語り手の誓い" data-zh="故事讲述者誓约" data-ar="قَسَم راوي الحكايات" data-ja="おはなしの語り手の誓い" data-zh="故事讲述者誓约" data-ar="قَسَم راوي الحكايات" data-en="STORYTELLER'S OATH">MASAL ANLATI YEMİNİ</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.45);margin-top:2px;" data-tr="Zorunlu — Platformun temel etik taahhüdü" data-ja="必須 — プラットフォームの基本的な倫理規範" data-zh="必填 — 平台的基本道德承诺" data-ar="إلزامي — الالتزام الأخلاقي الأساسي للمنصة" data-ja="必須 — プラットフォームの基本的な倫理規範" data-zh="必填 — 平台的基本道德承诺" data-ar="إلزامي — الالتزام الأخلاقي الأساسي للمنصة" data-ja="必須 — プラットフォームの基本的な倫理規範" data-zh="必填 — 平台的基本道德承诺" data-ar="إلزامي — الالتزام الأخلاقي الأساسي للمنصة" data-en="Required — The platform's core ethical commitment">Zorunlu — Platformun temel etik taahhüdü</div>
+            </div>
+          </div>
+
+          <!-- TR Oath Text -->
+          <div id="oath-text-tr" style="
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            font-size: .83rem;
+            color: rgba(255,255,255,.82);
+            line-height: 1.85;
+          ">
+            <em style="display:block;color:#FFB703;font-style:normal;font-weight:700;font-size:.75rem;letter-spacing:.08em;margin-bottom:12px;">📜 BEN, BU PLATFORMA MASAL SUNAN BİR EBEVEYN OLARAK;</em>
+            Anlattığım masalın <strong style="color:#fff;">hiçbir gizli mesaj, bilinçaltı yönlendirme, subliminal telkin, ideolojik, dinî, siyasi ya da ticari amaç</strong> taşımadığını beyan ederim.<br><br>
+            Masalımın; çocuğun hayal gücünü, sevgi duygusunu ve merakını beslemek dışında <strong style="color:#fff;">hiçbir örtülü niyet</strong> içermediğini taahhüt ederim.<br><br>
+            <strong style="color:#FFB703;">Çocukların masum zihinlerini ve manevi dünyalarını korumayı kutsal bir sorumluluk</strong> olarak kabul ediyor, bu sorumluluğu ihlal etmeyeceğime söz veriyorum.<br><br>
+            <span style="color:rgba(255,255,255,.55);font-size:.78rem;">Bu beyanın aksine hareket etmem halinde içeriğimin platformdan <strong style="color:rgba(255,255,255,.75);">kalıcı olarak kaldırılmasını</strong> ve yasal yükümlülüklerimin doğabileceğini peşinen kabul ediyorum.</span>
+          </div>
+
+          <!-- EN Oath Text -->
+          <div id="oath-text-en" style="
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            font-size: .83rem;
+            color: rgba(255,255,255,.82);
+            line-height: 1.85;
+            display: none;
+          ">
+            <em style="display:block;color:#FFB703;font-style:normal;font-weight:700;font-size:.75rem;letter-spacing:.08em;margin-bottom:12px;">📜 I, AS A PARENT SUBMITTING A STORY TO THIS PLATFORM;</em>
+            I declare that the story I have narrated contains <strong style="color:#fff;">no hidden messages, subliminal suggestions, subconscious manipulation, or ideological, religious, political, or commercial intent</strong> of any kind.<br><br>
+            I commit that my story holds <strong style="color:#fff;">no concealed purpose</strong> beyond nurturing the child's imagination, sense of love, and curiosity.<br><br>
+            I accept the <strong style="color:#FFB703;">protection of children's innocent minds and spiritual worlds as a sacred responsibility</strong>, and I pledge never to violate this trust.<br><br>
+            <span style="color:rgba(255,255,255,.55);font-size:.78rem;">Should I act contrary to this declaration, I accept in advance that my content will be <strong style="color:rgba(255,255,255,.75);">permanently removed</strong> from the platform and that legal obligations may arise.</span>
+          </div>
+
+          <!-- Oath Checkbox -->
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <input type="checkbox" id="oath-check" required style="
+              width:22px;height:22px;min-width:22px;
+              accent-color:#FFB703;margin-top:2px;cursor:pointer;
+            " onchange="checkOathReady()" />
+            <label for="oath-check" style="font-size:.82rem;color:rgba(255,255,255,.85);cursor:pointer;line-height:1.6;">
+              <strong style="color:#FFB703;" data-tr="Yukarıdaki Masal Anlatı Yemini'ni okudum, anladım ve tam bilinciyle kabul ediyorum." data-ja="上記の「おはなしの語り手の誓い」を読み、理解し、明確な意思をもって同意します。" data-zh="我已阅读、理解并在完全知情的情况下接受上述《故事讲述者誓约》。" data-ar="قرأت «قَسَم راوي الحكايات» أعلاه وفهمته وأقبله بوعي كامل." data-ja="上記の「おはなしの語り手の誓い」を読み、理解し、明確な意思をもって同意します。" data-zh="我已阅读、理解并在完全知情的情况下接受上述《故事讲述者誓约》。" data-ar="قرأت «قَسَم راوي الحكايات» أعلاه وفهمته وأقبله بوعي كامل." data-ja="上記の「おはなしの語り手の誓い」を読み、理解し、明確な意思をもって同意します。" data-zh="我已阅读、理解并在完全知情的情况下接受上述《故事讲述者誓约》。" data-ar="قرأت «قَسَم راوي الحكايات» أعلاه وفهمته وأقبله بوعي كامل." data-en="I have read, understood, and consciously accept the Storyteller's Oath above.">Yukarıdaki Masal Anlatı Yemini'ni okudum, anladım ve tam bilinciyle kabul ediyorum.</strong><br>
+              <span style="color:rgba(255,255,255,.45);font-size:.75rem;" data-tr="Bu yemini kabul etmeden masalınız yayına alınamaz." data-ja="この誓いに同意しない限り、おはなしは公開できません。" data-zh="未接受此誓约，您的故事无法发布。" data-ar="لا يمكن نشر حكايتكم دون قبول هذا القَسَم." data-ja="この誓いに同意しない限り、おはなしは公開できません。" data-zh="未接受此誓约，您的故事无法发布。" data-ar="لا يمكن نشر حكايتكم دون قبول هذا القَسَم." data-ja="この誓いに同意しない限り、おはなしは公開できません。" data-zh="未接受此誓约，您的故事无法发布。" data-ar="لا يمكن نشر حكايتكم دون قبول هذا القَسَم." data-en="Your story cannot be published without accepting this oath.">Bu yemini kabul etmeden masalınız yayına alınamaz.</span>
+            </label>
+          </div>
+
+          <!-- Seal -->
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:8px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#FFB703;opacity:.6;"></div>
+            <span style="font-size:.7rem;color:rgba(255,255,255,.35);" data-tr="GemininSesi Etik Taahhüt Belgesi · Sürüm 1.0 · Tüm anlatıcılar için zorunludur." data-ja="GemininSesi 倫理規範文書 · バージョン1.0 · すべての語り手に必須です。" data-zh="GemininSesi 道德承诺文件 · 版本 1.0 · 所有讲述者必须遵守。" data-ar="وثيقة الالتزام الأخلاقي في GemininSesi · الإصدار 1.0 · إلزامية لكل الرواة." data-ja="GemininSesi 倫理規範文書 · バージョン1.0 · すべての語り手に必須です。" data-zh="GemininSesi 道德承诺文件 · 版本 1.0 · 所有讲述者必须遵守。" data-ar="وثيقة الالتزام الأخلاقي في GemininSesi · الإصدار 1.0 · إلزامية لكل الرواة." data-ja="GemininSesi 倫理規範文書 · バージョン1.0 · すべての語り手に必須です。" data-zh="GemininSesi 道德承诺文件 · 版本 1.0 · 所有讲述者必须遵守。" data-ar="وثيقة الالتزام الأخلاقي في GemininSesi · الإصدار 1.0 · إلزامية لكل الرواة." data-en="GemininSesi Ethical Commitment Document · Version 1.0 · Mandatory for all storytellers.">GemininSesi Etik Taahhüt Belgesi · Sürüm 1.0 · Tüm anlatıcılar için zorunludur.</span>
+          </div>
+        </div>
+
+        <!-- Admin approval notice -->
+        <div style="
+          background: #FFFBEB;
+          border: 1.5px solid #FFB703;
+          border-radius: 12px;
+          padding: 14px 18px;
+          margin-bottom: 20px;
+          display: flex;
+          gap: 12px;
+          align-items: flex-start;
+        ">
+          <div style="font-size:1.4rem;margin-top:1px;">🔍</div>
+          <div>
+            <div style="font-size:.82rem;font-weight:700;color:#92400E;margin-bottom:4px;" data-tr="Admin Onayı Gereklidir" data-ja="管理者の承認が必要です" data-zh="需要管理员审核" data-ar="موافقة الإدارة مطلوبة" data-ja="管理者の承認が必要です" data-zh="需要管理员审核" data-ar="موافقة الإدارة مطلوبة" data-ja="管理者の承認が必要です" data-zh="需要管理员审核" data-ar="موافقة الإدارة مطلوبة" data-en="Admin Approval Required">Admin Onayı Gereklidir</div>
+            <div style="font-size:.78rem;color:#78350F;line-height:1.6;" data-tr="Masalınız gönderildikten sonra GemininSesi yönetimi tarafından incelenecektir. Yemin teyit edildikten ve içerik uygunluğu onaylandıktan sonra Masal Pazaryeri'nde yayına alınacaktır. Bu süreç genellikle 24-72 saat içinde tamamlanır. Onay veya red bildirimi e-posta ile iletilecektir." data-ja="おはなしを送信後、GemininSesi運営チームが内容を確認します。誓約が確認され、内容が適切と承認された後にマーケットプレイスで公開されます。通常24〜72時間で完了します。承認または却下の通知はメールで届きます。" data-zh="提交后，您的故事将由 GemininSesi 管理团队审核。誓约确认且内容审核通过后，将在故事集市发布。此流程通常需要 24-72 小时。通过或拒绝的通知将通过邮件发送。" data-ar="بعد الإرسال سيراجع فريق GemininSesi حكايتكم. وبعد تأكيد القَسَم والموافقة على ملاءمة المحتوى تُنشر في سوق الحكايات. تستغرق هذه العملية عادة 24-72 ساعة. ويُرسل إشعار الموافقة أو الرفض بالبريد الإلكتروني." data-ja="おはなしを送信後、GemininSesi運営チームが内容を確認します。誓約が確認され、内容が適切と承認された後にマーケットプレイスで公開されます。通常24〜72時間で完了します。承認または却下の通知はメールで届きます。" data-zh="提交后，您的故事将由 GemininSesi 管理团队审核。誓约确认且内容审核通过后，将在故事集市发布。此流程通常需要 24-72 小时。通过或拒绝的通知将通过邮件发送。" data-ar="بعد الإرسال سيراجع فريق GemininSesi حكايتكم. وبعد تأكيد القَسَم والموافقة على ملاءمة المحتوى تُنشر في سوق الحكايات. تستغرق هذه العملية عادة 24-72 ساعة. ويُرسل إشعار الموافقة أو الرفض بالبريد الإلكتروني." data-ja="おはなしを送信後、GemininSesi運営チームが内容を確認します。誓約が確認され、内容が適切と承認された後にマーケットプレイスで公開されます。通常24〜72時間で完了します。承認または却下の通知はメールで届きます。" data-zh="提交后，您的故事将由 GemininSesi 管理团队审核。誓约确认且内容审核通过后，将在故事集市发布。此流程通常需要 24-72 小时。通过或拒绝的通知将通过邮件发送。" data-ar="بعد الإرسال سيراجع فريق GemininSesi حكايتكم. وبعد تأكيد القَسَم والموافقة على ملاءمة المحتوى تُنشر في سوق الحكايات. تستغرق هذه العملية عادة 24-72 ساعة. ويُرسل إشعار الموافقة أو الرفض بالبريد الإلكتروني." data-en="After submission, your story will be reviewed by GemininSesi administration. Once the oath is verified and content suitability is confirmed, it will be published in the Story Marketplace. This process is typically completed within 24–72 hours. An approval or rejection notification will be sent by email.">Masalınız gönderildikten sonra GemininSesi yönetimi tarafından incelenecektir. Yemin teyit edildikten ve içerik uygunluğu onaylandıktan sonra Masal Pazaryeri'nde yayına alınacaktır. Bu süreç genellikle 24–72 saat içinde tamamlanır. Onay veya red bildirimi e-posta ile iletilecektir.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;">
+          <button onclick="goSellStep(2)" style="flex:1;background:transparent;border:2px solid var(--border);border-radius:12px;padding:13px;font-size:.9rem;font-weight:600;cursor:pointer;color:var(--slate);" data-tr="← Geri" data-ja="← 戻る" data-zh="← 返回" data-ar="رجوع →" data-ja="← 戻る" data-zh="← 返回" data-ar="رجوع →" data-ja="← 戻る" data-zh="← 返回" data-ar="رجوع →" data-en="← Back">← Geri</button>
+          <button class="sell-btn" id="sell-final-btn" style="flex:2;opacity:.45;cursor:not-allowed;" onclick="submitSell()">⚓ <span data-tr="Yemini Kabul Et & Satışa Çıkar" data-ja="誓いに同意して販売開始" data-zh="接受誓约并开始销售" data-ar="اقبل القَسَم واطرح للبيع" data-ja="誓いに同意して販売開始" data-zh="接受誓约并开始销售" data-ar="اقبل القَسَم واطرح للبيع" data-ja="誓いに同意して販売開始" data-zh="接受誓约并开始销售" data-ar="اقبل القَسَم واطرح للبيع" data-en="Accept Oath & List for Sale">Yemini Kabul Et & Satışa Çıkar</span></button>
+        </div>
+
+        <div class="success-box" id="sell-success">
+          <div class="check">🎉</div>
+          <p data-tr="Masalınız ve Masal Anlatı Yemininiz alındı. GemininSesi yönetimi içeriğinizi inceleyecek; onay sonrasında Masal Pazaryeri'nde yayına girecek ve satışlarınız başlayacak." data-ja="おはなしと誓約を受け付けました。GemininSesi運営が内容を確認し、承認後マーケットプレイスで公開され、販売が始まります。" data-zh="我们已收到您的故事与誓约。GemininSesi 管理团队将审核内容；通过后将在故事集市发布，销售随即开始。" data-ar="تم استلام حكايتكم وقَسَمكم. سيراجع فريق GemininSesi المحتوى؛ وبعد الموافقة تُنشر في سوق الحكايات وتبدأ المبيعات." data-ja="おはなしと誓約を受け付けました。GemininSesi運営が内容を確認し、承認後マーケットプレイスで公開され、販売が始まります。" data-zh="我们已收到您的故事与誓约。GemininSesi 管理团队将审核内容；通过后将在故事集市发布，销售随即开始。" data-ar="تم استلام حكايتكم وقَسَمكم. سيراجع فريق GemininSesi المحتوى؛ وبعد الموافقة تُنشر في سوق الحكايات وتبدأ المبيعات." data-ja="おはなしと誓約を受け付けました。GemininSesi運営が内容を確認し、承認後マーケットプレイスで公開され、販売が始まります。" data-zh="我们已收到您的故事与誓约。GemininSesi 管理团队将审核内容；通过后将在故事集市发布，销售随即开始。" data-ar="تم استلام حكايتكم وقَسَمكم. سيراجع فريق GemininSesi المحتوى؛ وبعد الموافقة تُنشر في سوق الحكايات وتبدأ المبيعات." data-en="Your story and Storyteller's Oath have been received. GemininSesi administration will review your content; upon approval it will go live in the Story Marketplace and your sales will begin.">Masalınız ve Masal Anlatı Yemininiz alındı. GemininSesi yönetimi içeriğinizi inceleyecek; onay sonrasında Masal Pazaryeri'nde yayına girecek ve satışlarınız başlayacak.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- VIEW 3: SATICI DASHBOARD -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="view" id="view-dashboard">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="hero-eyebrow" data-tr="📊 Satıcı Paneli" data-ja="📊 出品者パネル" data-zh="📊 卖家面板" data-ar="📊 لوحة البائع" data-ja="📊 出品者パネル" data-zh="📊 卖家面板" data-ar="📊 لوحة البائع" data-ja="📊 出品者パネル" data-zh="📊 卖家面板" data-ar="📊 لوحة البائع" data-en="📊 Seller Dashboard">📊 Satıcı Paneli</div>
+      <h1 data-tr-html="<em>Kazançlarınızı</em><br>Yönetin" data-ja-html="<em>収益を</em><br>管理する" data-zh-html="<em>管理您的</em><br>收益" data-ar-html="<em>أرباحكم</em><br>بين أيديكم" data-en-html="Manage Your<br><em>Earnings</em>"><em>Kazançlarınızı</em><br>Yönetin</h1>
+      <p data-tr="Masallarınızın satış durumunu takip edin, kazançlarınızı görün, yeni masal ekleyin." data-ja="おはなしの販売状況を確認し、収益を見て、新しいおはなしを追加できます。" data-zh="追踪故事的销售状态、查看收益、添加新故事。" data-ar="تابعوا حالة بيع حكاياتكم، وشاهدوا أرباحكم، وأضيفوا حكاية جديدة." data-ja="おはなしの販売状況を確認し、収益を見て、新しいおはなしを追加できます。" data-zh="追踪故事的销售状态、查看收益、添加新故事。" data-ar="تابعوا حالة بيع حكاياتكم، وشاهدوا أرباحكم، وأضيفوا حكاية جديدة." data-ja="おはなしの販売状況を確認し、収益を見て、新しいおはなしを追加できます。" data-zh="追踪故事的销售状态、查看收益、添加新故事。" data-ar="تابعوا حالة بيع حكاياتكم، وشاهدوا أرباحكم، وأضيفوا حكاية جديدة." data-en="Track the sales status of your stories, view your earnings, add new stories.">Masallarınızın satış durumunu takip edin, kazançlarınızı görün, yeni masal ekleyin.</p>
+    </div>
+  </div>
+
+  <div class="dashboard-wrap">
+    <!-- KPI Cards -->
+    <div class="dashboard-grid">
+      <div class="dash-card">
+        <div class="dash-card-icon">📖</div>
+        <div class="dash-card-num">7</div>
+        <div class="dash-card-label" data-tr="Toplam Masal" data-ja="おはなし総数" data-zh="故事总数" data-ar="إجمالي الحكايات" data-ja="おはなし総数" data-zh="故事总数" data-ar="إجمالي الحكايات" data-ja="おはなし総数" data-zh="故事总数" data-ar="إجمالي الحكايات" data-en="Total Stories">Toplam Masal</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon">🛒</div>
+        <div class="dash-card-num">143</div>
+        <div class="dash-card-label" data-tr="Toplam Satış" data-ja="販売総数" data-zh="总销量" data-ar="إجمالي المبيعات" data-ja="販売総数" data-zh="总销量" data-ar="إجمالي المبيعات" data-ja="販売総数" data-zh="总销量" data-ar="إجمالي المبيعات" data-en="Total Sales">Toplam Satış</div>
+      </div>
+      <div class="dash-card earn">
+        <div class="dash-card-icon">💰</div>
+        <div class="dash-card-num">₺2.847</div>
+        <div class="dash-card-label" data-tr="Toplam Kazanç (%60)" data-ja="総収益（60%）" data-zh="总收益（60%）" data-ar="إجمالي الأرباح (60%)" data-ja="総収益（60%）" data-zh="总收益（60%）" data-ar="إجمالي الأرباح (60%)" data-ja="総収益（60%）" data-zh="总收益（60%）" data-ar="إجمالي الأرباح (60%)" data-en="Total Earnings (60%)">Toplam Kazanç (%60)</div>
+      </div>
+    </div>
+
+    <!-- Stories Table -->
+    <div class="stories-table">
+      <div class="table-header">
+        <h3 data-tr="📚 Masallarım" data-ja="📚 マイおはなし" data-zh="📚 我的故事" data-ar="📚 حكاياتي" data-ja="📚 マイおはなし" data-zh="📚 我的故事" data-ar="📚 حكاياتي" data-ja="📚 マイおはなし" data-zh="📚 我的故事" data-ar="📚 حكاياتي" data-en="📚 My Stories">📚 Masallarım</h3>
+        <button class="add-btn" onclick="showView('sell')" data-tr="+ Yeni Masal Ekle" data-ja="+ 新しいおはなしを追加" data-zh="+ 添加新故事" data-ar="+ إضافة حكاية جديدة" data-ja="+ 新しいおはなしを追加" data-zh="+ 添加新故事" data-ar="+ إضافة حكاية جديدة" data-ja="+ 新しいおはなしを追加" data-zh="+ 添加新故事" data-ar="+ إضافة حكاية جديدة" data-en="+ Add New Story">+ Yeni Masal Ekle</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th data-tr="Masal" data-ja="おはなし" data-zh="故事" data-ar="الحكاية" data-ja="おはなし" data-zh="故事" data-ar="الحكاية" data-ja="おはなし" data-zh="故事" data-ar="الحكاية" data-en="Story">Masal</th>
+            <th data-tr="Anlatıcı" data-ja="語り手" data-zh="讲述者" data-ar="الراوي" data-ja="語り手" data-zh="讲述者" data-ar="الراوي" data-ja="語り手" data-zh="讲述者" data-ar="الراوي" data-en="Storyteller">Anlatıcı</th>
+            <th data-tr="Fiyat" data-ja="価格" data-zh="价格" data-ar="السعر" data-ja="価格" data-zh="价格" data-ar="السعر" data-ja="価格" data-zh="价格" data-ar="السعر" data-en="Price">Fiyat</th>
+            <th data-tr="Satış" data-ja="販売" data-zh="销量" data-ar="المبيعات" data-ja="販売" data-zh="销量" data-ar="المبيعات" data-ja="販売" data-zh="销量" data-ar="المبيعات" data-en="Sales">Satış</th>
+            <th data-tr="Kazanç" data-ja="収益" data-zh="收益" data-ar="الأرباح" data-ja="収益" data-zh="收益" data-ar="الأرباح" data-ja="収益" data-zh="收益" data-ar="الأرباح" data-en="Earned">Kazanç</th>
+            <th data-tr="Durum" data-ja="状況" data-zh="状态" data-ar="الحالة" data-ja="状況" data-zh="状态" data-ar="الحالة" data-ja="状況" data-zh="状态" data-ar="الحالة" data-en="Status">Durum</th>
+            <th data-tr="İşlem" data-ja="操作" data-zh="操作" data-ar="الإجراء" data-ja="操作" data-zh="操作" data-ar="الإجراء" data-ja="操作" data-zh="操作" data-ar="الإجراء" data-en="Actions">İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="myStoriesTable"></tbody>
+      </table>
+    </div>
+
+    <!-- Earnings Card -->
+    <div class="earnings-card">
+      <h3 data-tr="💳 Bekleyen Ödeme" data-ja="💳 支払い待ち" data-zh="💳 待付款" data-ar="💳 دفعة معلّقة" data-ja="💳 支払い待ち" data-zh="💳 待付款" data-ar="💳 دفعة معلّقة" data-ja="💳 支払い待ち" data-zh="💳 待付款" data-ar="💳 دفعة معلّقة" data-en="💳 Pending Payment">💳 Bekleyen Ödeme</h3>
+      <div class="big-num">₺847,20</div>
+      <div class="sub" data-tr="Son güncelleme: Bugün 14:32 — IBAN: TR** **** **** **** **** 42" data-ja="最終更新：今日 14:32 — IBAN: TR** **** **** **** **** 42" data-zh="最后更新：今天 14:32 — IBAN: TR** **** **** **** **** 42" data-ar="آخر تحديث: اليوم 14:32 — IBAN: TR** **** **** **** **** 42" data-ja="最終更新：今日 14:32 — IBAN: TR** **** **** **** **** 42" data-zh="最后更新：今天 14:32 — IBAN: TR** **** **** **** **** 42" data-ar="آخر تحديث: اليوم 14:32 — IBAN: TR** **** **** **** **** 42" data-ja="最終更新：今日 14:32 — IBAN: TR** **** **** **** **** 42" data-zh="最后更新：今天 14:32 — IBAN: TR** **** **** **** **** 42" data-ar="آخر تحديث: اليوم 14:32 — IBAN: TR** **** **** **** **** 42" data-en="Last updated: Today 14:32 — IBAN: TR** **** **** **** **** 42">Son güncelleme: Bugün 14:32 — IBAN: TR** **** **** **** **** 42</div>
+      <button class="withdraw-btn" data-tr="💰 Ödeme Talep Et" data-ja="💰 支払いをリクエスト" data-zh="💰 申请付款" data-ar="💰 طلب الدفع" data-ja="💰 支払いをリクエスト" data-zh="💰 申请付款" data-ar="💰 طلب الدفع" data-ja="💰 支払いをリクエスト" data-zh="💰 申请付款" data-ar="💰 طلب الدفع" data-en="💰 Request Payment">💰 Ödeme Talep Et</button>
+      <div class="comm-breakdown-mini">
+        <div class="comm-mini-item">
+          <div class="mini-num">%60</div>
+          <div class="mini-label" data-tr="Sizin Payınız" data-ja="あなたの取り分" data-zh="您的份额" data-ar="نصيبكم" data-ja="あなたの取り分" data-zh="您的份额" data-ar="نصيبكم" data-ja="あなたの取り分" data-zh="您的份额" data-ar="نصيبكم" data-en="Your Share">Sizin Payınız</div>
+        </div>
+        <div class="comm-mini-item">
+          <div class="mini-num">%40</div>
+          <div class="mini-label" data-tr="Platform Komisyonu" data-ja="プラットフォーム手数料" data-zh="平台佣金" data-ar="عمولة المنصة" data-ja="プラットフォーム手数料" data-zh="平台佣金" data-ar="عمولة المنصة" data-ja="プラットフォーム手数料" data-zh="平台佣金" data-ar="عمولة المنصة" data-en="Platform Commission">Platform Komisyonu</div>
+        </div>
+        <div class="comm-mini-item">
+          <div class="mini-num">3 iş günü</div>
+          <div class="mini-label" data-tr="Havale Süresi" data-ja="振込所要時間" data-zh="汇款时间" data-ar="مدة التحويل" data-ja="振込所要時間" data-zh="汇款时间" data-ar="مدة التحويل" data-ja="振込所要時間" data-zh="汇款时间" data-ar="مدة التحويل" data-en="Transfer Time">Havale Süresi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BUY MODAL ══ -->
+<div class="modal-overlay" id="buyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeBuyModal()">✕</button>
+    <h2 id="modal-title">Deniz Kızının Şarkısı</h2>
+    <div class="modal-sub" id="modal-sub">👩 Anne · 🚢 Deniz Macerası · 3:12 · 🇹🇷</div>
+
+    <div class="preview-player">
+      <button class="play-toggle" onclick="togglePlay(this)">▶</button>
+      <div class="waveform"></div>
+      <span class="preview-label" data-tr="30 sn önizleme" data-ja="30秒試聴" data-zh="30 秒试听" data-ar="معاينة 30 ثانية" data-ja="30秒試聴" data-zh="30 秒试听" data-ar="معاينة 30 ثانية" data-ja="30秒試聴" data-zh="30 秒试听" data-ar="معاينة 30 ثانية" data-en="30 sec preview">30 sn önizleme</span>
+    </div>
+
+    <div class="modal-section-title" data-tr="💰 Ödeme Özeti" data-ja="💰 お支払いの内訳" data-zh="💰 付款明细" data-ar="💰 ملخص الدفع" data-ja="💰 お支払いの内訳" data-zh="💰 付款明细" data-ar="💰 ملخص الدفع" data-ja="💰 お支払いの内訳" data-zh="💰 付款明细" data-ar="💰 ملخص الدفع" data-en="💰 Payment Summary">💰 Ödeme Özeti</div>
+    <div class="comm-breakdown">
+      <div class="comm-breakdown-row">
+        <span class="label" data-tr="Masal Fiyatı" data-ja="おはなしの価格" data-zh="故事价格" data-ar="سعر الحكاية" data-ja="おはなしの価格" data-zh="故事价格" data-ar="سعر الحكاية" data-ja="おはなしの価格" data-zh="故事价格" data-ar="سعر الحكاية" data-en="Story Price">Masal Fiyatı</span>
+        <span class="amount total" id="modal-price">₺29</span>
+      </div>
+      <div class="comm-breakdown-row" style="font-size:.78rem;color:var(--slate);">
+        <span data-tr="• %40 → GemininSesi Platformu" data-ja="• 40% → GemininSesi プラットフォーム" data-zh="• 40% → GemininSesi 平台" data-ar="• 40% → منصة GemininSesi" data-ja="• 40% → GemininSesi プラットフォーム" data-zh="• 40% → GemininSesi 平台" data-ar="• 40% → منصة GemininSesi" data-ja="• 40% → GemininSesi プラットフォーム" data-zh="• 40% → GemininSesi 平台" data-ar="• 40% → منصة GemininSesi" data-en="• 40% → GemininSesi Platform">• %40 → GemininSesi Platformu</span>
+        <span id="modal-platform" style="color:var(--slate);">₺11.60</span>
+      </div>
+      <div class="comm-breakdown-row" style="font-size:.78rem;color:var(--slate);">
+        <span data-tr="• %60 → Hikâye Anlatıcısı" data-ja="• 60% → 語り手" data-zh="• 60% → 故事讲述者" data-ar="• 60% → راوي الحكاية" data-ja="• 60% → 語り手" data-zh="• 60% → 故事讲述者" data-ar="• 60% → راوي الحكاية" data-ja="• 60% → 語り手" data-zh="• 60% → 故事讲述者" data-ar="• 60% → راوي الحكاية" data-en="• 60% → Storyteller">• %60 → Hikâye Anlatıcısı</span>
+        <span id="modal-earn" style="color:var(--green);">₺17.40</span>
+      </div>
+    </div>
+
+    <button class="buy-modal-btn" onclick="confirmBuy()">🛒 <span data-tr="Satın Al & İndir" data-ja="購入してダウンロード" data-zh="购买并下载" data-ar="اشترِ ونزّل" data-ja="購入してダウンロード" data-zh="购买并下载" data-ar="اشترِ ونزّل" data-ja="購入してダウンロード" data-zh="购买并下载" data-ar="اشترِ ونزّل" data-en="Buy & Download">Satın Al & İndir</span></button>
+
+    <div class="success-box" id="buy-success" style="display:none;margin-top:16px;">
+      <div class="check">✅</div>
+      <p data-tr="Satın alma başarılı! Masal kütüphanenize eklendi. Anlatıcıya ödeme 3 iş günü içinde aktarılacak." data-ja="購入が完了しました！ライブラリに追加されました。語り手へのお支払いは3営業日以内に行われます。" data-zh="购买成功！已添加到您的故事库。讲述者的款项将在 3 个工作日内支付。" data-ar="تم الشراء بنجاح! أُضيفت إلى مكتبتكم. سيُحوَّل المبلغ إلى الراوي خلال 3 أيام عمل." data-ja="購入が完了しました！ライブラリに追加されました。語り手へのお支払いは3営業日以内に行われます。" data-zh="购买成功！已添加到您的故事库。讲述者的款项将在 3 个工作日内支付。" data-ar="تم الشراء بنجاح! أُضيفت إلى مكتبتكم. سيُحوَّل المبلغ إلى الراوي خلال 3 أيام عمل." data-ja="購入が完了しました！ライブラリに追加されました。語り手へのお支払いは3営業日以内に行われます。" data-zh="购买成功！已添加到您的故事库。讲述者的款项将在 3 个工作日内支付。" data-ar="تم الشراء بنجاح! أُضيفت إلى مكتبتكم. سيُحوَّل المبلغ إلى الراوي خلال 3 أيام عمل." data-en="Purchase successful! The story has been added to your library. Payment to the storyteller will be transferred within 3 business days.">Satın alma başarılı! Masal kütüphanenize eklendi. Anlatıcıya ödeme 3 iş günü içinde aktarılacak.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── LANG ──
+function setLangBase(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  document.getElementById('btn-tr').classList.toggle('active', lang==='tr');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.querySelectorAll('[data-tr]').forEach(el => {
+    const v = el.getAttribute('data-'+lang); if(v!==null) el.textContent = v;
+  });
+  document.querySelectorAll('[data-tr-html]').forEach(el => {
+    const v = el.getAttribute('data-'+lang+'-html'); if(v!==null) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-placeholder-tr]').forEach(el => {
+    const v = el.getAttribute('data-placeholder-'+lang); if(v!==null) el.placeholder = v;
+  });
+  document.querySelectorAll('select option[data-tr]').forEach(el => {
+    const v = el.getAttribute('data-'+lang); if(v!==null) el.textContent = v;
+  });
+  document.querySelectorAll('.note-box[data-tr]').forEach(el => {
+    const v = el.getAttribute('data-'+lang); if(v!==null) el.textContent = v;
+  });
+  updateOathLang(lang);
+}
+(function(){
+  const l = (navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';
+  if(l==='en') setLang('en');
+})();
+
+// ── VIEWS ──
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const idx = {marketplace:0,sell:1,dashboard:2}[v];
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── FILTER BTNS ──
+function setFilter(btn) {
+  btn.closest('.filter-card').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── STORY DATA ──
+const stories = [
+  {title:'Deniz Kızının Şarkısı',role:'anne',genre:'🚢',duration:'3:12',stars:'⭐⭐⭐⭐⭐',lang:'🇹🇷',price:29,sales:47,badge:'top',emoji:'🧜',colors:['#0077B6','#00B4D8']},
+  {title:'Yıldız Kaptanı ve Ejder',role:'baba',genre:'⭐',duration:'3:33',stars:'⭐⭐⭐⭐⭐',lang:'🇹🇷',price:39,sales:31,badge:'new',emoji:'🚀',colors:['#023E8A','#7C3AED']},
+  {title:'Üç Küçük Gemi',role:'anne',genre:'🧚',duration:'2:58',stars:'⭐⭐⭐⭐',lang:'🇹🇷',price:19,sales:82,badge:'',emoji:'⛵',colors:['#059669','#34D399']},
+  {title:"The Brave Sailor's Dream",role:'baba',genre:'🚢',duration:'3:20',stars:'⭐⭐⭐⭐⭐',lang:'🇬🇧',price:3,sales:24,badge:'premium',emoji:'⚓',colors:['#0077B6','#FFB703']},
+  {title:'Uyuyan Balık',role:'anne',genre:'🌙',duration:'3:01',stars:'⭐⭐⭐⭐',lang:'🇹🇷',price:24,sales:55,badge:'',emoji:'🐟',colors:['#7C3AED','#C4B5FD']},
+  {title:'Uzaydaki Tavşan',role:'baba',genre:'⭐',duration:'2:45',stars:'⭐⭐⭐⭐⭐',lang:'🇹🇷',price:34,sales:18,badge:'new',emoji:'🐰',colors:['#DC2626','#FB923C']},
+  {title:'Das Meerespferd',role:'anne',genre:'🦁',duration:'3:15',stars:'⭐⭐⭐⭐',lang:'🇩🇪',price:4,sales:9,badge:'',emoji:'🐴',colors:['#065F46','#34D399']},
+  {title:'Çiçek Ada Masalı',role:'anne',genre:'🧚',duration:'3:28',stars:'⭐⭐⭐⭐⭐',lang:'🇹🇷',price:22,sales:63,badge:'top',emoji:'🌸',colors:['#EC4899','#F9A8D4']},
+];
+
+function renderStories() {
+  const grid = document.getElementById('storyGrid');
+  grid.innerHTML = stories.map((s,i) => `
+    <div class="story-card" onclick="openBuyModal(${i})">
+      <div class="card-thumb">
+        <div class="card-thumb-gradient" style="background:linear-gradient(135deg,${s.colors[0]},${s.colors[1]})"></div>
+        ${s.badge ? `<div class="card-badge badge-${s.badge}">${s.badge==='new'?'YENİ':s.badge==='top'?'⭐ TOP':'✨ PRO'}</div>` : ''}
+        <div class="card-thumb-emoji">${s.emoji}</div>
+        <div class="card-thumb-play">▶</div>
+      </div>
+      <div class="card-body">
+        <div class="card-parent-role">
+          <div class="role-dot ${s.role}"></div>
+          ${s.role==='anne'?'👩 Anne':'👨 Baba'} · ${s.genre} · ${s.lang}
+        </div>
+        <div class="card-title">${s.title}</div>
+        <div class="card-meta">
+          <span class="card-duration">⏱ ${s.duration}</span>
+          <span class="card-stars">${s.stars}</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">₺${s.price} <span>${s.sales} satış</span></div>
+          <button class="buy-btn" onclick="event.stopPropagation();openBuyModal(${i})">🛒 Satın Al</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── BUY MODAL ──
+let currentStory = null;
+function openBuyModal(i) {
+  currentStory = stories[i];
+  const s = currentStory;
+  document.getElementById('modal-title').textContent = s.title;
+  document.getElementById('modal-sub').textContent = `${s.role==='anne'?'👩 Anne':'👨 Baba'} · ${s.genre} · ⏱ ${s.duration} · ${s.lang}`;
+  document.getElementById('modal-price').textContent = `₺${s.price}`;
+  document.getElementById('modal-platform').textContent = `₺${(s.price*0.4).toFixed(2)}`;
+  document.getElementById('modal-earn').textContent = `₺${(s.price*0.6).toFixed(2)}`;
+  document.getElementById('buy-success').style.display = 'none';
+  document.getElementById('buyModal').classList.add('open');
+}
+function closeBuyModal() { document.getElementById('buyModal').classList.remove('open'); }
+function confirmBuy() {
+  document.getElementById('buy-success').style.display = 'block';
+  document.querySelector('.buy-modal-btn').style.display = 'none';
+}
+function togglePlay(btn) { btn.textContent = btn.textContent==='▶'?'⏸':'▶'; }
+document.getElementById('buyModal').addEventListener('click', function(e){ if(e.target===this) closeBuyModal(); });
+
+// ── COMMISSION CALC ──
+function calcCommission() {
+  const price = parseFloat(document.getElementById('price-input').value)||0;
+  document.getElementById('calc-total').textContent = `₺${price.toFixed(2)}`;
+  document.getElementById('calc-platform').textContent = `−₺${(price*0.4).toFixed(2)}`;
+  document.getElementById('calc-earn').textContent = `₺${(price*0.6).toFixed(2)}`;
+}
+
+// ── OATH CHECKBOX ──
+function checkOathReady() {
+  const checked = document.getElementById('oath-check').checked;
+  const btn = document.getElementById('sell-final-btn');
+  btn.style.opacity = checked ? '1' : '.45';
+  btn.style.cursor = checked ? 'pointer' : 'not-allowed';
+}
+function updateOathLang(lang) {
+  const tr = document.getElementById('oath-text-tr');
+  const en = document.getElementById('oath-text-en');
+  if(!tr||!en) return;
+  tr.style.display = lang==='en' ? 'none' : 'block';
+  en.style.display = lang==='en' ? 'block' : 'none';
+}
+
+// ── SELL STEPS ──
+function goSellStep(n) {
+  [1,2,3].forEach(i => {
+    const el = document.getElementById('sell-step-'+i);
+    if(el) el.style.display = i===n?'block':'none';
+    const ind = document.getElementById('step-ind-'+i);
+    if(ind) {
+      ind.classList.remove('active','done');
+      if(i===n) ind.classList.add('active');
+      if(i<n) ind.classList.add('done');
+    }
+  });
+  window.scrollTo({top:200,behavior:'smooth'});
+}
+
+// ── SELL ROLE ──
+function selectSellRole(role) {
+  ['anne','baba'].forEach(r => {
+    const el = document.getElementById('sell-role-'+r);
+    el.style.borderColor = r===role?'var(--ocean)':'var(--border)';
+    el.style.background = r===role?'var(--mist)':'var(--white)';
+  });
+}
+
+// ── PAYMENT TABS ──
+function setPayTab(tab, btn) {
+  document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pay-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pay-'+tab).classList.add('active');
+}
+
+// ── IBAN FORMAT ──
+function formatIBAN(inp) {
+  let v = inp.value.replace(/\s/g,'').toUpperCase();
+  inp.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+// ── SUBMIT SELL ──
+function submitSell() {
+  document.getElementById('sell-success').style.display = 'block';
+  document.querySelector('.sell-btn').textContent = '✅ Gönderildi';
+  document.querySelector('.sell-btn').disabled = true;
+  window.scrollTo({top:9999,behavior:'smooth'});
+}
+
+// ── DASHBOARD TABLE ──
+function renderDashboard() {
+  const myStories = [
+    {title:'Deniz Kızının Şarkısı',role:'anne',price:29,sales:47,earn:814.20,status:'live'},
+    {title:'Küçük Yelkenli',role:'anne',price:19,sales:63,earn:718.20,status:'live'},
+    {title:'Ay Masalı',role:'anne',price:24,sales:18,earn:259.20,status:'review'},
+    {title:'Bulut Prenses',role:'anne',price:34,sales:0,earn:0,status:'draft'},
+  ];
+  document.getElementById('myStoriesTable').innerHTML = myStories.map(s => `
+    <tr>
+      <td><strong>${s.title}</strong></td>
+      <td>${s.role==='anne'?'👩 Anne':'👨 Baba'}</td>
+      <td><strong>₺${s.price}</strong></td>
+      <td>${s.sales}</td>
+      <td style="color:var(--green);font-weight:700;">₺${s.earn.toFixed(2)}</td>
+      <td><span class="status-pill status-${s.status}">
+        ${s.status==='live'?'🟢 Yayında':s.status==='review'?'🟡 İncelemede':'⚪ Taslak'}
+      </span></td>
+      <td><div class="action-btns">
+        <button class="action-btn">Düzenle</button>
+        <button class="action-btn danger">Kaldır</button>
+      </div></td>
+    </tr>
+  `).join('');
+}
+
+// ── INIT ──
+renderStories();
+renderDashboard();
+</script>
+
+<script>
+/* ===================================================================
+   GemininSesi — 5 dilli i18n motoru (TR / EN / JA / ZH / AR)
+   Nitelik tabanlı: data-tr / data-tr-html / data-placeholder-tr
+   =================================================================== */
+const GS_LEGAL = {"en": "We have <strong>no organic connection or commercial partnership</strong> with the AI product <strong>Gemini</strong> in any business capacity. We are a modest content creator whose founding purpose is to be of benefit to humanity and society.", "ja": "私たちはAI製品<strong>Gemini</strong>と、事業上の<strong>有機的なつながりや商業的提携は一切ありません。</strong>社会と人類の役に立つことを使命とする、ささやかなコンテンツ制作者です。", "zh": "我们与人工智能产品<strong>Gemini</strong>在商业领域<strong>没有任何有机联系或商业合作关系。</strong>我们是一家以服务社会、造福人类为宗旨的普通内容创作者。", "ar": "لا توجد لنا <strong>أي صلة عضوية أو شراكة تجارية</strong> مع منتج الذكاء الاصطناعي <strong>Gemini</strong> في أي مجال من مجالات العمل. نحن منتج محتوى متواضع هدفه الأساسي خدمة المجتمع والإنسانية."};
+const GS_LANGS = ['tr','en','ja','zh','ar'];
+
+function gsLang(){ return document.documentElement.getAttribute('data-lang') || 'tr'; }
+
+/* Sözlük/nesne tabanlı metinler için güvenli seçici (EN'e, sonra TR'ye düşer) */
+function gsT(obj){
+  if (!obj) return '';
+  const l = gsLang();
+  return obj[l] !== undefined ? obj[l] : (obj.en !== undefined ? obj.en : obj.tr);
+}
+/* Ürün gibi alan tabanlı veriler: name_tr / name_en ... */
+function gsPick(obj, field, lang){
+  const l = lang || gsLang();
+  return obj[field + '_' + l] || obj[field + '_en'] || obj[field + '_tr'] || '';
+}
+
+function gsApply(lang){
+  if (GS_LANGS.indexOf(lang) === -1) lang = 'tr';
+  const html = document.documentElement;
+  html.setAttribute('data-lang', lang);
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-code') === lang);
+  });
+
+  document.querySelectorAll('[data-tr]').forEach(function(el){
+    if (el.children.length === 0) {
+      const v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    }
+  });
+  document.querySelectorAll('[data-tr-html]').forEach(function(el){
+    const v = el.getAttribute('data-' + lang + '-html');
+    if (v !== null) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-placeholder-tr]').forEach(function(el){
+    const v = el.getAttribute('data-placeholder-' + lang);
+    if (v !== null) el.placeholder = v;
+  });
+  const lt = document.getElementById('legalText');
+  if (lt && GS_LEGAL[lang]) lt.innerHTML = GS_LEGAL[lang];
+  try { localStorage.setItem('gs_lang', lang); } catch(e){}
+}
+
+function setLang(lang){
+  gsApply(lang);
+  try {
+    if (typeof setLangBase === 'function') setLangBase(lang);
+    else if (typeof renderProducts === 'function') renderProducts();
+  } catch(e){ console.warn('setLang hook:', e); }
+}
+
+/* Öncelik: ?lang=xx > kayıtlı tercih > tarayıcı dili */
+(function(){
+  const q = new URLSearchParams(location.search).get('lang');
+  let want = null;
+  if (q && GS_LANGS.indexOf(q.toLowerCase()) > -1) want = q.toLowerCase();
+  if (!want) { try { want = localStorage.getItem('gs_lang'); } catch(e){} }
+  if (!want || GS_LANGS.indexOf(want) === -1) {
+    const nav = (navigator.language || 'tr').toLowerCase();
+    want = nav.startsWith('tr') ? 'tr'
+         : nav.startsWith('ja') ? 'ja'
+         : nav.startsWith('zh') ? 'zh'
+         : nav.startsWith('ar') ? 'ar' : 'en';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setLang(want); });
+  } else { setLang(want); }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#023E8A;color:#fff;font:600 12px/1.4 system-ui,sans-serif;text-align:center;padding:6px 10px;opacity:.94">DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz</div></body>
+</html>

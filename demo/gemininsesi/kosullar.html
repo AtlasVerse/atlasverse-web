@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html data-doc-page="kosullar.html" lang="tr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kullanım Koşulları — GemininSesi</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--ocean:#0077B6;--ocean-dk:#023E8A;--sun:#FFB703;--white:#fff;--foam:#F0F8FF;--mist:#E8F4FD;--slate:#64748B;--ink:#1E293B;--border:#CBD5E1}
+    body{font-family:'Inter',sans-serif;background:var(--foam);color:var(--ink);line-height:1.7}
+    nav{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+    .nav-logo{font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.1rem;color:var(--ocean-dk);text-decoration:none}
+    .nav-back{color:var(--slate);text-decoration:none;font-size:.84rem;font-weight:600;padding:7px 14px;border:1.5px solid var(--border);border-radius:8px;transition:all .18s}
+    .nav-back:hover{border-color:var(--ocean);color:var(--ocean)}
+    .hero{background:linear-gradient(135deg,var(--ocean-dk),var(--ocean));padding:48px 5vw;color:var(--white)}
+    .hero h1{font-family:'DM Sans',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:8px}
+    .hero p{font-size:.88rem;opacity:.75}
+    .content{max-width:800px;margin:40px auto;padding:0 5vw 60px}
+    .doc-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:20px}
+    h2{font-family:'DM Sans',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ocean-dk);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--mist)}
+    p{font-size:.87rem;color:var(--slate);margin-bottom:12px}
+    ul{font-size:.87rem;color:var(--slate);padding-left:20px;margin-bottom:12px}
+    ul li{margin-bottom:6px}
+    .highlight{background:#FFF8E1;border-left:3px solid var(--sun);border-radius:0 8px 8px 0;padding:12px 16px;font-size:.84rem;color:var(--ink);margin:12px 0}
+    .update-date{font-size:.75rem;color:var(--slate);text-align:right;margin-top:12px}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+  /* ===== 5 DİLLİ SİSTEM (TR / EN / JA / ZH / AR) ===== */
+  .lang-toggle{flex-wrap:wrap;max-width:100%}
+  .lang-btn{padding:6px 8px!important;font-size:.72rem!important;line-height:1.15;white-space:nowrap}
+  .lang-btn[data-code="ja"],.lang-btn[data-code="zh"]{font-size:.7rem!important;letter-spacing:0}
+  html[data-lang="ja"] body,html[data-lang="ja"] button,html[data-lang="ja"] input,html[data-lang="ja"] select,html[data-lang="ja"] textarea,.lang-btn[data-code="ja"]{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+  html[data-lang="zh"] body,html[data-lang="zh"] button,html[data-lang="zh"] input,html[data-lang="zh"] select,html[data-lang="zh"] textarea,.lang-btn[data-code="zh"]{font-family:'Inter','Noto Sans SC',system-ui,sans-serif}
+  html[data-lang="ar"] body,html[data-lang="ar"] button,html[data-lang="ar"] input,html[data-lang="ar"] select,html[data-lang="ar"] textarea{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif;letter-spacing:0}
+  html[dir="rtl"] body{direction:rtl;text-align:right}
+  html[dir="rtl"] nav{direction:rtl}
+  html[dir="rtl"] .nav-links{flex-direction:row-reverse}
+  html[dir="rtl"] .steps,html[dir="rtl"] .step,html[dir="rtl"] .step-text,html[dir="rtl"] .footer-col,html[dir="rtl"] .footer-legal,html[dir="rtl"] .legal-text{text-align:right}
+  html[dir="rtl"] .price-input,html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=tel],html[dir="rtl"] #iban-input,html[dir="rtl"] #ibanInput{direction:ltr;text-align:left}
+  html[dir="rtl"] .breadcrumb,html[dir="rtl"] .num,html[dir="rtl"] .stat,html[dir="rtl"] .prod-price{direction:ltr;unicode-bidi:embed}
+  </style>
+</head>
+<body>
+<script>/* erken setLang köprüsü (sayfa içi otomatik dil sezgisi için) */window.setLang=function(l){try{document.documentElement.setAttribute("data-lang",l);}catch(e){}};</script>
+
+<nav>
+  <a href="index.html" class="nav-logo">🚢 GemininSesi</a>
+  <a href="index.html" class="nav-back">← Ana Sayfa</a>
+  <div class="lang-toggle" role="group" aria-label="Dil / Language / 言語 / 语言 / اللغة">
+      <button class="lang-btn active" data-code="tr" id="btn-tr" onclick="setLang('tr')" title="Türkçe">TR</button>
+      <span class="lang-sep"></span>
+      <button class="lang-btn" data-code="en" id="btn-en" onclick="setLang('en')" title="English">EN</button>
+      <button class="lang-btn" data-code="ja" id="btn-ja" onclick="setLang('ja')" title="日本語">日本語</button>
+      <button class="lang-btn" data-code="zh" id="btn-zh" onclick="setLang('zh')" title="中文">中文</button>
+      <button class="lang-btn" data-code="ar" id="btn-ar" onclick="setLang('ar')" title="العربية">العربية</button>
+    </div>
+</nav>
+<div class="hero">
+  <h1>📋 Kullanım Koşulları</h1>
+  <p>GemininSesi platformunu kullanmadan önce lütfen okuyun</p>
+</div>
+<div class="content">
+  <div class="doc-card">
+    <div class="highlight">⚓ GemininSesi'ni kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız.</div>
+    <h2>1. Platform Amacı</h2>
+    <p>GemininSesi, çocuklara yönelik şarkı ve masal içeriklerinin ebeveynler tarafından güvenli biçimde yüklenip paylaşılabildiği, ebeveynlerin kendi seslerini kaydedebildiği ve bu içerikleri Masal Market üzerinden satabildikleri bir dijital platformdur.</p>
+    <h2>2. Ebeveyn Sorumluluğu ve Yaş Sınırı</h2>
+    <ul>
+      <li>Platform yalnızca 18 yaş ve üzeri ebeveynler/vasiler tarafından kullanılabilir.</li>
+      <li>Çocuk içeriği yalnızca velayet hakkına sahip ebeveyn/vasi tarafından yüklenebilir.</li>
+      <li>Her içerik yüklemede dijital onay zorunludur.</li>
+    </ul>
+    <h2>3. Masal Anlatı Yemini</h2>
+    <p>Masal Market'e içerik gönderen her anlatıcı, içeriğinin hiçbir gizli mesaj, subliminal telkin, ideolojik, dinî, siyasi veya ticari amaç taşımadığını kabul eder. Bu yeminin ihlali halinde içerik kalıcı olarak kaldırılır.</p>
+    <h2>4. Komisyon ve Ödeme</h2>
+    <ul>
+      <li>Masal Market satışlarında: %60 anlatıcı, %40 platform (yayın ve emek hakkı)</li>
+      <li>Kazançlar 3 iş günü içinde kayıtlı IBAN/hesaba aktarılır.</li>
+      <li>Minimum ödeme tutarı: ₺50</li>
+    </ul>
+    <div class="highlight">💰 Platform komisyonu "komisyon" değil "yayın ve emek hakkı" olarak adlandırılmaktadır. İçeriğinizin güvenli biçimde yayınlanması, denetlenmesi ve dağıtılması karşılığında alınmaktadır.</div>
+    <h2>5. İçerik Kuralları</h2>
+    <ul>
+      <li>Şiddet, nefret, müstehcen içerik kesinlikle yasaktır.</li>
+      <li>Tüm içerikler admin onayından geçer.</li>
+      <li>Telif hakkı ihlali olan içerikler kaldırılır.</li>
+    </ul>
+    <h2>6. Dropshipping / Gemi Dükkânı</h2>
+    <p>Gemi Dükkânı'ndaki ürünler üçüncü taraf tedarikçiler aracılığıyla sağlanmaktadır. GemininSesi ürün kalitesi ve teslimat konusunda tedarikçi ile birlikte sorumluluk taşır.</p>
+    <h2>7. Hesap Sonlandırma</h2>
+    <p>Koşulları ihlal eden hesaplar önceden bildirim yapılmaksızın askıya alınabilir veya kapatılabilir.</p>
+    <div class="update-date">Son güncelleme: Temmuz 2026</div>
+  </div>
+</div>
+
+<script>
+/* ===================================================================
+   GemininSesi — 5 dilli i18n motoru (TR / EN / JA / ZH / AR)
+   Nitelik tabanlı: data-tr / data-tr-html / data-placeholder-tr
+   =================================================================== */
+const GS_LEGAL = {"en": "We have <strong>no organic connection or commercial partnership</strong> with the AI product <strong>Gemini</strong> in any business capacity. We are a modest content creator whose founding purpose is to be of benefit to humanity and society.", "ja": "私たちはAI製品<strong>Gemini</strong>と、事業上の<strong>有機的なつながりや商業的提携は一切ありません。</strong>社会と人類の役に立つことを使命とする、ささやかなコンテンツ制作者です。", "zh": "我们与人工智能产品<strong>Gemini</strong>在商业领域<strong>没有任何有机联系或商业合作关系。</strong>我们是一家以服务社会、造福人类为宗旨的普通内容创作者。", "ar": "لا توجد لنا <strong>أي صلة عضوية أو شراكة تجارية</strong> مع منتج الذكاء الاصطناعي <strong>Gemini</strong> في أي مجال من مجالات العمل. نحن منتج محتوى متواضع هدفه الأساسي خدمة المجتمع والإنسانية."};
+const GS_LANGS = ['tr','en','ja','zh','ar'];
+
+function gsLang(){ return document.documentElement.getAttribute('data-lang') || 'tr'; }
+
+/* Sözlük/nesne tabanlı metinler için güvenli seçici (EN'e, sonra TR'ye düşer) */
+function gsT(obj){
+  if (!obj) return '';
+  const l = gsLang();
+  return obj[l] !== undefined ? obj[l] : (obj.en !== undefined ? obj.en : obj.tr);
+}
+/* Ürün gibi alan tabanlı veriler: name_tr / name_en ... */
+function gsPick(obj, field, lang){
+  const l = lang || gsLang();
+  return obj[field + '_' + l] || obj[field + '_en'] || obj[field + '_tr'] || '';
+}
+
+function gsApply(lang){
+  if (GS_LANGS.indexOf(lang) === -1) lang = 'tr';
+  const html = document.documentElement;
+  html.setAttribute('data-lang', lang);
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-code') === lang);
+  });
+
+  document.querySelectorAll('[data-tr]').forEach(function(el){
+    if (el.children.length === 0) {
+      const v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    }
+  });
+  document.querySelectorAll('[data-tr-html]').forEach(function(el){
+    const v = el.getAttribute('data-' + lang + '-html');
+    if (v !== null) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-placeholder-tr]').forEach(function(el){
+    const v = el.getAttribute('data-placeholder-' + lang);
+    if (v !== null) el.placeholder = v;
+  });
+  const lt = document.getElementById('legalText');
+  if (lt && GS_LEGAL[lang]) lt.innerHTML = GS_LEGAL[lang];
+  try { localStorage.setItem('gs_lang', lang); } catch(e){}
+}
+
+function setLang(lang){
+  gsApply(lang);
+  try {
+    if (typeof setLangBase === 'function') setLangBase(lang);
+    else if (typeof renderProducts === 'function') renderProducts();
+  } catch(e){ console.warn('setLang hook:', e); }
+}
+
+/* Öncelik: ?lang=xx > kayıtlı tercih > tarayıcı dili */
+(function(){
+  const q = new URLSearchParams(location.search).get('lang');
+  let want = null;
+  if (q && GS_LANGS.indexOf(q.toLowerCase()) > -1) want = q.toLowerCase();
+  if (!want) { try { want = localStorage.getItem('gs_lang'); } catch(e){} }
+  if (!want || GS_LANGS.indexOf(want) === -1) {
+    const nav = (navigator.language || 'tr').toLowerCase();
+    want = nav.startsWith('tr') ? 'tr'
+         : nav.startsWith('ja') ? 'ja'
+         : nav.startsWith('zh') ? 'zh'
+         : nav.startsWith('ar') ? 'ar' : 'en';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setLang(want); });
+  } else { setLang(want); }
+})();
+</script>
+
+<script>
+/* ===== Hukuki metin çevirileri (TR -> EN/JA/ZH/AR) ===== */
+const GS_DOC = {"kosullar.html": {"← Ana Sayfa": {"en": "← Home", "ja": "← ホーム", "zh": "← 首页", "ar": "→ الصفحة الرئيسية"}, "📋 Kullanım Koşulları": {"en": "📋 Terms of Use", "ja": "📋 利用規約", "zh": "📋 使用条款", "ar": "📋 شروط الاستخدام"}, "GemininSesi platformunu kullanmadan önce lütfen okuyun": {"en": "Please read before using the GemininSesi platform", "ja": "GemininSesiをご利用になる前に必ずお読みください", "zh": "使用 GemininSesi 平台前请先阅读", "ar": "يُرجى القراءة قبل استخدام منصة GemininSesi"}, "⚓ GemininSesi'ni kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız.": {"en": "⚓ By using GemininSesi you are deemed to accept the following terms.", "ja": "⚓ GemininSesiを利用することで、以下の条件に同意したものとみなされます。", "zh": "⚓ 使用 GemininSesi 即视为您接受以下条款。", "ar": "⚓ باستخدامك GemininSesi تُعدّ موافقًا على الشروط التالية."}, "1. Platform Amacı": {"en": "1. Purpose of the Platform", "ja": "1. プラットフォームの目的", "zh": "1. 平台目的", "ar": "1. الغرض من المنصة"}, "GemininSesi, çocuklara yönelik şarkı ve masal içeriklerinin ebeveynler tarafından güvenli biçimde yüklenip paylaşılabildiği, ebeveynlerin kendi seslerini kaydedebildiği ve bu içerikleri Masal Market üzerinden satabildikleri bir dijital platformdur.": {"en": "GemininSesi is a digital platform where parents can safely upload and share songs and stories for children, record their own voices, and sell that content through the Masal Market.", "ja": "GemininSesiは、子ども向けの歌やおはなしを保護者が安全にアップロード・共有し、自分の声を録音して、そのコンテンツをおはなしマーケットで販売できるデジタルプラットフォームです。", "zh": "GemininSesi 是一个数字平台，家长可以安全地上传和分享儿童歌曲与故事、录制自己的声音，并通过故事市场出售这些内容。", "ar": "GemininSesi منصة رقمية يتيح للوالدين رفع ومشاركة أغاني وحكايات الأطفال بأمان، وتسجيل أصواتهم، وبيع هذا المحتوى عبر سوق الحكايات."}, "2. Ebeveyn Sorumluluğu ve Yaş Sınırı": {"en": "2. Parental Responsibility and Age Limit", "ja": "2. 保護者の責任と年齢制限", "zh": "2. 家长责任与年龄限制", "ar": "2. مسؤولية الوالدين والحد العمري"}, "Platform yalnızca 18 yaş ve üzeri ebeveynler/vasiler tarafından kullanılabilir.": {"en": "The platform may be used only by parents/guardians aged 18 or over.", "ja": "プラットフォームは18歳以上の保護者・後見人のみご利用いただけます。", "zh": "平台仅限 18 岁及以上的家长／监护人使用。", "ar": "لا يجوز استخدام المنصة إلا من الوالدين/الأوصياء بعمر 18 عامًا أو أكثر."}, "Çocuk içeriği yalnızca velayet hakkına sahip ebeveyn/vasi tarafından yüklenebilir.": {"en": "Children's content may only be uploaded by the parent/guardian holding custody.", "ja": "子どものコンテンツは、親権を持つ保護者・後見人のみアップロードできます。", "zh": "儿童内容仅可由拥有监护权的家长／监护人上传。", "ar": "لا يجوز رفع محتوى الأطفال إلا من الوالد/الوصي صاحب الحضانة."}, "Her içerik yüklemede dijital onay zorunludur.": {"en": "Digital consent is mandatory for every upload.", "ja": "アップロードごとにデジタル同意が必須です。", "zh": "每次上传都必须进行数字同意。", "ar": "الموافقة الرقمية إلزامية لكل عملية رفع."}, "3. Masal Anlatı Yemini": {"en": "3. The Storyteller's Oath", "ja": "3. おはなしの語り手の誓い", "zh": "3. 故事讲述者誓约", "ar": "3. قَسَم راوي الحكايات"}, "Masal Market'e içerik gönderen her anlatıcı, içeriğinin hiçbir gizli mesaj, subliminal telkin, ideolojik, dinî, siyasi veya ticari amaç taşımadığını kabul eder. Bu yeminin ihlali halinde içerik kalıcı olarak kaldırılır.": {"en": "Every storyteller submitting content to the Masal Market accepts that the content carries no hidden message, subliminal suggestion, ideological, religious, political or commercial purpose. Any breach of this oath results in permanent removal of the content.", "ja": "おはなしマーケットにコンテンツを送るすべての語り手は、そのコンテンツに隠されたメッセージ、潜在意識への示唆、思想的・宗教的・政治的・商業的な意図が含まれないことを認めます。この誓いに違反した場合、コンテンツは永久に削除されます。", "zh": "每一位向故事市场提交内容的讲述者均确认，其内容不包含任何隐藏信息、潜意识暗示、意识形态、宗教、政治或商业目的。违反本誓约者，内容将被永久删除。", "ar": "يقرّ كل راوٍ يرسل محتواه إلى سوق الحكايات بأن محتواه لا يحمل أي رسالة خفية أو إيحاءً خفيًا أو غرضًا أيديولوجيًا أو دينيًا أو سياسيًا أو تجاريًا. وأي إخلال بهذا القَسَم يؤدي إلى إزالة المحتوى نهائيًا."}, "4. Komisyon ve Ödeme": {"en": "4. Commission and Payment", "ja": "4. 手数料と支払い", "zh": "4. 佣金与支付", "ar": "4. العمولة والدفع"}, "Masal Market satışlarında: %60 anlatıcı, %40 platform (yayın ve emek hakkı)": {"en": "On Masal Market sales: 60% storyteller, 40% platform (publishing and labour fee)", "ja": "おはなしマーケットの販売：語り手60%、プラットフォーム40%（公開・制作費）", "zh": "故事市场销售分成：讲述者 60%，平台 40%（发布与制作费）", "ar": "في مبيعات سوق الحكايات: 60% للراوي و40% للمنصة (حق النشر والعمل)"}, "Kazançlar 3 iş günü içinde kayıtlı IBAN/hesaba aktarılır.": {"en": "Earnings are transferred to your registered IBAN/account within 3 business days.", "ja": "報酬は3営業日以内にご登録のIBAN／口座へ送金されます。", "zh": "收益将在 3 个工作日内转入您登记的 IBAN／账户。", "ar": "تُحوَّل الأرباح إلى IBAN/الحساب المسجّل خلال 3 أيام عمل."}, "Minimum ödeme tutarı: ₺50": {"en": "Minimum payout amount: ₺50", "ja": "最低支払額：₺50", "zh": "最低支付金额：₺50", "ar": "الحد الأدنى للدفع: ₺50"}, "💰 Platform komisyonu \"komisyon\" değil \"yayın ve emek hakkı\" olarak adlandırılmaktadır. İçeriğinizin güvenli biçimde yayınlanması, denetlenmesi ve dağıtılması karşılığında alınmaktadır.": {"en": "💰 The platform fee is called a \"publishing and labour fee\" rather than a \"commission\". It is charged in return for publishing, moderating and distributing your content safely.", "ja": "💰 プラットフォーム手数料は「手数料」ではなく「公開・制作費」と呼びます。コンテンツを安全に公開・審査・配信する対価として頂戴します。", "zh": "💰 平台费用称为\"发布与制作费\"而非\"佣金\"，用于换取对您内容的安全发布、审核与分发。", "ar": "💰 تُسمّى رسوم المنصة \"حق النشر والعمل\" وليس \"عمولة\"، وتُحصَّل مقابل نشر محتواك ومراجعته وتوزيعه بأمان."}, "5. İçerik Kuralları": {"en": "5. Content Rules", "ja": "5. コンテンツのルール", "zh": "5. 内容规则", "ar": "5. قواعد المحتوى"}, "Şiddet, nefret, müstehcen içerik kesinlikle yasaktır.": {"en": "Violence, hate and obscene content are strictly prohibited.", "ja": "暴力・ヘイト・わいせつなコンテンツは固く禁止します。", "zh": "严禁暴力、仇恨与色情内容。", "ar": "يُحظر تمامًا محتوى العنف والكراهية والإباحية."}, "Tüm içerikler admin onayından geçer.": {"en": "All content goes through admin approval.", "ja": "すべてのコンテンツは管理者の承認を受けます。", "zh": "所有内容均需管理员审核。", "ar": "كل المحتوى يمر بموافقة الإدارة."}, "Telif hakkı ihlali olan içerikler kaldırılır.": {"en": "Content that infringes copyright is removed.", "ja": "著作権を侵害するコンテンツは削除されます。", "zh": "侵犯版权的内容将被删除。", "ar": "يُزال أي محتوى ينتهك حقوق النشر."}, "6. Dropshipping / Gemi Dükkânı": {"en": "6. Dropshipping / Ship Shop", "ja": "6. ドロップシッピング／ふねのショップ", "zh": "6. 代发货／船之商店", "ar": "6. الدروب شيبينغ / متجر السفينة"}, "Gemi Dükkânı'ndaki ürünler üçüncü taraf tedarikçiler aracılığıyla sağlanmaktadır. GemininSesi ürün kalitesi ve teslimat konusunda tedarikçi ile birlikte sorumluluk taşır.": {"en": "Products in the Ship Shop are supplied through third-party vendors. GemininSesi shares responsibility with the supplier for product quality and delivery.", "ja": "ふねのショップの商品は第三者サプライヤーから提供されます。GemininSesiは商品の品質と配送についてサプライヤーと共に責任を負います。", "zh": "船之商店的商品由第三方供应商提供。GemininSesi 与供应商共同对商品质量与配送负责。", "ar": "تُوفَّر منتجات متجر السفينة عبر موردين خارجيين. وتتحمّل GemininSesi المسؤولية مع المورد عن جودة المنتج والتسليم."}, "7. Hesap Sonlandırma": {"en": "7. Account Termination", "ja": "7. アカウントの停止", "zh": "7. 账户终止", "ar": "7. إنهاء الحساب"}, "Koşulları ihlal eden hesaplar önceden bildirim yapılmaksızın askıya alınabilir veya kapatılabilir.": {"en": "Accounts that breach these terms may be suspended or closed without prior notice.", "ja": "本規約に違反するアカウントは、事前の通知なく停止または閉鎖される場合があります。", "zh": "违反本条款的账户可在不事先通知的情况下被暂停或关闭。", "ar": "يجوز تعليق أو إغلاق الحسابات المخالفة لهذه الشروط دون إشعار مسبق."}, "Son güncelleme: Temmuz 2026": {"en": "Last updated: July 2026", "ja": "最終更新：2026年7月", "zh": "最后更新：2026 年 7 月", "ar": "آخر تحديث: يوليو 2026"}}};
+const GS_DOC_ORIG = new WeakMap();
+function gsDocApply(lang){
+  const base = GS_DOC[document.documentElement.getAttribute('data-doc-page')] || null;
+  document.querySelectorAll('.hero, .content, nav').forEach(function(scope){
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      const txt = node.nodeValue.trim();
+      if (!txt) return;
+      let orig = GS_DOC_ORIG.get(node);
+      if (orig === undefined) { orig = txt; GS_DOC_ORIG.set(node, orig); }
+      const entry = base && base[orig];
+      if (!entry) return;
+      const target = lang === 'tr' ? orig : (entry[lang] || entry.en || orig);
+      const lead = node.nodeValue.match(/^\s*/)[0];
+      const trail = node.nodeValue.match(/\s*$/)[0];
+      node.nodeValue = lead + target + trail;
+    });
+  });
+}
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#023E8A;color:#fff;font:600 12px/1.4 system-ui,sans-serif;text-align:center;padding:6px 10px;opacity:.94">DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz</div></body>
+</html>

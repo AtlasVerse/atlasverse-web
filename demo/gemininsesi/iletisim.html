@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>İletişim — GemininSesi</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--ocean:#0077B6;--ocean-lt:#00B4D8;--ocean-dk:#023E8A;--sun:#FFB703;--green:#16A34A;--white:#fff;--foam:#F0F8FF;--mist:#E8F4FD;--slate:#64748B;--ink:#1E293B;--border:#CBD5E1;--radius:14px}
+    body{font-family:'Inter',sans-serif;background:var(--foam);color:var(--ink);line-height:1.7}
+    nav{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+    .nav-logo{font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.1rem;color:var(--ocean-dk);text-decoration:none;display:flex;align-items:center;gap:8px}
+    .nav-back{color:var(--slate);text-decoration:none;font-size:.84rem;font-weight:600;padding:7px 14px;border:1.5px solid var(--border);border-radius:8px;transition:all .18s}
+    .nav-back:hover{border-color:var(--ocean);color:var(--ocean)}
+    .lang-toggle{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;overflow:hidden}
+    .lang-btn{background:transparent;border:none;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--slate);transition:all .18s}
+    .lang-btn.active{background:var(--ocean);color:var(--white)}
+    .lang-sep{width:1px;background:var(--border);height:26px}
+    .hero{background:linear-gradient(135deg,var(--ocean-dk),var(--ocean));padding:48px 5vw;color:var(--white)}
+    .hero h1{font-family:'DM Sans',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:8px}
+    .hero p{font-size:.88rem;opacity:.75}
+    .content{max-width:900px;margin:40px auto;padding:0 5vw 60px;display:grid;grid-template-columns:1fr 1.4fr;gap:24px}
+    @media(max-width:640px){.content{grid-template-columns:1fr}}
+    /* CONTACT CARDS */
+    .contact-cards{display:flex;flex-direction:column;gap:14px}
+    .contact-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;gap:14px;align-items:flex-start;transition:box-shadow .2s}
+    .contact-card:hover{box-shadow:0 4px 20px rgba(0,119,182,.1)}
+    .cc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+    .cc-title{font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+    .cc-val{font-size:.83rem;color:var(--ocean);font-weight:600;word-break:break-all}
+    .cc-sub{font-size:.74rem;color:var(--slate);margin-top:2px}
+    /* FORM */
+    .form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+    .form-title{font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;color:var(--ocean-dk);margin-bottom:18px}
+    .form-row{margin-bottom:14px}
+    .form-row label{display:block;font-size:.78rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+    .form-row input,.form-row select,.form-row textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:.86rem;color:var(--ink);background:var(--white);outline:none;transition:border-color .2s}
+    .form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--ocean)}
+    .send-btn{width:100%;background:var(--ocean);color:var(--white);border:none;border-radius:12px;padding:13px;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .2s}
+    .send-btn:hover{background:var(--ocean-dk);transform:translateY(-1px)}
+    .success-note{display:none;background:var(--foam);border:1.5px solid var(--green);border-radius:10px;padding:14px;text-align:center;font-size:.84rem;color:var(--green);font-weight:600;margin-top:14px}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+  /* ===== 5 DİLLİ SİSTEM (TR / EN / JA / ZH / AR) ===== */
+  .lang-toggle{flex-wrap:wrap;max-width:100%}
+  .lang-btn{padding:6px 8px!important;font-size:.72rem!important;line-height:1.15;white-space:nowrap}
+  .lang-btn[data-code="ja"],.lang-btn[data-code="zh"]{font-size:.7rem!important;letter-spacing:0}
+  html[data-lang="ja"] body,html[data-lang="ja"] button,html[data-lang="ja"] input,html[data-lang="ja"] select,html[data-lang="ja"] textarea,.lang-btn[data-code="ja"]{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+  html[data-lang="zh"] body,html[data-lang="zh"] button,html[data-lang="zh"] input,html[data-lang="zh"] select,html[data-lang="zh"] textarea,.lang-btn[data-code="zh"]{font-family:'Inter','Noto Sans SC',system-ui,sans-serif}
+  html[data-lang="ar"] body,html[data-lang="ar"] button,html[data-lang="ar"] input,html[data-lang="ar"] select,html[data-lang="ar"] textarea{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif;letter-spacing:0}
+  html[dir="rtl"] body{direction:rtl;text-align:right}
+  html[dir="rtl"] nav{direction:rtl}
+  html[dir="rtl"] .nav-links{flex-direction:row-reverse}
+  html[dir="rtl"] .steps,html[dir="rtl"] .step,html[dir="rtl"] .step-text,html[dir="rtl"] .footer-col,html[dir="rtl"] .footer-legal,html[dir="rtl"] .legal-text{text-align:right}
+  html[dir="rtl"] .price-input,html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=tel],html[dir="rtl"] #iban-input,html[dir="rtl"] #ibanInput{direction:ltr;text-align:left}
+  html[dir="rtl"] .breadcrumb,html[dir="rtl"] .num,html[dir="rtl"] .stat,html[dir="rtl"] .prod-price{direction:ltr;unicode-bidi:embed}
+  </style>
+</head>
+<body>
+<script>/* erken setLang köprüsü (sayfa içi otomatik dil sezgisi için) */window.setLang=function(l){try{document.documentElement.setAttribute("data-lang",l);}catch(e){}};</script>
+
+<nav>
+  <a href="index.html" class="nav-logo">🚢 GemininSesi</a>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <a href="index.html" class="nav-back" data-tr="← Ana Sayfa" data-ja="← ホーム" data-zh="← 首页" data-ar="→ الصفحة الرئيسية" data-ja="← ホーム" data-zh="← 首页" data-ar="→ الصفحة الرئيسية" data-ja="← ホーム" data-zh="← 首页" data-ar="→ الصفحة الرئيسية" data-en="← Home">← Ana Sayfa</a>
+    <div class="lang-toggle" role="group" aria-label="Dil / Language / 言語 / 语言 / اللغة">
+      <button class="lang-btn active" data-code="tr" id="btn-tr" onclick="setLang('tr')" title="Türkçe">TR</button>
+      <span class="lang-sep"></span>
+      <button class="lang-btn" data-code="en" id="btn-en" onclick="setLang('en')" title="English">EN</button>
+      <button class="lang-btn" data-code="ja" id="btn-ja" onclick="setLang('ja')" title="日本語">日本語</button>
+      <button class="lang-btn" data-code="zh" id="btn-zh" onclick="setLang('zh')" title="中文">中文</button>
+      <button class="lang-btn" data-code="ar" id="btn-ar" onclick="setLang('ar')" title="العربية">العربية</button>
+    </div>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+<div class="hero">
+  <h1 data-tr="📬 İletişim" data-ja="📬 お問い合わせ" data-zh="📬 联系我们" data-ar="📬 اتصل بنا" data-ja="📬 お問い合わせ" data-zh="📬 联系我们" data-ar="📬 اتصل بنا" data-ja="📬 お問い合わせ" data-zh="📬 联系我们" data-ar="📬 اتصل بنا" data-en="📬 Contact">📬 İletişim</h1>
+  <p data-tr="Size 24 saat içinde yanıt vermeye çalışırız." data-ja="24時間以内に返信いたします。" data-zh="我们会在 24 小时内回复您。" data-ar="نحرص على الرد عليكم خلال 24 ساعة." data-ja="24時間以内に返信いたします。" data-zh="我们会在 24 小时内回复您。" data-ar="نحرص على الرد عليكم خلال 24 ساعة." data-ja="24時間以内に返信いたします。" data-zh="我们会在 24 小时内回复您。" data-ar="نحرص على الرد عليكم خلال 24 ساعة." data-en="We aim to respond within 24 hours.">Size 24 saat içinde yanıt vermeye çalışırız.</p>
+</div>
+<div class="content">
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="cc-icon" style="background:#DBEAFE;">📧</div>
+      <div>
+        <div class="cc-title" data-tr="E-posta" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-en="Email">E-posta</div>
+        <div class="cc-val">iletisim@gemininsesi.com</div>
+        <div class="cc-sub" data-tr="Genel sorular" data-ja="一般的なご質問" data-zh="一般问题" data-ar="أسئلة عامة" data-ja="一般的なご質問" data-zh="一般问题" data-ar="أسئلة عامة" data-ja="一般的なご質問" data-zh="一般问题" data-ar="أسئلة عامة" data-en="General inquiries">Genel sorular</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon" style="background:#DCFCE7;">📧</div>
+      <div>
+        <div class="cc-title" data-tr="Destek" data-ja="サポート" data-zh="支持" data-ar="الدعم" data-ja="サポート" data-zh="支持" data-ar="الدعم" data-ja="サポート" data-zh="支持" data-ar="الدعم" data-en="Support">Destek</div>
+        <div class="cc-val">destek@gemininsesi.com</div>
+        <div class="cc-sub" data-tr="Teknik & hesap sorunları" data-ja="技術的な問題・アカウントの問題" data-zh="技术与账号问题" data-ar="مشكلات تقنية وحساب" data-ja="技術的な問題・アカウントの問題" data-zh="技术与账号问题" data-ar="مشكلات تقنية وحساب" data-ja="技術的な問題・アカウントの問題" data-zh="技术与账号问题" data-ar="مشكلات تقنية وحساب" data-en="Technical & account issues">Teknik & hesap sorunları</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon" style="background:#FEF9C3;">🔒</div>
+      <div>
+        <div class="cc-title" data-tr="Gizlilik" data-ja="プライバシー" data-zh="隐私" data-ar="الخصوصية" data-ja="プライバシー" data-zh="隐私" data-ar="الخصوصية" data-ja="プライバシー" data-zh="隐私" data-ar="الخصوصية" data-en="Privacy">Gizlilik</div>
+        <div class="cc-val">gizlilik@gemininsesi.com</div>
+        <div class="cc-sub" data-tr="KVKK & veri talepleri" data-ja="個人情報・データに関するご請求" data-zh="个人数据与隐私请求" data-ar="طلبات البيانات والخصوصية" data-ja="個人情報・データに関するご請求" data-zh="个人数据与隐私请求" data-ar="طلبات البيانات والخصوصية" data-ja="個人情報・データに関するご請求" data-zh="个人数据与隐私请求" data-ar="طلبات البيانات والخصوصية" data-en="GDPR & data requests">KVKK & veri talepleri</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon" style="background:#FCE7F3;">🤝</div>
+      <div>
+        <div class="cc-title" data-tr="İş Birliği" data-ja="提携" data-zh="合作" data-ar="التعاون" data-ja="提携" data-zh="合作" data-ar="التعاون" data-ja="提携" data-zh="合作" data-ar="التعاون" data-en="Partnership">İş Birliği</div>
+        <div class="cc-val">partner@gemininsesi.com</div>
+        <div class="cc-sub" data-tr="Marka & içerik iş birlikleri" data-ja="ブランド・コンテンツ提携" data-zh="品牌与内容合作" data-ar="تعاون العلامات والمحتوى" data-ja="ブランド・コンテンツ提携" data-zh="品牌与内容合作" data-ar="تعاون العلامات والمحتوى" data-ja="ブランド・コンテンツ提携" data-zh="品牌与内容合作" data-ar="تعاون العلامات والمحتوى" data-en="Brand & content partnerships">Marka & içerik iş birlikleri</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon" style="background:var(--mist);">⏱</div>
+      <div>
+        <div class="cc-title" data-tr="Yanıt Süresi" data-ja="返信時間" data-zh="回复时间" data-ar="وقت الرد" data-ja="返信時間" data-zh="回复时间" data-ar="وقت الرد" data-ja="返信時間" data-zh="回复时间" data-ar="وقت الرد" data-en="Response Time">Yanıt Süresi</div>
+        <div class="cc-val" data-tr="Hafta içi 09:00–18:00" data-ja="平日 09:00〜18:00" data-zh="工作日 09:00–18:00" data-ar="أيام العمل 09:00–18:00" data-ja="平日 09:00〜18:00" data-zh="工作日 09:00–18:00" data-ar="أيام العمل 09:00–18:00" data-ja="平日 09:00〜18:00" data-zh="工作日 09:00–18:00" data-ar="أيام العمل 09:00–18:00" data-en="Weekdays 09:00–18:00">Hafta içi 09:00–18:00</div>
+        <div class="cc-sub" data-tr="En geç 24 saat içinde" data-ja="遅くとも24時間以内" data-zh="最迟 24 小时内" data-ar="خلال 24 ساعة كحد أقصى" data-ja="遅くとも24時間以内" data-zh="最迟 24 小时内" data-ar="خلال 24 ساعة كحد أقصى" data-ja="遅くとも24時間以内" data-zh="最迟 24 小时内" data-ar="خلال 24 ساعة كحد أقصى" data-en="Within 24 hours max">En geç 24 saat içinde</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card">
+    <div class="form-title" data-tr="✉️ Bize Yazın" data-ja="✉️ メッセージを送る" data-zh="✉️ 给我们留言" data-ar="✉️ راسلونا" data-ja="✉️ メッセージを送る" data-zh="✉️ 给我们留言" data-ar="✉️ راسلونا" data-ja="✉️ メッセージを送る" data-zh="✉️ 给我们留言" data-ar="✉️ راسلونا" data-en="✉️ Send Us a Message">✉️ Bize Yazın</div>
+    <div class="form-row">
+      <label data-tr="Ad Soyad" data-ja="氏名" data-zh="姓名" data-ar="الاسم الكامل" data-ja="氏名" data-zh="姓名" data-ar="الاسم الكامل" data-ja="氏名" data-zh="姓名" data-ar="الاسم الكامل" data-en="Full Name">Ad Soyad</label>
+      <input type="text" data-placeholder-tr="Adınız" data-ja-placeholder="お名前" data-zh-placeholder="您的姓名" data-ar-placeholder="اسمك" data-placeholder-en="Your name" placeholder="Adınız"/>
+    </div>
+    <div class="form-row">
+      <label data-tr="E-posta" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-ja="メールアドレス" data-zh="电子邮箱" data-ar="البريد الإلكتروني" data-en="Email">E-posta</label>
+      <input type="email" placeholder="ornek@email.com"/>
+    </div>
+    <div class="form-row">
+      <label data-tr="Konu" data-ja="件名" data-zh="主题" data-ar="الموضوع" data-ja="件名" data-zh="主题" data-ar="الموضوع" data-ja="件名" data-zh="主题" data-ar="الموضوع" data-en="Subject">Konu</label>
+      <select>
+        <option data-tr="Genel Soru" data-ja="一般的な質問" data-zh="一般问题" data-ar="سؤال عام" data-ja="一般的な質問" data-zh="一般问题" data-ar="سؤال عام" data-ja="一般的な質問" data-zh="一般问题" data-ar="سؤال عام" data-en="General Question">Genel Soru</option>
+        <option data-tr="Teknik Destek" data-ja="技術サポート" data-zh="技术支持" data-ar="الدعم التقني" data-ja="技術サポート" data-zh="技术支持" data-ar="الدعم التقني" data-ja="技術サポート" data-zh="技术支持" data-ar="الدعم التقني" data-en="Technical Support">Teknik Destek</option>
+        <option data-tr="Ödeme / Komisyon" data-ja="支払い／手数料" data-zh="付款／佣金" data-ar="الدفع / العمولة" data-ja="支払い／手数料" data-zh="付款／佣金" data-ar="الدفع / العمولة" data-ja="支払い／手数料" data-zh="付款／佣金" data-ar="الدفع / العمولة" data-en="Payment / Commission">Ödeme / Komisyon</option>
+        <option data-tr="İçerik İnceleme" data-ja="コンテンツ審査" data-zh="内容审核" data-ar="مراجعة المحتوى" data-ja="コンテンツ審査" data-zh="内容审核" data-ar="مراجعة المحتوى" data-ja="コンテンツ審査" data-zh="内容审核" data-ar="مراجعة المحتوى" data-en="Content Review">İçerik İnceleme</option>
+        <option data-tr="Gizlilik / KVKK" data-ja="プライバシー／個人情報" data-zh="隐私／个人数据" data-ar="الخصوصية / البيانات" data-ja="プライバシー／個人情報" data-zh="隐私／个人数据" data-ar="الخصوصية / البيانات" data-ja="プライバシー／個人情報" data-zh="隐私／个人数据" data-ar="الخصوصية / البيانات" data-en="Privacy / GDPR">Gizlilik / KVKK</option>
+        <option data-tr="İş Birliği" data-ja="提携" data-zh="合作" data-ar="التعاون" data-ja="提携" data-zh="合作" data-ar="التعاون" data-ja="提携" data-zh="合作" data-ar="التعاون" data-en="Partnership">İş Birliği</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label data-tr="Mesajınız" data-ja="メッセージ" data-zh="您的留言" data-ar="رسالتكم" data-ja="メッセージ" data-zh="您的留言" data-ar="رسالتكم" data-ja="メッセージ" data-zh="您的留言" data-ar="رسالتكم" data-en="Your Message">Mesajınız</label>
+      <textarea rows="5" data-placeholder-tr="Mesajınızı buraya yazın..." data-ja-placeholder="ここにメッセージを入力してください…" data-zh-placeholder="在这里写下您的留言…" data-ar-placeholder="اكتبوا رسالتكم هنا..." data-placeholder-en="Write your message here..." placeholder="Mesajınızı buraya yazın..." style="resize:vertical"></textarea>
+    </div>
+    <button class="send-btn" onclick="sendMsg(this)" data-tr="📬 Gönder" data-ja="📬 送信" data-zh="📬 发送" data-ar="📬 إرسال" data-ja="📬 送信" data-zh="📬 发送" data-ar="📬 إرسال" data-ja="📬 送信" data-zh="📬 发送" data-ar="📬 إرسال" data-en="📬 Send">📬 Gönder</button>
+    <div class="success-note" id="send-success" data-tr="✅ Mesajınız alındı! 24 saat içinde yanıt vereceğiz." data-ja="✅ メッセージを受け付けました！24時間以内に返信いたします。" data-zh="✅ 您的留言已收到！我们将在 24 小时内回复。" data-ar="✅ تم استلام رسالتكم! سنرد خلال 24 ساعة." data-ja="✅ メッセージを受け付けました！24時間以内に返信いたします。" data-zh="✅ 您的留言已收到！我们将在 24 小时内回复。" data-ar="✅ تم استلام رسالتكم! سنرد خلال 24 ساعة." data-ja="✅ メッセージを受け付けました！24時間以内に返信いたします。" data-zh="✅ 您的留言已收到！我们将在 24 小时内回复。" data-ar="✅ تم استلام رسالتكم! سنرد خلال 24 ساعة." data-en="✅ Message received! We'll respond within 24 hours.">✅ Mesajınız alındı! 24 saat içinde yanıt vereceğiz.</div>
+  </div>
+</div>
+<script>
+function setLangBase(lang){
+  document.documentElement.setAttribute('data-lang',lang);
+  document.getElementById('btn-tr').classList.toggle('active',lang==='tr');
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.querySelectorAll('[data-tr]').forEach(el=>{if(el.children.length===0){const v=el.getAttribute('data-'+lang);if(v!==null)el.textContent=v;}});
+  document.querySelectorAll('[data-placeholder-tr]').forEach(el=>{const v=el.getAttribute('data-placeholder-'+lang);if(v)el.placeholder=v;});
+  document.querySelectorAll('select option[data-tr]').forEach(el=>{const v=el.getAttribute('data-'+lang);if(v)el.textContent=v;});
+}
+(function(){const l=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';if(l==='en')setLang('en');})();
+function sendMsg(btn){
+  btn.textContent='⏳ Gönderiliyor...';btn.disabled=true;
+  setTimeout(()=>{
+    btn.style.display='none';
+    const s=document.getElementById('send-success');
+    s.style.display='block';
+    const lang=document.documentElement.getAttribute('data-lang')||'tr';
+    s.textContent=lang==='en'?'✅ Message received! We\'ll respond within 24 hours.':'✅ Mesajınız alındı! 24 saat içinde yanıt vereceğiz.';
+  },1200);
+}
+</script>
+
+<script>
+/* ===================================================================
+   GemininSesi — 5 dilli i18n motoru (TR / EN / JA / ZH / AR)
+   Nitelik tabanlı: data-tr / data-tr-html / data-placeholder-tr
+   =================================================================== */
+const GS_LEGAL = {"en": "We have <strong>no organic connection or commercial partnership</strong> with the AI product <strong>Gemini</strong> in any business capacity. We are a modest content creator whose founding purpose is to be of benefit to humanity and society.", "ja": "私たちはAI製品<strong>Gemini</strong>と、事業上の<strong>有機的なつながりや商業的提携は一切ありません。</strong>社会と人類の役に立つことを使命とする、ささやかなコンテンツ制作者です。", "zh": "我们与人工智能产品<strong>Gemini</strong>在商业领域<strong>没有任何有机联系或商业合作关系。</strong>我们是一家以服务社会、造福人类为宗旨的普通内容创作者。", "ar": "لا توجد لنا <strong>أي صلة عضوية أو شراكة تجارية</strong> مع منتج الذكاء الاصطناعي <strong>Gemini</strong> في أي مجال من مجالات العمل. نحن منتج محتوى متواضع هدفه الأساسي خدمة المجتمع والإنسانية."};
+const GS_LANGS = ['tr','en','ja','zh','ar'];
+
+function gsLang(){ return document.documentElement.getAttribute('data-lang') || 'tr'; }
+
+/* Sözlük/nesne tabanlı metinler için güvenli seçici (EN'e, sonra TR'ye düşer) */
+function gsT(obj){
+  if (!obj) return '';
+  const l = gsLang();
+  return obj[l] !== undefined ? obj[l] : (obj.en !== undefined ? obj.en : obj.tr);
+}
+/* Ürün gibi alan tabanlı veriler: name_tr / name_en ... */
+function gsPick(obj, field, lang){
+  const l = lang || gsLang();
+  return obj[field + '_' + l] || obj[field + '_en'] || obj[field + '_tr'] || '';
+}
+
+function gsApply(lang){
+  if (GS_LANGS.indexOf(lang) === -1) lang = 'tr';
+  const html = document.documentElement;
+  html.setAttribute('data-lang', lang);
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-code') === lang);
+  });
+
+  document.querySelectorAll('[data-tr]').forEach(function(el){
+    if (el.children.length === 0) {
+      const v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    }
+  });
+  document.querySelectorAll('[data-tr-html]').forEach(function(el){
+    const v = el.getAttribute('data-' + lang + '-html');
+    if (v !== null) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-placeholder-tr]').forEach(function(el){
+    const v = el.getAttribute('data-placeholder-' + lang);
+    if (v !== null) el.placeholder = v;
+  });
+  const lt = document.getElementById('legalText');
+  if (lt && GS_LEGAL[lang]) lt.innerHTML = GS_LEGAL[lang];
+  try { localStorage.setItem('gs_lang', lang); } catch(e){}
+}
+
+function setLang(lang){
+  gsApply(lang);
+  try {
+    if (typeof setLangBase === 'function') setLangBase(lang);
+    else if (typeof renderProducts === 'function') renderProducts();
+  } catch(e){ console.warn('setLang hook:', e); }
+}
+
+/* Öncelik: ?lang=xx > kayıtlı tercih > tarayıcı dili */
+(function(){
+  const q = new URLSearchParams(location.search).get('lang');
+  let want = null;
+  if (q && GS_LANGS.indexOf(q.toLowerCase()) > -1) want = q.toLowerCase();
+  if (!want) { try { want = localStorage.getItem('gs_lang'); } catch(e){} }
+  if (!want || GS_LANGS.indexOf(want) === -1) {
+    const nav = (navigator.language || 'tr').toLowerCase();
+    want = nav.startsWith('tr') ? 'tr'
+         : nav.startsWith('ja') ? 'ja'
+         : nav.startsWith('zh') ? 'zh'
+         : nav.startsWith('ar') ? 'ar' : 'en';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setLang(want); });
+  } else { setLang(want); }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#023E8A;color:#fff;font:600 12px/1.4 system-ui,sans-serif;text-align:center;padding:6px 10px;opacity:.94">DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz</div></body>
+</html>

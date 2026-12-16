@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gemi Dükkânı — GemininSesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --ocean:#0077B6;--ocean-lt:#00B4D8;--ocean-dk:#023E8A;
+      --sun:#FFB703;--sun-lt:#FFDD57;
+      --green:#16A34A;--green-lt:#DCFCE7;
+      --coral:#FF6B6B;
+      --white:#FFFFFF;--foam:#F0F8FF;--mist:#E8F4FD;
+      --slate:#64748B;--ink:#1E293B;--border:#CBD5E1;
+      --radius:14px;--shadow:0 4px 24px rgba(0,119,182,.10);
+      --shadow-lg:0 12px 48px rgba(0,119,182,.16);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--ink);line-height:1.6;min-height:100vh}
+
+    /* ── NAV ── */
+    nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+    .nav-logo{display:flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.15rem;color:var(--ocean-dk);text-decoration:none}
+    .nav-back{display:flex;align-items:center;gap:6px;color:var(--slate);font-size:.85rem;font-weight:600;text-decoration:none;padding:7px 14px;border-radius:8px;border:1.5px solid var(--border);transition:all .18s}
+    .nav-back:hover{border-color:var(--ocean);color:var(--ocean);background:var(--mist)}
+    .lang-toggle{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;overflow:hidden}
+    .lang-btn{background:transparent;border:none;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--slate);transition:all .18s}
+    .lang-btn.active{background:var(--ocean);color:var(--white)}
+    .lang-sep{width:1px;background:var(--border);height:26px}
+    .cart-btn{display:flex;align-items:center;gap:7px;background:var(--ocean);color:var(--white);border:none;border-radius:9px;padding:8px 16px;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .18s;position:relative}
+    .cart-btn:hover{background:var(--ocean-dk)}
+    .cart-count{background:var(--sun);color:#7a3f00;border-radius:99px;padding:1px 7px;font-size:.72rem;font-weight:800;min-width:18px;text-align:center}
+
+    /* ── HERO ── */
+    .shop-hero{
+      background:linear-gradient(135deg,var(--ocean-dk) 0%,#005F99 55%,var(--ocean-lt) 100%);
+      padding:56px 5vw 48px;color:var(--white);position:relative;overflow:hidden;
+    }
+    .shop-hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:50px;background:#F8FAFC;clip-path:ellipse(55% 100% at 50% 100%)}
+    .hero-inner{max-width:680px;position:relative;z-index:1}
+    .hero-eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:12px}
+    .shop-hero h1{font-family:'DM Sans',sans-serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;line-height:1.15;margin-bottom:12px}
+    .shop-hero h1 em{font-style:italic;color:var(--sun)}
+    .shop-hero p{font-size:.95rem;opacity:.8;max-width:500px;margin-bottom:24px}
+    .hero-chips{display:flex;gap:10px;flex-wrap:wrap}
+    .hero-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 14px;font-size:.78rem;color:var(--white);font-weight:500}
+
+    /* Floating ship */
+    .hero-ship{position:absolute;right:6vw;top:50%;transform:translateY(-50%);font-size:7rem;opacity:.18;pointer-events:none;animation:float 4s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 12px))}}
+
+    /* ── DROPSHIP BANNER ── */
+    .dropship-banner{background:linear-gradient(90deg,#0A1628,#0C2340);border-bottom:1px solid #1E4D8C;padding:14px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .db-left{display:flex;align-items:center;gap:12px}
+    .db-icon{font-size:1.5rem}
+    .db-text strong{display:block;font-size:.85rem;font-weight:700;color:var(--white)}
+    .db-text span{font-size:.74rem;color:rgba(255,255,255,.5)}
+    .db-pills{display:flex;gap:8px;flex-wrap:wrap}
+    .db-pill{font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:99px;border:1px solid rgba(255,183,3,.4);color:var(--sun);background:rgba(255,183,3,.08)}
+
+    /* ── MAIN LAYOUT ── */
+    .shop-wrap{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:40px 5vw 60px;max-width:1280px;margin:0 auto}
+
+    /* ── SIDEBAR ── */
+    .shop-sidebar{display:flex;flex-direction:column;gap:16px;position:sticky;top:80px;height:fit-content}
+    .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+    .sidebar-title{font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ocean-dk);margin-bottom:14px}
+    .cat-btn{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 12px;border-radius:9px;border:none;background:transparent;font-size:.85rem;color:var(--slate);cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;margin-bottom:3px}
+    .cat-btn:hover{background:var(--mist);color:var(--ocean)}
+    .cat-btn.active{background:var(--mist);color:var(--ocean);font-weight:700}
+    .cat-btn .cat-count{margin-left:auto;background:var(--border);color:var(--slate);border-radius:99px;padding:1px 8px;font-size:.7rem}
+    .cat-btn.active .cat-count{background:var(--ocean-lt);color:var(--white)}
+
+    /* AFFILIATE BOX */
+    .affiliate-box{background:linear-gradient(135deg,#FFF8E1,#FFFDE7);border:1.5px solid var(--sun);border-radius:var(--radius);padding:18px}
+    .aff-title{font-size:.78rem;font-weight:700;color:#7a4a00;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+    .aff-partner{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--white);border-radius:9px;margin-bottom:8px;border:1px solid #FDE68A;text-decoration:none;transition:all .18s}
+    .aff-partner:hover{border-color:var(--sun);transform:translateX(3px)}
+    .aff-logo{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .aff-partner-name{font-size:.8rem;font-weight:700;color:var(--ink);display:block}
+    .aff-partner-comm{font-size:.7rem;color:var(--slate)}
+
+    /* COMMISSION INFO */
+    .comm-info-box{background:var(--foam);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+    .ci-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:5px 0}
+    .ci-row:not(:last-child){border-bottom:1px dashed var(--border)}
+    .ci-label{color:var(--slate)}
+    .ci-val{font-weight:700}
+    .ci-val.green{color:var(--green)}
+    .ci-val.blue{color:var(--ocean)}
+
+    /* ── PRODUCT AREA ── */
+    .shop-content{min-width:0}
+    .shop-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+    .result-count{font-size:.85rem;color:var(--slate)}
+    .result-count strong{color:var(--ink)}
+    .toolbar-right{display:flex;gap:10px;align-items:center}
+    .sort-sel{padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.83rem;color:var(--ink);outline:none;font-family:'Inter',sans-serif;background:var(--white);cursor:pointer}
+    .search-inp{padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:.83rem;outline:none;font-family:'Inter',sans-serif;width:200px;transition:border-color .2s}
+    .search-inp:focus{border-color:var(--ocean)}
+
+    /* PRODUCT GRID */
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+
+    /* PRODUCT CARD */
+    .product-card{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:box-shadow .2s,transform .2s;cursor:pointer;display:flex;flex-direction:column}
+    .product-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+    .prod-img{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .prod-img-bg{position:absolute;inset:0}
+    .prod-emoji{font-size:4rem;position:relative;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15))}
+    .prod-badge{position:absolute;top:10px;left:10px;z-index:2;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:99px;letter-spacing:.04em}
+    .badge-ds{background:var(--ocean);color:var(--white)}
+    .badge-hot{background:var(--coral);color:var(--white)}
+    .badge-aff{background:var(--sun);color:#7a3f00}
+    .badge-new{background:var(--green);color:var(--white)}
+    .prod-body{padding:16px;display:flex;flex-direction:column;flex:1}
+    .prod-cat{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ocean);margin-bottom:6px}
+    .prod-name{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.3}
+    .prod-desc{font-size:.78rem;color:var(--slate);line-height:1.5;margin-bottom:12px;flex:1}
+    .prod-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+    .prod-rating{font-size:.75rem;color:var(--sun)}
+    .prod-ship{font-size:.72rem;color:var(--green);font-weight:600;background:var(--green-lt);border-radius:99px;padding:2px 8px}
+    .prod-supplier{font-size:.7rem;color:var(--slate)}
+    .prod-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .prod-price{display:flex;flex-direction:column}
+    .prod-price-main{font-family:'DM Sans',sans-serif;font-size:1.15rem;font-weight:700;color:var(--ocean-dk)}
+    .prod-price-orig{font-size:.72rem;color:var(--slate);text-decoration:line-through}
+    .prod-margin{font-size:.7rem;color:var(--green);font-weight:700}
+    .add-cart-btn{background:var(--ocean);color:var(--white);border:none;border-radius:9px;padding:9px 16px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .18s;white-space:nowrap}
+    .add-cart-btn:hover{background:var(--ocean-dk)}
+    .aff-link-btn{background:var(--sun);color:#7a3f00;border:none;border-radius:9px;padding:9px 14px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .18s;text-decoration:none;white-space:nowrap}
+    .aff-link-btn:hover{background:var(--sun-lt)}
+
+    /* ── DROPSHIP INFO SECTION ── */
+    .dropship-info{background:linear-gradient(135deg,#0A1628,#0C2340);border-radius:20px;padding:36px;margin-top:40px;color:var(--white)}
+    .di-title{font-family:'DM Sans',sans-serif;font-size:1.3rem;font-weight:700;color:var(--sun);margin-bottom:8px}
+    .di-sub{font-size:.85rem;opacity:.65;margin-bottom:24px}
+    .di-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+    .di-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px}
+    .di-card-icon{font-size:1.6rem;margin-bottom:8px}
+    .di-card h4{font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:4px}
+    .di-card p{font-size:.76rem;color:rgba(255,255,255,.5);line-height:1.5}
+
+    /* ── CART DRAWER ── */
+    .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;display:none;backdrop-filter:blur(2px)}
+    .cart-overlay.open{display:block}
+    .cart-drawer{position:fixed;right:0;top:0;bottom:0;width:380px;background:var(--white);z-index:501;box-shadow:-8px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}@media(max-width:640px){.cart-drawer{top:auto;left:0;right:0;width:100%;max-height:85vh;border-radius:20px 20px 0 0;transform:translateY(100%);box-shadow:0 -8px 40px rgba(0,0,0,.18)}.cart-drawer.open{transform:translateY(0)}}
+    .cart-drawer.open{transform:translateX(0)}
+    .cart-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .cart-header h3{font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;color:var(--ink)}
+    .cart-close{background:var(--foam);border:none;border-radius:8px;width:32px;height:32px;font-size:1.1rem;cursor:pointer;color:var(--slate)}
+    .cart-items{flex:1;overflow-y:auto;padding:16px 24px}
+    .cart-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--border)}
+    .ci-emoji{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+    .ci-info{flex:1}
+    .ci-name{font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:2px}
+    .ci-price{font-size:.8rem;color:var(--ocean-dk);font-weight:700}
+    .ci-supplier{font-size:.7rem;color:var(--slate)}
+    .ci-remove{background:none;border:none;color:#DC2626;cursor:pointer;font-size:.8rem;margin-left:auto}
+    .cart-empty{text-align:center;padding:40px 20px;color:var(--slate)}
+    .cart-empty .ce-icon{font-size:3rem;margin-bottom:12px}
+    .cart-footer{padding:20px 24px;border-top:1px solid var(--border)}
+    .cart-total{display:flex;justify-content:space-between;margin-bottom:16px;font-size:.95rem}
+    .cart-total strong{font-family:'DM Sans',sans-serif;font-size:1.1rem;color:var(--ocean-dk)}
+    .checkout-btn{width:100%;background:var(--green);color:var(--white);border:none;border-radius:12px;padding:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s}
+    .checkout-btn:hover{background:#15803D}
+    .dropship-note{font-size:.72rem;color:var(--slate);text-align:center;margin-top:10px;line-height:1.5}
+
+    /* ── PRODUCT MODAL ── */
+    .modal-overlay{position:fixed;inset:0;background:rgba(2,62,138,.3);backdrop-filter:blur(4px);z-index:600;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal-overlay.open{display:flex}
+    .modal{background:var(--white);border-radius:20px;padding:0;max-width:620px;width:100%;box-shadow:0 24px 80px rgba(0,0,0,.2);position:relative;overflow:hidden;max-height:90vh;overflow-y:auto}
+    .modal-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:6rem;position:relative}
+    .modal-close-btn{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.3);border:none;border-radius:8px;width:34px;height:34px;font-size:1.1rem;cursor:pointer;color:var(--white);z-index:1}
+    .modal-body{padding:24px 28px}
+    .modal-cat{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ocean);margin-bottom:6px}
+    .modal-name{font-family:'DM Sans',sans-serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+    .modal-desc{font-size:.88rem;color:var(--slate);line-height:1.65;margin-bottom:16px}
+    .modal-specs{background:var(--foam);border-radius:10px;padding:14px;margin-bottom:16px}
+    .spec-row{display:flex;justify-content:space-between;font-size:.8rem;padding:5px 0}
+    .spec-row:not(:last-child){border-bottom:1px dashed var(--border)}
+    .spec-label{color:var(--slate)}
+    .spec-val{font-weight:600;color:var(--ink)}
+    .modal-price-row{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .modal-price-big{font-family:'DM Sans',sans-serif;font-size:1.6rem;font-weight:700;color:var(--ocean-dk)}
+    .modal-margin-badge{background:var(--green-lt);color:var(--green);border-radius:8px;padding:4px 12px;font-size:.8rem;font-weight:700}
+    .modal-add-btn{width:100%;background:var(--ocean);color:var(--white);border:none;border-radius:12px;padding:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s}
+    .modal-add-btn:hover{background:var(--ocean-dk)}
+    .modal-aff-btn{width:100%;background:var(--sun);color:#7a3f00;border:none;border-radius:12px;padding:13px;font-size:.88rem;font-weight:700;cursor:pointer;margin-top:10px;transition:all .2s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+    .modal-aff-btn:hover{background:var(--sun-lt)}
+    .supplier-note{font-size:.74rem;color:var(--slate);margin-top:10px;text-align:center;line-height:1.5}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){.shop-wrap{grid-template-columns:1fr}.shop-sidebar{display:none}.cart-drawer{width:100%}}
+    @media(max-width:600px){.product-grid{grid-template-columns:1fr 1fr}.shop-hero h1{font-size:1.6rem}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+  
+  <meta name="theme-color" content="#0077B6"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+  /* ===== 5 DİLLİ SİSTEM (TR / EN / JA / ZH / AR) ===== */
+  .lang-toggle{flex-wrap:wrap;max-width:100%}
+  .lang-btn{padding:6px 8px!important;font-size:.72rem!important;line-height:1.15;white-space:nowrap}
+  .lang-btn[data-code="ja"],.lang-btn[data-code="zh"]{font-size:.7rem!important;letter-spacing:0}
+  html[data-lang="ja"] body,html[data-lang="ja"] button,html[data-lang="ja"] input,html[data-lang="ja"] select,html[data-lang="ja"] textarea,.lang-btn[data-code="ja"]{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+  html[data-lang="zh"] body,html[data-lang="zh"] button,html[data-lang="zh"] input,html[data-lang="zh"] select,html[data-lang="zh"] textarea,.lang-btn[data-code="zh"]{font-family:'Inter','Noto Sans SC',system-ui,sans-serif}
+  html[data-lang="ar"] body,html[data-lang="ar"] button,html[data-lang="ar"] input,html[data-lang="ar"] select,html[data-lang="ar"] textarea{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif;letter-spacing:0}
+  html[dir="rtl"] body{direction:rtl;text-align:right}
+  html[dir="rtl"] nav{direction:rtl}
+  html[dir="rtl"] .nav-links{flex-direction:row-reverse}
+  html[dir="rtl"] .steps,html[dir="rtl"] .step,html[dir="rtl"] .step-text,html[dir="rtl"] .footer-col,html[dir="rtl"] .footer-legal,html[dir="rtl"] .legal-text{text-align:right}
+  html[dir="rtl"] .price-input,html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=tel],html[dir="rtl"] #iban-input,html[dir="rtl"] #ibanInput{direction:ltr;text-align:left}
+  html[dir="rtl"] .breadcrumb,html[dir="rtl"] .num,html[dir="rtl"] .stat,html[dir="rtl"] .prod-price{direction:ltr;unicode-bidi:embed}
+  </style>
+</head>
+<body>
+<script>/* erken setLang köprüsü (sayfa içi otomatik dil sezgisi için) */window.setLang=function(l){try{document.documentElement.setAttribute("data-lang",l);}catch(e){}};</script>
+
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">🚢 GemininSesi</a>
+  <a href="index.html" class="nav-back">← <span data-tr="Ana Sayfa" data-ja="ホーム" data-zh="首页" data-ar="الصفحة الرئيسية" data-ja="ホーム" data-zh="首页" data-ar="الصفحة الرئيسية" data-ja="ホーム" data-zh="首页" data-ar="الصفحة الرئيسية" data-en="Home">Ana Sayfa</span></a>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div class="lang-toggle" role="group" aria-label="Dil / Language / 言語 / 语言 / اللغة">
+      <button class="lang-btn active" data-code="tr" id="btn-tr" onclick="setLang('tr')" title="Türkçe">TR</button>
+      <span class="lang-sep"></span>
+      <button class="lang-btn" data-code="en" id="btn-en" onclick="setLang('en')" title="English">EN</button>
+      <button class="lang-btn" data-code="ja" id="btn-ja" onclick="setLang('ja')" title="日本語">日本語</button>
+      <button class="lang-btn" data-code="zh" id="btn-zh" onclick="setLang('zh')" title="中文">中文</button>
+      <button class="lang-btn" data-code="ar" id="btn-ar" onclick="setLang('ar')" title="العربية">العربية</button>
+    </div>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 <span data-tr="Sepet" data-ja="カート" data-zh="购物车" data-ar="السلة" data-ja="カート" data-zh="购物车" data-ar="السلة" data-ja="カート" data-zh="购物车" data-ar="السلة" data-en="Cart">Sepet</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="shop-hero">
+  <div class="hero-ship">🚢</div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow" data-tr="🛒 GemininSesi Gemi Dükkânı" data-ja="🛒 GemininSesi ふねのショップ" data-zh="🛒 GemininSesi 船之商店" data-ar="🛒 متجر سفينة GemininSesi" data-ja="🛒 GemininSesi ふねのショップ" data-zh="🛒 GemininSesi 船之商店" data-ar="🛒 متجر سفينة GemininSesi" data-ja="🛒 GemininSesi ふねのショップ" data-zh="🛒 GemininSesi 船之商店" data-ar="🛒 متجر سفينة GemininSesi" data-en="🛒 GemininSesi Ship Shop">🛒 GemininSesi Gemi Dükkânı</div>
+    <h1 data-tr-html="Daha iyi ses için<br><em>doğru ekipman</em>" data-ja-html="より良い音のために<br><em>正しい機材を</em>" data-zh-html="为了更好的声音<br><em>正确的设备</em>" data-ar-html="لصوت أفضل<br><em>المعدات الصحيحة</em>" data-en-html="The right gear<br>for <em>better sound</em>">Daha iyi ses için<br><em>doğru ekipman</em></h1>
+    <p data-tr="Çocuklar ve ebeveynler için özenle seçilmiş mikrofon, kulaklık ve masal anlatı ekipmanları. Hepsi güvenilir tedarikçilerden, doğrudan kapınıza." data-ja="こどもと保護者のために選ばれたマイク、ヘッドホン、おはなし録音機材。すべて信頼できるサプライヤーから直接お届けします。" data-zh="为孩子和家长精心挑选的麦克风、耳机与故事录音设备。全部来自可信供应商，直接送到您家门口。" data-ar="ميكروفونات وسماعات ومعدات سرد حكايات مختارة بعناية للأطفال والوالدين. كلها من موردين موثوقين وتصل مباشرة إلى بابكم." data-ja="こどもと保護者のために選ばれたマイク、ヘッドホン、おはなし録音機材。すべて信頼できるサプライヤーから直接お届けします。" data-zh="为孩子和家长精心挑选的麦克风、耳机与故事录音设备。全部来自可信供应商，直接送到您家门口。" data-ar="ميكروفونات وسماعات ومعدات سرد حكايات مختارة بعناية للأطفال والوالدين. كلها من موردين موثوقين وتصل مباشرة إلى بابكم." data-ja="こどもと保護者のために選ばれたマイク、ヘッドホン、おはなし録音機材。すべて信頼できるサプライヤーから直接お届けします。" data-zh="为孩子和家长精心挑选的麦克风、耳机与故事录音设备。全部来自可信供应商，直接送到您家门口。" data-ar="ميكروفونات وسماعات ومعدات سرد حكايات مختارة بعناية للأطفال والوالدين. كلها من موردين موثوقين وتصل مباشرة إلى بابكم." data-en="Carefully selected microphones, headphones and storytelling equipment for children and parents. From trusted suppliers, delivered to your door.">Çocuklar ve ebeveynler için özenle seçilmiş mikrofon, kulaklık ve masal anlatı ekipmanları. Hepsi güvenilir tedarikçilerden, doğrudan kapınıza.</p>
+    <div class="hero-chips">
+      <div class="hero-chip" data-tr="📦 Stoksuz Satış" data-ja="📦 在庫なし販売" data-zh="📦 无库存销售" data-ar="📦 بيع بلا مخزون" data-ja="📦 在庫なし販売" data-zh="📦 无库存销售" data-ar="📦 بيع بلا مخزون" data-ja="📦 在庫なし販売" data-zh="📦 无库存销售" data-ar="📦 بيع بلا مخزون" data-en="📦 Dropshipping">📦 Stoksuz Satış</div>
+      <div class="hero-chip" data-tr="🚚 Ücretsiz Kargo 500₺+" data-ja="🚚 500₺以上送料無料" data-zh="🚚 500₺ 以上免运费" data-ar="🚚 شحن مجاني فوق 500₺" data-ja="🚚 500₺以上送料無料" data-zh="🚚 500₺ 以上免运费" data-ar="🚚 شحن مجاني فوق 500₺" data-ja="🚚 500₺以上送料無料" data-zh="🚚 500₺ 以上免运费" data-ar="🚚 شحن مجاني فوق 500₺" data-en="🚚 Free Shipping 500₺+">🚚 Ücretsiz Kargo 500₺+</div>
+      <div class="hero-chip" data-tr="🔒 Güvenli Ödeme" data-ja="🔒 安全な決済" data-zh="🔒 安全支付" data-ar="🔒 دفع آمن" data-ja="🔒 安全な決済" data-zh="🔒 安全支付" data-ar="🔒 دفع آمن" data-ja="🔒 安全な決済" data-zh="🔒 安全支付" data-ar="🔒 دفع آمن" data-en="🔒 Secure Payment">🔒 Güvenli Ödeme</div>
+      <div class="hero-chip" data-tr="↩ 14 Gün İade" data-ja="↩ 14日間返品可" data-zh="↩ 14 天退货" data-ar="↩ إرجاع خلال 14 يومًا" data-ja="↩ 14日間返品可" data-zh="↩ 14 天退货" data-ar="↩ إرجاع خلال 14 يومًا" data-ja="↩ 14日間返品可" data-zh="↩ 14 天退货" data-ar="↩ إرجاع خلال 14 يومًا" data-en="↩ 14-Day Returns">↩ 14 Gün İade</div>
+    </div>
+  </div>
+</div>
+
+<!-- DROPSHIP BANNER -->
+<div class="dropship-banner">
+  <div class="db-left">
+    <div class="db-icon">📦</div>
+    <div class="db-text">
+      <strong data-tr="Stoksuz Satış (Dropshipping) Modeli" data-ja="在庫なし（ドロップシッピング）モデル" data-zh="无库存（代发货）模式" data-ar="نموذج البيع بلا مخزون (الدروب شيبينغ)" data-ja="在庫なし（ドロップシッピング）モデル" data-zh="无库存（代发货）模式" data-ar="نموذج البيع بلا مخزون (الدروب شيبينغ)" data-ja="在庫なし（ドロップシッピング）モデル" data-zh="无库存（代发货）模式" data-ar="نموذج البيع بلا مخزون (الدروب شيبينغ)" data-en="Dropshipping Model">Stoksuz Satış (Dropshipping) Modeli</strong>
+      <span data-tr="Sipariş gelir → tedarikçi paketler ve kargolar → ürün direkt müşteriye ulaşır. Stok, depo, lojistik yok." data-ja="注文が入る → サプライヤーが梱包・発送 → 商品がお客様に直接届く。在庫・倉庫・物流は不要。" data-zh="收到订单 → 供应商打包发货 → 商品直接送到客户手中。无需库存、仓库与物流。" data-ar="يصل الطلب ← يجهّز المورد ويشحن ← يصل المنتج إلى العميل مباشرة. لا مخزون ولا مستودع ولا لوجستيات." data-ja="注文が入る → サプライヤーが梱包・発送 → 商品がお客様に直接届く。在庫・倉庫・物流は不要。" data-zh="收到订单 → 供应商打包发货 → 商品直接送到客户手中。无需库存、仓库与物流。" data-ar="يصل الطلب ← يجهّز المورد ويشحن ← يصل المنتج إلى العميل مباشرة. لا مخزون ولا مستودع ولا لوجستيات." data-ja="注文が入る → サプライヤーが梱包・発送 → 商品がお客様に直接届く。在庫・倉庫・物流は不要。" data-zh="收到订单 → 供应商打包发货 → 商品直接送到客户手中。无需库存、仓库与物流。" data-ar="يصل الطلب ← يجهّز المورد ويشحن ← يصل المنتج إلى العميل مباشرة. لا مخزون ولا مستودع ولا لوجستيات." data-en="Order comes in → supplier packs and ships → product goes directly to customer. No stock, warehouse or logistics.">Sipariş gelir → tedarikçi paketler ve kargolar → ürün direkt müşteriye ulaşır. Stok, depo, lojistik yok.</span>
+    </div>
+  </div>
+  <div class="db-pills">
+    <div class="db-pill" data-tr="Trendyol Tedarikçi" data-ja="Trendyol サプライヤー" data-zh="Trendyol 供应商" data-ar="مورد Trendyol" data-ja="Trendyol サプライヤー" data-zh="Trendyol 供应商" data-ar="مورد Trendyol" data-ja="Trendyol サプライヤー" data-zh="Trendyol 供应商" data-ar="مورد Trendyol" data-en="Trendyol Supplier">Trendyol Tedarikçi</div>
+    <div class="db-pill" data-tr="AliExpress Global" data-ja="AliExpress グローバル" data-zh="AliExpress 全球" data-ar="AliExpress عالمي" data-ja="AliExpress グローバル" data-zh="AliExpress 全球" data-ar="AliExpress عالمي" data-ja="AliExpress グローバル" data-zh="AliExpress 全球" data-ar="AliExpress عالمي" data-en="AliExpress Global">AliExpress Global</div>
+    <div class="db-pill" data-tr="CJ Dropshipping" data-ja="CJ Dropshipping" data-zh="CJ 代发货" data-ar="CJ Dropshipping" data-ja="CJ Dropshipping" data-zh="CJ 代发货" data-ar="CJ Dropshipping" data-ja="CJ Dropshipping" data-zh="CJ 代发货" data-ar="CJ Dropshipping" data-en="CJ Dropshipping">CJ Dropshipping</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="shop-wrap">
+
+  <!-- SIDEBAR -->
+  <div class="shop-sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-title" data-tr="Kategoriler" data-ja="カテゴリー" data-zh="分类" data-ar="الفئات" data-ja="カテゴリー" data-zh="分类" data-ar="الفئات" data-ja="カテゴリー" data-zh="分类" data-ar="الفئات" data-en="Categories">Kategoriler</div>
+      <button class="cat-btn active" onclick="filterCat('all',this)"><span>🛍</span> <span data-tr="Tümü" data-ja="すべて" data-zh="全部" data-ar="الكل" data-ja="すべて" data-zh="全部" data-ar="الكل" data-ja="すべて" data-zh="全部" data-ar="الكل" data-en="All">Tümü</span> <span class="cat-count" id="cc-all">18</span></button>
+      <button class="cat-btn" onclick="filterCat('mikrofon',this)"><span>🎙</span> <span data-tr="Mikrofonlar" data-ja="マイク" data-zh="麦克风" data-ar="الميكروفونات" data-ja="マイク" data-zh="麦克风" data-ar="الميكروفونات" data-ja="マイク" data-zh="麦克风" data-ar="الميكروفونات" data-en="Microphones">Mikrofonlar</span> <span class="cat-count">6</span></button>
+      <button class="cat-btn" onclick="filterCat('kulaklik',this)"><span>🎧</span> <span data-tr="Kulaklıklar" data-ja="ヘッドホン" data-zh="耳机" data-ar="السماعات" data-ja="ヘッドホン" data-zh="耳机" data-ar="السماعات" data-ja="ヘッドホン" data-zh="耳机" data-ar="السماعات" data-en="Headphones">Kulaklıklar</span> <span class="cat-count">4</span></button>
+      <button class="cat-btn" onclick="filterCat('karaoke',this)"><span>🎤</span> <span data-tr="Karaoke" data-ja="カラオケ" data-zh="卡拉OK" data-ar="الكاريوكي" data-ja="カラオケ" data-zh="卡拉OK" data-ar="الكاريوكي" data-ja="カラオケ" data-zh="卡拉OK" data-ar="الكاريوكي" data-en="Karaoke">Karaoke</span> <span class="cat-count">3</span></button>
+      <button class="cat-btn" onclick="filterCat('egitim',this)"><span>📚</span> <span data-tr="Eğitim Materyali" data-ja="学習教材" data-zh="学习用品" data-ar="مواد تعليمية" data-ja="学習教材" data-zh="学习用品" data-ar="مواد تعليمية" data-ja="学習教材" data-zh="学习用品" data-ar="مواد تعليمية" data-en="Education">Eğitim Materyali</span> <span class="cat-count">3</span></button>
+      <button class="cat-btn" onclick="filterCat('branded',this)"><span>🚢</span> <span data-tr="GemininSesi Marka" data-ja="GemininSesi ブランド" data-zh="GemininSesi 品牌" data-ar="علامة GemininSesi" data-ja="GemininSesi ブランド" data-zh="GemininSesi 品牌" data-ar="علامة GemininSesi" data-ja="GemininSesi ブランド" data-zh="GemininSesi 品牌" data-ar="علامة GemininSesi" data-en="GemininSesi Brand">GemininSesi Marka</span> <span class="cat-count">2</span></button>
+    </div>
+
+    <!-- AFFILIATE PARTNERS -->
+    <div class="affiliate-box">
+      <div class="aff-title">🤝 <span data-tr="Affiliate Ortaklar" data-ja="アフィリエイトパートナー" data-zh="联盟合作伙伴" data-ar="شركاء الأفلييت" data-ja="アフィリエイトパートナー" data-zh="联盟合作伙伴" data-ar="شركاء الأفلييت" data-ja="アフィリエイトパートナー" data-zh="联盟合作伙伴" data-ar="شركاء الأفلييت" data-en="Affiliate Partners">Affiliate Ortaklar</span></div>
+      <a href="https://trendyol.com" target="_blank" class="aff-partner">
+        <div class="aff-logo" style="background:#F27A1A;">🛍</div>
+        <div>
+          <span class="aff-partner-name">Trendyol</span>
+          <span class="aff-partner-comm" data-tr="%3–8 komisyon · TR Pazarı" data-ja="3〜8% 手数料 · トルコ市場" data-zh="3–8% 佣金 · 土耳其市场" data-ar="عمولة 3–8% · السوق التركي" data-ja="3〜8% 手数料 · トルコ市場" data-zh="3–8% 佣金 · 土耳其市场" data-ar="عمولة 3–8% · السوق التركي" data-ja="3〜8% 手数料 · トルコ市場" data-zh="3–8% 佣金 · 土耳其市场" data-ar="عمولة 3–8% · السوق التركي" data-en="3–8% commission · TR Market">%3–8 komisyon · TR Pazarı</span>
+        </div>
+      </a>
+      <a href="https://aliexpress.com" target="_blank" class="aff-partner">
+        <div class="aff-logo" style="background:#E62E04;">🌐</div>
+        <div>
+          <span class="aff-partner-name">AliExpress</span>
+          <span class="aff-partner-comm" data-tr="%4–9 komisyon · Global" data-ja="4〜9% 手数料 · グローバル" data-zh="4–9% 佣金 · 全球" data-ar="عمولة 4–9% · عالميًا" data-ja="4〜9% 手数料 · グローバル" data-zh="4–9% 佣金 · 全球" data-ar="عمولة 4–9% · عالميًا" data-ja="4〜9% 手数料 · グローバル" data-zh="4–9% 佣金 · 全球" data-ar="عمولة 4–9% · عالميًا" data-en="4–9% commission · Global">%4–9 komisyon · Global</span>
+        </div>
+      </a>
+      <a href="https://cjdropshipping.com" target="_blank" class="aff-partner">
+        <div class="aff-logo" style="background:#0057D9;">📦</div>
+        <div>
+          <span class="aff-partner-name">CJ Dropshipping</span>
+          <span class="aff-partner-comm" data-tr="Stoksuz · Otomatik kargo" data-ja="在庫なし · 自動発送" data-zh="无库存 · 自动发货" data-ar="بلا مخزون · شحن تلقائي" data-ja="在庫なし · 自動発送" data-zh="无库存 · 自动发货" data-ar="بلا مخزون · شحن تلقائي" data-ja="在庫なし · 自動発送" data-zh="无库存 · 自动发货" data-ar="بلا مخزون · شحن تلقائي" data-en="No stock · Auto shipping">Stoksuz · Otomatik kargo</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- COMMISSION INFO -->
+    <div class="comm-info-box">
+      <div class="sidebar-title" data-tr="Kazanç Modeli" data-ja="収益モデル" data-zh="收益模型" data-ar="نموذج الأرباح" data-ja="収益モデル" data-zh="收益模型" data-ar="نموذج الأرباح" data-ja="収益モデル" data-zh="收益模型" data-ar="نموذج الأرباح" data-en="Revenue Model">Kazanç Modeli</div>
+      <div class="ci-row"><span class="ci-label" data-tr="Dropship Marjı" data-ja="ドロップシップ利益率" data-zh="代发货利润率" data-ar="هامش الدروب شيبينغ" data-ja="ドロップシップ利益率" data-zh="代发货利润率" data-ar="هامش الدروب شيبينغ" data-ja="ドロップシップ利益率" data-zh="代发货利润率" data-ar="هامش الدروب شيبينغ" data-en="Dropship Margin">Dropship Marjı</span><span class="ci-val green">%25–45</span></div>
+      <div class="ci-row"><span class="ci-label" data-tr="Affiliate Gelir" data-ja="アフィリエイト収入" data-zh="联盟收入" data-ar="دخل الأفلييت" data-ja="アフィリエイト収入" data-zh="联盟收入" data-ar="دخل الأفلييت" data-ja="アフィリエイト収入" data-zh="联盟收入" data-ar="دخل الأفلييت" data-en="Affiliate Income">Affiliate Gelir</span><span class="ci-val blue">%3–9</span></div>
+      <div class="ci-row"><span class="ci-label" data-tr="Ödeme Süresi" data-ja="支払いサイト" data-zh="结算周期" data-ar="مدة السداد" data-ja="支払いサイト" data-zh="结算周期" data-ar="مدة السداد" data-ja="支払いサイト" data-zh="结算周期" data-ar="مدة السداد" data-en="Payment Period">Ödeme Süresi</span><span class="ci-val">30 gün</span></div>
+      <div style="font-size:.7rem;color:var(--slate);margin-top:8px;line-height:1.5;" data-tr="Sipariş geldiğinde tedarikçiye maliyet ödenir, fark marjınız olur." data-ja="注文が入るとサプライヤーに原価を支払い、差額があなたの利益になります。" data-zh="收到订单时向供应商支付成本，差额即您的利润。" data-ar="عند وصول الطلب يُدفع للمورد سعر التكلفة، والفرق هو هامشكم." data-ja="注文が入るとサプライヤーに原価を支払い、差額があなたの利益になります。" data-zh="收到订单时向供应商支付成本，差额即您的利润。" data-ar="عند وصول الطلب يُدفع للمورد سعر التكلفة، والفرق هو هامشكم." data-ja="注文が入るとサプライヤーに原価を支払い、差額があなたの利益になります。" data-zh="收到订单时向供应商支付成本，差额即您的利润。" data-ar="عند وصول الطلب يُدفع للمورد سعر التكلفة، والفرق هو هامشكم." data-en="When an order comes in, cost goes to supplier, the difference is your margin.">Sipariş geldiğinde tedarikçiye maliyet ödenir, fark marjınız olur.</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT AREA -->
+  <div class="shop-content">
+    <div class="shop-toolbar">
+      <div class="result-count"><strong id="resultNum">18</strong> <span data-tr="ürün" data-ja="商品" data-zh="件商品" data-ar="منتج" data-ja="商品" data-zh="件商品" data-ar="منتج" data-ja="商品" data-zh="件商品" data-ar="منتج" data-en="products">ürün</span></div>
+      <div class="toolbar-right">
+        <input type="text" class="search-inp" id="searchInp" data-placeholder-tr="Ürün ara..." data-ja-placeholder="商品を検索…" data-zh-placeholder="搜索商品…" data-ar-placeholder="ابحث عن منتج..." data-placeholder-en="Search products..." placeholder="Ürün ara..." oninput="filterProducts()"/>
+        <select class="sort-sel" onchange="sortProducts(this.value)">
+          <option value="default" data-tr="Önerilen" data-ja="おすすめ順" data-zh="推荐排序" data-ar="الموصى به" data-ja="おすすめ順" data-zh="推荐排序" data-ar="الموصى به" data-ja="おすすめ順" data-zh="推荐排序" data-ar="الموصى به" data-en="Recommended">Önerilen</option>
+          <option value="price-asc" data-tr="Ucuzdan Pahalıya" data-ja="価格の安い順" data-zh="价格从低到高" data-ar="من الأرخص إلى الأغلى" data-ja="価格の安い順" data-zh="价格从低到高" data-ar="من الأرخص إلى الأغلى" data-ja="価格の安い順" data-zh="价格从低到高" data-ar="من الأرخص إلى الأغلى" data-en="Price: Low to High">Ucuzdan Pahalıya</option>
+          <option value="price-desc" data-tr="Pahalıdan Ucuza" data-ja="価格の高い順" data-zh="价格从高到低" data-ar="من الأغلى إلى الأرخص" data-ja="価格の高い順" data-zh="价格从高到低" data-ar="من الأغلى إلى الأرخص" data-ja="価格の高い順" data-zh="价格从高到低" data-ar="من الأغلى إلى الأرخص" data-en="Price: High to Low">Pahalıdan Ucuza</option>
+          <option value="margin" data-tr="En Yüksek Marj" data-ja="利益率の高い順" data-zh="利润率最高" data-ar="أعلى هامش" data-ja="利益率の高い順" data-zh="利润率最高" data-ar="أعلى هامش" data-ja="利益率の高い順" data-zh="利润率最高" data-ar="أعلى هامش" data-en="Highest Margin">En Yüksek Marj</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+
+    <!-- DROPSHIP HOW IT WORKS -->
+    <div class="dropship-info">
+      <div class="di-title" data-tr="⚓ Dropshipping Nasıl Çalışır?" data-ja="⚓ ドロップシッピングの仕組み" data-zh="⚓ 代发货如何运作？" data-ar="⚓ كيف يعمل الدروب شيبينغ؟" data-ja="⚓ ドロップシッピングの仕組み" data-zh="⚓ 代发货如何运作？" data-ar="⚓ كيف يعمل الدروب شيبينغ؟" data-ja="⚓ ドロップシッピングの仕組み" data-zh="⚓ 代发货如何运作？" data-ar="⚓ كيف يعمل الدروب شيبينغ؟" data-en="⚓ How Does Dropshipping Work?">⚓ Dropshipping Nasıl Çalışır?</div>
+      <div class="di-sub" data-tr="GemininSesi Gemi Dükkânı'nın arkasındaki sıfır-stok modeli" data-ja="GemininSesi ふねのショップを支えるゼロ在庫モデル" data-zh="GemininSesi 船之商店背后的零库存模式" data-ar="النموذج بلا مخزون الذي يقف خلف متجر سفينة GemininSesi" data-ja="GemininSesi ふねのショップを支えるゼロ在庫モデル" data-zh="GemininSesi 船之商店背后的零库存模式" data-ar="النموذج بلا مخزون الذي يقف خلف متجر سفينة GemininSesi" data-ja="GemininSesi ふねのショップを支えるゼロ在庫モデル" data-zh="GemininSesi 船之商店背后的零库存模式" data-ar="النموذج بلا مخزون الذي يقف خلف متجر سفينة GemininSesi" data-en="The zero-stock model behind GemininSesi Ship Shop">GemininSesi Gemi Dükkânı'nın arkasındaki sıfır-stok modeli</div>
+      <div class="di-grid">
+        <div class="di-card">
+          <div class="di-card-icon">🛒</div>
+          <h4 data-tr="Müşteri Sipariş Verir" data-ja="お客様が注文" data-zh="客户下单" data-ar="يقوم العميل بالطلب" data-ja="お客様が注文" data-zh="客户下单" data-ar="يقوم العميل بالطلب" data-ja="お客様が注文" data-zh="客户下单" data-ar="يقوم العميل بالطلب" data-en="Customer Orders">Müşteri Sipariş Verir</h4>
+          <p data-tr="Kullanıcı ürünü sepete ekler, ödemeyi tamamlar. Ödeme GemininSesi'ne gelir." data-ja="お客様が商品をカートに入れ、支払いを完了します。支払いはGemininSesiに入ります。" data-zh="用户将商品加入购物车并完成支付。款项进入 GemininSesi。" data-ar="يضيف المستخدم المنتج إلى السلة ويكمل الدفع. يصل المبلغ إلى GemininSesi." data-ja="お客様が商品をカートに入れ、支払いを完了します。支払いはGemininSesiに入ります。" data-zh="用户将商品加入购物车并完成支付。款项进入 GemininSesi。" data-ar="يضيف المستخدم المنتج إلى السلة ويكمل الدفع. يصل المبلغ إلى GemininSesi." data-ja="お客様が商品をカートに入れ、支払いを完了します。支払いはGemininSesiに入ります。" data-zh="用户将商品加入购物车并完成支付。款项进入 GemininSesi。" data-ar="يضيف المستخدم المنتج إلى السلة ويكمل الدفع. يصل المبلغ إلى GemininSesi." data-en="User adds product to cart, completes payment. Payment goes to GemininSesi.">Kullanıcı ürünü sepete ekler, ödemeyi tamamlar. Ödeme GemininSesi'ne gelir.</p>
+        </div>
+        <div class="di-card">
+          <div class="di-card-icon">📋</div>
+          <h4 data-tr="Tedarikçiye İletilir" data-ja="サプライヤーへ連携" data-zh="转给供应商" data-ar="يُحوَّل إلى المورد" data-ja="サプライヤーへ連携" data-zh="转给供应商" data-ar="يُحوَّل إلى المورد" data-ja="サプライヤーへ連携" data-zh="转给供应商" data-ar="يُحوَّل إلى المورد" data-en="Forwarded to Supplier">Tedarikçiye İletilir</h4>
+          <p data-tr="Sipariş otomatik olarak Trendyol/AliExpress/CJ tedarikçisine iletilir. Maliyet bedeli ödenir." data-ja="注文は自動的にTrendyol／AliExpress／CJのサプライヤーへ送信され、原価が支払われます。" data-zh="订单自动发送给 Trendyol／AliExpress／CJ 供应商并支付成本。" data-ar="يُرسل الطلب تلقائيًا إلى مورد Trendyol/AliExpress/CJ وتُدفع التكلفة." data-ja="注文は自動的にTrendyol／AliExpress／CJのサプライヤーへ送信され、原価が支払われます。" data-zh="订单自动发送给 Trendyol／AliExpress／CJ 供应商并支付成本。" data-ar="يُرسل الطلب تلقائيًا إلى مورد Trendyol/AliExpress/CJ وتُدفع التكلفة." data-ja="注文は自動的にTrendyol／AliExpress／CJのサプライヤーへ送信され、原価が支払われます。" data-zh="订单自动发送给 Trendyol／AliExpress／CJ 供应商并支付成本。" data-ar="يُرسل الطلب تلقائيًا إلى مورد Trendyol/AliExpress/CJ وتُدفع التكلفة." data-en="Order automatically forwarded to Trendyol/AliExpress/CJ supplier. Cost is paid.">Sipariş otomatik olarak Trendyol/AliExpress/CJ tedarikçisine iletilir. Maliyet bedeli ödenir.</p>
+        </div>
+        <div class="di-card">
+          <div class="di-card-icon">📦</div>
+          <h4 data-tr="Tedarikçi Kargolar" data-ja="サプライヤーが発送" data-zh="供应商发货" data-ar="المورد يشحن" data-ja="サプライヤーが発送" data-zh="供应商发货" data-ar="المورد يشحن" data-ja="サプライヤーが発送" data-zh="供应商发货" data-ar="المورد يشحن" data-en="Supplier Ships">Tedarikçi Kargolar</h4>
+          <p data-tr="Tedarikçi ürünü paketler ve direkt müşterinin adresine kargolar. Depo yok." data-ja="サプライヤーが商品を梱包し、お客様の住所へ直接発送します。倉庫は不要です。" data-zh="供应商打包商品并直接寄到客户地址。无需仓库。" data-ar="يجهّز المورد المنتج ويشحنه مباشرة إلى عنوان العميل. بلا مستودع." data-ja="サプライヤーが商品を梱包し、お客様の住所へ直接発送します。倉庫は不要です。" data-zh="供应商打包商品并直接寄到客户地址。无需仓库。" data-ar="يجهّز المورد المنتج ويشحنه مباشرة إلى عنوان العميل. بلا مستودع." data-ja="サプライヤーが商品を梱包し、お客様の住所へ直接発送します。倉庫は不要です。" data-zh="供应商打包商品并直接寄到客户地址。无需仓库。" data-ar="يجهّز المورد المنتج ويشحنه مباشرة إلى عنوان العميل. بلا مستودع." data-en="Supplier packs the product and ships directly to the customer's address. No warehouse needed.">Tedarikçi ürünü paketler ve direkt müşterinin adresine kargolar. Depo yok.</p>
+        </div>
+        <div class="di-card">
+          <div class="di-card-icon">💰</div>
+          <h4 data-tr="Marj Sizin Kârınız" data-ja="差額があなたの利益" data-zh="差额就是您的利润" data-ar="الهامش هو ربحكم" data-ja="差額があなたの利益" data-zh="差额就是您的利润" data-ar="الهامش هو ربحكم" data-ja="差額があなたの利益" data-zh="差额就是您的利润" data-ar="الهامش هو ربحكم" data-en="Margin is Your Profit">Marj Sizin Kârınız</h4>
+          <p data-tr="Satış fiyatı − tedarikçi maliyeti = GemininSesi kârı. Stok, risk, lojistik yok." data-ja="販売価格 − サプライヤー原価 = GemininSesiの利益。在庫・リスク・物流はありません。" data-zh="售价 − 供应商成本 = GemininSesi 利润。没有库存、风险与物流。" data-ar="سعر البيع − تكلفة المورد = ربح GemininSesi. بلا مخزون أو مخاطر أو لوجستيات." data-ja="販売価格 − サプライヤー原価 = GemininSesiの利益。在庫・リスク・物流はありません。" data-zh="售价 − 供应商成本 = GemininSesi 利润。没有库存、风险与物流。" data-ar="سعر البيع − تكلفة المورد = ربح GemininSesi. بلا مخزون أو مخاطر أو لوجستيات." data-ja="販売価格 − サプライヤー原価 = GemininSesiの利益。在庫・リスク・物流はありません。" data-zh="售价 − 供应商成本 = GemininSesi 利润。没有库存、风险与物流。" data-ar="سعر البيع − تكلفة المورد = ربح GemininSesi. بلا مخزون أو مخاطر أو لوجستيات." data-en="Sale price − supplier cost = GemininSesi profit. No stock, risk, or logistics.">Satış fiyatı − tedarikçi maliyeti = GemininSesi kârı. Stok, risk, lojistik yok.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 <span data-tr="Sepetim" data-ja="マイカート" data-zh="我的购物车" data-ar="سلتي" data-ja="マイカート" data-zh="我的购物车" data-ar="سلتي" data-ja="マイカート" data-zh="我的购物车" data-ar="سلتي" data-en="My Cart">Sepetim</span></h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="ce-icon">🛒</div>
+      <p data-tr="Sepetiniz boş" data-ja="カートは空です" data-zh="购物车是空的" data-ar="سلتكم فارغة" data-ja="カートは空です" data-zh="购物车是空的" data-ar="سلتكم فارغة" data-ja="カートは空です" data-zh="购物车是空的" data-ar="سلتكم فارغة" data-en="Your cart is empty">Sepetiniz boş</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span data-tr="Toplam" data-ja="合計" data-zh="合计" data-ar="الإجمالي" data-ja="合計" data-zh="合计" data-ar="الإجمالي" data-ja="合計" data-zh="合计" data-ar="الإجمالي" data-en="Total">Toplam</span>
+      <strong id="cartTotal">₺0</strong>
+    </div>
+    <button class="checkout-btn" data-tr="✅ Siparişi Tamamla" data-ja="✅ 注文を完了" data-zh="✅ 完成订单" data-ar="✅ إتمام الطلب" data-ja="✅ 注文を完了" data-zh="✅ 完成订单" data-ar="✅ إتمام الطلب" data-ja="✅ 注文を完了" data-zh="✅ 完成订单" data-ar="✅ إتمام الطلب" data-en="✅ Complete Order">✅ Siparişi Tamamla</button>
+    <div class="dropship-note" data-tr="Ürünler tedarikçiden direkt kargoya verilir. Kargo süresi 2–7 iş günü." data-ja="商品はサプライヤーから直接発送されます。配送期間は2〜7営業日です。" data-zh="商品由供应商直接发货。配送时间 2–7 个工作日。" data-ar="تُشحن المنتجات من المورد مباشرة. مدة الشحن 2–7 أيام عمل." data-ja="商品はサプライヤーから直接発送されます。配送期間は2〜7営業日です。" data-zh="商品由供应商直接发货。配送时间 2–7 个工作日。" data-ar="تُشحن المنتجات من المورد مباشرة. مدة الشحن 2–7 أيام عمل." data-ja="商品はサプライヤーから直接発送されます。配送期間は2〜7営業日です。" data-zh="商品由供应商直接发货。配送时间 2–7 个工作日。" data-ar="تُشحن المنتجات من المورد مباشرة. مدة الشحن 2–7 أيام عمل." data-en="Products shipped directly from supplier. Delivery 2–7 business days.">Ürünler tedarikçiden direkt kargoya verilir. Kargo süresi 2–7 iş günü.</div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="prodModal">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+// ── LANG ──
+function setLangBase(lang){
+  document.documentElement.setAttribute('data-lang',lang);
+  document.getElementById('btn-tr').classList.toggle('active',lang==='tr');
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.querySelectorAll('[data-tr]').forEach(el=>{
+    if(el.children.length===0){const v=el.getAttribute('data-'+lang);if(v)el.textContent=v;}
+  });
+  document.querySelectorAll('[data-tr-html]').forEach(el=>{
+    const v=el.getAttribute('data-'+lang+'-html');if(v)el.innerHTML=v;
+  });
+  document.querySelectorAll('[data-placeholder-tr]').forEach(el=>{
+    const v=el.getAttribute('data-placeholder-'+lang);if(v)el.placeholder=v;
+  });
+  document.querySelectorAll('select option[data-tr]').forEach(el=>{
+    const v=el.getAttribute('data-'+lang);if(v)el.textContent=v;
+  });
+  renderProducts();
+}
+(function(){const l=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';if(l==='en')setLang('en');})();
+
+// ── PRODUCT DATA ──
+const PRODUCTS = [
+  // MİKROFONLAR
+  {id:1,cat:'mikrofon',emoji:'🎙',bg:['#0077B6','#00B4D8'],badge:'ds',
+   name_tr:'USB Karaoke Mikrofonu — Çocuk Boy',name_en:'USB Karaoke Microphone — Kids Size',
+   desc_tr:'Plug & play USB bağlantılı, ses filtreli çocuk mikrofonu. Masallar ve şarkılar için ideal.',
+   desc_en:'Plug & play USB connected, sound-filtered kids microphone. Ideal for stories and songs.',
+   price:249,cost:140,margin:44,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'2–4 gün',ship_en:'2–4 days',
+   supplier:'Trendyol Tedarikçi',
+   specs_tr:{Bağlantı:'USB-A',Frekans:'50Hz–16kHz',Uzunluk:'22 cm','Ağırlık':'180g',Renk:'Mavi / Pembe'},
+   specs_en:{Connection:'USB-A',Frequency:'50Hz–16kHz',Length:'22 cm',Weight:'180g',Color:'Blue / Pink'},
+   affLink:'https://trendyol.com'},
+
+  {id:2,cat:'mikrofon',emoji:'🎤',bg:['#7C3AED','#A78BFA'],badge:'hot',
+   name_tr:'Kablosuz El Mikrofonu — Bluetooth 5.0',name_en:'Wireless Handheld Mic — Bluetooth 5.0',
+   desc_tr:'Bluetooth 5.0 ile telefona bağlanır, şarj edilebilir pil, 10m menzil. Performans ve masal anlatı için.',
+   desc_en:'Connects to phone via Bluetooth 5.0, rechargeable battery, 10m range. For performance and storytelling.',
+   price:389,cost:210,margin:46,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'3–5 gün',ship_en:'3–5 days',
+   supplier:'CJ Dropshipping',
+   specs_tr:{Bağlantı:'Bluetooth 5.0',Pil:'500mAh / 6 saat','Menzil':'10m',Frekans:'80Hz–15kHz'},
+   specs_en:{Connection:'Bluetooth 5.0',Battery:'500mAh / 6h',Range:'10m',Frequency:'80Hz–15kHz'},
+   affLink:'https://aliexpress.com'},
+
+  {id:3,cat:'mikrofon',emoji:'🎙',bg:['#059669','#34D399'],badge:'new',
+   name_tr:'Kondenser Mikrofon Seti — Stant Dahil',name_en:'Condenser Microphone Set — With Stand',
+   desc_tr:'Masa üstü stantlı, kondenser teknolojili kayıt mikrofonu. Ev stüdyosu kalitesinde ses.',
+   desc_en:'Desktop stand condenser recording microphone. Home studio quality sound.',
+   price:549,cost:300,margin:45,rating:'⭐⭐⭐⭐',
+   ship_tr:'3–6 gün',ship_en:'3–6 days',
+   supplier:'AliExpress Global',
+   specs_tr:{Tip:'Kondenser',Polar:'Kardioid',Frekans:'20Hz–20kHz','Güç':'48V Phantom / USB'},
+   specs_en:{Type:'Condenser',Polar:'Cardioid',Frequency:'20Hz–20kHz',Power:'48V Phantom / USB'},
+   affLink:'https://aliexpress.com'},
+
+  {id:4,cat:'mikrofon',emoji:'🎙',bg:['#DC2626','#FB923C'],badge:'ds',
+   name_tr:'Yaka Mikrofonu — Klipsli Lavalier',name_en:'Lapel Microphone — Lavalier Clip-On',
+   desc_tr:'Yaka kıstırmalı, 3.5mm jak bağlantılı lavalier mikrofon. Video kayıt ve online eğitim için.',
+   desc_en:'Clip-on 3.5mm jack lavalier microphone. For video recording and online education.',
+   price:189,cost:95,margin:50,rating:'⭐⭐⭐⭐',
+   ship_tr:'2–4 gün',ship_en:'2–4 days',
+   supplier:'Trendyol Tedarikçi',
+   specs_tr:{Bağlantı:'3.5mm TRS',Kablo:'1.5m',Frekans:'50Hz–18kHz',Ağırlık:'8g'},
+   specs_en:{Connection:'3.5mm TRS',Cable:'1.5m',Frequency:'50Hz–18kHz',Weight:'8g'},
+   affLink:'https://trendyol.com'},
+
+  {id:5,cat:'mikrofon',emoji:'🌈',bg:['#EC4899','#F9A8D4'],badge:'hot',
+   name_tr:'RGB Işıklı Masaüstü Mikrofon — Çocuk',name_en:'RGB Light Desktop Mic — Kids Edition',
+   desc_tr:'Renkli LED ışıklı, USB bağlantılı çocuk masaüstü mikrofonu. Kayıt yaparken eğlenceli görünüm.',
+   desc_en:'Colorful LED USB desktop kids microphone. Fun look while recording.',
+   price:329,cost:175,margin:47,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'2–5 gün',ship_en:'2–5 days',
+   supplier:'CJ Dropshipping',
+   specs_tr:{Bağlantı:'USB-C',LED:'16 renk RGB',Frekans:'100Hz–16kHz',Yazılım:'Plug & Play'},
+   specs_en:{Connection:'USB-C',LED:'16 color RGB',Frequency:'100Hz–16kHz',Software:'Plug & Play'},
+   affLink:'https://aliexpress.com'},
+
+  {id:6,cat:'mikrofon',emoji:'🎙',bg:['#0077B6','#023E8A'],badge:'ds',
+   name_tr:'Masal Anlatı Mikrofonu — Ses Yalıtımlı',name_en:'Storytelling Microphone — Sound Isolated',
+   desc_tr:'Özel ses yalıtım süngeriyle gürültüyü filtreler. Masal anlatımı için tasarlandı.',
+   desc_en:'Filters noise with special sound isolation foam. Designed specifically for storytelling.',
+   price:449,cost:240,margin:47,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'3–6 gün',ship_en:'3–6 days',
+   supplier:'AliExpress Global',
+   specs_tr:{Tip:'Kardioid Kondenser',Süngeri:'Pop filtre dahil',Bağlantı:'USB-C',Frekans:'40Hz–18kHz'},
+   specs_en:{Type:'Cardioid Condenser',Foam:'Pop filter included',Connection:'USB-C',Frequency:'40Hz–18kHz'},
+   affLink:'https://aliexpress.com'},
+
+  // KULAKLIKLAR
+  {id:7,cat:'kulaklik',emoji:'🎧',bg:['#F59E0B','#FBBF24'],badge:'ds',
+   name_tr:'Çocuk Kulaklığı — Ses Sınırlı 85dB',name_en:'Kids Headphones — 85dB Volume Limited',
+   desc_tr:'Çocukların işitmesini korumak için maksimum 85dB ses sınırı. Katlanabilir, hafif tasarım.',
+   desc_en:'Maximum 85dB volume limit to protect children\'s hearing. Foldable, lightweight design.',
+   price:299,cost:155,margin:48,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'2–4 gün',ship_en:'2–4 days',
+   supplier:'Trendyol Tedarikçi',
+   specs_tr:{Ses:'Maks 85dB',Bağlantı:'3.5mm + USB-C',Kablo:'1.2m','Ağırlık':'145g',Yaş:'3–12'},
+   specs_en:{Sound:'Max 85dB',Connection:'3.5mm + USB-C',Cable:'1.2m',Weight:'145g',Age:'3–12'},
+   affLink:'https://trendyol.com'},
+
+  {id:8,cat:'kulaklik',emoji:'🎧',bg:['#7C3AED','#C4B5FD'],badge:'new',
+   name_tr:'Ebeveyn Kulaklık — Gürültü Önleyici',name_en:'Parent Headphones — Noise Cancelling',
+   desc_tr:'Aktif gürültü önleyici, masal kayıt için ideal sessiz ortam sağlar. 30 saat pil.',
+   desc_en:'Active noise cancelling, provides ideal quiet environment for story recording. 30-hour battery.',
+   price:689,cost:380,margin:45,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'3–5 gün',ship_en:'3–5 days',
+   supplier:'AliExpress Global',
+   specs_tr:{ANC:'Aktif -30dB',Pil:'30 saat',Bluetooth:'5.2',Şarj:'USB-C 2 saat'},
+   specs_en:{ANC:'Active -30dB',Battery:'30 hours',Bluetooth:'5.2',Charge:'USB-C 2 hours'},
+   affLink:'https://aliexpress.com'},
+
+  {id:9,cat:'kulaklik',emoji:'🐳',bg:['#0077B6','#BAE6FD'],badge:'hot',
+   name_tr:'Balina Kulaklık — Çocuk Temalı',name_en:'Whale Headphones — Kids Theme',
+   desc_tr:'Balina tasarımlı şirin çocuk kulaklığı. Yumuşak kulak yastığı, 85dB sınırlı.',
+   desc_en:'Cute whale design kids headphones. Soft ear cushion, 85dB limited.',
+   price:219,cost:110,margin:50,rating:'⭐⭐⭐⭐',
+   ship_tr:'2–4 gün',ship_en:'2–4 days',
+   supplier:'CJ Dropshipping',
+   specs_tr:{Tasarım:'Balina temalı',Ses:'Maks 85dB',Bağlantı:'3.5mm',Ağırlık:'120g'},
+   specs_en:{Design:'Whale theme',Sound:'Max 85dB',Connection:'3.5mm',Weight:'120g'},
+   affLink:'https://aliexpress.com'},
+
+  {id:10,cat:'kulaklik',emoji:'🎧',bg:['#059669','#6EE7B7'],badge:'ds',
+   name_tr:'Mikrofonlu Oyun Kulaklığı — Çocuk',name_en:'Gaming Headset with Mic — Kids',
+   desc_tr:'Entegre mikrofon, ses kartı dahil. Hem dinle hem kayıt yap. Renkli LED.',
+   desc_en:'Integrated microphone, sound card included. Listen and record. Colorful LED.',
+   price:349,cost:185,margin:47,rating:'⭐⭐⭐⭐',
+   ship_tr:'2–5 gün',ship_en:'2–5 days',
+   supplier:'Trendyol Tedarikçi',
+   specs_tr:{Mikrofon:'Gürültü önleyici dahil',Bağlantı:'USB + 3.5mm',LED:'RGB',Frekans:'20Hz–20kHz'},
+   specs_en:{Microphone:'Noise cancelling included',Connection:'USB + 3.5mm',LED:'RGB',Frequency:'20Hz–20kHz'},
+   affLink:'https://trendyol.com'},
+
+  // KARAOKE
+  {id:11,cat:'karaoke',emoji:'🎤',bg:['#EC4899','#FBCFE8'],badge:'hot',
+   name_tr:'Portatif Karaoke Makinesi — Bluetooth',name_en:'Portable Karaoke Machine — Bluetooth',
+   desc_tr:'Yerleşik hoparlör, Bluetooth bağlantı, eko efekti. Her yere götür, hemen söyle.',
+   desc_en:'Built-in speaker, Bluetooth connection, echo effect. Take anywhere, sing anytime.',
+   price:599,cost:320,margin:47,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'3–6 gün',ship_en:'3–6 days',
+   supplier:'CJ Dropshipping',
+   specs_tr:{Hoparlör:'10W',Bluetooth:'5.0',Pil:'2000mAh / 5h',Efekt:'Eko, Reverb'},
+   specs_en:{Speaker:'10W',Bluetooth:'5.0',Battery:'2000mAh / 5h',Effect:'Echo, Reverb'},
+   affLink:'https://aliexpress.com'},
+
+  {id:12,cat:'karaoke',emoji:'🌟',bg:['#F59E0B','#FCD34D'],badge:'ds',
+   name_tr:'LED Işıklı Karaoke Mikrofonu — Çocuk',name_en:'LED Karaoke Microphone — Kids',
+   desc_tr:'Renk değiştiren LED ışıklar, dahili hoparlör, Bluetooth. Masal gecelerini sahneye dönüştür.',
+   desc_en:'Color changing LEDs, built-in speaker, Bluetooth. Turn story nights into a stage.',
+   price:279,cost:145,margin:48,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'2–5 gün',ship_en:'2–5 days',
+   supplier:'AliExpress Global',
+   specs_tr:{LED:'7 renk geçiş',Hoparlör:'5W',Bluetooth:'5.0',Pil:'Şarjlı 4h'},
+   specs_en:{LED:'7 color transition',Speaker:'5W',Bluetooth:'5.0',Battery:'Rechargeable 4h'},
+   affLink:'https://aliexpress.com'},
+
+  {id:13,cat:'karaoke',emoji:'🎵',bg:['#7C3AED','#8B5CF6'],badge:'new',
+   name_tr:'Aile Karaoke Seti — 2 Mikrofon',name_en:'Family Karaoke Set — 2 Microphones',
+   desc_tr:'İki mikrofon, baz istasyonu, akış platformu uyumlu. Aile masal gecesi için.',
+   desc_en:'Two microphones, base station, streaming platform compatible. For family story nights.',
+   price:849,cost:450,margin:47,rating:'⭐⭐⭐⭐',
+   ship_tr:'4–7 gün',ship_en:'4–7 days',
+   supplier:'CJ Dropshipping',
+   specs_tr:{Mikrofon:'2x kablosuz',Baz:'HDMI + Bluetooth',Uyumluluk:'YouTube/Spotify',Hoparlör:'2x20W'},
+   specs_en:{Microphone:'2x wireless',Base:'HDMI + Bluetooth',Compatibility:'YouTube/Spotify',Speaker:'2x20W'},
+   affLink:'https://aliexpress.com'},
+
+  // EĞİTİM
+  {id:14,cat:'egitim',emoji:'📚',bg:['#059669','#ECFDF5'],badge:'ds',
+   name_tr:'Masal Kartı Seti — 100 Kart',name_en:'Story Card Set — 100 Cards',
+   desc_tr:'İllüstrasyonlu 100 hikâye kartı. Çocukların kendi masallarını kurgulaması için.',
+   desc_en:'100 illustrated story cards. For children to create their own stories.',
+   price:149,cost:70,margin:53,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'2–4 gün',ship_en:'2–4 days',
+   supplier:'Trendyol Tedarikçi',
+   specs_tr:{Kart:'100 adet',Boyut:'10x7cm',Dil:'TR + EN',Yaş:'3–10'},
+   specs_en:{Cards:'100 pcs',Size:'10x7cm',Language:'TR + EN',Age:'3–10'},
+   affLink:'https://trendyol.com'},
+
+  {id:15,cat:'egitim',emoji:'🎼',bg:['#F59E0B','#FEF3C7'],badge:'new',
+   name_tr:'Müzik Nota Defteri — Çocuk',name_en:'Music Notebook — Kids',
+   desc_tr:'Renkli sayfalar, nota çizgileri, şarkı sözü alanları. Küçük besteciler için.',
+   desc_en:'Colorful pages, staff lines, lyric areas. For little composers.',
+   price:89,cost:38,margin:57,rating:'⭐⭐⭐⭐',
+   ship_tr:'2–3 gün',ship_en:'2–3 days',
+   supplier:'Trendyol Tedarikçi',
+   specs_tr:{Sayfa:'80 adet',Format:'A5','Kapak':'Sert karton',İçerik:'Nota + güfte'},
+   specs_en:{Pages:'80 pcs',Format:'A5',Cover:'Hard cardboard',Content:'Notes + lyrics'},
+   affLink:'https://trendyol.com'},
+
+  {id:16,cat:'egitim',emoji:'🎨',bg:['#EC4899','#FCE7F3'],badge:'ds',
+   name_tr:'Hikâye Boyama Kitabı — Gemi Temalı',name_en:'Story Coloring Book — Ship Theme',
+   desc_tr:'GemininSesi dünyasından ilham alan deniz temalı boyama sayfaları ve hikâye alanları.',
+   desc_en:'Ocean-themed coloring pages and story areas inspired by the GemininSesi world.',
+   price:79,cost:32,margin:59,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'2–3 gün',ship_en:'2–3 days',
+   supplier:'Trendyol Tedarikçi',
+   specs_tr:{Sayfa:'48 boyama',Tema:'Deniz / Gemi',Kâğıt:'160g kalın','Yaş':'3–10'},
+   specs_en:{Pages:'48 coloring',Theme:'Ocean / Ship',Paper:'160g thick',Age:'3–10'},
+   affLink:'https://trendyol.com'},
+
+  // BRANDED
+  {id:17,cat:'branded',emoji:'🚢',bg:['#023E8A','#0077B6'],badge:'new',
+   name_tr:'GemininSesi Çocuk Tişörtü',name_en:'GemininSesi Kids T-Shirt',
+   desc_tr:'"Geminin Sesi" logolu, %100 organik pamuk çocuk tişörtü. 3–10 yaş arası.',
+   desc_en:'"Geminin Sesi" logo, 100% organic cotton kids t-shirt. Ages 3–10.',
+   price:199,cost:95,margin:52,rating:'⭐⭐⭐⭐⭐',
+   ship_tr:'5–8 gün',ship_en:'5–8 days',
+   supplier:'Printful / POD',
+   specs_tr:{Materyal:'%100 Organik Pamuk',Baskı:'DTG dijital',Renk:'Mavi / Beyaz',Beden:'3–10 yaş'},
+   specs_en:{Material:'100% Organic Cotton',Print:'DTG digital',Color:'Blue / White',Size:'Ages 3–10'},
+   affLink:'#'},
+
+  {id:18,cat:'branded',emoji:'⚓',bg:['#FFB703','#FFF8E1'],badge:'ds',
+   name_tr:'GemininSesi Çift Cidarlı Kupa',name_en:'GemininSesi Double-Wall Mug',
+   desc_tr:'⚓ GemininSesi logolu, çift cidarlı paslanmaz çelik kupa. Anne-baba için.',
+   desc_en:'⚓ GemininSesi logo, double-wall stainless steel mug. For parents.',
+   price:159,cost:72,margin:55,rating:'⭐⭐⭐⭐',
+   ship_tr:'5–8 gün',ship_en:'5–8 days',
+   supplier:'Printful / POD',
+   specs_tr:{Materyal:'Paslanmaz çelik',Hacim:'350ml',Baskı:'Lazer gravür',Renk:'Lacivert / Altın'},
+   specs_en:{Material:'Stainless steel',Volume:'350ml',Print:'Laser engraved',Color:'Navy / Gold'},
+   affLink:'#'},
+];
+
+let cart = [];
+let currentCat = 'all';
+let currentSearch = '';
+let currentSort = 'default';
+
+// ── RENDER PRODUCTS ──
+function renderProducts(){
+  const lang = document.documentElement.getAttribute('data-lang') || 'tr';
+  let filtered = PRODUCTS.filter(p => {
+    const matchCat = currentCat === 'all' || p.cat === currentCat;
+    const q = currentSearch.toLowerCase();
+    const matchSearch = !q || gsPick(p,'name',lang).toLowerCase().includes(q) || gsPick(p,'desc',lang).toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+
+  if(currentSort === 'price-asc') filtered.sort((a,b)=>a.price-b.price);
+  else if(currentSort === 'price-desc') filtered.sort((a,b)=>b.price-a.price);
+  else if(currentSort === 'margin') filtered.sort((a,b)=>b.margin-a.margin);
+
+  document.getElementById('resultNum').textContent = filtered.length;
+
+  const badgeLabels = {ds:{tr:'📦 Dropship',en:'📦 Dropship'},hot:{tr:'🔥 Çok Satan',en:'🔥 Best Seller'},aff:{tr:'🤝 Affiliate',en:'🤝 Affiliate'},new:{tr:'✨ Yeni',en:'✨ New'}};
+
+  document.getElementById('productGrid').innerHTML = filtered.map(p => `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="prod-img">
+        <div class="prod-img-bg" style="background:linear-gradient(135deg,${p.bg[0]},${p.bg[1]})"></div>
+        <div class="prod-badge badge-${p.badge}">${gsT(badgeLabels[p.badge])}</div>
+        <div class="prod-emoji">${p.emoji}</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">${{mikrofon:{tr:'🎙 Mikrofon',en:'🎙 Microphone'},kulaklik:{tr:'🎧 Kulaklık',en:'🎧 Headphones'},karaoke:{tr:'🎤 Karaoke',en:'🎤 Karaoke'},egitim:{tr:'📚 Eğitim',en:'📚 Education'},branded:{tr:'🚢 Marka',en:'🚢 Brand'}}[p.cat][lang]}</div>
+        <div class="prod-name">${gsPick(p,'name',lang)}</div>
+        <div class="prod-desc">${gsPick(p,'desc',lang)}</div>
+        <div class="prod-meta">
+          <span class="prod-rating">${p.rating}</span>
+          <span class="prod-ship">${'🚚 '+(p['ship_'+lang]||p.ship_en)}</span>
+          <span class="prod-supplier">${p.supplier}</span>
+        </div>
+        <div class="prod-footer">
+          <div class="prod-price">
+            <span class="prod-price-main">₺${p.price}</span>
+            <span class="prod-price-orig">₺${Math.round(p.price*1.2)}</span>
+            <span class="prod-margin">${gsT({tr:'%'+p.margin+' marj',en:p.margin+'% margin',ja:'利益率'+p.margin+'%',zh:'利润率'+p.margin+'%',ar:'هامش '+p.margin+'%'})}</span>
+          </div>
+          <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(${p.id})">${gsT({tr:'🛒 Ekle',en:'🛒 Add'})}</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── FILTER & SORT ──
+function filterCat(cat, btn){
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+function filterProducts(){ currentSearch = document.getElementById('searchInp').value; renderProducts(); }
+function sortProducts(val){ currentSort = val; renderProducts(); }
+
+// ── CART ──
+function addToCart(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const existing = cart.find(x=>x.id===id);
+  if(existing) existing.qty++;
+  else cart.push({...p, qty:1});
+  updateCartUI();
+  // Visual feedback
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '✅';
+  btn.style.background = '#16A34A';
+  setTimeout(()=>{btn.textContent=orig;btn.style.background='';},1000);
+}
+
+function removeFromCart(id){ cart = cart.filter(x=>x.id!==id); updateCartUI(); }
+
+function updateCartUI(){
+  const lang = document.documentElement.getAttribute('data-lang')||'tr';
+  const total = cart.reduce((s,x)=>s+x.price*x.qty,0);
+  document.getElementById('cartCount').textContent = cart.reduce((s,x)=>s+x.qty,0);
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if(cart.length === 0){
+    itemsEl.innerHTML = `<div class="cart-empty"><div class="ce-icon">🛒</div><p>${gsT({tr:'Sepetiniz boş',en:'Your cart is empty'})}</p></div>`;
+    footerEl.style.display = 'none';
+  } else {
+    itemsEl.innerHTML = cart.map(x=>`
+      <div class="cart-item">
+        <div class="ci-emoji" style="background:linear-gradient(135deg,${x.bg[0]},${x.bg[1]})">${x.emoji}</div>
+        <div class="ci-info">
+          <div class="ci-name">${x['name_'+lang]}</div>
+          <div class="ci-price">₺${x.price} × ${x.qty} = ₺${x.price*x.qty}</div>
+          <div class="ci-supplier">${x.supplier}</div>
+        </div>
+        <button class="ci-remove" onclick="removeFromCart(${x.id})">✕</button>
+      </div>
+    `).join('');
+    footerEl.style.display = 'block';
+    document.getElementById('cartTotal').textContent = '₺'+total;
+  }
+}
+
+function toggleCart(){
+  const overlay = document.getElementById('cartOverlay');
+  const drawer = document.getElementById('cartDrawer');
+  overlay.classList.toggle('open');
+  drawer.classList.toggle('open');
+}
+
+// ── MODAL ──
+function openModal(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const lang = document.documentElement.getAttribute('data-lang')||'tr';
+  const specs = (p['specs_'+lang]||p.specs_en);
+  const specsHTML = Object.entries(specs).map(([k,v])=>`<div class="spec-row"><span class="spec-label">${k}</span><span class="spec-val">${v}</span></div>`).join('');
+  const badgeMap = {ds:'📦 Dropship',hot:'🔥 '+(gsT({tr:'Çok Satan',en:'Best Seller'})),aff:'🤝 Affiliate',new:'✨ '+(gsT({tr:'Yeni',en:'New'}))};
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-img" style="background:linear-gradient(135deg,${p.bg[0]},${p.bg[1]})">
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      <span style="font-size:7rem;filter:drop-shadow(0 4px 16px rgba(0,0,0,.2))">${p.emoji}</span>
+    </div>
+    <div class="modal-body">
+      <div class="modal-cat">${badgeMap[p.badge]} · ${p.supplier}</div>
+      <div class="modal-name">${gsPick(p,'name',lang)}</div>
+      <div class="modal-desc">${gsPick(p,'desc',lang)}</div>
+      <div class="modal-specs">${specsHTML}</div>
+      <div class="modal-price-row">
+        <div class="modal-price-big">₺${p.price}</div>
+        <div class="modal-margin-badge">${gsT({tr:'%'+p.margin+' marj',en:p.margin+'% margin',ja:'利益率'+p.margin+'%',zh:'利润率'+p.margin+'%',ar:'هامش '+p.margin+'%'})}</div>
+        <div style="font-size:.75rem;color:var(--slate)">${gsT({tr:'Maliyet: ₺'+p.cost,en:'Cost: ₺'+p.cost,ja:'原価: ₺'+p.cost,zh:'成本：₺'+p.cost,ar:'التكلفة: ₺'+p.cost})}</div>
+      </div>
+      <button class="modal-add-btn" onclick="addToCart(${p.id});closeModal()">${gsT({tr:'🛒 Sepete Ekle',en:'🛒 Add to Cart'})}</button>
+      <a href="${p.affLink}" target="_blank" class="modal-aff-btn">🔗 ${gsT({tr:'Tedarikçide İncele',en:'View at Supplier'})}</a>
+      <div class="supplier-note">📦 ${gsT({tr:'Bu ürün '+p.supplier+' üzerinden tedarik edilir. Kargo: '+(p['ship_'+lang]||p.ship_tr),en:'This product is sourced via '+p.supplier+'. Shipping: '+(p['ship_'+lang]||p.ship_en),ja:'この商品は'+p.supplier+'から調達されます。配送: '+(p['ship_'+lang]||p.ship_en),zh:'该商品由'+p.supplier+'供货。配送：'+(p['ship_'+lang]||p.ship_en),ar:'يُوفَّر هذا المنتج عبر '+p.supplier+'. الشحن: '+(p['ship_'+lang]||p.ship_en)})}</div>
+    </div>
+  `;
+  document.getElementById('prodModal').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('prodModal').classList.remove('open');
+}
+document.getElementById('prodModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ── INIT ──
+renderProducts();
+</script>
+
+<script>
+/* ===================================================================
+   GemininSesi — 5 dilli i18n motoru (TR / EN / JA / ZH / AR)
+   Nitelik tabanlı: data-tr / data-tr-html / data-placeholder-tr
+   =================================================================== */
+const GS_LEGAL = {"en": "We have <strong>no organic connection or commercial partnership</strong> with the AI product <strong>Gemini</strong> in any business capacity. We are a modest content creator whose founding purpose is to be of benefit to humanity and society.", "ja": "私たちはAI製品<strong>Gemini</strong>と、事業上の<strong>有機的なつながりや商業的提携は一切ありません。</strong>社会と人類の役に立つことを使命とする、ささやかなコンテンツ制作者です。", "zh": "我们与人工智能产品<strong>Gemini</strong>在商业领域<strong>没有任何有机联系或商业合作关系。</strong>我们是一家以服务社会、造福人类为宗旨的普通内容创作者。", "ar": "لا توجد لنا <strong>أي صلة عضوية أو شراكة تجارية</strong> مع منتج الذكاء الاصطناعي <strong>Gemini</strong> في أي مجال من مجالات العمل. نحن منتج محتوى متواضع هدفه الأساسي خدمة المجتمع والإنسانية."};
+const GS_LANGS = ['tr','en','ja','zh','ar'];
+
+function gsLang(){ return document.documentElement.getAttribute('data-lang') || 'tr'; }
+
+/* Sözlük/nesne tabanlı metinler için güvenli seçici (EN'e, sonra TR'ye düşer) */
+function gsT(obj){
+  if (!obj) return '';
+  const l = gsLang();
+  return obj[l] !== undefined ? obj[l] : (obj.en !== undefined ? obj.en : obj.tr);
+}
+/* Ürün gibi alan tabanlı veriler: name_tr / name_en ... */
+function gsPick(obj, field, lang){
+  const l = lang || gsLang();
+  return obj[field + '_' + l] || obj[field + '_en'] || obj[field + '_tr'] || '';
+}
+
+function gsApply(lang){
+  if (GS_LANGS.indexOf(lang) === -1) lang = 'tr';
+  const html = document.documentElement;
+  html.setAttribute('data-lang', lang);
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-code') === lang);
+  });
+
+  document.querySelectorAll('[data-tr]').forEach(function(el){
+    if (el.children.length === 0) {
+      const v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    }
+  });
+  document.querySelectorAll('[data-tr-html]').forEach(function(el){
+    const v = el.getAttribute('data-' + lang + '-html');
+    if (v !== null) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-placeholder-tr]').forEach(function(el){
+    const v = el.getAttribute('data-placeholder-' + lang);
+    if (v !== null) el.placeholder = v;
+  });
+  const lt = document.getElementById('legalText');
+  if (lt && GS_LEGAL[lang]) lt.innerHTML = GS_LEGAL[lang];
+  try { localStorage.setItem('gs_lang', lang); } catch(e){}
+}
+
+function setLang(lang){
+  gsApply(lang);
+  try {
+    if (typeof setLangBase === 'function') setLangBase(lang);
+    else if (typeof renderProducts === 'function') renderProducts();
+  } catch(e){ console.warn('setLang hook:', e); }
+}
+
+/* Öncelik: ?lang=xx > kayıtlı tercih > tarayıcı dili */
+(function(){
+  const q = new URLSearchParams(location.search).get('lang');
+  let want = null;
+  if (q && GS_LANGS.indexOf(q.toLowerCase()) > -1) want = q.toLowerCase();
+  if (!want) { try { want = localStorage.getItem('gs_lang'); } catch(e){} }
+  if (!want || GS_LANGS.indexOf(want) === -1) {
+    const nav = (navigator.language || 'tr').toLowerCase();
+    want = nav.startsWith('tr') ? 'tr'
+         : nav.startsWith('ja') ? 'ja'
+         : nav.startsWith('zh') ? 'zh'
+         : nav.startsWith('ar') ? 'ar' : 'en';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setLang(want); });
+  } else { setLang(want); }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#023E8A;color:#fff;font:600 12px/1.4 system-ui,sans-serif;text-align:center;padding:6px 10px;opacity:.94">DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz</div></body>
+</html>

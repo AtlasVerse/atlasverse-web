@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-doc-page="gizlilik.html">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gizlilik Politikası — GemininSesi</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--ocean:#0077B6;--ocean-dk:#023E8A;--sun:#FFB703;--white:#fff;--foam:#F0F8FF;--mist:#E8F4FD;--slate:#64748B;--ink:#1E293B;--border:#CBD5E1}
+    body{font-family:'Inter',sans-serif;background:var(--foam);color:var(--ink);line-height:1.7}
+    nav{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+    .nav-logo{font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.1rem;color:var(--ocean-dk);text-decoration:none;display:flex;align-items:center;gap:8px}
+    .nav-back{color:var(--slate);text-decoration:none;font-size:.84rem;font-weight:600;padding:7px 14px;border:1.5px solid var(--border);border-radius:8px;transition:all .18s}
+    .nav-back:hover{border-color:var(--ocean);color:var(--ocean)}
+    .hero{background:linear-gradient(135deg,var(--ocean-dk),var(--ocean));padding:48px 5vw;color:var(--white)}
+    .hero h1{font-family:'DM Sans',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:8px}
+    .hero p{font-size:.88rem;opacity:.75}
+    .content{max-width:800px;margin:40px auto;padding:0 5vw 60px}
+    .doc-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:20px}
+    h2{font-family:'DM Sans',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ocean-dk);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--mist)}
+    h3{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;color:var(--ink);margin:16px 0 8px}
+    p{font-size:.87rem;color:var(--slate);margin-bottom:12px}
+    ul{font-size:.87rem;color:var(--slate);padding-left:20px;margin-bottom:12px}
+    ul li{margin-bottom:6px}
+    .highlight{background:var(--mist);border-left:3px solid var(--ocean);border-radius:0 8px 8px 0;padding:12px 16px;font-size:.84rem;color:var(--ink);margin:12px 0}
+    .update-date{font-size:.75rem;color:var(--slate);text-align:right;margin-top:12px}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+  /* ===== 5 DİLLİ SİSTEM (TR / EN / JA / ZH / AR) ===== */
+  .lang-toggle{flex-wrap:wrap;max-width:100%}
+  .lang-btn{padding:6px 8px!important;font-size:.72rem!important;line-height:1.15;white-space:nowrap}
+  .lang-btn[data-code="ja"],.lang-btn[data-code="zh"]{font-size:.7rem!important;letter-spacing:0}
+  html[data-lang="ja"] body,html[data-lang="ja"] button,html[data-lang="ja"] input,html[data-lang="ja"] select,html[data-lang="ja"] textarea,.lang-btn[data-code="ja"]{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+  html[data-lang="zh"] body,html[data-lang="zh"] button,html[data-lang="zh"] input,html[data-lang="zh"] select,html[data-lang="zh"] textarea,.lang-btn[data-code="zh"]{font-family:'Inter','Noto Sans SC',system-ui,sans-serif}
+  html[data-lang="ar"] body,html[data-lang="ar"] button,html[data-lang="ar"] input,html[data-lang="ar"] select,html[data-lang="ar"] textarea{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif;letter-spacing:0}
+  html[dir="rtl"] body{direction:rtl;text-align:right}
+  html[dir="rtl"] nav{direction:rtl}
+  html[dir="rtl"] .nav-links{flex-direction:row-reverse}
+  html[dir="rtl"] .steps,html[dir="rtl"] .step,html[dir="rtl"] .step-text,html[dir="rtl"] .footer-col,html[dir="rtl"] .footer-legal,html[dir="rtl"] .legal-text{text-align:right}
+  html[dir="rtl"] .price-input,html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=tel],html[dir="rtl"] #iban-input,html[dir="rtl"] #ibanInput{direction:ltr;text-align:left}
+  html[dir="rtl"] .breadcrumb,html[dir="rtl"] .num,html[dir="rtl"] .stat,html[dir="rtl"] .prod-price{direction:ltr;unicode-bidi:embed}
+  </style>
+</head>
+<body>
+<script>/* erken setLang köprüsü (sayfa içi otomatik dil sezgisi için) */window.setLang=function(l){try{document.documentElement.setAttribute("data-lang",l);}catch(e){}};</script>
+
+<nav>
+  <a href="index.html" class="nav-logo">🚢 GemininSesi</a>
+  <a href="index.html" class="nav-back">← Ana Sayfa</a>
+  <div class="lang-toggle" role="group" aria-label="Dil / Language / 言語 / 语言 / اللغة">
+      <button class="lang-btn active" data-code="tr" id="btn-tr" onclick="setLang('tr')" title="Türkçe">TR</button>
+      <span class="lang-sep"></span>
+      <button class="lang-btn" data-code="en" id="btn-en" onclick="setLang('en')" title="English">EN</button>
+      <button class="lang-btn" data-code="ja" id="btn-ja" onclick="setLang('ja')" title="日本語">日本語</button>
+      <button class="lang-btn" data-code="zh" id="btn-zh" onclick="setLang('zh')" title="中文">中文</button>
+      <button class="lang-btn" data-code="ar" id="btn-ar" onclick="setLang('ar')" title="العربية">العربية</button>
+    </div>
+</nav>
+<div class="hero">
+  <h1>🔒 Gizlilik Politikası</h1>
+  <p>GemininSesi — Kişisel verileriniz ve haklarınız</p>
+</div>
+<div class="content">
+  <div class="doc-card">
+    <div class="highlight">Bu politika, GemininSesi platformunu kullanan tüm kullanıcılar için geçerlidir. Çocuk güvenliği önceliğimizdir.</div>
+    <h2>1. Toplanan Veriler</h2>
+    <h3>Kullanıcı Tarafından Sağlanan</h3>
+    <ul>
+      <li>Ad, soyad, e-posta adresi</li>
+      <li>Ebeveyn/vasi bilgileri ve rol seçimi (anne/baba)</li>
+      <li>Ses kayıtları (masallar ve şarkı performansları)</li>
+      <li>Ödeme bilgileri (IBAN/hesap numarası — şifreli saklanır)</li>
+    </ul>
+    <h3>Otomatik Toplanan</h3>
+    <ul>
+      <li>Tarayıcı türü ve dil tercihi</li>
+      <li>Platform kullanım istatistikleri (anonim)</li>
+    </ul>
+    <h2>2. Çocuk Gizliliği (COPPA / KVKK)</h2>
+    <p>GemininSesi, 13 yaşın altındaki çocuklardan doğrudan veri toplamaz. Çocuklara ait ses kayıtları yalnızca ebeveyn/vasi onayı ile platforma yüklenir. Ebeveyn onay belgesi saklı tutulur.</p>
+    <div class="highlight">⚓ Ebeveyn Onayı: Çocuğa ait her içerik için velayet hakkı sahibi ebeveyn/vasinin yazılı dijital onayı zorunludur.</div>
+    <h2>3. Verilerin Kullanımı</h2>
+    <ul>
+      <li>Platform hizmetlerinin sunulması</li>
+      <li>Masal ve şarkıların yayınlanması</li>
+      <li>Satış komisyonu ödemelerinin yapılması</li>
+      <li>Yasal yükümlülüklerin yerine getirilmesi</li>
+    </ul>
+    <h2>4. Veri Paylaşımı</h2>
+    <p>Kişisel verileriniz; yasal zorunluluk, ödeme işlemcileri (IBAN havalesi için) ve içerik denetim süreçleri dışında üçüncü taraflarla paylaşılmaz.</p>
+    <h2>5. Ses Kayıtları</h2>
+    <p>Platforma yüklenen tüm ses kayıtları önce admin incelemesinden geçer. Onaylanmayan kayıtlar 30 gün içinde sistematik olarak silinir. Onaylanan kayıtlar, kullanıcı hesabı aktif olduğu sürece saklanır.</p>
+    <h2>6. Haklarınız</h2>
+    <ul>
+      <li>Verilerinize erişim ve kopyasını talep etme</li>
+      <li>Verilerinizin düzeltilmesini isteme</li>
+      <li>Verilerinizin silinmesini talep etme ("unutulma hakkı")</li>
+      <li>İşlemeye itiraz etme</li>
+    </ul>
+    <h2>7. İletişim</h2>
+    <p>Gizlilik ile ilgili sorularınız için: <strong>gizlilik@gemininsesi.com</strong></p>
+    <div class="update-date">Son güncelleme: Temmuz 2026</div>
+  </div>
+</div>
+
+<script>
+/* ===================================================================
+   GemininSesi — 5 dilli i18n motoru (TR / EN / JA / ZH / AR)
+   Nitelik tabanlı: data-tr / data-tr-html / data-placeholder-tr
+   =================================================================== */
+const GS_LEGAL = {"en": "We have <strong>no organic connection or commercial partnership</strong> with the AI product <strong>Gemini</strong> in any business capacity. We are a modest content creator whose founding purpose is to be of benefit to humanity and society.", "ja": "私たちはAI製品<strong>Gemini</strong>と、事業上の<strong>有機的なつながりや商業的提携は一切ありません。</strong>社会と人類の役に立つことを使命とする、ささやかなコンテンツ制作者です。", "zh": "我们与人工智能产品<strong>Gemini</strong>在商业领域<strong>没有任何有机联系或商业合作关系。</strong>我们是一家以服务社会、造福人类为宗旨的普通内容创作者。", "ar": "لا توجد لنا <strong>أي صلة عضوية أو شراكة تجارية</strong> مع منتج الذكاء الاصطناعي <strong>Gemini</strong> في أي مجال من مجالات العمل. نحن منتج محتوى متواضع هدفه الأساسي خدمة المجتمع والإنسانية."};
+const GS_LANGS = ['tr','en','ja','zh','ar'];
+
+function gsLang(){ return document.documentElement.getAttribute('data-lang') || 'tr'; }
+
+/* Sözlük/nesne tabanlı metinler için güvenli seçici (EN'e, sonra TR'ye düşer) */
+function gsT(obj){
+  if (!obj) return '';
+  const l = gsLang();
+  return obj[l] !== undefined ? obj[l] : (obj.en !== undefined ? obj.en : obj.tr);
+}
+/* Ürün gibi alan tabanlı veriler: name_tr / name_en ... */
+function gsPick(obj, field, lang){
+  const l = lang || gsLang();
+  return obj[field + '_' + l] || obj[field + '_en'] || obj[field + '_tr'] || '';
+}
+
+function gsApply(lang){
+  if (GS_LANGS.indexOf(lang) === -1) lang = 'tr';
+  const html = document.documentElement;
+  html.setAttribute('data-lang', lang);
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-code') === lang);
+  });
+
+  document.querySelectorAll('[data-tr]').forEach(function(el){
+    if (el.children.length === 0) {
+      const v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    }
+  });
+  document.querySelectorAll('[data-tr-html]').forEach(function(el){
+    const v = el.getAttribute('data-' + lang + '-html');
+    if (v !== null) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-placeholder-tr]').forEach(function(el){
+    const v = el.getAttribute('data-placeholder-' + lang);
+    if (v !== null) el.placeholder = v;
+  });
+  const lt = document.getElementById('legalText');
+  if (lt && GS_LEGAL[lang]) lt.innerHTML = GS_LEGAL[lang];
+  try { localStorage.setItem('gs_lang', lang); } catch(e){}
+}
+
+function setLang(lang){
+  gsApply(lang);
+  try {
+    if (typeof setLangBase === 'function') setLangBase(lang);
+    else if (typeof renderProducts === 'function') renderProducts();
+  } catch(e){ console.warn('setLang hook:', e); }
+}
+
+/* Öncelik: ?lang=xx > kayıtlı tercih > tarayıcı dili */
+(function(){
+  const q = new URLSearchParams(location.search).get('lang');
+  let want = null;
+  if (q && GS_LANGS.indexOf(q.toLowerCase()) > -1) want = q.toLowerCase();
+  if (!want) { try { want = localStorage.getItem('gs_lang'); } catch(e){} }
+  if (!want || GS_LANGS.indexOf(want) === -1) {
+    const nav = (navigator.language || 'tr').toLowerCase();
+    want = nav.startsWith('tr') ? 'tr'
+         : nav.startsWith('ja') ? 'ja'
+         : nav.startsWith('zh') ? 'zh'
+         : nav.startsWith('ar') ? 'ar' : 'en';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setLang(want); });
+  } else { setLang(want); }
+})();
+</script>
+
+<script>
+/* ===== Hukuki metin çevirileri (TR -> EN/JA/ZH/AR) ===== */
+const GS_DOC = {"gizlilik.html": {"← Ana Sayfa": {"en": "← Home", "ja": "← ホーム", "zh": "← 首页", "ar": "→ الصفحة الرئيسية"}, "🔒 Gizlilik Politikası": {"en": "🔒 Privacy Policy", "ja": "🔒 プライバシーポリシー", "zh": "🔒 隐私政策", "ar": "🔒 سياسة الخصوصية"}, "GemininSesi — Kişisel verileriniz ve haklarınız": {"en": "GemininSesi — Your personal data and your rights", "ja": "GemininSesi — あなたの個人データと権利", "zh": "GemininSesi — 您的个人数据与权利", "ar": "GemininSesi — بياناتك الشخصية وحقوقك"}, "Bu politika, GemininSesi platformunu kullanan tüm kullanıcılar için geçerlidir. Çocuk güvenliği önceliğimizdir.": {"en": "This policy applies to all users of the GemininSesi platform. Child safety is our priority.", "ja": "このポリシーはGemininSesiプラットフォームのすべての利用者に適用されます。子どもの安全が私たちの最優先事項です。", "zh": "本政策适用于 GemininSesi 平台的所有用户。儿童安全是我们的首要任务。", "ar": "تنطبق هذه السياسة على جميع مستخدمي منصة GemininSesi. سلامة الأطفال أولويتنا."}, "1. Toplanan Veriler": {"en": "1. Data We Collect", "ja": "1. 収集するデータ", "zh": "1. 收集的数据", "ar": "1. البيانات التي نجمعها"}, "Kullanıcı Tarafından Sağlanan": {"en": "Provided by the User", "ja": "利用者が提供する情報", "zh": "用户提供的信息", "ar": "بيانات يقدّمها المستخدم"}, "Ad, soyad, e-posta adresi": {"en": "First and last name, email address", "ja": "氏名、メールアドレス", "zh": "姓名、电子邮箱地址", "ar": "الاسم واللقب والبريد الإلكتروني"}, "Ebeveyn/vasi bilgileri ve rol seçimi (anne/baba)": {"en": "Parent/guardian information and role selection (mother/father)", "ja": "保護者・後見人の情報と役割の選択（お母さん／お父さん）", "zh": "家长／监护人信息及角色选择（妈妈／爸爸）", "ar": "معلومات الوالد/الوصي واختيار الدور (أم/أب)"}, "Ses kayıtları (masallar ve şarkı performansları)": {"en": "Audio recordings (stories and song performances)", "ja": "音声記録（おはなしと歌のパフォーマンス）", "zh": "录音（故事与歌曲表演）", "ar": "التسجيلات الصوتية (الحكايات والأداءات الغنائية)"}, "Ödeme bilgileri (IBAN/hesap numarası — şifreli saklanır)": {"en": "Payment details (IBAN/account number — stored encrypted)", "ja": "支払い情報（IBAN／口座番号 — 暗号化して保存）", "zh": "支付信息（IBAN／账号 — 加密保存）", "ar": "معلومات الدفع (IBAN/رقم الحساب — تُحفظ مشفّرة)"}, "Otomatik Toplanan": {"en": "Collected Automatically", "ja": "自動的に収集する情報", "zh": "自动收集的信息", "ar": "بيانات تُجمع تلقائيًا"}, "Tarayıcı türü ve dil tercihi": {"en": "Browser type and language preference", "ja": "ブラウザの種類と言語設定", "zh": "浏览器类型与语言偏好", "ar": "نوع المتصفح وتفضيل اللغة"}, "Platform kullanım istatistikleri (anonim)": {"en": "Platform usage statistics (anonymous)", "ja": "プラットフォームの利用統計（匿名）", "zh": "平台使用统计（匿名）", "ar": "إحصاءات استخدام المنصة (مجهولة)"}, "2. Çocuk Gizliliği (COPPA / KVKK)": {"en": "2. Children's Privacy (COPPA / KVKK)", "ja": "2. 子どものプライバシー（COPPA / KVKK）", "zh": "2. 儿童隐私（COPPA / KVKK）", "ar": "2. خصوصية الأطفال (COPPA / KVKK)"}, "GemininSesi, 13 yaşın altındaki çocuklardan doğrudan veri toplamaz. Çocuklara ait ses kayıtları yalnızca ebeveyn/vasi onayı ile platforma yüklenir. Ebeveyn onay belgesi saklı tutulur.": {"en": "GemininSesi does not collect data directly from children under 13. Children's audio recordings are uploaded to the platform only with parent/guardian consent. The parental consent record is retained.", "ja": "GemininSesiは13歳未満の子どもから直接データを収集しません。子どもの音声記録は保護者・後見人の同意がある場合にのみアップロードされます。保護者の同意記録は保管されます。", "zh": "GemininSesi 不直接收集 13 岁以下儿童的数据。儿童的录音仅在家长／监护人同意的情况下上传。家长同意记录将被保留。", "ar": "لا تجمع GemininSesi بيانات مباشرة من الأطفال دون 13 عامًا. ولا تُرفع تسجيلات الأطفال إلى المنصة إلا بموافقة الوالد/الوصي، ويُحتفظ بسجل الموافقة."}, "⚓ Ebeveyn Onayı: Çocuğa ait her içerik için velayet hakkı sahibi ebeveyn/vasinin yazılı dijital onayı zorunludur.": {"en": "⚓ Parental Consent: written digital consent from the parent/guardian holding custody is mandatory for every item of content belonging to a child.", "ja": "⚓ 保護者の同意：子どものコンテンツごとに、親権を持つ保護者・後見人の書面（デジタル）同意が必須です。", "zh": "⚓ 家长同意：每一项涉及儿童的内容都必须获得拥有监护权的家长／监护人的书面（数字）同意。", "ar": "⚓ موافقة الوالدين: الموافقة الرقمية المكتوبة من الوالد/الوصي صاحب الحضانة إلزامية لكل محتوى يخص الطفل."}, "3. Verilerin Kullanımı": {"en": "3. How We Use Data", "ja": "3. データの利用目的", "zh": "3. 数据的使用", "ar": "3. استخدام البيانات"}, "Platform hizmetlerinin sunulması": {"en": "Providing platform services", "ja": "プラットフォーム機能の提供", "zh": "提供平台服务", "ar": "تقديم خدمات المنصة"}, "Masal ve şarkıların yayınlanması": {"en": "Publishing stories and songs", "ja": "おはなしと歌の公開", "zh": "发布故事与歌曲", "ar": "نشر الحكايات والأغاني"}, "Satış komisyonu ödemelerinin yapılması": {"en": "Processing sales commission payouts", "ja": "販売報酬の支払い", "zh": "支付销售分成", "ar": "تنفيذ مدفوعات عمولات البيع"}, "Yasal yükümlülüklerin yerine getirilmesi": {"en": "Meeting legal obligations", "ja": "法的義務の履行", "zh": "履行法律义务", "ar": "الوفاء بالالتزامات القانونية"}, "4. Veri Paylaşımı": {"en": "4. Data Sharing", "ja": "4. データの共有", "zh": "4. 数据共享", "ar": "4. مشاركة البيانات"}, "Kişisel verileriniz; yasal zorunluluk, ödeme işlemcileri (IBAN havalesi için) ve içerik denetim süreçleri dışında üçüncü taraflarla paylaşılmaz.": {"en": "Your personal data is not shared with third parties except where legally required, with payment processors (for IBAN transfers), and in content moderation processes.", "ja": "個人データは、法的義務、決済事業者（IBAN送金のため）、コンテンツ審査の各場合を除き、第三者と共有されません。", "zh": "除法律要求、支付服务商（用于 IBAN 汇款）及内容审核流程外，您的个人数据不会与第三方共享。", "ar": "لا تُشارك بياناتك الشخصية مع أطراف ثالثة إلا عند الاقتضاء القانوني، أو مع معالجي المدفوعات (لتحويلات IBAN)، أو في عمليات مراجعة المحتوى."}, "5. Ses Kayıtları": {"en": "5. Audio Recordings", "ja": "5. 音声記録", "zh": "5. 录音", "ar": "5. التسجيلات الصوتية"}, "Platforma yüklenen tüm ses kayıtları önce admin incelemesinden geçer. Onaylanmayan kayıtlar 30 gün içinde sistematik olarak silinir. Onaylanan kayıtlar, kullanıcı hesabı aktif olduğu sürece saklanır.": {"en": "All audio uploads pass through admin review first. Rejected recordings are systematically deleted within 30 days. Approved recordings are kept as long as the user account remains active.", "ja": "アップロードされた音声はすべて管理者の審査を受けます。承認されなかった記録は30日以内に定期的に削除されます。承認された記録はアカウントが有効な間、保存されます。", "zh": "所有上传的录音都先经管理员审核。未通过的录音将在 30 天内系统性删除。通过审核的录音在用户账户有效期间保存。", "ar": "تمر جميع التسجيلات المرفوعة بمراجعة الإدارة أولًا. وتُحذف التسجيلات غير المقبولة بشكل منهجي خلال 30 يومًا. أما المقبولة فتبقى ما دام الحساب نشطًا."}, "6. Haklarınız": {"en": "6. Your Rights", "ja": "6. あなたの権利", "zh": "6. 您的权利", "ar": "6. حقوقك"}, "Verilerinize erişim ve kopyasını talep etme": {"en": "Access your data and request a copy", "ja": "データへのアクセスとコピーの請求", "zh": "访问您的数据并索取副本", "ar": "الوصول إلى بياناتك وطلب نسخة منها"}, "Verilerinizin düzeltilmesini isteme": {"en": "Request correction of your data", "ja": "データの訂正を求める", "zh": "要求更正您的数据", "ar": "طلب تصحيح بياناتك"}, "Verilerinizin silinmesini talep etme (\"unutulma hakkı\")": {"en": "Request deletion of your data (\"right to be forgotten\")", "ja": "データの削除を求める（「忘れられる権利」）", "zh": "要求删除您的数据（\"被遗忘权\"）", "ar": "طلب حذف بياناتك (\"الحق في النسيان\")"}, "İşlemeye itiraz etme": {"en": "Object to processing", "ja": "処理に異議を唱える", "zh": "反对数据处理", "ar": "الاعتراض على المعالجة"}, "7. İletişim": {"en": "7. Contact", "ja": "7. お問い合わせ", "zh": "7. 联系我们", "ar": "7. التواصل"}, "Gizlilik ile ilgili sorularınız için:": {"en": "For privacy questions:", "ja": "プライバシーに関するお問い合わせ：", "zh": "隐私相关问题请联系：", "ar": "لأسئلة الخصوصية:"}, "Son güncelleme: Temmuz 2026": {"en": "Last updated: July 2026", "ja": "最終更新：2026年7月", "zh": "最后更新：2026 年 7 月", "ar": "آخر تحديث: يوليو 2026"}}};
+const GS_DOC_ORIG = new WeakMap();
+function gsDocApply(lang){
+  const base = GS_DOC[document.documentElement.getAttribute('data-doc-page')] || null;
+  document.querySelectorAll('.hero, .content, nav').forEach(function(scope){
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      const txt = node.nodeValue.trim();
+      if (!txt) return;
+      let orig = GS_DOC_ORIG.get(node);
+      if (orig === undefined) { orig = txt; GS_DOC_ORIG.set(node, orig); }
+      const entry = base && base[orig];
+      if (!entry) return;
+      const target = lang === 'tr' ? orig : (entry[lang] || entry.en || orig);
+      const lead = node.nodeValue.match(/^\s*/)[0];
+      const trail = node.nodeValue.match(/\s*$/)[0];
+      node.nodeValue = lead + target + trail;
+    });
+  });
+}
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#023E8A;color:#fff;font:600 12px/1.4 system-ui,sans-serif;text-align:center;padding:6px 10px;opacity:.94">DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz</div></body>
+</html>
