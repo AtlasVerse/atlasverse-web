@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemi'nin Evreni — Her Satıcı Bir Kaptan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B2438;
+    --ink-deep: #071726;
+    --sail: #F2EDE1;
+    --sail-dim: #E4DCC8;
+    --brass: #9C6B32;
+    --brass-light: #C99456;
+    --moss: #3E5C54;
+    --coral: #C1553B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--ink); color: var(--sail); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; padding-bottom: 40px; }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; color: var(--sail); }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(11, 36, 56, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(242, 237, 225, 0.08); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.01em; }
+  .brand em { font-style: normal; color: var(--brass-light); }
+  .nav-links { display: flex; gap: 32px; font-size: 0.92rem; color: var(--sail-dim); }
+  .nav-links a:hover { color: var(--sail); }
+  .nav-cta { background: var(--brass); color: var(--ink-deep); padding: 10px 20px; border-radius: 3px; font-size: 0.9rem; font-weight: 500; }
+  .voyage { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 0 40px; }
+  .route-track { position: relative; }
+  .route-svg { position: absolute; top: 0; left: 20px; width: 8px; height: 100%; }
+  .route-line-path { stroke: var(--brass); stroke-width: 2; fill: none; stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: draw-route 2.4s ease-out forwards; }
+  @keyframes draw-route { to { stroke-dashoffset: 0; } }
+  .port-marker { position: absolute; left: 12px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); border: 2px solid var(--brass); opacity: 0; animation: port-appear 0.4s ease-out forwards; }
+  @keyframes port-appear { to { opacity: 1; } }
+  .stop { padding: 90px 0; }
+  .stop:first-child { padding-top: 70px; }
+  .hero-eyebrow { color: var(--brass-light); font-size: 0.95rem; margin-bottom: 18px; font-family: 'Fraunces', serif; font-style: italic; }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.12; max-width: 15ch; margin-bottom: 26px; }
+  .hero p.lead { font-size: 1.15rem; color: var(--sail-dim); max-width: 46ch; margin-bottom: 36px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--brass); color: var(--ink-deep); padding: 14px 28px; border-radius: 3px; font-weight: 500; font-size: 0.98rem; }
+  .btn-secondary { border: 1px solid rgba(242, 237, 225, 0.3); padding: 14px 28px; border-radius: 3px; font-weight: 500; font-size: 0.98rem; color: var(--sail); }
+  .btn-secondary:hover { border-color: var(--sail); }
+  .section-label { font-family: 'Fraunces', serif; font-style: italic; color: var(--brass-light); font-size: 0.95rem; margin-bottom: 16px; }
+  .stop h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); max-width: 20ch; margin-bottom: 20px; }
+  .stop p.desc { color: var(--sail-dim); max-width: 52ch; margin-bottom: 40px; font-size: 1.02rem; }
+  .vocab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(242, 237, 225, 0.1); border: 1px solid rgba(242, 237, 225, 0.1); }
+  .vocab-item { background: var(--ink); padding: 28px; }
+  .vocab-item .term { font-family: 'Fraunces', serif; font-size: 1.15rem; color: var(--brass-light); margin-bottom: 8px; }
+  .vocab-item .def { color: var(--sail-dim); font-size: 0.94rem; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .split-card { border-left: 2px solid var(--moss); padding-left: 24px; }
+  .split-card.brass { border-left-color: var(--brass); }
+  .split-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+  .split-card p { color: var(--sail-dim); font-size: 0.96rem; }
+  .stop.final { padding-bottom: 120px; }
+  .final-box { background: var(--ink-deep); border: 1px solid rgba(242, 237, 225, 0.1); padding: 56px 48px; text-align: left; }
+  .final-box h2 { margin-bottom: 14px; }
+  .final-box p { color: var(--sail-dim); margin-bottom: 28px; max-width: 42ch; }
+  footer { border-top: 1px solid rgba(242, 237, 225, 0.08); padding: 40px 0; }
+  .footer-hierarchy { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--sail-dim); flex-wrap: wrap; }
+  .footer-hierarchy .powered { color: var(--brass-light); font-weight: 600; }
+  .footer-sep { color: rgba(242, 237, 225, 0.3); }
+  .footer-copy { margin-top: 12px; font-size: 0.82rem; color: rgba(242, 237, 225, 0.4); }
+  .ribbon { position: fixed; left: 0; right: 0; bottom: 0; background: #6C5CE7; color: #fff; font: 700 12px/1.4 system-ui, sans-serif; text-align: center; padding: 8px 10px; z-index: 99; }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .voyage { grid-template-columns: 32px 1fr; gap: 0 20px; }
+    .route-svg { left: 12px; }
+    .port-marker { left: 4px; }
+    .vocab-grid { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; gap: 32px; }
+    .final-box { padding: 36px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .route-line-path { animation: none; stroke-dashoffset: 0; }
+    .port-marker { animation: none; opacity: 1; }
+  }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Gemi'nin <em>Evreni</em></div>
+    <div class="nav-links">
+      <a href="#nasil-calisir">Nasıl çalışır</a>
+      <a href="#pazaryeri">Pazaryeri</a>
+      <a href="#yolculuk">Yolculuk</a>
+    </div>
+    <a href="#" class="nav-cta">Kaptan Ol</a>
+  </div>
+</nav>
+
+<div class="wrap voyage">
+  <div class="route-track">
+    <svg class="route-svg" viewBox="0 0 8 3000" preserveAspectRatio="none">
+      <path class="route-line-path" d="M 4 0 L 4 3000"></path>
+    </svg>
+    <div class="port-marker" style="top: 90px; animation-delay: 0.3s;"></div>
+    <div class="port-marker" style="top: 520px; animation-delay: 0.9s;"></div>
+    <div class="port-marker" style="top: 1050px; animation-delay: 1.5s;"></div>
+    <div class="port-marker" style="top: 1550px; animation-delay: 2.0s;"></div>
+  </div>
+
+  <div>
+    <section class="stop hero">
+      <div class="hero-eyebrow">Yeni bir liman açılıyor</div>
+      <h1>Herkes kendi gemisinin kaptanı.</h1>
+      <p class="lead">Gemi'nin Evreni, satıcıların filo kurduğu, alıcıların liman liman ilerlediği bir pazaryeri. Her sipariş bir sefer, her keşif bir rota kaydı.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Yolculuğa çık</a>
+        <a href="#nasil-calisir" class="btn-secondary">Nasıl çalışır</a>
+      </div>
+    </section>
+
+    <section class="stop" id="nasil-calisir">
+      <div class="section-label">Liman sözlüğü</div>
+      <h2>Alışılmış terimler yerine, denizin dili.</h2>
+      <p class="desc">Her rol ve her adım, gemi metaforuyla eşleşiyor — böylece platformdaki her hareket sezgisel bir anlam taşıyor.</p>
+      <div class="vocab-grid">
+        <div class="vocab-item"><div class="term">Kaptan</div><div class="def">Mağaza açan satıcı. Kendi filosunu yönetir.</div></div>
+        <div class="vocab-item"><div class="term">Yük</div><div class="def">Satışa sunulan ürün.</div></div>
+        <div class="vocab-item"><div class="term">Sefer</div><div class="def">Sipariş süreci — liman liman ilerleyen bir rota.</div></div>
+        <div class="vocab-item"><div class="term">Pusula</div><div class="def">Keşfet ve öneri motoru.</div></div>
+        <div class="vocab-item"><div class="term">Hazine Sandığı</div><div class="def">Favoriler ve istek listesi.</div></div>
+        <div class="vocab-item"><div class="term">Rota Kaydı</div><div class="def">Geçmiş seferlerden oluşan değerlendirme geçmişi.</div></div>
+      </div>
+    </section>
+
+    <section class="stop" id="pazaryeri">
+      <div class="section-label">İki katman, tek gemi</div>
+      <h2>Pazaryeri ve yolculuk aynı anda ilerler.</h2>
+      <p class="desc">Gemi'nin Evreni hem bir alışveriş altyapısı hem de kullanıcının kendi ilerleyişini gösteren bir deneyim katmanı.</p>
+      <div class="split">
+        <div class="split-card brass">
+          <h3>Pazaryeri katmanı</h3>
+          <p>Kaptanlar mağaza açar, yük listeler, PİP oranı her ekranda net gösterilir. Ödeme lisanslı ödeme kuruluşu altyapısıyla güvence altında.</p>
+        </div>
+        <div class="split-card" id="yolculuk">
+          <h3>Yolculuk katmanı</h3>
+          <p>Her kullanıcının bir sefer defteri vardır — ziyaret ettiği limanlar, keşfettiği kaptanlar, kazandığı rozetler orada birikir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop final">
+      <div class="final-box">
+        <h2>İlk limana demir at.</h2>
+        <p>Kaptan olarak filonu kur, ya da alıcı olarak ilk seferine başla.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">Kaptan Ol</a>
+          <a href="#" class="btn-secondary">Alışverişe Başla</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-hierarchy">
+      <span>Atlasverse</span><span class="footer-sep">→</span><span>DigitaliaGroup</span><span class="footer-sep">→</span><span class="powered">Powered by Dorydat Technologies</span>
+    </div>
+    <div class="footer-copy">© 2026 Gemi'nin Evreni. Tüm hakları saklıdır.</div>
+  </div>
+</footer>
+<div class="ribbon">DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz</div>
+</body>
+</html>
