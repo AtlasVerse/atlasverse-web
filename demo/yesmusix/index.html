@@ -1,0 +1,52 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YesmusiX demo — AtlasVerse</title><meta name="description" content="An interactive learning platform for keyboard instruments with MIDI support."><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--text:#13241d;--muted:#4b6358;--em:#0f7a55;--em2:#09573c;--gold:#c9a227;--line:rgba(15,122,85,.22);--soft:rgba(201,162,39,.14)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a110e;--card:#111b17;--text:#ecf3ef;--muted:#9eb3aa;--line:rgba(192,204,199,.2);--soft:rgba(201,162,39,.18)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+html[lang="tr"] .en,html[lang="en"] .tr{display:none!important}
+a{color:var(--em)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+header.top .brand{font-weight:800;color:var(--em);text-decoration:none}
+nav.menu{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+nav.menu a{text-decoration:none;color:var(--text)}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:4px 12px;font-weight:700;cursor:pointer}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.2;margin-bottom:8px}
+h2{font-size:1.25rem;margin:26px 0 10px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+p{margin:8px 0;color:var(--muted)} p.lead{font-size:1.05rem;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin-top:0}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--gold);background:var(--soft);color:var(--text)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--em),var(--em2));color:#fff!important;text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--em)!important;border-color:var(--em)}
+.btn[disabled],.btn.off{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin:10px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)} th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all}
+.note{border:1px dashed var(--gold);background:var(--soft);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--text);margin:14px 0}
+footer.foot{border-top:1px solid var(--line);padding:22px 16px;text-align:center;font-size:13px;color:var(--muted)}
+footer.foot nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+ul.clean{list-style:none;padding:0} ul.clean li{padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.legal h2{margin-top:22px} .legal p,.legal li{color:var(--text)} .legal ul{padding-left:20px}
+</style><script>(function(){var d=document.documentElement,k="av_lang";try{var s=localStorage.getItem(k);if(s==="tr"||s==="en")d.lang=s;else if(!/^tr/i.test(navigator.language||""))d.lang="en";}catch(e){}
+window.avLang=function(){var n=d.lang==="tr"?"en":"tr";d.lang=n;try{localStorage.setItem(k,n)}catch(e){}};})();</script></head><body>
+<header class="top"><a class="brand" href="../../">AtlasVerse</a><nav class="menu"><a href="../../"><span class="tr">Ana sayfa</span><span class="en">Home</span></a><a href="../"><span class="tr">Tüm demolar</span><span class="en">All demos</span></a></nav><button class="lang" type="button" onclick="avLang()" aria-label="TR / EN"><span class="tr">EN</span><span class="en">TR</span></button></header>
+<main><h1>YesmusiX <span class="tr">Demo</span><span class="en">Demo</span></h1><p class="lead"><span class="tr">Ekrandaki klavyeyle iki oktav çalın. Bir gam seçerek notaların yerini görün.</span><span class="en">Play two octaves on the on-screen keyboard. Pick a scale to see where the notes sit.</span></p>
+<div class="card"><label><span class="tr">Gam (C kökü)</span><span class="en">Scale (root C)</span></label><select id="sc"><option value="">—</option><option value="0,2,4,5,7,9,11">C <span class="tr">majör</span><span class="en">major</span></option><option value="0,2,3,5,7,8,10">C <span class="tr">minör</span><span class="en">minor</span></option><option value="0,2,4,7,9">C <span class="tr">pentatonik</span><span class="en">pentatonic</span></option></select>
+<div id="kb" style="display:flex;margin-top:14px;touch-action:none;user-select:none"></div><p id="nn" class="mono">—</p>
+<p><span class="tr">Bilgisayarda: A S D F G H J (beyaz), W E T Y U (siyah) tuşlarıyla çalın.</span><span class="en">On a computer: play with A S D F G H J (white) and W E T Y U (black).</span></p></div>
+<script>(function(){var AC=window.AudioContext||window.webkitAudioContext,ctx,names=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+var kb=document.getElementById("kb"),keys=[];
+function play(m){ctx=ctx||new AC();var o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.35,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1.1);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.2);document.getElementById("nn").textContent=names[m%12]+(Math.floor(m/12)-1)}
+for(var m=60;m<84;m++){(function(m){var blk=[1,3,6,8,10].indexOf(m%12)>=0;var k=document.createElement("button");k.type="button";k.dataset.pc=m%12;k.style.cssText=blk?"background:#13241d;color:#fff;width:22px;height:90px;margin:0 -11px;z-index:2;border:1px solid #000;border-radius:0 0 6px 6px":"background:#fff;color:#13241d;flex:1;min-width:26px;height:150px;border:1px solid #888;border-radius:0 0 8px 8px";k.onpointerdown=function(e){e.preventDefault();play(m)};kb.appendChild(k);keys.push(k)})(m)}
+var map={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71};document.addEventListener("keydown",function(e){if(!e.repeat&&map[e.key])play(map[e.key])});
+document.getElementById("sc").onchange=function(){var s=this.value?this.value.split(",").map(Number):null;keys.forEach(function(k){k.style.outline=s&&s.indexOf(+k.dataset.pc)>=0?"3px solid #c9a227":"none"})};})();</script><div class="row"><a class="btn ghost" href="../../"><span class="tr">← Ana sayfa</span><span class="en">← Home</span></a></div></main><footer class="foot"><nav><a href="../../gizlilik/"><span class="tr">Gizlilik</span><span class="en">Privacy</span></a><a href="mailto:atlas@atlasverse.co.uk">atlas@atlasverse.co.uk</a></nav>© 2026 AtlasVerse Digitalia Group Ltd. <span class="tr">Tüm hakları saklıdır.</span><span class="en">All rights reserved.</span></footer></body></html>
