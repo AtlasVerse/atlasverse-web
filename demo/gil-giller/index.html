@@ -10,10 +10,16 @@ p.t{max-width:560px;margin:18px auto;padding:0 18px;text-align:center;line-heigh
 .c i{display:block;height:64px;border-radius:10px;background:#db2777;opacity:.18;margin-bottom:10px}
 .b{display:block;margin:20px auto;border:0;border-radius:12px;padding:12px 22px;background:#bbb;color:#fff;font-weight:700}
 .rib{position:fixed;left:0;right:0;bottom:0;background:#6C5CE7;color:#fff;font:700 12px/1.4 system-ui;text-align:center;padding:8px 10px}
+.gm{max-width:560px;margin:22px auto 0;padding:0 14px}.gm h2{font-size:18px;margin-bottom:8px}
+.q{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 6px #0001}.q p{font-weight:700;margin-bottom:10px}
+.o{display:block;width:100%;text-align:left;border:2px solid #eee;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;font:inherit}
+.o.ok{border-color:#16a34a;background:#e8f8ee}.o.no{border-color:#e11d48;background:#fdecef}
+.fb{margin-top:10px;font-size:14px;color:#4b4760;min-height:20px}.sc{margin-top:10px;font-weight:700}
+.nx{margin-top:10px;border:0;border-radius:10px;padding:9px 16px;background:#db2777;color:#fff;font-weight:700}
 </style></head><body>
 <header><div class="ic">💬</div><h1>Gil Giller</h1><div class="sub" id="sub"></div>
 <div class="lg"><button id="b1" class="on">TR</button><button id="b2">EN</button></div></header>
-<p class="t" id="tx"></p><div class="g" id="g"></div><button class="b" id="bt" disabled></button>
+<p class="t" id="tx"></p><div class="gm"><h2 id="gh"></h2><div class="q"><p id="gq"></p><div id="go"></div><div class="fb" id="gf"></div><div class="sc" id="gs"></div><button class="nx" id="gn" style="display:none"></button></div></div><div class="g" id="g"></div><button class="b" id="bt" disabled></button>
 <div class="rib" id="rb"></div>
 <script>
 const D={"sub": ["Kayınvalide diplomasisi", "In-law diplomacy"], "tx": ["İngilizce konuşulan ülkelerde kayınvalide ilişkisini oyunla yumuşatan uygulama.", "An app that softens the in-law relationship with games in English-speaking countries."], "items": [["Günün diplomasi görevi", "Diplomacy quest of the day", "3 dakika", "3 minutes"], ["Tatlı cevap", "Sweet reply", "Örnek cümleler", "Sample lines"], ["Hediye fikri", "Gift idea", "Yaşa göre", "By age"], ["Aile ağacı", "Family tree", "Basit", "Simple"]]};let L='tr';
@@ -24,4 +30,22 @@ bt.textContent=i?'Coming soon':'Yakında';
 rb.textContent=i?'DEMO · no real data, payment or membership · interface preview only':'DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz';
 b1.className=i?'':'on';b2.className=i?'on':''}
 b1.onclick=()=>{L='tr';r()};b2.onclick=()=>{L='en';r()};r();
+
+const Q=[
+["\"You never cook it right.\"",[["\"I love your recipe. Could you show me your secret?\"",1],["\"Mine is better anyway.\"",0],["\"Fine, you do it then.\"",0]]],
+["\"You are spoiling the children.\"",[["\"The kids adore your treats. Shall we agree on one rule together?\"",1],["\"Stop it. They are my kids.\"",0],["\"Whatever.\"",0]]],
+["\"We always visit your family, never mine.\"",[["\"Let's plan both. Which weekend suits your side?\"",1],["\"You started this.\"",0],["\"Then stay home.\"",0]]],
+["\"Your mother is too much.\"",[["\"I know she means well. Can we set a visiting rhythm we both like?\"",1],["\"She is always like this.\"",0],["\"Talk to her yourself.\"",0]]]];
+const FT=[["Diplomatik: derdini söylüyor, ateşi düşürüyor.","Diplomatic: it keeps the point and lowers the heat."],["Fazla sert: kavgayı başlatır.","Too sharp: it starts a fight."]];
+let qi=0,sc=0,done=0;
+function gm(){const i=L=='tr'?0:1;gh.textContent=i?'Mini game: soften the sentence':'Mini oyun: cümleyi yumuşat';
+gn.textContent=i?'Next':'Sonraki';
+if(qi>=Q.length){gq.textContent=i?'Finished!':'Bitti!';go.innerHTML='';gf.textContent='';gs.textContent=(i?'Score: ':'Puan: ')+sc+'/'+Q.length;gn.style.display='block';gn.textContent=i?'Play again':'Tekrar oyna';return}
+const q=Q[qi];gq.textContent=q[0];go.innerHTML=q[1].map((o,k)=>'<button class="o" data-k="'+k+'">'+o[0]+'</button>').join('');
+go.querySelectorAll('.o').forEach(b=>b.onclick=()=>{if(done)return;done=1;const o=q[1][b.dataset.k];b.classList.add(o[1]?'ok':'no');
+if(o[1])sc++;else go.querySelectorAll('.o').forEach((x,k)=>{if(q[1][k][1])x.classList.add('ok')});
+gf.textContent=FT[o[1]?0:1][i];gs.textContent=(i?'Score: ':'Puan: ')+sc;gn.style.display='block'});
+if(!done){gf.textContent='';gs.textContent=(i?'Score: ':'Puan: ')+sc;gn.style.display='none'}}
+gn.onclick=()=>{if(qi>=Q.length){qi=0;sc=0}else qi++;done=0;gm()};
+const _r=r;r=function(){_r();gm()};r();
 </script></body></html>
