@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#7cb9a8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Geminisalla.com - Parmaklarının hızıyla gerçek gemilerin sallandığı eğlence ve mizah portalı.">
+    <title>GeminiSalla! 🚢 | Parmaklarına Güvenen Kaptanların Yeri</title>
+
+    <!-- PWA Manifest (Tek Dosya Dinamik Veri URL) -->
+    <link rel="manifest" id="pwa-manifest">
+
+    <style>
+        :root {
+            /* Varsayılan Tema: Çağla (Gündüz) */
+            --bg-color: #f4f9f7;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --text-color: #1c2e2a;
+            --muted-text: #4a6660;
+            --accent: #3d8b74;
+            --accent-glow: rgba(61, 139, 116, 0.45);
+            --hex-stroke: rgba(61, 139, 116, 0.22);
+            --border-color: rgba(61, 139, 116, 0.25);
+            --danger-accent: #d94343;
+        }
+
+        /* Çağla Gece */
+        [data-theme="cagla"][data-mode="night"] {
+            --bg-color: #0e1815;
+            --card-bg: rgba(20, 34, 30, 0.88);
+            --text-color: #e6f2ef;
+            --muted-text: #95b5ad;
+            --accent: #5ec2a4;
+            --accent-glow: rgba(94, 194, 164, 0.5);
+            --hex-stroke: rgba(94, 194, 164, 0.22);
+            --border-color: rgba(94, 194, 164, 0.28);
+        }
+
+        /* Lady (Parlayan Canlı Mor - Gündüz) */
+        [data-theme="lady"][data-mode="day"] {
+            --bg-color: #f9f3fc;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #2b133d;
+            --muted-text: #684485;
+            --accent: #9b26f5;
+            --accent-glow: rgba(155, 38, 245, 0.55);
+            --hex-stroke: rgba(155, 38, 245, 0.28);
+            --border-color: rgba(155, 38, 245, 0.3);
+        }
+
+        /* Lady (Parlayan Canlı Mor - Gece) */
+        [data-theme="lady"][data-mode="night"] {
+            --bg-color: #12071c;
+            --card-bg: rgba(28, 12, 43, 0.88);
+            --text-color: #f5e8ff;
+            --muted-text: #bd99db;
+            --accent: #c05cff;
+            --accent-glow: rgba(192, 92, 255, 0.7);
+            --hex-stroke: rgba(192, 92, 255, 0.35);
+            --border-color: rgba(192, 92, 255, 0.35);
+        }
+
+        /* Boy (Parlayan Canlı Lacivert - Gündüz) */
+        [data-theme="boy"][data-mode="day"] {
+            --bg-color: #f2f6fc;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #0d1f3c;
+            --muted-text: #3d5a8a;
+            --accent: #1652f0;
+            --accent-glow: rgba(22, 82, 240, 0.5);
+            --hex-stroke: rgba(22, 82, 240, 0.25);
+            --border-color: rgba(22, 82, 240, 0.28);
+        }
+
+        /* Boy (Parlayan Canlı Lacivert - Gece) */
+        [data-theme="boy"][data-mode="night"] {
+            --bg-color: #060d1c;
+            --card-bg: rgba(11, 23, 48, 0.88);
+            --text-color: #e6f0ff;
+            --muted-text: #8eaee0;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.68);
+            --hex-stroke: rgba(59, 130, 246, 0.32);
+            --border-color: rgba(59, 130, 246, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Eşkenar İçi Boş Altıgen Petek Arka Planı (Responsive) */
+        .honeycomb-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-size: 90px 156px;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .honeycomb-bg { background-size: 120px 208px; }
+        }
+        @media (min-width: 1440px) {
+            .honeycomb-bg { background-size: 160px 277px; }
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Üst Kontrol Barı (Hap Seçiciler) */
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.5px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .pill-group {
+            display: inline-flex;
+            background: rgba(128, 128, 128, 0.12);
+            padding: 3px;
+            border-radius: 999px;
+            gap: 2px;
+        }
+
+        .pill-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* Kart Yapısı */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .humorous-badge {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--danger-accent);
+            background: rgba(217, 67, 67, 0.1);
+            border: 1px solid rgba(217, 67, 67, 0.25);
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 0.92rem;
+            color: var(--muted-text);
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+
+        /* Kaptan Adı Girişi */
+        .captain-box {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .captain-input {
+            background: rgba(128, 128, 128, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+            width: 210px;
+            text-align: center;
+        }
+
+        /* Sayaç ve Unvan */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .stat-pill {
+            background: rgba(128, 128, 128, 0.1);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .stat-pill span {
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-weight: 900;
+        }
+
+        /* Gemi Sahnesi */
+        .ship-stage {
+            position: relative;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 8px 0 16px;
+            user-select: none;
+        }
+
+        .ship-emoji {
+            font-size: 110px;
+            line-height: 1;
+            display: inline-block;
+            transition: transform 0.08s ease-out;
+            filter: drop-shadow(0 10px 14px rgba(0,0,0,0.18));
+            cursor: pointer;
+        }
+
+        .waves {
+            position: absolute;
+            bottom: 8px;
+            font-size: 1.5rem;
+            letter-spacing: 6px;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        /* Dev Salla Butonu */
+        .shake-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            font-size: 1.35rem;
+            font-weight: 900;
+            padding: 18px 36px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 6px 24px var(--accent-glow);
+            transition: transform 0.08s ease, box-shadow 0.2s ease;
+            width: 100%;
+            max-width: 340px;
+            user-select: none;
+        }
+
+        .shake-btn:active {
+            transform: scale(0.94);
+        }
+
+        .share-row {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-pill {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .secondary-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Liderlik Tablosu */
+        .leaderboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .leaderboard-header h2 {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .leader-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .leader-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: rgba(128, 128, 128, 0.08);
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .leader-item.is-user {
+            border-color: var(--accent);
+            background: rgba(128, 128, 128, 0.14);
+        }
+
+        .leader-rank {
+            font-weight: 900;
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        .leader-score {
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* Fırtına Kartı Alanı */
+        .storm-card {
+            background: rgba(217, 67, 67, 0.08);
+            border: 1px dashed rgba(217, 67, 67, 0.45);
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .storm-btn {
+            display: inline-block;
+            background: var(--danger-accent);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 13px 22px;
+            border-radius: 999px;
+            box-shadow: 0 4px 16px rgba(217, 67, 67, 0.35);
+            margin-bottom: 10px;
+            transition: transform 0.15s ease;
+        }
+
+        .storm-btn:active {
+            transform: scale(0.96);
+        }
+
+        .storm-note {
+            font-size: 0.78rem;
+            color: var(--muted-text);
+            line-height: 1.45;
+        }
+
+        /* Footer & Yasal Feragatname */
+        footer {
+            text-align: center;
+            padding: 16px 12px 32px;
+            font-size: 0.74rem;
+            color: var(--muted-text);
+            line-height: 1.5;
+        }
+
+        .legal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        /* Yukarı Çık Butonu */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--accent-glow);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+        }
+
+        /* Bildirim Toast */
+        .toast {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body data-theme="cagla" data-mode="day">
+
+    <div class="honeycomb-bg" id="honeycombBg"></div>
+    <div class="toast" id="toastMsg">Kopyalandı!</div>
+
+    <div class="container" id="topHeader">
+        <!-- Üst Bar -->
+        <header>
+            <div class="brand">🚢 GeminiSalla!</div>
+            <div class="controls">
+                <!-- Tema Hap Seçici -->
+                <div class="pill-group" role="group" aria-label="Tema Seçimi">
+                    <button class="pill-btn active" data-set-theme="cagla">Çağla</button>
+                    <button class="pill-btn" data-set-theme="lady">Lady</button>
+                    <button class="pill-btn" data-set-theme="boy">Boy</button>
+                </div>
+                <!-- Gece/Gündüz Hap Seçici -->
+                <div class="pill-group" role="group" aria-label="Mod Seçimi">
+                    <button class="pill-btn active" data-set-mode="day">☀️</button>
+                    <button class="pill-btn" data-set-mode="night">🌙</button>
+                </div>
+                <!-- Dil Hap Seçici -->
+                <div class="pill-group" role="group" aria-label="Dil Seçimi">
+                    <button class="pill-btn active" data-set-lang="tr">TR</button>
+                    <button class="pill-btn" data-set-lang="en">EN</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Ana Oyun Sahnesi -->
+        <main class="card">
+            <div class="humorous-badge" data-i18n="warning">
+                ⚠️ YAPAY ZEKÂ OLAN GEMINI DEĞİL, PARMAKLARININ HIZIYLA GERÇEK GEMİLERİN SALLANDIĞI YER!
+            </div>
+
+            <h1 data-i18n="title">GEMİNİ SALLA! 🚢💥</h1>
+            <p class="subtitle" data-i18n="subtitle">
+                Parmaklarına ve hızına güveniyorsan butona bas veya telefonunu salla; koskoca şilebi devirmeden sallama rekorunu kır!
+            </p>
+
+            <div class="captain-box">
+                <input type="text" id="captainName" class="captain-input" maxlength="20" placeholder="Kaptan Adını Yaz..." />
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-pill">
+                    <span data-i18n="countLabel">Sallama:</span> <span id="shakeCount">0</span>
+                </div>
+                <div class="stat-pill">
+                    <span data-i18n="rankLabel">Unvan:</span> <span id="captainRank">Acemi Miço</span>
+                </div>
+            </div>
+
+            <div class="ship-stage">
+                <div class="ship-emoji" id="shipEmoji" onclick="shakeShip()">🚢</div>
+                <div class="waves">🌊🌊🌊🌊🌊</div>
+            </div>
+
+            <button class="shake-btn" id="shakeBtn" onclick="shakeShip()" data-i18n="shakeBtn">
+                💥 GEMİNİ SALLA! 💥
+            </button>
+
+            <div class="share-row">
+                <button class="secondary-pill" onclick="shareChallenge()" data-i18n="shareBtn">
+                    📲 Zehir Zekâlı Arkadaşına Meydan Oku
+                </button>
+                <button class="secondary-pill" id="installPwaBtn" style="display:none;" onclick="installPWA()" data-i18n="installBtn">
+                    ⬇️ Uygulamayı Yükle
+                </button>
+            </div>
+        </main>
+
+        <!-- Canlı Liderlik Tablosu ve Fırtına Kartı -->
+        <section class="card">
+            <div class="leaderboard-header">
+                <h2 data-i18n="leaderTitle">🏆 En Çılgın Kurmay Kaptanlar</h2>
+                <span style="font-size:0.75rem; color:var(--accent); font-weight:700;" data-i18n="sampleTag">Örnek liste</span>
+            </div>
+
+            <ul class="leader-list" id="leaderList"></ul>
+
+            <!-- Fırtına Kartı: henüz satışta değil -->
+            <div class="storm-card">
+                <button type="button" class="storm-btn" data-i18n="stormBtn" disabled style="opacity:.6;cursor:not-allowed;border:0;font:inherit;">
+                    🌊 Fırtına Kartı — yakında
+                </button>
+                <p class="storm-note" data-i18n="stormNote">
+                    Fırtına Kartı henüz satışta değil. Herkesin aynı listede yarıştığı gerçek liderlik tablosu açıldığında burada duyurulacak. Şimdilik liste yalnızca örnektir; puanın sadece bu telefonda saklanır.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer & Yasal Güvence -->
+        <footer id="bottomFooter">
+            <div class="legal-box" data-i18n="legalText">
+                <strong>geminisalla.com</strong>, Türkçe "Gemi" kelimesinden türetilmiş denizcilik temalı tamamen ücretsiz bir mizah ve sıralama oyunudur. Sitede yer alan hiçbir etkinlik veya dijital Fırtına Kartı kullanıcıya maddî bir kazanç, ödül veya menfaat sağlamaz. Google LLC veya Google Gemini markası ile hiçbir ilgisi, bağı veya ticari ilişkisi bulunmamaktadır.
+            </div>
+            <div>© 2026 geminisalla.com • Türkiye</div>
+        </footer>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Yukarı Çık">↑</button>
+
+    <script>
+        // 1. Dinamik İçi Boş Eşkenar Altıgen Petek Arka Plan Üretici
+        function updateHoneycomb() {
+            const stroke = getComputedStyle(document.body).getPropertyValue('--hex-stroke').trim();
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="90" height="156" viewBox="0 0 90 156">
+                <path d="M45 0 L90 26 L90 78 L45 104 L0 78 L0 26 Z M45 104 L45 156" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+            </svg>`;
+            document.getElementById('honeycombBg').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+        }
+
+        // 2. Tema, Gece/Gündüz ve Dil Yönetimi (Auto-i18n)
+        const translations = {
+            tr: {
+                warning: "⚠️ YAPAY ZEKÂ OLAN GEMINI DEĞİL, PARMAKLARININ HIZIYLA GERÇEK GEMİLERİN SALLANDIĞI YER!",
+                title: "GEMİNİ SALLA! 🚢💥",
+                subtitle: "Parmaklarına ve hızına güveniyorsan butona bas veya telefonunu salla; koskoca şilebi devirmeden sallama rekorunu kır!",
+                countLabel: "Sallama:",
+                rankLabel: "Unvan:",
+                shakeBtn: "💥 GEMİNİ SALLA! 💥",
+                shareBtn: "📲 Zehir Zekâlı Arkadaşına Meydan Oku",
+                installBtn: "⬇️ Uygulamayı Yükle",
+                leaderTitle: "🏆 En Çılgın Kurmay Kaptanlar",
+                stormBtn: "🌊 Fırtına Kartı — yakında",
+                stormNote: "Fırtına Kartı henüz satışta değil. Herkesin aynı listede yarıştığı gerçek liderlik tablosu açıldığında burada duyurulacak. Şimdilik liste yalnızca örnektir; puanın sadece bu telefonda saklanır.",
+                sampleTag: "Örnek liste",
+                legalText: "geminisalla.com, Türkçe 'Gemi' kelimesinden türetilmiş denizcilik temalı tamamen ücretsiz bir mizah ve sıralama oyunudur. Sitede yer alan hiçbir etkinlik veya dijital Fırtına Kartı kullanıcıya maddî bir kazanç, ödül veya menfaat sağlamaz. Google LLC veya Google Gemini markası ile hiçbir ilgisi, bağı veya ticari ilişkisi bulunmamaktadır."
+            },
+            en: {
+                warning: "⚠️ NOT THE AI GEMINI — THIS IS WHERE REAL SHIPS ROCK AT THE SPEED OF YOUR FINGERS!",
+                title: "ROCK YOUR SHIP! 🚢💥",
+                subtitle: "Trust your fingers and speed! Tap the button or shake your phone to break the ship-rocking record without capsizing!",
+                countLabel: "Shakes:",
+                rankLabel: "Rank:",
+                shakeBtn: "💥 ROCK THE SHIP! 💥",
+                shareBtn: "📲 Challenge a Sharp-Witted Friend",
+                installBtn: "⬇️ Install App",
+                leaderTitle: "🏆 Craziest Master Captains",
+                stormBtn: "🌊 Storm Card — coming soon",
+                stormNote: "The Storm Card is not on sale yet. It will be announced here once the real shared leaderboard opens. For now the list is a sample only; your score is stored on this phone only.",
+                sampleTag: "Sample list",
+                legalText: "geminisalla.com is a free maritime-themed humor and leaderboard game derived from the Turkish word 'Gemi' (Ship). No activity or digital card provides any monetary prize or financial gain. Not affiliated with Google LLC or Google Gemini."
+            }
+        };
+
+        let currentLang = navigator.language.startsWith('tr') ? 'tr' : 'en';
+
+        function applyLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b.dataset.setLang === lang));
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+            document.getElementById('captainName').placeholder = lang === 'tr' ? "Kaptan Adını Yaz..." : "Enter Captain Name...";
+            updateRank();
+        }
+
+        document.querySelectorAll('[data-set-theme]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.body.dataset.theme = btn.dataset.setTheme;
+                document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateHoneycomb();
+            });
+        });
+
+        document.querySelectorAll('[data-set-mode]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.body.dataset.mode = btn.dataset.setMode;
+                document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateHoneycomb();
+            });
+        });
+
+        document.querySelectorAll('[data-set-lang]').forEach(btn => {
+            btn.addEventListener('click', () => applyLang(btn.dataset.setLang));
+        });
+
+        // 3. Oyun Mekaniği, Hafıza ve Liderlik Tablosu
+        let count = parseInt(localStorage.getItem('gs_count') || '0', 10);
+        let savedName = localStorage.getItem('gs_name') || '';
+        const nameInput = document.getElementById('captainName');
+        const shipEl = document.getElementById('shipEmoji');
+        const countEl = document.getElementById('shakeCount');
+        const rankEl = document.getElementById('captainRank');
+
+        nameInput.value = savedName;
+        countEl.textContent = count;
+
+        nameInput.addEventListener('input', () => {
+            localStorage.setItem('gs_name', nameInput.value.trim());
+            renderLeaderboard();
+        });
+
+        const baseLeaders = [
+            { name: "Kaptan Karadeniz", score: 4850 },
+            { name: "Lodos Reisi", score: 3420 },
+            { name: "Fırtına Avcısı", score: 2190 },
+            { name: "Dalga Kıran", score: 1540 },
+            { name: "Poyraz Tayfa", score: 890 }
+        ];
+
+        function updateRank() {
+            let rank = currentLang === 'tr' ? "Acemi Miço" : "Rookie Deckhand";
+            if (count >= 2500) rank = currentLang === 'tr' ? "Efsane Kurmay Kaptan 👑" : "Legendary Master Captain 👑";
+            else if (count >= 1000) rank = currentLang === 'tr' ? "Tsunami Canavarı 🌪️" : "Tsunami Monster 🌪️";
+            else if (count >= 300) rank = currentLang === 'tr' ? "Deniz Kurdu ⚓" : "Sea Wolf ⚓";
+            else if (count >= 50) rank = currentLang === 'tr' ? "Hafif Lodos Kaptanı 🌊" : "Breeze Captain 🌊";
+            rankEl.textContent = rank;
+        }
+
+        function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+        function renderLeaderboard() {
+            const userName = nameInput.value.trim() || (currentLang === 'tr' ? "Sen (İsimsiz Kaptan)" : "You (Unnamed Captain)");
+            const all = [...baseLeaders, { name: userName, score: count, isUser: true }];
+            all.sort((a, b) => b.score - a.score);
+
+            const listEl = document.getElementById('leaderList');
+            listEl.innerHTML = all.slice(0, 6).map((item, idx) => `
+                <li class="leader-item ${item.isUser ? 'is-user' : ''}">
+                    <span><span class="leader-rank">#${idx + 1}</span> ${esc(item.name)}</span>
+                    <span class="leader-score">${item.score.toLocaleString('tr-TR')} 🚢</span>
+                </li>
+            `).join('');
+        }
+
+        let angleDir = 1;
+        let resetTimer = null;
+
+        function shakeShip() {
+            count++;
+            localStorage.setItem('gs_count', count);
+            countEl.textContent = count;
+            updateRank();
+            renderLeaderboard();
+
+            // Gemi sağa sola yalpalama açısı
+            angleDir *= -1;
+            const tilt = angleDir * (14 + Math.min(count % 10, 8));
+            shipEl.style.transform = `rotate(${tilt}deg) scale(1.06)`;
+
+            // Telefon titreşim desteği
+            if (navigator.vibrate) navigator.vibrate(18);
+
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+                shipEl.style.transform = 'rotate(0deg) scale(1)';
+            }, 220);
+        }
+
+        // Telefonu fiziksel sallama (DeviceMotion) algılama
+        let lastShake = 0;
+        window.addEventListener('devicemotion', (e) => {
+            const acc = e.accelerationIncludingGravity;
+            if (!acc) return;
+            const total = Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z);
+            const now = Date.now();
+            if (total > 32 && now - lastShake > 180) {
+                lastShake = now;
+                shakeShip();
+            }
+        });
+
+        // Meydan Okuma Paylaşım Butonu
+        function shareChallenge() {
+            const text = currentLang === 'tr'
+                ? `geminisalla.com'da gemiyi tam ${count} kez salladım! Parmaklarına ve hızına güvenen o zehir zekâlı kaptanı bekliyorum, bakalım rekorumu geçebilecek misin? 🚢💥`
+                : `I rocked the ship ${count} times on geminisalla.com! Calling any sharp-witted captain who trusts their finger speed to beat my record! 🚢💥`;
+
+            if (navigator.share) {
+                navigator.share({ title: 'GeminiSalla!', text: text, url: window.location.href }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(text + " " + window.location.href);
+                showToast(currentLang === 'tr' ? "Meydan okuma metni kopyalandı!" : "Challenge text copied!");
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toastMsg');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        // 4. Yukarı Çık Butonu ve Footer'dan Header'a Sürekli Döngü
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        let loopLock = false;
+
+        window.addEventListener('scroll', () => {
+            scrollTopBtn.style.display = window.scrollY > 240 ? 'flex' : 'none';
+
+            if (!loopLock && (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2) {
+                loopLock = true;
+                setTimeout(() => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    setTimeout(() => { loopLock = false; }, 800);
+                }, 650);
+            }
+        });
+
+        // 5. Tek Dosya PWA Manifest & Service Worker Kaydı
+        const manifestData = {
+            name: "GeminiSalla! - Denizcilik Eğlence Portalı",
+            short_name: "GeminiSalla",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#f4f9f7",
+            theme_color: "#3d8b74",
+            icons: [{
+                src: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🚢</text></svg>'),
+                sizes: "192x192",
+                type: "image/svg+xml"
+            }]
+        };
+        document.getElementById('pwa-manifest').setAttribute('href', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifestData)));
+
+        if ('serviceWorker' in navigator) {
+            const swCode = `self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));`;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPwaBtn').style.display = 'inline-block';
+        });
+
+        function installPWA() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(() => {
+                deferredPrompt = null;
+                document.getElementById('installPwaBtn').style.display = 'none';
+            });
+        }
+
+        // İlk Yükleme
+        updateHoneycomb();
+        applyLang(currentLang);
+        renderLeaderboard();
+    </script>
+<style>body{padding-bottom:42px}.demo-rib{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#c9a227;color:#13241d;font:800 12px system-ui;text-align:center;padding:9px 8px}#scrollTopBtn{bottom:56px!important}</style><div class="demo-rib">DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz</div></body>
+</html>
