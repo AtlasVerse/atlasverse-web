@@ -737,6 +737,13 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
 @media (min-width: 601px) and (max-width: 1024px) { :root { --petek-size: 32px; } }
 @media (min-width: 1025px) { :root { --petek-size: 36px; } }
 /* END · STANDART PETEK BACKGROUND V1.0 */
+
+  .ssi-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9999}
+  .ssi-ov.show{display:flex}
+  .ssi-sh{background:var(--surface,#fff);color:var(--text-main,#13241d);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px 26px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+  .ssi-sh h3{font-size:20px;margin-bottom:4px}.ssi-sh p.s{font-size:13px;opacity:.75;margin-bottom:12px}
+  .ssi-sh ul{list-style:none;padding:0;margin:0 0 14px}.ssi-sh li{padding:10px 12px;border-radius:12px;background:rgba(15,122,85,.09);margin-bottom:8px;font-size:14px;line-height:1.45}
+  .ssi-sh button{border:0;border-radius:12px;padding:10px 18px;font-weight:700;background:#0f7a55;color:#fff;font-size:14px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://atlasverse.co.uk/#org", "name": "AtlasVerse", "legalName": "AtlasVerse Digitalia Group Ltd", "url": "https://atlasverse.co.uk/", "logo": "https://atlasverse.co.uk/og.png", "email": "atlas@atlasverse.co.uk", "description": "AtlasVerse is a UK-based ecosystem of digital platforms across commerce, talent, media, education and everyday life.", "address": {"@type": "PostalAddress", "streetAddress": "71-75 Shelton Street, Covent Garden", "addressLocality": "London", "postalCode": "WC2H 9JQ", "addressCountry": "GB"}}, {"@type": "WebSite", "@id": "https://atlasverse.co.uk/#site", "url": "https://atlasverse.co.uk/", "name": "AtlasVerse", "publisher": {"@id": "https://atlasverse.co.uk/#org"}, "inLanguage": ["en-GB", "tr"]}]}</script>
 </head>
@@ -766,6 +773,14 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
       <button class="btn btn-primary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
         Dorytimer Proof
+      </button>
+      <button class="btn btn-ghost" id="ssiBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>
+        <span data-i="ssiBtn"></span>
+      </button>
+      <button class="btn btn-ghost" id="infBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"></rect><rect x="3" y="14" width="18" height="6" rx="1"></rect></svg>
+        <span data-i="infBtn"></span>
       </button>
       <button id="sunMenuBtn" class="sun-trigger-btn">
         <span class="sun-icon">☀️</span><span data-i="sunBtn"></span>
@@ -928,7 +943,17 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
       story: 'Hikâyemiz', about: 'Hakkımızda', privacy: 'Gizlilik (UK GDPR)', terms: 'Kullanım Şartları', kvkk: 'KVKK',
       copy: '© 2026 Atlasverse. Tüm hakları saklıdır.',
       themeToNight: 'Gece moduna geç', themeToDay: 'Gündüz moduna geç',
-      sunBtn: 'Ekosistem', sunSoon: 'Çok Yakında', sunLive: 'Aktif', sunNote: 'Bazı bağlantılar ortaklık bağlantısıdır.', sunToast: ' çok yakında yayında!', sunAria: 'Ekosistem menüsünü aç', sunCloseAria: 'Kapat'
+      sunBtn: 'Ekosistem', sunSoon: 'Çok Yakında', sunLive: 'Aktif', sunNote: 'Bazı bağlantılar ortaklık bağlantısıdır.', sunToast: ' çok yakında yayında!', sunAria: 'Ekosistem menüsünü aç', sunCloseAria: 'Kapat',
+      ssiBtn: 'SSICORE', infBtn: 'Altyapı', ssiClose: 'Kapat',
+      ssiT: 'SSICORE', ssiS: 'Ekosistemin merkezî API hub\'ı. Hazırlıkda.',
+      ssiA: 'Tek omurga: plâtformlar ortak bir API ile birbirine bağlanır.',
+      ssiB: 'Lisans koruması ve widget hub: ürünlerimizi izinsiz kopyadan korur.',
+      ssiC: 'Kampanya ve başvuru akışları: ortak yayın ve form altyapısı.',
+      infT: 'Altyapı', infS: 'Ekosistemi taşıyan parçalar. Hazırlıkda.',
+      infA: 'DoryDat Cloud: kenar barındırma ve veri altyapısı.',
+      infB: 'DoryDat SSO: tek giriş ve ortak kimlik.',
+      infC: 'Dorytimer Proof: SHA-256 zaman damgası ile kanıt.',
+      infD: 'SSICORE: plâtformlar arası API hub.'
     },
     en: {
       tabs: [
@@ -945,7 +970,17 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
       story: 'Our Story', about: 'About', privacy: 'Privacy (UK GDPR)', terms: 'Terms of Use', kvkk: 'KVKK',
       copy: '© 2026 Atlasverse. All rights reserved.',
       themeToNight: 'Switch to night mode', themeToDay: 'Switch to day mode',
-      sunBtn: 'Ecosystem', sunSoon: 'Coming Very Soon', sunLive: 'Live', sunNote: 'Some links are partnership links.', sunToast: ' is launching very soon!', sunAria: 'Open ecosystem menu', sunCloseAria: 'Close'
+      sunBtn: 'Ecosystem', sunSoon: 'Coming Very Soon', sunLive: 'Live', sunNote: 'Some links are partnership links.', sunToast: ' is launching very soon!', sunAria: 'Open ecosystem menu', sunCloseAria: 'Close',
+      ssiBtn: 'SSICORE', infBtn: 'Infrastructure', ssiClose: 'Close',
+      ssiT: 'SSICORE', ssiS: 'The central API hub of the ecosystem. In preparation.',
+      ssiA: 'One backbone: platforms connect to each other through a shared API.',
+      ssiB: 'Licence guard and widget hub: protects our products from unauthorised copying.',
+      ssiC: 'Campaign and application flows: shared publishing and form infrastructure.',
+      infT: 'Infrastructure', infS: 'The parts that carry the ecosystem. In preparation.',
+      infA: 'DoryDat Cloud: edge hosting and data infrastructure.',
+      infB: 'DoryDat SSO: single sign-on and shared identity.',
+      infC: 'Dorytimer Proof: evidence through SHA-256 timestamps.',
+      infD: 'SSICORE: the API hub between platforms.'
     }
   };
   T.tr.searchPh='Proje ara…'; T.tr.stSelAll='Tüm aşamalar'; T.tr.stSellive='Yayında'; T.tr.stSel0='Erken sürüm hazır'; T.tr.stSel1='Prototip'; T.tr.stSel2='Planlama'; T.tr.more='Daha fazla göster'; T.tr.none='Sonuç bulunamadı.';
@@ -1675,5 +1710,26 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
   </div>
 </footer>
 
+
+  <div class="ssi-ov" id="ssiOv" role="dialog" aria-modal="true"><div class="ssi-sh" id="ssiSh"></div></div>
+  <script>
+  (function(){
+    var K={ssi:['ssiT','ssiS',['ssiA','ssiB','ssiC']],inf:['infT','infS',['infA','infB','infC','infD']]};
+    function open(k){
+      var lg=document.documentElement.lang==='en'?'en':'tr', D=(typeof T!=='undefined')&&T[lg]; if(!D) return;
+      var c=K[k], sh=document.getElementById('ssiSh');
+      sh.innerHTML='<h3></h3><p class="s"></p><ul></ul><button type="button" id="ssiX"></button>';
+      sh.querySelector('h3').textContent=D[c[0]]; sh.querySelector('.s').textContent=D[c[1]];
+      var ul=sh.querySelector('ul'); c[2].forEach(function(x){var li=document.createElement('li');li.textContent=D[x];ul.appendChild(li)});
+      var x=document.getElementById('ssiX'); x.textContent=D.ssiClose; x.onclick=close;
+      document.getElementById('ssiOv').classList.add('show');
+    }
+    function close(){ document.getElementById('ssiOv').classList.remove('show'); }
+    document.getElementById('ssiBtn').addEventListener('click',function(){open('ssi')});
+    document.getElementById('infBtn').addEventListener('click',function(){open('inf')});
+    document.getElementById('ssiOv').addEventListener('click',function(e){ if(e.target.id==='ssiOv') close(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  })();
+  </script>
 </body>
 </html>
