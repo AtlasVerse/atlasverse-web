@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="boy" data-mode="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gemininprensi.com | AtlasVerse Digitalia Group</title>
+  <style>
+    :root {
+      --bg-base: #050b18;
+      --surface: rgba(10, 22, 46, 0.8);
+      --text-main: #eef4ff;
+      --text-muted: #a6bfeb;
+      --accent: #2f7cff;
+      --accent-glow: rgba(47, 124, 255, 0.55);
+      --hex-stroke: rgba(47, 124, 255, 0.42);
+      --border: rgba(47, 124, 255, 0.32);
+      --radius-pill: 999px;
+      --radius-card: 20px;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-mode="day"] {
+      --bg-base: #f2f6fd;
+      --surface: rgba(255, 255, 255, 0.86);
+      --text-main: #0a1b3d;
+      --text-muted: #3b5380;
+      --hex-stroke: rgba(28, 92, 210, 0.28);
+      --border: rgba(28, 92, 210, 0.22);
+    }
+
+    html[data-theme="cagla"] {
+      --accent: #38b89a;
+      --accent-glow: rgba(56, 184, 154, 0.48);
+      --hex-stroke: rgba(56, 184, 154, 0.38);
+      --border: rgba(56, 184, 154, 0.3);
+    }
+    html[data-theme="cagla"][data-mode="night"] {
+      --bg-base: #061311;
+      --surface: rgba(10, 31, 28, 0.8);
+      --text-main: #edfffb;
+      --text-muted: #a6d4c9;
+    }
+    html[data-theme="cagla"][data-mode="day"] {
+      --bg-base: #f0faf7;
+      --text-main: #0c2b25;
+      --text-muted: #3c6960;
+    }
+
+    html[data-theme="lady"] {
+      --accent: #b84dff;
+      --accent-glow: rgba(184, 77, 255, 0.55);
+      --hex-stroke: rgba(184, 77, 255, 0.42);
+      --border: rgba(184, 77, 255, 0.3);
+    }
+    html[data-theme="lady"][data-mode="night"] {
+      --bg-base: #0b0714;
+      --surface: rgba(24, 15, 42, 0.8);
+      --text-main: #f6f2ff;
+      --text-muted: #c2b3e6;
+    }
+    html[data-theme="lady"][data-mode="day"] {
+      --bg-base: #f7f4fc;
+      --text-main: #1d1233;
+      --text-muted: #5a4b75;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .honeycomb-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: var(--hex-svg);
+      background-repeat: repeat;
+      background-size: var(--hex-bg-size, 96px 166px);
+      filter: drop-shadow(0 0 6px var(--accent-glow));
+      opacity: 0.92;
+      transition: filter var(--transition), opacity var(--transition);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px clamp(16px, 4vw, 36px) 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent), 0 0 22px var(--accent-glow);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: rgba(128, 128, 128, 0.12);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .hero {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: clamp(28px, 5vw, 52px) clamp(20px, 5vw, 44px);
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      margin-bottom: 12px;
+      text-shadow: 0 0 24px var(--accent-glow);
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 22px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .motto {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      padding-left: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px var(--accent-glow);
+    }
+    .card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .input-field, .textarea-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(128, 128, 128, 0.08);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .textarea-field { min-height: 86px; resize: vertical; margin-top: 12px; }
+    .submit-btn {
+      margin-top: 12px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    footer {
+      padding: 20px 24px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #topBtn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 0 16px var(--accent-glow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.25s ease;
+    }
+    #topBtn.visible { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <div class="honeycomb-layer" id="honeycomb"></div>
+
+  <div class="app-shell">
+    <header id="page-top">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>gemininprensi.com</span>
+      </div>
+      <div class="controls">
+        <div class="pill-group" role="group" aria-label="Tema Seçici">
+          <button class="pill-btn" data-set-theme="cagla">Çağla</button>
+          <button class="pill-btn" data-set-theme="lady">Lady</button>
+          <button class="pill-btn active" data-set-theme="boy">Boy</button>
+        </div>
+        <div class="pill-group" role="group" aria-label="Gece Gündüz">
+          <button class="pill-btn active" data-set-mode="night" data-i18n="night">Gece</button>
+          <button class="pill-btn" data-set-mode="day" data-i18n="day">Gündüz</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 data-i18n="heroTitle">Geminin Prensi</h1>
+        <p data-i18n="heroDesc">
+          Parlayan lacivert petek dokusu, dengeli modülleri ve gece/gündüz uyumlu yapısıyla gemininprensi.com prototip arayüzü.
+        </p>
+        <span class="motto" data-i18n="motto">Yetere evet, stoğa hayır, israfa hayır</span>
+      </section>
+
+      <section style="margin-top: 24px;">
+        <h2 class="section-title" data-i18n="secModules">Özel Modüller &amp; Keşif Alanları</h2>
+        <div class="grid">
+          <article class="card">
+            <h3 data-i18n="m1Title">Rota &amp; Modül Vitrini</h3>
+            <p data-i18n="m1Desc">Stoksuz ve israfsız çalışma düzenine uygun, net ve işlevsel modül kartları.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="m2Title">Gece / Gündüz Işık Dengesi</h3>
+            <p data-i18n="m2Desc">Parlayan lacivert altıgen çizgileriyle her ekran boyutunda net kontrast.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="m3Title">Altyapı &amp; Mühür</h3>
+            <p data-i18n="m3Desc">CLOUDAEFRE bulut katmanı üzerinde, SSICORE ve Dorytimer.com (Rev 13 / REF-13) standardıyla korunur.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-box" style="margin-top: 24px;">
+        <h2 class="section-title" data-i18n="secContact">Hızlı Mesaj / Talep Notu</h2>
+        <form id="princeForm">
+          <div class="form-row">
+            <input class="input-field" id="prName" type="text" placeholder="Adınız / Rumuzunuz" required />
+            <input class="input-field" id="prTopic" type="text" placeholder="Konu (Örn: Modül / Görüş)" required />
+          </div>
+          <textarea class="textarea-field" id="prMsg" placeholder="Notunuzu buraya yazabilirsiniz..." required></textarea>
+          <button class="submit-btn" type="submit" data-i18n="sendBtn">Notu Kaydet</button>
+          <div class="status-msg" id="prStatus"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer id="page-footer">
+      <div><strong>AtlasVerse Digitalia Group Ltd</strong> · Türkiye &amp; UK</div>
+      <div>Powered by dorydat.com · Dorytimer.com Rev 13 / REF-13</div>
+    </footer>
+  </div>
+
+  <button id="topBtn" aria-label="Yukarı Çık">↑</button>
+
+  <script>
+    const i18n = {
+      tr: {
+        night: "Gece", day: "Gündüz",
+        heroTitle: "Geminin Prensi",
+        heroDesc: "Parlayan lacivert petek dokusu, dengeli modülleri ve gece/gündüz uyumlu yapısıyla gemininprensi.com prototip arayüzü.",
+        motto: "Yetere evet, stoğa hayır, israfa hayır",
+        secModules: "Özel Modüller & Keşif Alanları",
+        m1Title: "Rota & Modül Vitrini", m1Desc: "Stoksuz ve israfsız çalışma düzenine uygun, net ve işlevsel modül kartları.",
+        m2Title: "Gece / Gündüz Işık Dengesi", m2Desc: "Parlayan lacivert altıgen çizgileriyle her ekran boyutunda net kontrast.",
+        m3Title: "Altyapı & Mühür", m3Desc: "CLOUDAEFRE bulut katmanı üzerinde, SSICORE ve Dorytimer.com (Rev 13 / REF-13) standardıyla korunur.",
+        secContact: "Hızlı Mesaj / Talep Notu", sendBtn: "Notu Kaydet",
+        saved: "Notunuz tarayıcı oturumunda hazırlandı."
+      },
+      en: {
+        night: "Night", day: "Day",
+        heroTitle: "Prince of the Ship",
+        heroDesc: "A prototype interface for gemininprensi.com featuring glowing navy honeycomb texture, balanced modules, and day/night support.",
+        motto: "Yes to enough, no to excess stock, no to waste",
+        secModules: "Custom Modules & Discovery Spaces",
+        m1Title: "Route & Module Showcase", m1Desc: "Clear, functional module cards aligned with zero-excess-stock and zero-waste principles.",
+        m2Title: "Day / Night Light Balance", m2Desc: "Glowing navy hexagonal lines with crisp contrast across all screen sizes.",
+        m3Title: "Infrastructure & Seal", m3Desc: "Protected on CLOUDAEFRE cloud layer, powered by SSICORE and sealed via Dorytimer.com (Rev 13 / REF-13).",
+        secContact: "Quick Message / Request Note", sendBtn: "Save Note",
+        saved: "Your note has been recorded locally for this session."
+      }
+    };
+
+    const lang = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n;
+      if (i18n[lang][k]) el.textContent = i18n[lang][k];
+    });
+
+    function updateHoneycomb() {
+      const html = document.documentElement;
+      const stroke = getComputedStyle(html).getPropertyValue("--hex-stroke").trim();
+      const w = Math.max(64, Math.min(130, window.innerWidth * 0.08));
+      const h = w * 1.73205;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 100 173.205"><polygon points="50,0 100,28.867 100,86.602 50,115.47 0,86.602 0,28.867" fill="none" stroke="${stroke}" stroke-width="1.8"/><polygon points="0,86.602 50,115.47 50,173.205 0,202.072 -50,173.205 -50,115.47" fill="none" stroke="${stroke}" stroke-width="1.8"/><polygon points="100,86.602 150,115.47 150,173.205 100,202.072 50,173.205 50,115.47" fill="none" stroke="${stroke}" stroke-width="1.8"/></svg>`;
+      const layer = document.getElementById("honeycomb");
+      layer.style.setProperty("--hex-svg", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+      layer.style.setProperty("--hex-bg-size", `${w}px ${h}px`);
+    }
+
+    document.querySelectorAll("[data-set-theme]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.documentElement.setAttribute("data-theme", btn.dataset.setTheme);
+        document.querySelectorAll("[data-set-theme]").forEach(b => b.classList.toggle("active", b === btn));
+        setTimeout(updateHoneycomb, 20);
+      });
+    });
+
+    document.querySelectorAll("[data-set-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.documentElement.setAttribute("data-mode", btn.dataset.setMode);
+        document.querySelectorAll("[data-set-mode]").forEach(b => b.classList.toggle("active", b === btn));
+        setTimeout(updateHoneycomb, 20);
+      });
+    });
+
+    document.getElementById("princeForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("prStatus").textContent = i18n[lang].saved;
+      e.target.reset();
+    });
+
+    window.addEventListener("resize", updateHoneycomb);
+    updateHoneycomb();
+
+    const topBtn = document.getElementById("topBtn");
+    let loopLocked = false;
+    window.addEventListener("scroll", () => {
+      topBtn.classList.toggle("visible", window.scrollY > 180);
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (nearBottom && document.documentElement.scrollHeight > window.innerHeight + 60 && !loopLocked) {
+        loopLocked = true;
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(() => { loopLocked = false; }, 900);
+        }, 500);
+      }
+    });
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  </script>
+<style>body{padding-bottom:42px}.demo-rib{position:fixed;left:0;right:0;bottom:0;background:#6C5CE7;color:#fff;font:700 12px/1.4 system-ui,sans-serif;text-align:center;padding:8px 10px;z-index:99}#topBtn{bottom:56px!important}</style><div class="demo-rib">DEMO · gerçek veri, ödeme ve üyelik yok · yalnızca arayüz</div>
+</body>
+</html>
