@@ -944,6 +944,7 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
       copy: '© 2026 Atlasverse. Tüm hakları saklıdır.',
       themeToNight: 'Gece moduna geç', themeToDay: 'Gündüz moduna geç',
       sunBtn: 'Ekosistem', sunSoon: 'Çok Yakında', sunLive: 'Aktif', sunNote: 'Bazı bağlantılar ortaklık bağlantısıdır.', sunToast: ' çok yakında yayında!', sunAria: 'Ekosistem menüsünü aç', sunCloseAria: 'Kapat',
+      metaLine: 'MetaAtlas, AtlasVerse\'in alt markasıdır ve AtlasVerse Digitalia Group Ltd (Şirket No: 17450225, İngiltere ve Galler\'de kayıtlı, Londra, Birleşik Krallık) tarafından işletilir.',
       ssiBtn: 'SSICORE', infBtn: 'Altyapı', ssiClose: 'Kapat',
       ssiT: 'SSICORE', ssiS: 'Ekosistemin merkezî API hub\'ı. Hazırlıkda.',
       ssiA: 'Tek omurga: plâtformlar ortak bir API ile birbirine bağlanır.',
@@ -971,6 +972,7 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
       copy: '© 2026 Atlasverse. All rights reserved.',
       themeToNight: 'Switch to night mode', themeToDay: 'Switch to day mode',
       sunBtn: 'Ecosystem', sunSoon: 'Coming Very Soon', sunLive: 'Live', sunNote: 'Some links are partnership links.', sunToast: ' is launching very soon!', sunAria: 'Open ecosystem menu', sunCloseAria: 'Close',
+      metaLine: 'MetaAtlas is a sub-brand of AtlasVerse and is operated by AtlasVerse Digitalia Group Ltd (Company No: 17450225, registered in England & Wales, London, UK).',
       ssiBtn: 'SSICORE', infBtn: 'Infrastructure', ssiClose: 'Close',
       ssiT: 'SSICORE', ssiS: 'The central API hub of the ecosystem. In preparation.',
       ssiA: 'One backbone: platforms connect to each other through a shared API.',
@@ -1708,6 +1710,7 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
     <strong>ATLASVERSE DIGITALIA GROUP LTD</strong> • Company No: 17450225 (England &amp; Wales)<br/>
     71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom • atlas@atlasverse.co.uk
   </div>
+  <div style="margin-top:8px;opacity:.85" id="metaLine" data-i="metaLine"></div>
 </footer>
 
 
@@ -1730,6 +1733,7 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
     document.getElementById('ssiOv').addEventListener('click',function(e){ if(e.target.id==='ssiOv') close(); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   })();
+  try{ var m=document.getElementById('metaLine'); if(m&&!m.textContent&&typeof T!=='undefined'){ m.textContent=T[document.documentElement.lang==='en'?'en':'tr'].metaLine; } }catch(e){}
   </script>
 </body>
 </html>
