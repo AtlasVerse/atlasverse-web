@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="cagla" data-mode="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MetaAtlas</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#4f8a3c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://atlasverse.co.uk/metaatlas/">
+<style>
+:root{--r:18px}
+[data-theme=cagla][data-mode=day]{--bg:#f2f8ec;--card:#ffffffe6;--ink:#1c2a18;--mut:#566650;--ac:#4f8a3c;--ac2:#dff0d2;--hex:#4f8a3c22;--bd:#4f8a3c33}
+[data-theme=cagla][data-mode=night]{--bg:#0d1a0f;--card:#14241680;--ink:#e8f3e1;--mut:#9fb596;--ac:#8fcf7a;--ac2:#1d3321;--hex:#8fcf7a1c;--bd:#8fcf7a33}
+[data-theme=lady][data-mode=day]{--bg:#fdf1f6;--card:#ffffffe6;--ink:#2b1520;--mut:#6d4a5a;--ac:#c2417a;--ac2:#fbd9e7;--hex:#c2417a22;--bd:#c2417a33}
+[data-theme=lady][data-mode=night]{--bg:#1b0e15;--card:#2a141f80;--ink:#fbe9f1;--mut:#c99fb2;--ac:#f08cb8;--ac2:#3a1a2a;--hex:#f08cb81c;--bd:#f08cb833}
+[data-theme=boy][data-mode=day]{--bg:#eef5fd;--card:#ffffffe6;--ink:#12223a;--mut:#4a5f7a;--ac:#2f6fb5;--ac2:#d7e8fa;--hex:#2f6fb522;--bd:#2f6fb533}
+[data-theme=boy][data-mode=night]{--bg:#0b1522;--card:#12223580;--ink:#e6f0fb;--mut:#98b0cc;--ac:#7db7f0;--ac2:#172c45;--hex:#7db7f01c;--bd:#7db7f033}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;transition:background .3s,color .3s;overflow-x:hidden}
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;max-width:720px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px;font-size:18px}
+.logo svg{width:30px;height:30px;color:var(--ac)}
+.lang{width:42px;height:42px;border-radius:50%;border:2px solid var(--bd);background:var(--card);padding:0;cursor:pointer;overflow:hidden;display:grid;place-items:center}
+.lang svg{width:100%;height:100%;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 18px 8px;max-width:720px;margin:0 auto}
+.grp{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px}
+.pill{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ac);color:#fff}
+.pill:focus-visible,.lang:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hero{text-align:center;padding:34px 0 10px}
+.badge{display:inline-block;background:var(--ac2);color:var(--ac);border:1px solid var(--bd);font-weight:800;font-size:12px;padding:5px 14px;border-radius:99px;letter-spacing:.4px}
+.hero h1{font-size:clamp(40px,12vw,64px);line-height:1.05;margin:16px 0 6px;letter-spacing:-1px}
+.tag{color:var(--ac);font-weight:700}
+.lead{max-width:560px;margin:14px auto 0;color:var(--mut);font-size:17px}
+.motto{margin:26px auto 0;max-width:560px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px}
+.motto small{display:block;color:var(--mut);font-weight:700;letter-spacing:.6px;text-transform:uppercase;font-size:11px;margin-bottom:6px}
+.motto p{font-size:20px;font-weight:800;line-height:1.35}
+section{margin:34px 0}
+h2{font-size:24px;margin-bottom:4px}
+.sub{color:var(--mut);margin-bottom:14px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800}
+.step b{display:block}.step span{color:var(--mut);font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px}
+.card p+p{margin-top:12px}
+.note{color:var(--mut);font-size:13px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px}
+.ill h3{font-size:18px;margin:16px 0 6px;color:var(--ac)}.ill h3:first-child{margin-top:0}
+form{display:grid;gap:12px;margin-top:12px}
+input[type=email]{width:100%;font:inherit;padding:13px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--ink)}
+label.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+label.ck input{width:22px;height:22px;accent-color:var(--ac);flex:0 0 22px;margin-top:2px}
+label.ck a{color:var(--ac);font-weight:700}
+.btn{font:inherit;border:0;border-radius:14px;padding:14px 18px;font-weight:800;cursor:pointer;background:var(--ac);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.cons{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--ac);background:var(--ac2);color:var(--ink)}
+.cons small{font-weight:600;opacity:.8}
+.dots{display:flex;gap:8px;margin-top:4px;align-items:center}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ac);background:transparent}
+.dots i.on{background:var(--ac)}
+.dots b{font-size:14px;color:var(--ac);margin-left:4px;min-width:24px}
+.cons.done{border-style:solid}
+.msg{min-height:22px;font-weight:700;font-size:14px}.msg.ok{color:var(--ac)}.msg.er{color:#c0392b}
+footer{border-top:1px solid var(--bd);margin-top:40px;padding:24px 18px 34px;text-align:center;font-size:13px;color:var(--mut);background:var(--card)}
+footer .row{max-width:720px;margin:0 auto 10px}
+footer .eco{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+footer .eco a{color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:7px 13px;display:inline-block}
+footer .eco a:hover{border-color:var(--ac);color:var(--ac)}
+footer .eco a small{display:block;font-weight:600;font-size:10.5px;color:var(--mut)}
+footer a.mail{color:var(--ac);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="bg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hx" width="28" height="49" patternUnits="userSpaceOnUse"><path style="fill:var(--hex)" fill-rule="evenodd" d="M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z"/></pattern></defs><rect width="100%" height="100%" fill="url(#hx)"/></svg>
+
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M12 7l4.2 2.5v5L12 17l-4.2-2.5v-5z"/></svg><span>MetaAtlas</span></div>
+  <button class="lang" id="lang" type="button"></button>
+</header>
+<div class="bar" id="bar">
+  <div class="grp" role="group" aria-label="Theme" id="gTheme">
+    <button class="pill" type="button" data-th="cagla" data-i="thC"></button>
+    <button class="pill" type="button" data-th="lady" data-i="thL"></button>
+    <button class="pill" type="button" data-th="boy" data-i="thB"></button>
+  </div>
+  <div class="grp" role="group" aria-label="Mode" id="gMode">
+    <button class="pill" type="button" data-md="day" data-i="dayN"></button>
+    <button class="pill" type="button" data-md="night" data-i="nightN"></button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="badge" data-i="badge"></span>
+    <h1>MetaAtlas</h1>
+    <div class="tag" data-i="tag"></div>
+    <p class="lead" data-i="lead"></p>
+    <div class="motto"><small data-i="mottoL"></small><p data-i="motto"></p></div>
+  </div>
+
+  <section>
+    <h2 data-i="aT"></h2><p class="sub" data-i="aS"></p>
+    <div class="card"><p data-i="aP"></p></div>
+  </section>
+
+  <section>
+    <h2 data-i="jT"></h2><p class="sub" data-i="jS"></p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><b data-i="j1t"></b><span data-i="j1d"></span></div></div>
+      <div class="step"><div class="num">2</div><div><b data-i="j2t"></b><span data-i="j2d"></span></div></div>
+      <div class="step"><div class="num">3</div><div><b data-i="j3t"></b><span data-i="j3d"></span></div></div>
+      <div class="step"><div class="num">4</div><div><b data-i="j4t"></b><span data-i="j4d"></span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i="kT"></h2>
+    <div class="card"><p data-i="kP"></p><p class="note" data-i="kN"></p></div>
+  </section>
+
+  <section>
+    <h2 data-i="sT"></h2>
+    <div class="chips"><span class="chip" data-i="s1"></span><span class="chip" data-i="s2"></span><span class="chip" data-i="s3"></span><span class="chip" data-i="s4"></span></div>
+  </section>
+
+  <section>
+    <h2 data-i="eT"></h2>
+    <div class="card">
+      <p data-i="eP"></p>
+      <form id="ef" novalidate>
+        <input type="email" id="em" autocomplete="email" inputmode="email">
+        <label class="ck"><input type="checkbox" id="pv"><span><span id="pvT"></span> <a id="pvL" href="https://atlasverse.co.uk/gizlilik/" target="_blank" rel="noopener"></a></span></label>
+        <button class="btn cons" type="button" id="cb"><span>I accept with full consent.</span><small id="cbS"></small><span class="dots" aria-live="polite"><i></i><i></i><i></i><b id="cbN"></b></span></button>
+        <button class="btn" type="submit" id="go" disabled></button>
+        <div class="msg" id="ms" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="row" id="fLegal"></div>
+  <div class="row" id="fPow"></div>
+  <div class="row"><a class="mail" id="fBack" href="/"></a></div>
+  <div class="row"><span id="fSup"></span> <a class="mail" href="mailto:atlas@atlasverse.co.uk">atlas@atlasverse.co.uk</a></div>
+</footer>
+
+<script>
+(function(){
+var I={"tr": {"title": "MetaAtlas · AtlasVerse alt markası", "desc": "MetaAtlas, AtlasVerse'in alt markasıdır: ahlâkî ve etik değerlerle adım adım yürünen bir yolculuk. Hazırlıkda.", "badge": "Hazırlıkda", "tag": "AtlasVerse'in devamı", "lead": "Uygulamalarımızı kullananları ahlâkî ve etik değerlerle, insanlığın yararı için adım adım yürüten bir yolculuk.", "mottoL": "Pusulamız", "motto": "İhtiyacıma evet, yetere evet, israfa hayır.", "thTitle": "Renk", "thC": "Çağla", "thL": "Lady", "thB": "Boy", "dayN": "Gündüz", "nightN": "Gece", "langAria": "Dili değiştir: English", "jT": "Yolculuk", "jS": "Dört adımda yol", "j1t": "İhtiyacını bil", "j1d": "Neye gerçekten ihtiyacın olduğunu görmekle başlarsın.", "j2t": "Yeterde dur", "j2d": "Yeter olanı seçersin; fazlası yük olur.", "j3t": "İsrafa yer verme", "j3d": "Kaynağı, zamanı ve emeği boşa harcamazsın.", "j4t": "Güveni biriktir", "j4d": "Her doğru adım, güven olarak kayda geçer.", "kT": "Kapı", "kP": "MetaAtlas'a girmek kolay değildir. Giriş, Donedex, Fulldex ve Tam Teslim projelerinde biriken yüksek beğeni ve onaylarla mümkün olacak. Zamanında teslim gibi olumlu işaretler doğrudan bu ekosisteme kaydedilir.", "kN": "Bu bölüm planlanan yapıyı anlatır; hazırlık sürüyor.", "sT": "Sınırlarımız", "s1": "Faiz yok", "s2": "Kumar yok", "s3": "Alkol yok", "s4": "Flört mekaniği yok", "eT": "Erken erişim", "eP": "MetaAtlas, AtlasVerse çatısı altında olduğu için erken erişim kaydını AtlasVerse Digitalia Group Ltd alır.", "eMail": "E-posta adresin", "ePriv": "Gizlilik Politikası'nı okudum.", "ePrivLink": "Gizlilik Politikası", "eCons": "Tamamen gönül rızasıyla kabul ediyorum.", "eConsHint": "Önce e-posta adresini yaz ve Gizlilik Politikası kutusunu işaretle.", "eGo": "Erken erişime katıl", "eOff": "Erken erişim kaydı yakında açılacak.", "eOk": "Kaydın alındı. Teşekkürler.", "eErr": "Gönderilemedi. Biraz sonra tekrar dene.", "eBad": "Geçerli bir e-posta adresi yaz.", "fLegal": "© 2026 AtlasVerse Digitalia Group Ltd · MetaAtlas, AtlasVerse'in alt markasıdır ve AtlasVerse Digitalia Group Ltd (Şirket No: 17450225, İngiltere ve Galler'de kayıtlı, Londra, Birleşik Krallık) tarafından işletilir.", "fPow": "Dorydat tarafından desteklenir • Bulut altyapısı: CLOUDAEFRE", "fSup": "Destek:", "aT": "Araf", "aS": "Giriş eşiği", "aP": "Araf, kararsızlığın değil; doğru seçimin, sadeleşmenin ve bilinçli bir başlangıcın durağıdır. MetaAtlas’ta her kullanıcı, gereksiz olandan arınıp ihtiyacı olanla buluşur; 'İhtiyacıma evet, yetere evet, israfa hayır' ilkesiyle kendi dijital yolunu güvenle çizer.", "fBack": "← AtlasVerse'e dön"}, "en": {"title": "MetaAtlas · an AtlasVerse sub-brand", "desc": "MetaAtlas is a sub-brand of AtlasVerse: a journey taken step by step with ethics and values. In preparation.", "badge": "In preparation", "tag": "The continuation of AtlasVerse", "lead": "A journey that guides the users of our apps step by step, with moral and ethical values, for the benefit of humanity.", "mottoL": "Our compass", "motto": "Yes to my need, yes to enough, no to waste.", "thTitle": "Colour", "thC": "Çağla", "thL": "Lady", "thB": "Boy", "dayN": "Day", "nightN": "Night", "langAria": "Change language: Türkçe", "jT": "The journey", "jS": "The way in four steps", "j1t": "Know your need", "j1d": "You begin by seeing what you truly need.", "j2t": "Stop at enough", "j2d": "You choose what is enough; more becomes a burden.", "j3t": "Leave no room for waste", "j3d": "You do not waste resources, time or effort.", "j4t": "Build trust", "j4d": "Every right step is recorded as trust.", "kT": "The gate", "kP": "Entering MetaAtlas is not easy. Entry will be possible through the high likes and approvals gathered in the Donedex, Fulldex and Tam Teslim projects. Positive signals such as on-time delivery are recorded directly in this ecosystem.", "kN": "This section describes the planned structure; preparation is under way.", "sT": "Our boundaries", "s1": "No interest", "s2": "No gambling", "s3": "No alcohol", "s4": "No dating mechanics", "eT": "Early access", "eP": "Because MetaAtlas sits under the AtlasVerse roof, early-access sign-ups are received by AtlasVerse Digitalia Group Ltd.", "eMail": "Your email address", "ePriv": "I have read the Privacy Policy.", "ePrivLink": "Privacy Policy", "eCons": "I accept with full consent.", "eConsHint": "First enter your email address and tick the Privacy Policy box.", "eGo": "Join early access", "eOff": "Early-access sign-up will open soon.", "eOk": "You are on the list. Thank you.", "eErr": "Could not send. Please try again shortly.", "eBad": "Enter a valid email address.", "fLegal": "© 2026 AtlasVerse Digitalia Group Ltd · MetaAtlas is a sub-brand of AtlasVerse and is operated by AtlasVerse Digitalia Group Ltd (Company No: 17450225, registered in England & Wales, London, UK).", "fPow": "Powered by Dorydat • Cloud Infrastructure: CLOUDAEFRE", "fSup": "Support:", "aT": "Araf", "aS": "The entry threshold", "aP": "Araf is not a place of indecision; it is the stop for the right choice, for simplifying, and for a conscious beginning. In MetaAtlas, every user sheds what is unnecessary and meets what they need; with the principle 'Yes to my need, yes to enough, no to waste', they draw their own digital path with confidence.", "fBack": "← Back to AtlasVerse"}};
+/* Erken erişim sunucu adresi. Boşsa form "yakında" der. Sunucu kurulunca https adresini buraya yaz. */
+var ENDPOINT=(window.META_EARLY_ACCESS_ENDPOINT||"");
+var $=function(i){return document.getElementById(i)},H=document.documentElement,L='tr',cnt=0,sent=false;
+function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var FTR='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#E30A17"/><circle cx="17" cy="20" r="8.2" fill="#fff"/><circle cx="19.6" cy="20" r="6.6" fill="#E30A17"/><path fill="#fff" d="M25.5 20l5.7-1.9-3.5 4.8v-5.8l3.5 4.8z"/></svg>';
+var FEN='<svg viewBox="0 0 40 40"><defs><clipPath id="cc"><circle cx="20" cy="20" r="20"/></clipPath></defs><g clip-path="url(#cc)"><rect width="40" height="40" fill="#012169"/><path d="M0 0L40 40M40 0L0 40" stroke="#fff" stroke-width="7"/><path d="M0 0L40 40M40 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M20 0v40M0 20h40" stroke="#fff" stroke-width="11"/><path d="M20 0v40M0 20h40" stroke="#C8102E" stroke-width="6"/></g></svg>';
+function detect(){var s=ld('ma_lang');if(s==='tr'||s==='en')return s;var l=(navigator.languages&&navigator.languages[0])||navigator.language||'en';return /^tr/i.test(l)?'tr':'en'}
+function T(k){return I[L][k]}
+function apply(){
+  H.lang=L;document.title=T('title');document.querySelector('meta[name=description]').setAttribute('content',T('desc'));
+  document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=T(e.getAttribute('data-i'))});
+  $('lang').innerHTML=L==='tr'?FTR:FEN;$('lang').setAttribute('aria-label',T('langAria'));
+  $('pvT').textContent=T('ePriv');$('pvL').textContent=T('ePrivLink');$('em').placeholder=T('eMail');$('em').setAttribute('aria-label',T('eMail'));
+  $('cbS').textContent=L==='tr'?T('eCons'):'';$('go').textContent=T('eGo');
+  $('fLegal').textContent=T('fLegal');$('fPow').textContent=T('fPow');$('fBack').textContent=T('fBack');$('fSup').textContent=T('fSup');
+  form();paint();
+}
+function paint(){
+  document.querySelectorAll('[data-th]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-th')===H.getAttribute('data-theme'))});
+  document.querySelectorAll('[data-md]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-md')===H.getAttribute('data-mode'))});
+  var c=getComputedStyle(H).getPropertyValue('--bg').trim();document.querySelector('meta[name=theme-color]').setAttribute('content',c||'#4f8a3c');
+}
+function setTheme(t){H.setAttribute('data-theme',t);st('ma_theme',t);paint()}
+function setMode(m){H.setAttribute('data-mode',m);st('ma_mode',m);paint()}
+function ready(){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('em').value.trim())&&$('pv').checked}
+function dots(){var d=document.querySelectorAll('.dots i');d.forEach(function(x,i){x.className=i<cnt?'on':''});$('cbN').textContent=cnt?'×'+cnt:'';$('cb').className='btn cons'+(cnt>=3?' done':'');$('go').disabled=!(cnt>=3&&ready()&&!sent)}
+function form(){
+  var off=!ENDPOINT;
+  ['em','pv','cb'].forEach(function(i){$(i).disabled=off});
+  if(off){$('go').disabled=true;$('ms').className='msg';$('ms').textContent=T('eOff')}
+  else if(!sent){$('ms').textContent=''}
+  dots();
+}
+$('lang').onclick=function(){L=L==='tr'?'en':'tr';st('ma_lang',L);apply()};
+document.querySelectorAll('[data-th]').forEach(function(b){b.onclick=function(){setTheme(b.getAttribute('data-th'))}});
+document.querySelectorAll('[data-md]').forEach(function(b){b.onclick=function(){setMode(b.getAttribute('data-md'))}});
+function reset(){if(cnt){cnt=0;dots()}}
+$('em').addEventListener('input',function(){reset();$('ms').textContent=''});
+$('pv').addEventListener('change',function(){reset();$('ms').textContent=''});
+$('cb').onclick=function(){
+  if(!ready()){$('ms').className='msg er';$('ms').textContent=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('em').value.trim())?T('eConsHint'):T('eBad');return}
+  $('ms').textContent='';if(cnt<3)cnt++;dots();
+};
+$('ef').addEventListener('submit',function(e){
+  e.preventDefault();if(!ENDPOINT||cnt<3||!ready()||sent)return;
+  $('go').disabled=true;
+  fetch(ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('em').value.trim(),platform:'MetaAtlas',lang:L,consent:true,consent_count:3,privacy_accepted:true})})
+  .then(function(r){if(!r.ok)throw 0;sent=true;$('ms').className='msg ok';$('ms').textContent=T('eOk');dots()})
+  .catch(function(){$('ms').className='msg er';$('ms').textContent=T('eErr');dots()});
+});
+/* başlangıç */
+var th=ld('ma_theme'),md=ld('ma_mode');
+if(th==='cagla'||th==='lady'||th==='boy')H.setAttribute('data-theme',th);
+if(md!=='day'&&md!=='night')md=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day';
+H.setAttribute('data-mode',md);
+L=detect();apply();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
+})();
+</script>
+</body>
+</html>
