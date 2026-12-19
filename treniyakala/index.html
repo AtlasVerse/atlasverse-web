@@ -284,6 +284,8 @@ header{
 }
 #hdr-arama-input::placeholder{color:#8A7263;opacity:1}
 #hdr-arama-input:focus{outline:0}
+#hdr-arama-input{-webkit-appearance:none;appearance:none}
+#hdr-arama-input::-webkit-search-cancel-button,#hdr-arama-input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hdr-arama-kutu button{
   background:var(--neon-cyan);color:#00232a;border:0;border-radius:18px;padding:9px 18px;
   font-family:'Manrope';font-weight:800;font-size:.8rem;cursor:pointer;white-space:nowrap;flex:none;
@@ -1128,7 +1130,7 @@ header .topbar,header .hdr-arama-dis{padding-left:22px;padding-right:22px}
     <div class="hdr-arama-sarmal" id="hdr-arama-sarmal">
       <div class="hdr-arama-kutu">
         <span class="hdr-arama-ikon">🔍</span>
-        <input type="text" id="hdr-arama-input" autocomplete="off"
+        <input type="search" name="q" id="hdr-arama-input" autocomplete="off"
           oninput="hdrAramaGuncelle()" onfocus="hdrAramaGuncelle()"
           onkeydown="if(event.key==='Enter')hdrAramaEnter()"
           data-tr-ph="Ürün, vagon, marka ara — örn. kulaklık, 57 ya da Talentology"
@@ -1402,9 +1404,9 @@ header .topbar,header .hdr-arama-dis{padding-left:22px;padding-right:22px}
       <h3 data-tr="Kokpite Giriş" data-en="Cockpit Sign-In" data-zh="驾驶舱登录">Kokpite Giriş</h3>
       <p data-tr="Üye, tedarikçi veya arbitraj — herkes aynı kapıdan girer. Sistem rolünü otomatik tanır ve seni doğru panele yönlendirir." data-en="Member, supplier or arbitrage — everyone enters through the same door. The system recognizes your role and routes you to the right panel." data-zh="会员、供应商或套利用户——所有人都从同一扇门进入。系统会自动识别你的角色，并将你导向正确的后台面板。">Üye, tedarikçi veya arbitraj — herkes aynı kapıdan girer. Sistem rolünü otomatik tanır ve seni doğru panele yönlendirir.</p>
       <label data-tr="E-posta" data-en="Email" data-zh="电子邮箱">E-posta</label>
-      <input type="email" placeholder="makinist@catchthetrain.com">
+      <input type="email" autocomplete="off" placeholder="makinist@catchthetrain.com">
       <label data-tr="Şifre" data-en="Password" data-zh="密码">Şifre</label>
-      <input type="password" placeholder="••••••••">
+      <input type="password" autocomplete="new-password" placeholder="••••••••">
       <button class="btn-yakala" onclick="girisYap()" data-tr="Kokpite Gir" data-en="Enter the Cockpit" data-zh="进入驾驶舱">Kokpite Gir</button>
     </div>
 
@@ -1434,11 +1436,11 @@ header .topbar,header .hdr-arama-dis{padding-left:22px;padding-right:22px}
       <label data-tr="Ad Soyad" data-en="Full Name" data-zh="姓名">Ad Soyad</label>
       <input type="text" placeholder="Ahmet Yıldız">
       <label data-tr="E-posta" data-en="Email" data-zh="电子邮箱">E-posta</label>
-      <input type="email" placeholder="makinist@catchthetrain.com">
+      <input type="email" autocomplete="off" placeholder="makinist@catchthetrain.com">
       <label data-tr="Telefon" data-en="Phone" data-zh="电话">Telefon</label>
       <input type="tel" placeholder="+90 5__ ___ __ __">
       <label data-tr="Şifre" data-en="Password" data-zh="密码">Şifre</label>
-      <input type="password" placeholder="••••••••">
+      <input type="password" autocomplete="new-password" placeholder="••••••••">
 
       <!-- TİCARİ ALANLAR: TEDARİKÇİ & ARBİTRAJ -->
       <div class="ticari" id="ticari-alanlar">
