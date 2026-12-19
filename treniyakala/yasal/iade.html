@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İade ve İptal · Refund Policy · TreniYakala</title>
+<meta name="robots" content="index,follow">
+<style>
+body{margin:0;background:#0b1426;color:#e8edf7;font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:1.45rem;margin:.2em 0 .1em}h2{font-size:1.05rem;margin:1.5em 0 .3em;color:#f0c75e}
+p,li{color:#cfd7e8}a{color:#7fd0ff}small{color:#93a0ba}
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.top a,.top button{border:1px solid #2b3a5c;background:#13203d;color:#e8edf7;border-radius:999px;padding:7px 14px;font-size:.85rem;text-decoration:none;cursor:pointer}
+.top button.on{background:#C8202A;border-color:#C8202A}
+.box{border:1px dashed #d9a016;background:rgba(217,160,22,.08);border-radius:10px;padding:10px 14px;margin:14px 0}
+[data-l]{display:none}body.tr [data-l=tr],body.en [data-l=en]{display:block}
+</style></head><body class="tr"><main>
+<div class="top"><a href="https://atlasverse.co.uk/treniyakala/">← TreniYakala</a>
+<button id="b-tr" class="on" onclick="L('tr')">Türkçe</button><button id="b-en" onclick="L('en')">English</button></div>
+
+<div data-l="tr"><h1>İade ve İptal Politikası</h1><small>Son güncelleme: 19 Aralık 2026</small>
+<p>Satıcı: <b>AtlasVerse Digitalia Group Ltd</b> (Birleşik Krallık, şirket no. 17450225), Londra merkezli.</p>
+<h2>14 gün iade</h2><p>Dijitâl Ürünler Vagonundan satın aldığınız herhangi bir ürün için, satın alma tarihinden itibaren <b>14 gün içinde</b> iade isteyebilirsiniz. İade nedeni belirtmeniz gerekmez.</p>
+<h2>Nasıl iade istenir</h2><p>Siparişlerde ödemeyi Paddle.com aldığı için iade talebinizi <a href="https://www.paddle.com/help/buyers">Paddle müşteri hizmetleri</a> üzerinden veya e-postayla gelen Paddle makbuzundaki bağlantıdan iletebilirsiniz. Bize de “Birlikte Çalışalım” formundan yazabilirsiniz; talebinizi Paddle'a ileteceğiz.</p>
+<h2>Geri ödeme</h2><p>Onaylanan iadeler, ödemenin yapıldığı yönteme geri yapılır. Bankanıza bağlı olarak tutarın hesabınıza yansıması birkaç iş günü sürebilir.</p>
+<h2>14 gün sonrası</h2><p>Ürün tanımlandığı gibi çalışmıyorsa veya dosya bozuksa, 14 gün geçse de bize yazın; sorunu çözmeye veya uygun görürsek iade etmeye çalışırız. Yasal tüketici haklarınız bu politikadan bağımsız olarak saklıdır.</p></div>
+<div data-l="en"><h1>Refund and Cancellation Policy</h1><small>Last updated: 19 December 2026</small>
+<p>Seller: <b>AtlasVerse Digitalia Group Ltd</b> (United Kingdom, company no. 17450225), headquartered in London.</p>
+<h2>14-day refund</h2><p>For any product bought in the Digital Products Wagon you may request a refund <b>within 14 days</b> of purchase. You do not need to give a reason.</p>
+<h2>How to request a refund</h2><p>Because Paddle.com takes payment for our orders, you can send your refund request through <a href="https://www.paddle.com/help/buyers">Paddle customer support</a> or the link in the Paddle receipt emailed to you. You can also write to us through the “Work With Us” form and we will pass your request to Paddle.</p>
+<h2>Getting your money back</h2><p>Approved refunds are returned to the original payment method. Depending on your bank it may take a few working days to show in your account.</p>
+<h2>After 14 days</h2><p>If a product does not work as described or a file is corrupted, contact us even after 14 days; we will try to fix it or, where appropriate, refund you. Your statutory consumer rights are unaffected by this policy.</p></div>
+</main><script>
+function L(x){document.body.className=x;document.documentElement.lang=x;
+document.getElementById('b-tr').className=x==='tr'?'on':'';document.getElementById('b-en').className=x==='en'?'on':'';
+try{localStorage.setItem('dil',x)}catch(e){}}
+(function(){var q=(location.search.match(/lang=(tr|en)/)||[])[1];var k;try{k=localStorage.getItem('dil')}catch(e){}
+var n=(navigator.language||'en').slice(0,2);L(q||(k==='tr'||k==='en'?k:(n==='tr'?'tr':'en')));})();
+</script></body></html>
