@@ -13,7 +13,7 @@ window.AV_KID_LIVE = false;
 window.AV_HIDDEN = [];
 
 /* Yayında olan proje domainleri. Bir domain hazır olunca buraya yaz (örnek: window.AV_LIVE_DOMAINS = ["figolive.com", "balbaari.com"];). Listede olmayan domainlere dokunulunca "çok yakında hizmetinizde" mesajı çıkar. */
-window.AV_LIVE_DOMAINS = ["danakoyun.com", "treniyakala.netlify.app"];
+window.AV_LIVE_DOMAINS = ["danakoyun.com"];
 
 /* BAŞVURU ARŞİVİ (isteğe bağlı): B2B formundaki başvurular Supabase'e de kaydedilir. İkisini de doldurup satırların başındaki // işaretini kaldır.
    Anahtar yalnızca "publishable/anon" anahtar olmalı (gizli service key ASLA buraya yazılmaz). */
