@@ -1,62 +1,37 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7renkmont.com — Atlas Works</title>
-<!--atlas-placeholder: gerçek index.html ile değiştir-->
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
+<title>7renkmont.com · AtlasVerse</title>
+<meta name="description" content="Renk doğrulamalı lüks dış giyim. 7×7 ton matrisi, &#x27;Verified True Color&#x27; kamera tarama simülasyonu. Çince versiyonu üretildi; çok bölümlü admin paneli var.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://atlasverse.co.uk/7renkmont/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
+<meta property="og:title" content="7renkmont.com · AtlasVerse"><meta property="og:description" content="Renk doğrulamalı lüks dış giyim. 7×7 ton matrisi, &#x27;Verified True Color&#x27; kamera tarama simülasyonu. Çince versiyonu üretildi; çok bölümlü admin paneli var.">
+<meta property="og:url" content="https://atlasverse.co.uk/7renkmont/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="7renkmont.com · AtlasVerse"><meta name="twitter:description" content="Renk doğrulamalı lüks dış giyim. 7×7 ton matrisi, &#x27;Verified True Color&#x27; kamera tarama simülasyonu. Çince versiyonu üretildi; çok bölümlü admin paneli var."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
+<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
 <style>
-:root{--bg:#d9ecb8;--card:rgba(255,255,255,.9);--text:#12351f;--text2:#3d5a45;--accent:#0b7a3b;--line:rgba(11,122,59,.25)}
-:root[data-theme="night"]{--bg:#050A18;--card:rgba(7,22,80,.84);--text:#eaf2ff;--text2:#9db4d8;--accent:#67e8f9;--line:rgba(103,232,249,.3)}
-*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.c{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 22px;text-align:center}
-.t{display:inline-block;font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--accent);text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--text2)}
-p{line-height:1.6;margin:16px 0 0}.s{margin-top:18px;font-weight:700;color:var(--accent)}
-a{display:inline-block;margin-top:24px;padding:11px 22px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:700}
-html[lang="tr"] .en,html[lang="en"] .tr{display:none}
-</style>
-<style id="av-petek-std">
-/* ============================================================
-   STANDART PETEK BACKGROUND  ·  Version 1.0  ·  av-petek-std
-   Atlasverse Ecosystem: Shared Visual Standard
-   Biyolojik referans: işçi arı peteği gözü, yaklaşık 5,4 mm.
-   (5,4 mm tasarım referansıdır; CSS boyutları ekrana uyar,
-   her cihazda fiziksel 5,4 mm'ye kalibre değildir.)
-   Geometri tüm plâtformlarda aynıdır. Markalar yalnızca RENK
-   değiştirir: html[data-brand="x"] { --petek-bg; --petek-color; --petek-opacity }
-   Tema: light|day  ve  dark|night. İsteğe bağlı mod: data-mode="lady|boy".
-   ============================================================ */
-:root {
-  --petek-reference-mm: 5.4;
-  --petek-size: clamp(26px, 2.5vw, 36px);
-  --petek-height: calc(var(--petek-size) * 97 / 56);
-  --petek-bg: #f6faf1; --petek-color: #b5d99c; --petek-opacity: 0.60;
-}
-html[data-theme="light"], html[data-theme="day"] { --petek-bg: #f6faf1; --petek-color: #b5d99c; --petek-opacity: 0.60; }
-html[data-theme="dark"], html[data-theme="night"] { --petek-bg: #0b1426; --petek-color: #2a4a8a; --petek-opacity: 0.60; }
-html[data-mode="lady"] { --petek-bg: #fff6fa; --petek-color: #f5aecb; --petek-opacity: 0.75; }
-html[data-mode="lady"][data-theme="dark"], html[data-mode="lady"][data-theme="night"] { --petek-bg: #1d0f1c; --petek-color: #5c2b57; }
-html[data-mode="boy"] { --petek-bg: #eefaff; --petek-color: #9fd8ee; --petek-opacity: 0.75; }
-html[data-mode="boy"][data-theme="dark"], html[data-mode="boy"][data-theme="night"] { --petek-bg: #07101f; --petek-color: #17407e; }
-html, body { min-height: 100%; }
-html { background-color: var(--petek-bg) !important; }
-body { position: relative; isolation: isolate; background: var(--petek-bg) !important; }
-/* Kanonik petek maskesi: geometriyi değiştirme */
-body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--petek-color) !important; opacity: var(--petek-opacity) !important;
-  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/></svg>");
-  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/></svg>");
-  -webkit-mask-repeat: repeat; mask-repeat: repeat;
-  -webkit-mask-size: var(--petek-size) var(--petek-height); mask-size: var(--petek-size) var(--petek-height);
-}
-@media (max-width: 360px) { :root { --petek-size: 26px; } }
-@media (min-width: 361px) and (max-width: 600px) { :root { --petek-size: 28px; } }
-@media (min-width: 601px) and (max-width: 1024px) { :root { --petek-size: 32px; } }
-@media (min-width: 1025px) { :root { --petek-size: 36px; } }
-/* END · STANDART PETEK BACKGROUND V1.0 */
-</style>
-</head><body><div class="c">
-<span class="t"><span class="tr">Fashion</span><span class="en">Fashion</span></span>
-<h1>7renkmont.com</h1><div class="d">7renkmont.com</div>
-<p><span class="tr">Renk Doğrulamalı Dış Giyim &amp; Premium Hediye</span><span class="en">Color-Verified Outerwear &amp; Premium Gifting</span></p>
-<div class="s"><span class="tr">Yakında, yanınızda, parmağınızın ucunda.</span><span class="en">Coming soon, right beside you, at your fingertips.</span></div>
-<a href="../"><span class="tr">← Geri dön</span><span class="en">← Go back</span></a></div>
-<script>try{var l=localStorage.getItem('av_lang'),t=localStorage.getItem('av_theme');if(l==='en'||l==='tr')document.documentElement.lang=l;if(t==='night'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
-</body></html>
+*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
+.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
+.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
+h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
+p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
+.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
+.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
+html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
+</style></head><body>
+<div class="c"><div class="t">AtlasVerse</div><h1>7renkmont.com</h1><div class="d">7renkmont.com</div>
+<p><span class="tr">Renk doğrulamalı lüks dış giyim. 7×7 ton matrisi, &#x27;Verified True Color&#x27; kamera tarama simülasyonu. Çince versiyonu üretildi; çok bölümlü admin paneli var.</span><span class="en">Colour-verified luxury outerwear. 7×7 shade matrix, &#x27;Verified True Colour&#x27; camera-scan simulation. A Chinese version has been produced; it has a multi-section admin panel.</span></p>
+<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
+<a class="b b2" href="https://atlasverse.co.uk/demo/7renkmont/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
+<small id="gec"></small></div>
+<script>
+(function(){
+ var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
+ var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
+ var site="";
+ function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','7renkmont');return x.toString()}catch(e){return u}}
+ var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
+ if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
+})();
+</script></body></html>
