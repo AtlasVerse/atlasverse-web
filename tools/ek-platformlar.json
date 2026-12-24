@@ -368,5 +368,51 @@
    "tr": "Çok yakında hizmetinizde.",
    "en": "Coming very soon."
   }
+ },
+ {
+  "id": "x-yemekash",
+  "name": "Yemekash",
+  "cat": "",
+  "domain": "yemekash.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Ev yemeği pazar yeri.",
+   "en": "A home-cooked food marketplace."
+  },
+  "details": {
+   "tr": "Ev yemeği pazar yeri.",
+   "en": "A home-cooked food marketplace."
+  }
+ },
+ {
+  "id": "x-topliked",
+  "name": "Topliked",
+  "cat": "",
+  "domain": "topliked.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Beğenilere göre dünya sıralamaları.",
+   "en": "Worldwide rankings built on likes."
+  },
+  "details": {
+   "tr": "Beğenilere göre dünya sıralamaları.",
+   "en": "Worldwide rankings built on likes."
+  }
+ },
+ {
+  "id": "x-huaway",
+  "name": "Huaway",
+  "cat": "",
+  "domain": "huaway.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Çiçek yolu, çiçek yönü: çiçek dünyası plâtformu.",
+   "en": "Which way to flowers: a world of flowers platform."
+  },
+  "details": {
+   "tr": "Çiçek yolu, çiçek yönü: çiçek dünyası plâtformu.",
+   "en": "Which way to flowers: a world of flowers platform."
+  },
+  "demo": "demo/huaway/"
  }
 ]

@@ -414,5 +414,29 @@
   "alan_adlari": [
    "zahireci.ing"
   ]
+ },
+ {
+  "ad": "yemekash",
+  "klasor": "https://atlasverse.co.uk/yemekash/",
+  "alt_alan": "yemekash.atlasverse.co.uk",
+  "alan_adlari": [
+   "yemekash.com"
+  ]
+ },
+ {
+  "ad": "topliked",
+  "klasor": "https://atlasverse.co.uk/topliked/",
+  "alt_alan": "topliked.atlasverse.co.uk",
+  "alan_adlari": [
+   "topliked.com"
+  ]
+ },
+ {
+  "ad": "huaway",
+  "klasor": "https://atlasverse.co.uk/huaway/",
+  "alt_alan": "huaway.atlasverse.co.uk",
+  "alan_adlari": [
+   "huaway.com"
+  ]
  }
 ]
