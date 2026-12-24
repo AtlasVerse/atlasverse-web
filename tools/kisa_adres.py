@@ -16,6 +16,25 @@ def slug(k):
     if k.get('sub'): return k['sub'].split('.')[0]
     return re.sub(r'[^a-z0-9-]', '', k['domain'].lower().split('.')[0].split('/')[0])
 
+# Alan adı listesi: tools/alan-adlari.txt (satır başına bir alan adı; # sonrası not). Dynadot/Natro dışa aktarımı olduğu gibi konabilir.
+# Aynı adın farklı uzantıları (ör. x.com, x.app) tek klasöre bağlanır. 'gemini' içerenler şimdilik üretilmez.
+alan = {}
+for k in kartlar: alan.setdefault(slug(k), [k['domain']])
+lst = os.path.join(ROOT, 'tools', 'alan-adlari.txt')
+if os.path.exists(lst):
+    for ln in open(lst, encoding='utf-8'):
+        ln = re.sub(r'^https?://', '', ln.split('#')[0].strip().lower()).strip('/')
+        if not ln or '.' not in ln: continue
+        st = re.sub(r'[^a-z0-9-]', '', ln.split('.')[0])
+        if not st: continue
+        if st in alan:
+            if ln not in alan[st]: alan[st].append(ln)
+            continue
+        alan[st] = [ln]
+        kartlar.append({'id': 'x-' + st, 'name': st[:1].upper() + st[1:], 'domain': ln, 'status': 'planned', 'cat': '',
+                        'desc': {'tr': 'Çok yakında hizmetinizde.', 'en': 'Coming very soon.'}, 'details': {}})
+kartlar = [k for k in kartlar if 'gemini' not in k['domain'].lower() and 'gemini' not in slug(k)]
+
 SABLON = '''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
@@ -84,3 +103,9 @@ for k in kartlar:
     uretilen.append(ad)
 print('üretilen (%d): %s' % (len(uretilen), ', '.join(uretilen)))
 print('atlanan: %s' % ', '.join('%s (%s)' % a for a in atlanan))
+
+# Yönlendirme tablosu: her platform için klasör, alt alan adı ve bağlı alan adları (yönlendirme ayarı için kaynak).
+tablo = [{'ad': slug(k), 'klasor': '%s/%s/' % (BASE, slug(k)), 'alt_alan': '%s.atlasverse.co.uk' % slug(k),
+          'alan_adlari': alan.get(slug(k), [k['domain']])} for k in kartlar if slug(k) and slug(k) != 'atlasverse']
+json.dump(tablo, open(os.path.join(ROOT, 'tools', 'yonlendirme.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('yönlendirme tablosu: %d platform' % len(tablo))
