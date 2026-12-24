@@ -264,22 +264,6 @@
   }
  },
  {
-  "id": "x-yemekemek",
-  "name": "YemekEmek",
-  "cat": "",
-  "domain": "atlasverse.co.uk/yemekemek",
-  "status": "planned",
-  "desc": {
-   "tr": "Ev yemeği pazar yeri.",
-   "en": "A home-cooked food marketplace."
-  },
-  "details": {
-   "tr": "Ev yemeği pazar yeri.",
-   "en": "A home-cooked food marketplace."
-  },
-  "sub": "yemekemek.atlasverse.co.uk"
- },
- {
   "id": "x-orosbook",
   "name": "OrosBook",
   "cat": "",
