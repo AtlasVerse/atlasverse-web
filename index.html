@@ -18,7 +18,10 @@
     if (host === location.hostname.replace(/^www\./, '')) return;
     var live = (window.AV_LIVE_DOMAINS || []).map(function (x) { return String(x).toLowerCase(); });
     if (live.indexOf(host) >= 0) return;
-    e.preventDefault(); e.stopImmediatePropagation(); soon(host);
+    e.preventDefault(); e.stopImmediatePropagation();
+    var kart = null; try { kart = (typeof flagshipsAll !== 'undefined' ? flagshipsAll : []).filter(function (k) { return String(k.domain || '').toLowerCase().replace(/^www\./, '').split('/')[0] === host; })[0]; } catch (x) {}
+    if (kart) { location.href = kart.href || ('./' + (kart.sub ? String(kart.sub).split('.')[0] : host.split('.')[0]) + '/'); return; }
+    soon(host);
   }, true);
 })();
 </script>
