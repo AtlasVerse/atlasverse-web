@@ -1,37 +1,94 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>App4sale.app · AtlasVerse</title>
-<meta name="description" content="Uygulama alım satımı için pazar yeri. Erken sürümü hazır; yayın hazırlığı sürüyor.">
-<meta name="robots" content="noindex,follow">
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f7a55">
+<title>App4sale.app — Uygulama Pazar Yeri</title>
 <link rel="canonical" href="https://atlasverse.co.uk/app4sale/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="App4sale.app · AtlasVerse"><meta property="og:description" content="Uygulama alım satımı için pazar yeri. Erken sürümü hazır; yayın hazırlığı sürüyor.">
-<meta property="og:url" content="https://atlasverse.co.uk/app4sale/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="App4sale.app · AtlasVerse"><meta name="twitter:description" content="Uygulama alım satımı için pazar yeri. Erken sürümü hazır; yayın hazırlığı sürüyor."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
+<meta name="description" content="Uygulama ve dijitâl ürün pazar yeri: satış ve kiralama. AtlasVerse Digitalia Grup LTD.">
 <style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
+:root{--em:#0f7a55;--em2:#09573c;--gold:#c9a227;--bg:#f4f7f5;--card:#fff;--ink:#13241d;--mut:#4b6358;--line:rgba(15,122,85,.22)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:clip}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh}
+.comb{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='150' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%230f7a55' stroke-opacity='.16' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23c9a227' stroke-opacity='.16' stroke-width='.8'/%3E%3C/svg%3E");background-size:96px 171px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px}
+.brand{font-weight:900;font-size:20px;color:var(--em);letter-spacing:-.5px}.brand span{color:var(--gold)}
+.sp{flex:1}.pill{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pill.on,.pill:hover{background:var(--em);color:#fff;border-color:var(--gold)}
+.go{background:linear-gradient(135deg,var(--em),var(--em2));color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.1;letter-spacing:-1px;margin:6px 0 10px}h1 em{font-style:normal;color:var(--em)}
+.lead{color:var(--mut);max-width:620px;margin-bottom:16px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--em);border:1px solid var(--gold);border-radius:999px;padding:3px 11px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}.lab{font-size:12px;font-weight:800;color:var(--mut);margin:12px 0 4px}
+.search{width:100%;max-width:560px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--card);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--em);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:17px;word-break:break-all}.card p{font-size:13px;color:var(--mut)}.meta{display:flex;gap:6px;flex-wrap:wrap}.meta b{font-size:11px;background:rgba(201,162,39,.16);border:1px solid var(--gold);border-radius:6px;padding:2px 8px;color:#7a5f06}
+.card p{flex:1}.card .go{font-size:14px;padding:10px}.card .alt{background:var(--card);color:var(--em)}
+.frame{width:100%;height:64vh;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:6px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px;border:1px dashed var(--line);border-radius:14px;background:var(--card)}
+.note{margin-top:22px;font-size:12px;color:var(--mut);border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:22px 16px;border-top:2px solid var(--gold);background:var(--card)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;background:rgba(0,0,0,.45)}.sheet.open{display:flex}
+.box{width:100%;max-width:560px;margin:0 auto;background:var(--card);border-radius:20px 20px 0 0;padding:18px 18px 26px;max-height:88vh;overflow:auto}
+.box h2{font-size:18px;margin-bottom:6px}.box p{font-size:13px;color:var(--mut);margin-bottom:10px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.box input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;margin:6px 0}
+.res{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;margin:8px 0}.msg{font-size:13px;font-weight:700;color:var(--em);min-height:18px;margin-top:6px}
 </style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>App4sale.app</h1><div class="d">app4sale.app</div>
-<p><span class="tr">Uygulama alım satımı için pazar yeri. Erken sürümü hazır; yayın hazırlığı sürüyor.</span><span class="en">A marketplace for buying and selling apps. An early build is ready; launch preparation continues.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/demo/app4sale/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
+<div class="comb"></div>
+<header><div class="brand">app4<span>sale</span>.app</div><div class="sp"></div>
+<button class="pill" id="langBtn" aria-label="Dil">🌐 TR</button>
+<button class="go" id="sellBtn" style="padding:8px 14px;font-size:13px"></button></header>
+<main>
+<span class="tag" id="eyebrow"></span>
+<h1 id="h1"></h1><p class="lead" id="lead"></p>
+<input class="search" id="q" autocomplete="off">
+<div class="lab" id="l1"></div><div class="bar" id="fType"></div>
+<div class="lab" id="l2"></div><div class="bar" id="fStage"></div>
+<div class="bar"><button class="pill" id="sortBtn"></button><span id="cnt" style="font-size:12px;color:var(--mut);align-self:center"></span></div>
+<div class="grid" id="list"></div>
+<div class="note" id="note"></div>
+</main>
+<footer>AtlasVerse Digitalia Grup LTD · Company No: 17450225 (England &amp; Wales) · Powered by Dorydat Technologies</footer>
+<div class="sheet" id="sheet"><div class="box" id="box"></div></div>
 <script>
-(function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','app4sale');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
-})();
+const CONTACT='app@app4sale.app';
+const L={tr:{eyebrow:'AtlasVerse Uygulama Pazar Yeri',h1:'Bitmiş, yarım kalmış, <em>her uygulamanın</em> bir sahibi var.',lead:'Uygulamanı sat ya da kirala. Bitmişi al, yarımı kaldığı yerden sen tamamla. Alan adı vitrinleri teklif usulüyle satışta.',search:'Uygulama veya alan adı ara…',sell:'İlan ver',type:'Tür',stage:'Aşama',all:'Hepsi',sale:'Satılık',rent:'Kiralık',st:{done:'Bitmiş',almost:'Bitmeye yakın',half:'Yarım',domain:'Alan adı vitrini'},sort:'Sırala',sorts:{az:'A → Z',new:'Önce alan adları',pr:'Önce satılık'},count:n=>n+' ilan',empty:'Bu süzgeçle ilan yok. Süzgeçleri değiştir ya da ilk ilanı sen ver.',offer:'Teklif ver',bid:'Teklifin (£)',calc:'Hesapla',pip:'PİP %25 (plâtform payı)',net:'Satıcıya kalan',ret:'Alıcı öder',how:'Teklifin doğrudan App4sale ekibine ulaşır. İletişim bilgin yalnızca teklifi değerlendirmek için kullanılır.',contact:'E-posta veya telefonun',msgPh:'Not (isteğe bağlı)',send:'Teklifi gönder',sent:'Teklifin alındı. Teşekkürler, sana dönüş yapacağız.',errAmt:'Geçerli bir tutar yaz.',errContact:'İletişim bilgini yaz.',errSend:'Gönderilemedi. Şu adrese yazabilirsin:',close:'Kapat',note:'Vitrin ilanlarında yalnızca alan adı ve fikir görünür; kod ve içerik, satış tamamlanınca alıcıya devredilir. Ödeme ve üyelik henüz etkin değildir; teklifler elle değerlendirilir.',sellT:'İlan ver',sellP:'Uygulamanı satışa ya da kiralığa çıkarmak için bu bilgileri hazırla: ad, tür (satış/kiralama), aşama (bitmiş/bitmeye yakın/yarım), açıklama, fiyat, demo bağlantısı.',lang:'Dil',types:{sale:'Satılık',rent:'Kiralık'},dom:'Alan adı',price:'Teklif usulü',auc:'Açık artırma',top:'En yüksek',startp:'Başlangıç',left:'Kalan',ended:'Süre doldu',soon:'Yakında',closed:'Kapandı',minHint:'En az',errLow:'Teklifin çok düşük. En az',errEnded:'Açık artırma sona erdi.',aucNote:'Açık artırma: en yüksek teklif öne çıkar; sonuç satıcı onayıyla kesinleşir, ödeme ayrıca alınır.',prev:'Arayüzü gör',demoNote:'Demo: gerçek veri, ödeme ve üyelik yok; yalnızca arayüz.'},
+en:{eyebrow:'AtlasVerse App Marketplace',h1:'Finished or half-built, <em>every app</em> has an owner.',lead:'Sell or rent your app. Buy a finished one, or take a half-built one on from where it stopped. Domain showcases are open to offers.',search:'Search apps or domains…',sell:'List yours',type:'Type',stage:'Stage',all:'All',sale:'For sale',rent:'For rent',st:{done:'Finished',almost:'Almost done',half:'Half-built',domain:'Domain showcase'},sort:'Sort',sorts:{az:'A → Z',new:'Domains first',pr:'For sale first'},count:n=>n+' listings',empty:'No listings match. Change the filters or post the first one.',offer:'Make an offer',bid:'Your offer (£)',calc:'Calculate',pip:'PIP 25% (platform share)',net:'Seller receives',ret:'Buyer pays',how:'Your offer goes straight to the App4sale team. Your contact details are used only to answer your offer.',contact:'Your email or phone',msgPh:'Note (optional)',send:'Send offer',sent:'Offer received. Thank you, we will get back to you.',errAmt:'Enter a valid amount.',errContact:'Enter your contact details.',errSend:'Could not send. You can write to:',close:'Close',note:'Showcase listings show only the domain and the idea; code and content are handed to the buyer when the sale completes. Payment and membership are not active yet; offers are reviewed by hand.',sellT:'List your app',sellP:'Prepare: name, type (sale/rent), stage (finished/almost done/half-built), description, price, demo link.',lang:'Language',types:{sale:'For sale',rent:'For rent'},dom:'Domain',price:'Open to offers',auc:'Auction',top:'Highest',startp:'Starts at',left:'Left',ended:'Ended',soon:'Soon',closed:'Closed',minHint:'At least',errLow:'Your bid is too low. At least',errEnded:'This auction has ended.',aucNote:'Auction: the highest bid leads; the result is confirmed by the seller and payment is taken separately.',prev:'Preview interface',demoNote:'Demo: no real data, payments or accounts; interface only.'}};
+let ITEMS=[],AST={};
+function aInfo(i){if(i.mode!=='auction')return null;const st=AST[i.n]||{top:null,n:0};const minb=st.top!==null?st.top+1:(i.start||0.01);if(!i.ends)return{state:'soon',st,minb};const ms=new Date(i.ends)-Date.now();if(ms<=0)return{state:'ended',st,minb};const m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return{state:'live',st,minb,left:d>0?d+'g '+h+'sa':h>0?h+'sa '+(m%60)+'dk':(m%60)+'dk'}}
+let lang=localStorage.getItem('a4s_lang')||'tr',fT='all',fS='all',so='az';
+const $=id=>document.getElementById(id),t=()=>L[lang];
+function chip(txt,on,fn){const b=document.createElement('button');b.className='pill'+(on?' on':'');b.textContent=txt;b.onclick=fn;return b}
+function fill(id,arr){const e=$(id);e.replaceChildren(...arr)}
+function draw(){const T=t();document.documentElement.lang=lang;$('eyebrow').textContent=T.eyebrow;$('h1').innerHTML=T.h1;$('lead').textContent=T.lead;$('q').placeholder=T.search;$('sellBtn').textContent=T.sell;$('l1').textContent=T.type;$('l2').textContent=T.stage;$('langBtn').textContent='🌐 '+lang.toUpperCase();$('sortBtn').textContent='⇅ '+T.sort+': '+T.sorts[so];$('note').textContent=T.note;
+fill('fType',[['all',T.all],['sale',T.sale],['rent',T.rent]].map(x=>chip(x[1],fT===x[0],()=>{fT=x[0];draw()})));
+fill('fStage',[['all',T.all],['done',T.st.done],['almost',T.st.almost],['half',T.st.half],['domain',T.st.domain]].map(x=>chip(x[1],fS===x[0],()=>{fS=x[0];draw()})));
+const q=$('q').value.toLocaleLowerCase(lang);let a=ITEMS.filter(i=>(fT==='all'||i.t===fT)&&(fS==='all'||i.s===fS)&&(i.n+' '+i.d[lang]).toLocaleLowerCase(lang).includes(q));
+a.sort((x,y)=>so==='az'?x.n.localeCompare(y.n):so==='new'?(y.s==='domain')-(x.s==='domain'):(y.t==='sale')-(x.t==='sale'));
+$('cnt').textContent=T.count(a.length);
+fill('list',a.length?a.map(i=>{const c=document.createElement('div');c.className='card';const h=document.createElement('h3');h.textContent=i.n;const m=document.createElement('div');m.className='meta';const A=aInfo(i);const pl=A?(A.st.top!==null?T.top+' £'+Number(A.st.top).toLocaleString('en-GB'):T.startp+' £'+Number(i.start||0).toLocaleString('en-GB')):(i.p>0?'£'+Number(i.p).toLocaleString('en-GB'):T.price);const bd=[T.types[i.t],T.st[i.s]];if(A){bd.push(T.auc);if(A.state==='live')bd.push(T.left+': '+A.left);else if(A.state==='ended')bd.push(T.ended);else bd.push(T.soon);if(A.st.n)bd.push(A.st.n+' '+(lang==='tr'?'teklif':'bids'))}bd.push(pl);bd.forEach(x=>{const b=document.createElement('b');b.textContent=x;m.append(b)});const p=document.createElement('p');p.textContent=i.d[lang];const g=document.createElement('button');g.className='go';g.textContent=A&&A.state!=='live'?(A.state==='ended'?T.closed:T.soon):T.offer;if(A&&A.state!=='live')g.disabled=true;else g.onclick=()=>offer(i);c.append(h,m,p);if(i.demo){const v=document.createElement('button');v.className='go alt';v.textContent=T.prev;v.onclick=()=>preview(i);c.append(v)}c.append(g);return c}):[Object.assign(document.createElement('div'),{className:'empty',textContent:T.empty})])}
+function open(){$('sheet').classList.add('open')}function shut(){$('sheet').classList.remove('open')}
+$('sheet').onclick=e=>{if(e.target===$('sheet'))shut()};
+function sheetOf(nodes){$('box').replaceChildren(...nodes);open()}
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function closeBtn(){const b=chip(t().close,0,shut);b.style.marginTop='10px';return b}
+function preview(i){const T=t();const f=document.createElement('iframe');f.className='frame';f.src=i.demo;f.title=i.n;f.loading='lazy';f.setAttribute('sandbox','allow-scripts allow-same-origin');sheetOf([el('h2',T.prev+' — '+i.n),el('p',T.demoNote),f,closeBtn()])}
+function offer(i){const T=t();const h=el('h2',T.offer+' — '+i.n),p=el('p',T.how),inp=document.createElement('input');inp.type='number';inp.min='1';inp.inputMode='decimal';inp.placeholder=T.bid;const A0=aInfo(i);if(A0)inp.value=A0.minb;else if(i.p>0)inp.value=i.p;
+const ct=document.createElement('input');ct.type='text';ct.maxLength=160;ct.placeholder=T.contact;ct.autocomplete='email';
+const ms=document.createElement('input');ms.type='text';ms.maxLength=500;ms.placeholder=T.msgPh;
+const res=el('div','','res'),msg=el('div','','msg');
+const calc=chip(T.calc,0,()=>{const v=parseFloat(inp.value);if(!(v>0)){res.textContent='';return}const pip=Math.round(v*25)/100;res.textContent=T.ret+': £'+v.toFixed(2)+' · '+T.pip+': £'+pip.toFixed(2)+' · '+T.net+': £'+(v-pip).toFixed(2)});
+const send=chip(T.send,0,async()=>{const v=parseFloat(inp.value),c=ct.value.trim();msg.style.color='';if(!(v>0)){msg.style.color='#b42318';msg.textContent=T.errAmt;return}if(c.length<5){msg.style.color='#b42318';msg.textContent=T.errContact;return}
+send.disabled=true;try{const r=await fetch(SB+'/rest/v1/offers',{method:'POST',headers:{apikey:AK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({listing_name:i.n,amount_gbp:v,contact:c,message:ms.value.trim()||null})});if(!r.ok){const tx=await r.text();const mm=/bid_too_low:([0-9.]+)/.exec(tx);if(mm){msg.style.color='#b42318';msg.textContent=T.errLow+' £'+mm[1];send.disabled=false;await loadStatus();return}if(/auction_ended/.test(tx)){msg.style.color='#b42318';msg.textContent=T.errEnded;await loadStatus();return}throw 0}msg.textContent=T.sent;loadStatus();inp.disabled=ct.disabled=ms.disabled=true}catch(e){send.disabled=false;msg.style.color='#b42318';msg.textContent=T.errSend+' '+CONTACT}});
+const hint=A0?el('p',T.minHint+' £'+A0.minb+' · '+T.left+': '+(A0.left||'')+'. '+T.aucNote):null;sheetOf([h,p].concat(hint?[hint]:[],[inp,ct,ms,calc,res,send,msg,closeBtn()]))}
+$('sellBtn').onclick=()=>sheetOf([el('h2',t().sellT),el('p',t().sellP),el('p',CONTACT),closeBtn()]);
+$('langBtn').onclick=()=>{const chips=el('div','','chips');[['tr','Türkçe'],['en','English']].forEach(x=>chips.append(chip(x[1],lang===x[0],()=>{lang=x[0];try{localStorage.setItem('a4s_lang',lang)}catch(e){}shut();draw()})));sheetOf([el('h2',t().lang),chips,closeBtn()])};
+$('sortBtn').onclick=()=>{const chips=el('div','','chips');Object.keys(t().sorts).forEach(k=>chips.append(chip(t().sorts[k],so===k,()=>{so=k;shut();draw()})));sheetOf([el('h2',t().sort),chips,closeBtn()])};
+$('q').oninput=draw;
+const SB='https://wnlskzjsyaxmgiakvwop.supabase.co',AK='sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA';
+async function load(){let rows=null;try{const r=await fetch(SB+'/rest/v1/domain_listings?select=*&hidden=eq.false&order=name',{headers:{apikey:AK},cache:'no-store'});if(r.ok){const j=await r.json();rows=j.map(x=>({n:x.name,t:x.kind,s:x.stage,p:x.price_gbp===null?null:Number(x.price_gbp),demo:x.demo_url||'',mode:x.sale_mode,start:x.auction_start_gbp===null?null:Number(x.auction_start_gbp),ends:x.auction_ends_at,d:{tr:x.desc_tr,en:x.desc_en}}))}}catch(e){}
+if(!rows){try{rows=(await(await fetch('listings.json',{cache:'no-store'})).json()).filter(i=>!i.hide)}catch(e){rows=[]}}
+ITEMS=rows;await loadStatus()}
+async function loadStatus(){try{const r=await fetch(SB+'/rest/v1/rpc/auction_status',{method:'POST',headers:{apikey:AK,'Content-Type':'application/json'},body:'{}'});if(r.ok){AST={};(await r.json()).forEach(x=>{AST[x.listing_name]={top:Number(x.top_bid),n:Number(x.bid_count)}})}}catch(e){}draw()}
+setInterval(()=>{if(ITEMS.some(i=>i.mode==='auction')&&!document.querySelector('.sheet.open'))draw()},60000);
+draw();load();
 </script></body></html>
