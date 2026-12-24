@@ -1,0 +1,372 @@
+[
+ {
+  "id": "x-thefilmistan",
+  "name": "TheFilmİstan",
+  "cat": "",
+  "domain": "thefilmistan.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Film plâtformu.",
+   "en": "Film platform."
+  },
+  "details": {
+   "tr": "Film plâtformu.",
+   "en": "Film platform."
+  }
+ },
+ {
+  "id": "x-turshucu",
+  "name": "Turşucu",
+  "cat": "",
+  "domain": "turshucu.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Türkiye'nin turşu ve fermente ürün üreticileri için pazar yeri.",
+   "en": "A marketplace for pickle and fermented-product makers in Türkiye."
+  },
+  "details": {
+   "tr": "Türkiye'nin turşu ve fermente ürün üreticileri için pazar yeri.",
+   "en": "A marketplace for pickle and fermented-product makers in Türkiye."
+  },
+  "demo": "demo/turshucu/"
+ },
+ {
+  "id": "x-appliked",
+  "name": "Appliked",
+  "cat": "",
+  "domain": "appliked.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Beğeni, yıldız ve derecelendirme rozetleri; Like League canlı tablosu.",
+   "en": "Likes, stars and rating badges, with the Like League live board."
+  },
+  "details": {
+   "tr": "Beğeni, yıldız ve derecelendirme rozetleri; Like League canlı tablosu.",
+   "en": "Likes, stars and rating badges, with the Like League live board."
+  }
+ },
+ {
+  "id": "x-novakasa",
+  "name": "NovaKasa",
+  "cat": "",
+  "domain": "atlasverse.co.uk/novakasa",
+  "status": "planned",
+  "desc": {
+   "tr": "Dijitâl itibar ve katılım kasası.",
+   "en": "A digital reputation and engagement vault."
+  },
+  "details": {
+   "tr": "Dijitâl itibar ve katılım kasası.",
+   "en": "A digital reputation and engagement vault."
+  },
+  "sub": "novakasa.atlasverse.co.uk"
+ },
+ {
+  "id": "x-auctora",
+  "name": "AUCTORA",
+  "cat": "",
+  "domain": "atlasverse.co.uk/auctora",
+  "status": "planned",
+  "desc": {
+   "tr": "Açık artırma, ihale ve kapalı teklif plâtformu.",
+   "en": "An auction, tender and sealed-bid platform."
+  },
+  "details": {
+   "tr": "Açık artırma, ihale ve kapalı teklif plâtformu.",
+   "en": "An auction, tender and sealed-bid platform."
+  },
+  "sub": "auctora.atlasverse.co.uk"
+ },
+ {
+  "id": "x-mostorbit",
+  "name": "MostOrbit",
+  "cat": "",
+  "domain": "mostorbit.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Plâtformları ve ekibi yönetmek için kontrol paneli.",
+   "en": "A control panel for managing platforms and the team."
+  },
+  "details": {
+   "tr": "Plâtformları ve ekibi yönetmek için kontrol paneli.",
+   "en": "A control panel for managing platforms and the team."
+  }
+ },
+ {
+  "id": "x-kaynanator",
+  "name": "Kaynanator",
+  "cat": "",
+  "domain": "atlasverse.co.uk/kaynanator",
+  "status": "planned",
+  "desc": {
+   "tr": "Aile diplomasisi uygulaması.",
+   "en": "A family-diplomacy app."
+  },
+  "details": {
+   "tr": "Aile diplomasisi uygulaması.",
+   "en": "A family-diplomacy app."
+  },
+  "sub": "kaynanator.atlasverse.co.uk"
+ },
+ {
+  "id": "x-volumevid",
+  "name": "Volumevid",
+  "cat": "",
+  "domain": "volumevid.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Çok yakında hizmetinizde.",
+   "en": "Coming very soon."
+  },
+  "details": {
+   "tr": "Çok yakında hizmetinizde.",
+   "en": "Coming very soon."
+  }
+ },
+ {
+  "id": "x-vetsev",
+  "name": "Vetsev",
+  "cat": "",
+  "domain": "vetsev.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Veteriner ve evcil hayvan hizmetleri.",
+   "en": "Veterinary and pet services."
+  },
+  "details": {
+   "tr": "Veteriner ve evcil hayvan hizmetleri.",
+   "en": "Veterinary and pet services."
+  }
+ },
+ {
+  "id": "x-petsev",
+  "name": "Petsev",
+  "cat": "",
+  "domain": "petsev.app",
+  "status": "planned",
+  "desc": {
+   "tr": "Evcil hayvan ürünleri pazar yeri.",
+   "en": "A marketplace for pet products."
+  },
+  "details": {
+   "tr": "Evcil hayvan ürünleri pazar yeri.",
+   "en": "A marketplace for pet products."
+  }
+ },
+ {
+  "id": "x-esharp",
+  "name": "ESHARP.ING",
+  "cat": "",
+  "domain": "esharp.ing",
+  "status": "planned",
+  "desc": {
+   "tr": "Eşarp kültürü, tasarım ve sanayi plâtformu.",
+   "en": "A scarf culture, design and industry platform."
+  },
+  "details": {
+   "tr": "Eşarp kültürü, tasarım ve sanayi plâtformu.",
+   "en": "A scarf culture, design and industry platform."
+  }
+ },
+ {
+  "id": "x-talentube",
+  "name": "TALENTUBE.APP",
+  "cat": "",
+  "domain": "talentube.app",
+  "status": "planned",
+  "desc": {
+   "tr": "Talentology yayın merkezi.",
+   "en": "The broadcast hub of Talentology."
+  },
+  "details": {
+   "tr": "Talentology yayın merkezi.",
+   "en": "The broadcast hub of Talentology."
+  }
+ },
+ {
+  "id": "x-gemininsesi",
+  "name": "GemininSesi",
+  "cat": "",
+  "domain": "gemininsesi.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Ebeveyn sesiyle masal pazar yeri.",
+   "en": "A parent-narrated story marketplace."
+  },
+  "details": {
+   "tr": "Ebeveyn sesiyle masal pazar yeri.",
+   "en": "A parent-narrated story marketplace."
+  },
+  "demo": "demo/gemininsesi/",
+  "izinli": true
+ },
+ {
+  "id": "x-geminisay",
+  "name": "Gemini Say",
+  "cat": "",
+  "domain": "geminisay.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Çocuklar için gemi sayma oyunu.",
+   "en": "A ship-counting game for children."
+  },
+  "details": {
+   "tr": "Çocuklar için gemi sayma oyunu.",
+   "en": "A ship-counting game for children."
+  },
+  "izinli": true
+ },
+ {
+  "id": "x-geminiyolla",
+  "name": "Geminiyolla",
+  "cat": "",
+  "domain": "geminiyolla.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Küçük kargo, mesaj gemisi ve denizcilik B2B.",
+   "en": "Small cargo, message ship and maritime B2B."
+  },
+  "details": {
+   "tr": "Küçük kargo, mesaj gemisi ve denizcilik B2B.",
+   "en": "Small cargo, message ship and maritime B2B."
+  },
+  "izinli": true
+ },
+ {
+  "id": "x-oturbetul",
+  "name": "OturBetül",
+  "cat": "",
+  "domain": "atlasverse.co.uk/oturbetul",
+  "status": "planned",
+  "desc": {
+   "tr": "Çeyiz ve tül üreticileri için pazar yeri.",
+   "en": "A marketplace for dowry and tulle makers."
+  },
+  "details": {
+   "tr": "Çeyiz ve tül üreticileri için pazar yeri.",
+   "en": "A marketplace for dowry and tulle makers."
+  },
+  "sub": "oturbetul.atlasverse.co.uk"
+ },
+ {
+  "id": "x-drpayer",
+  "name": "DrPayer",
+  "cat": "",
+  "domain": "drpayer.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Ödeme yönlendirme katmanı. Hazırlık aşamasında; henüz ödeme alınmıyor.",
+   "en": "A payment routing layer. In preparation; no payments are taken yet."
+  },
+  "details": {
+   "tr": "Ödeme yönlendirme katmanı. Hazırlık aşamasında; henüz ödeme alınmıyor.",
+   "en": "A payment routing layer. In preparation; no payments are taken yet."
+  }
+ },
+ {
+  "id": "x-yemekemek",
+  "name": "YemekEmek",
+  "cat": "",
+  "domain": "atlasverse.co.uk/yemekemek",
+  "status": "planned",
+  "desc": {
+   "tr": "Ev yemeği pazar yeri.",
+   "en": "A home-cooked food marketplace."
+  },
+  "details": {
+   "tr": "Ev yemeği pazar yeri.",
+   "en": "A home-cooked food marketplace."
+  },
+  "sub": "yemekemek.atlasverse.co.uk"
+ },
+ {
+  "id": "x-orosbook",
+  "name": "OrosBook",
+  "cat": "",
+  "domain": "orosbook.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Kitap ve okuma temalı marka.",
+   "en": "A book and reading themed brand."
+  },
+  "details": {
+   "tr": "Kitap ve okuma temalı marka.",
+   "en": "A book and reading themed brand."
+  }
+ },
+ {
+  "id": "x-orosburcu",
+  "name": "OROS Burcu",
+  "cat": "",
+  "domain": "orosburcu.com",
+  "status": "planned",
+  "desc": {
+   "tr": "13. burç: burç ve kişilik plâtformu.",
+   "en": "The 13th sign: an astrology and personality platform."
+  },
+  "details": {
+   "tr": "13. burç: burç ve kişilik plâtformu.",
+   "en": "The 13th sign: an astrology and personality platform."
+  }
+ },
+ {
+  "id": "x-carpetoyatatlas",
+  "name": "Carpetoyatatlas",
+  "cat": "",
+  "domain": "carpetoyatatlas.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Çok yakında hizmetinizde.",
+   "en": "Coming very soon."
+  },
+  "details": {
+   "tr": "Çok yakında hizmetinizde.",
+   "en": "Coming very soon."
+  }
+ },
+ {
+  "id": "x-imecetreni",
+  "name": "İmeceTreni",
+  "cat": "",
+  "domain": "imecetreni.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Toplu alım (imece) plâtformu.",
+   "en": "A group-buying (imece) platform."
+  },
+  "details": {
+   "tr": "Toplu alım (imece) plâtformu.",
+   "en": "A group-buying (imece) platform."
+  }
+ },
+ {
+  "id": "x-likestore",
+  "name": "Likestore",
+  "cat": "",
+  "domain": "likestore.app",
+  "status": "planned",
+  "desc": {
+   "tr": "Dijitâl kimlik ve kayıtlar plâtformu.",
+   "en": "A digital identity and records platform."
+  },
+  "details": {
+   "tr": "Dijitâl kimlik ve kayıtlar plâtformu.",
+   "en": "A digital identity and records platform."
+  }
+ },
+ {
+  "id": "x-zahireci",
+  "name": "Zahireci.ing",
+  "cat": "",
+  "domain": "zahireci.ing",
+  "status": "planned",
+  "desc": {
+   "tr": "Çok yakında hizmetinizde.",
+   "en": "Coming very soon."
+  },
+  "details": {
+   "tr": "Çok yakında hizmetinizde.",
+   "en": "Coming very soon."
+  }
+ }
+]

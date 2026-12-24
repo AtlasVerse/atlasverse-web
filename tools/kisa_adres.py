@@ -33,7 +33,7 @@ if os.path.exists(lst):
         alan[st] = [ln]
         kartlar.append({'id': 'x-' + st, 'name': st[:1].upper() + st[1:], 'domain': ln, 'status': 'planned', 'cat': '',
                         'desc': {'tr': 'Çok yakında hizmetinizde.', 'en': 'Coming very soon.'}, 'details': {}})
-kartlar = [k for k in kartlar if 'gemini' not in k['domain'].lower() and 'gemini' not in slug(k)]
+kartlar = [k for k in kartlar if k.get('izinli') or ('gemini' not in k['domain'].lower() and 'gemini' not in slug(k))]
 
 SABLON = '''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

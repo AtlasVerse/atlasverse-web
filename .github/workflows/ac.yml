@@ -17,7 +17,7 @@ jobs:
           for z in *.zip; do [ -e "$z" ] || continue; unzip -o "$z"; rm "$z"; done
       - name: Eski proje klasorlerini sil
         run: |
-          rm -rf bahceden bellawallet force gelisim gumustepsi kaynanator kid letswin metaatlas orosbook queenbeeest turkiye yemekemek
+          rm -rf bahceden force gelisim gumustepsi kid letswin queenbeeest turkiye
       - name: Kaydet
         run: |
           git config user.name "atlasverse-bot"
