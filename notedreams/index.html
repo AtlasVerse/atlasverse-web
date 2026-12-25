@@ -1,37 +1,128 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>Notedreams.com · AtlasVerse</title>
-<meta name="description" content="Notedreams: kolektif rüya ağı; AI destekli Jungian yorumlama motoru.">
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://atlasverse.co.uk/notedreams/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="Notedreams.com · AtlasVerse"><meta property="og:description" content="Notedreams: kolektif rüya ağı; AI destekli Jungian yorumlama motoru.">
-<meta property="og:url" content="https://atlasverse.co.uk/notedreams/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Notedreams.com · AtlasVerse"><meta name="twitter:description" content="Notedreams: kolektif rüya ağı; AI destekli Jungian yorumlama motoru."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>notedreams — Rüya Günlüğü &amp; Rüyadash</title>
+<meta name="description" content="Rüyalarını kaydet · Anlamını keşfet · Rüyadashını bul. Dream journal with three interpretation methods and safe dream matching.">
+<meta name="theme-color" content="#0A0B1A">
+<link rel="canonical" href="https://atlasverse.co.uk/notedreams/"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="notedreams">
+<meta property="og:title" content="notedreams — Rüya Günlüğü & Rüyadash"><meta property="og:description" content="Rüyalarını kaydet · Anlamını keşfet · Rüyadashını bul">
 <style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
+:root{--bg:#0A0B1A;--bg2:#12153A;--card:rgba(18,21,58,.72);--line:rgba(124,111,224,.25);--tx:#E8E0FF;--tx2:#C8C0E8;--mut:#9B8EC4;--acc:#7C6FE0;--acc2:#9B8EC4;--gold:#E8C97A;--hd:#F5F3FF}
+body.day{--bg:#CFC6F2;--bg2:#B9ADEB;--card:rgba(74,55,150,.94);--line:rgba(60,40,140,.35);--tx:#F5F3FF;--tx2:#E4DEFA;--mut:#D3CAF5;--hd:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;transition:background .3s;-webkit-text-size-adjust:100%}
+body:not(.day){background:radial-gradient(1200px 600px at 50% -10%,#1b1f5a 0%,var(--bg) 60%)}
+body.day .lead,body.day .sec>h2,body.day .sec>.sub,body.day .foot{color:#2B1F5C}
+body.day .hero p{color:#2B1F5C}body.day h1{color:#1F1546}body.day h1 span{color:#5B4BC0}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:rgba(10,11,26,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body.day header{background:rgba(207,198,242,.9)}
+.logo{font-family:Georgia,serif;font-weight:700;font-size:19px;color:var(--hd);text-decoration:none;white-space:nowrap}.logo span{color:var(--acc2)}body.day .logo{color:#1F1546}
+.ctl{display:flex;gap:8px;align-items:center}
+.btn,.pill{font:600 13px system-ui;border-radius:10px;border:1px solid var(--line);background:rgba(124,111,224,.15);color:var(--hd);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+body.day .pill{color:#1F1546;background:rgba(74,55,150,.12)}
+.btn.p{background:linear-gradient(135deg,#7C6FE0,#9B8EC4);border:0;color:#fff}.btn.g{background:linear-gradient(135deg,#C4A35A,#E8C97A);border:0;color:#0A0B1A}
+.pill b{opacity:.55;font-weight:600}.pill b.on{opacity:1;text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.hero{text-align:center;padding:54px 0 30px}.moon{font-size:56px;filter:drop-shadow(0 0 22px rgba(155,142,196,.6))}
+h1{font-family:Georgia,serif;font-size:clamp(38px,9vw,60px);margin:8px 0 10px;color:var(--hd)}h1 span{color:var(--acc2)}
+.hero p{color:var(--mut);font-size:clamp(15px,3.6vw,18px);margin:0 auto 22px;max-width:620px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.film{margin:26px auto 0;max-width:620px;padding:14px 18px;border:1px solid rgba(196,163,90,.4);background:rgba(196,163,90,.08);border-radius:14px;color:var(--gold);font-size:14px}
+body.day .film{background:rgba(74,55,150,.94);color:#F4DE9B}
+.sec{padding:34px 0}.sec>h2{font-family:Georgia,serif;font-size:clamp(24px,6vw,32px);margin:0 0 6px;color:var(--hd);text-align:center}.sec>.sub{text-align:center;color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(10px)}
+.card .i{font-size:26px}.card h3{margin:6px 0 4px;font-size:16px;color:var(--hd);font-family:Georgia,serif}.card p{margin:0;font-size:13.5px;color:var(--tx2)}
+.steps{counter-reset:s;display:grid;gap:10px}.step{display:flex;gap:14px;align-items:flex-start}.step:before{counter-increment:s;content:counter(s);flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7C6FE0,#9B8EC4);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.honest{border:1px solid rgba(124,111,224,.45);background:rgba(124,111,224,.1)}body.day .honest{background:rgba(74,55,150,.94)}
+.honest h3{font-size:18px}
+.foot{text-align:center;color:var(--mut);padding:34px 18px 60px;font-size:12px}.foot .m{font-style:italic;color:var(--tx2);font-size:14px;margin-bottom:8px}.foot .s{font-size:10px;letter-spacing:.06em;opacity:.8}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#12153A;border:1px solid var(--acc);border-radius:12px;padding:10px 16px;font-size:13px;display:none;z-index:50}
 </style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>Notedreams.com</h1><div class="d">notedreams.com</div>
-<p><span class="tr">Notedreams: kolektif rüya ağı; AI destekli Jungian yorumlama motoru.</span><span class="en">Notedreams: collective dream network with an AI-powered Jungian interpretation engine.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/demo/notedreams/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
+<header>
+  <a class="logo" href="#top">note<span>dreams</span></a>
+  <div class="ctl">
+    <button class="pill" id="inst" style="display:none" data-t="📲 Yükle" data-e="📲 Install"></button>
+    <button class="pill" id="th" aria-label="theme">🌙</button>
+    <button class="pill" id="lg" aria-label="language">🌐 <b id="l-en">EN</b> <b id="l-tr">TR</b></button>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="moon">🌙</div>
+    <h1>note<span>dreams</span></h1>
+    <p data-t="Rüyalarını kaydet · Anlamını keşfet · Rüyadashını bul" data-e="Record your dreams · Discover their meaning · Find your Rüyadash"></p>
+    <p style="font-size:15px" data-t="Gece yarısı bile kaybetmeden yazabileceğin, üç farklı yöntemle tabir ettirebileceğin ve aynı rüyayı gören insanlarla güvenle buluşturan bir rüya günlüğü." data-e="A dream journal you can write in even in the middle of the night, interpreted by three different methods, that safely connects you with people who dreamed the same dream."></p>
+    <div class="cta">
+      <a class="btn p" href="app/" data-t="✍️ Uygulamayı Aç" data-e="✍️ Open the App"></a>
+      <a class="btn" href="#how" data-t="Nasıl çalışır?" data-e="How does it work?"></a>
+    </div>
+    <div class="film">🎬 <span data-t="Rüyalarını not et filmleştir, Thefilmistan.com'da güzelleştir." data-e="Note your dreams, turn them into film, beautify them on Thefilmistan.com."></span></div>
+  </section>
+
+  <section class="sec" id="how">
+    <h2 data-t="Nasıl çalışır?" data-e="How does it work?"></h2>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card steps">
+        <div class="step"><div><h3 data-t="Kaydet" data-e="Record"></h3><p data-t="Rüyanı yaz ya da sesle anlat. Saat ve saniyesine kadar kayda geçer." data-e="Write your dream or tell it by voice. It is stamped down to the second."></p></div></div>
+        <div class="step"><div><h3 data-t="Tabir et" data-e="Interpret"></h3><p data-t="Tasavvufî, İslâmî ya da Freudyen yöntemle yorumunu al; semboller sözlükte." data-e="Get an interpretation by the Sufi, Islamic or Freudian method; symbols are in the dictionary."></p></div></div>
+        <div class="step"><div><h3 data-t="Rüyadashını bul" data-e="Find your Rüyadash"></h3><p data-t="Aynı ya da benzer rüyayı gören biriyle, hatta başka ülkeden, karşılıklı rızayla tanış." data-e="Meet someone who saw the same or a similar dream, even from another country, with mutual consent."></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 data-t="Neler var?" data-e="What's inside?"></h2>
+    <p class="sub" data-t="Tek uygulamada, rüya günlüğünden topluluğa" data-e="One app, from dream journal to community"></p>
+    <div class="grid">
+      <div class="card"><div class="i">✍️</div><h3 data-t="Yaz ya da anlat" data-e="Write or tell"></h3><p data-t="Yazıyla ya da sesle kaydet; ortam sesleri ve rüya serileri ile." data-e="Record by writing or voice, with ambient sounds and dream series."></p></div>
+      <div class="card"><div class="i">🔮</div><h3 data-t="Üç tabir yöntemi" data-e="Three interpretation methods"></h3><p data-t="Tasavvufî, İslâmî ve Freudyen yorumlar; kişiye ve kaynağa göre değişir, düşündürmek için sunulur." data-e="Sufi, Islamic and Freudian readings, offered as a guide for reflection, not a final ruling."></p></div>
+      <div class="card"><div class="i">🤝</div><h3 data-t="Rüyadash eşleşmesi" data-e="Rüyadash matching"></h3><p data-t="Benzer rüya gören biriyle eşleş. Kimlikler iki taraf da kabul edene kadar gizli kalır." data-e="Match with someone who had a similar dream. Identities stay hidden until both sides accept."></p></div>
+      <div class="card"><div class="i">🗺️</div><h3 data-t="Rüya haritası" data-e="Dream map"></h3><p data-t="Türkiye'nin 81 ili ve Birleşik Krallık bölgelerinde hangi temalar görülüyor? Anonim ve toplu." data-e="Which themes appear across Türkiye's 81 provinces and the regions of the UK? Anonymous and aggregated."></p></div>
+      <div class="card"><div class="i">🌙</div><h3 data-t="İslâmî takvim ve özel geceler" data-e="Islamic calendar and special nights"></h3><p data-t="Kandil ve mübarek geceleri hicrî takvimden otomatik hesaplar, o gecenin rüyasını ayrı not edersin." data-e="Calculates holy nights from the Hijri calendar so you can note those nights' dreams separately."></p></div>
+      <div class="card"><div class="i">👨‍👩‍👧</div><h3 data-t="Aile ve çift defteri" data-e="Family and couple journal"></h3><p data-t="Ortak bir deftere yalnızca seçtiğin rüyaları paylaşırsın. Gerisi sende kalır." data-e="Share only the dreams you choose in a joint journal. The rest stays yours."></p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="card honest">
+      <div class="i">🕯️</div>
+      <h3 data-t="Rüyada yalan söylenmez." data-e="One does not lie about a dream."></h3>
+      <p data-t="Eşleşmeye açılan rüya kayıt anında mühürlenir ve sonradan değiştirilemez. Eşleşmeler yalnızca doğrulanmış hesaplar arasında, sunucuda hesaplanır; sahte rüya, bot ve çoklu hesap otomatik elenir. Rüyaların varsayılan olarak yalnızca sana aittir." data-e="A dream opened to matching is sealed the moment it is saved and cannot be changed later. Matches are calculated on the server and only between verified accounts; fake dreams, bots and multiple accounts are filtered out automatically. Your dreams are private by default."></p>
+    </div>
+  </section>
+
+  <section class="sec" style="text-align:center">
+    <h2 data-t="Rüyanı kaybetme." data-e="Don't lose your dream."></h2>
+    <p class="sub" data-t="Telefonuna uygulama gibi yükle, çevrimdışı da açılır." data-e="Install it on your phone like an app; it opens offline too."></p>
+    <div class="cta"><a class="btn p" href="app/" data-t="🌙 Hemen Başla" data-e="🌙 Start Now"></a></div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="m" data-t="İhtiyacıma evet, yetere evet, israfa hayır" data-e="Yes to my need, yes to enough, no to waste"></div>
+  <div class="s">ATLASVERSE DIGITALIA GROUP LTD · SSICORE · CLOUDAEFRE · powered by dorydat.com</div>
+</footer>
+<div class="toast" id="ts"></div>
 <script>
 (function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','notedreams');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
+var L,ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+L=ls('nd_lang')||((navigator.language||'en').toLowerCase().indexOf('tr')===0?'tr':'en');
+function apply(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=L==='tr'?e.getAttribute('data-t'):e.getAttribute('data-e');});
+  document.getElementById('l-tr').className=L==='tr'?'on':'';document.getElementById('l-en').className=L==='en'?'on':'';
+  document.getElementById('th').textContent=document.body.classList.contains('day')?'☀️':'🌙';
+  document.title=L==='tr'?'notedreams — Rüya Günlüğü & Rüyadash':'notedreams — Dream Journal & Rüyadash';
+}
+document.getElementById('lg').onclick=function(){L=L==='tr'?'en':'tr';ls('nd_lang',L);apply();};
+if(ls('nd_theme')==='day')document.body.classList.add('day');
+document.getElementById('th').onclick=function(){document.body.classList.toggle('day');ls('nd_theme',document.body.classList.contains('day')?'day':'night');apply();};
+apply();
+var dp;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;document.getElementById('inst').style.display='inline-flex';});
+document.getElementById('inst').onclick=function(){if(dp){dp.prompt();dp=null;this.style.display='none';}};
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 })();
 </script></body></html>
