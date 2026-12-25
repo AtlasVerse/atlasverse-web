@@ -18788,4 +18788,18 @@ var root=req('react-dom/client').createRoot(document.getElementById('root'));
 root.render(React.createElement(App));
 
 })();
+</script><script>;(function(){
+var tr=(function(){try{var l=localStorage.getItem('nd_lang');if(l)return l==='tr'}catch(e){}return (navigator.language||'').toLowerCase().indexOf('tr')===0})();
+var T=tr?{i:'📲 Uygulamayı yükle',h:'Yüklemek için: Paylaş ⬆️ → Ana Ekrana Ekle',x:'Kapat'}:{i:'📲 Install app',h:'To install: Share ⬆️ → Add to Home Screen',x:'Close'};
+var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;
+var dp=null,b=document.createElement('button');
+b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:9999;display:none;padding:9px 16px;border-radius:22px;border:1px solid rgba(124,111,224,.6);background:rgba(18,21,58,.95);color:#E8E0FF;font:600 13px system-ui;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)';
+function mount(){document.body.appendChild(b)}if(document.body)mount();else addEventListener('DOMContentLoaded',mount);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.textContent=T.i;b.style.display='block'});
+window.addEventListener('appinstalled',function(){b.style.display='none'});
+b.onclick=function(){if(dp){dp.prompt();dp=null;b.style.display='none'}else{alert(T.h)}};
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(ios){b.textContent=T.i;b.style.display='block'}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})}
+})();
 </script></body></html>
