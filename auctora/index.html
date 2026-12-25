@@ -1,37 +1,287 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>AUCTORA · AtlasVerse</title>
-<meta name="description" content="Açık artırma, ihale ve kapalı teklif plâtformu.">
-<meta name="robots" content="noindex,follow">
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14110f">
+<title>AUCTORA — Açık artırma, kapalı teklif ve ihale</title>
+<meta name="description" content="AUCTORA: açık artırma, kapalı teklif ve ihale plâtformu. Örnek gösterim. / Auctions, sealed bids and tenders. Sample demonstration.">
 <link rel="canonical" href="https://atlasverse.co.uk/auctora/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="AUCTORA · AtlasVerse"><meta property="og:description" content="Açık artırma, ihale ve kapalı teklif plâtformu.">
-<meta property="og:url" content="https://atlasverse.co.uk/auctora/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AUCTORA · AtlasVerse"><meta name="twitter:description" content="Açık artırma, ihale ve kapalı teklif plâtformu."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
+<meta property="og:title" content="AUCTORA — Açık artırma, kapalı teklif ve ihale">
+<meta property="og:description" content="Teklifin değişmediğini herkesin doğrulayabildiği artırma ve ihale plâtformu. Örnek gösterim.">
+<meta property="og:url" content="https://atlasverse.co.uk/auctora/">
 <style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
-</style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>AUCTORA</h1><div class="d">atlasverse.co.uk/auctora</div>
-<p><span class="tr">Açık artırma, ihale ve kapalı teklif plâtformu.</span><span class="en">An auction, tender and sealed-bid platform.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
+:root{--ink:#14110f;--ink2:#1d1915;--card:#241f1a;--line:rgba(214,170,92,.22);--brass:#d6aa5c;--brass2:#b8893b;--ivory:#f4ecdc;--mute:#a99c86;--ok:#7fc08a;--bad:#e07a6a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--ink);color:var(--ivory);line-height:1.55;min-height:100vh;
+background-image:radial-gradient(1200px 500px at 80% -10%,rgba(214,170,92,.10),transparent 60%),radial-gradient(800px 400px at -10% 30%,rgba(214,170,92,.06),transparent 60%)}
+.sans{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
+.ribbon{background:var(--brass);color:#2a1d07;text-align:center;font:700 .78rem system-ui,sans-serif;padding:7px 10px;letter-spacing:.02em}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 6px}
+.logo{font-size:1.55rem;letter-spacing:.32em;color:var(--brass);font-weight:700}
+.logo small{display:block;letter-spacing:.12em;font:400 .68rem system-ui,sans-serif;color:var(--mute);margin-top:2px}
+.pill{border:1px solid var(--line);background:transparent;color:var(--ivory);padding:7px 14px;border-radius:999px;font:700 .8rem system-ui,sans-serif;cursor:pointer}
+.pill.on{background:var(--brass);color:#2a1d07;border-color:var(--brass)}
+.hero{padding:22px 0 10px}
+.hero h1{font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.12;font-weight:400;max-width:15em}
+.hero h1 em{color:var(--brass);font-style:normal}
+.hero p{color:var(--mute);max-width:36em;margin-top:10px;font-size:1rem}
+.tabs{display:flex;gap:8px;margin:20px 0 16px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--ink2);color:var(--ivory);padding:11px 18px;border-radius:999px;font:700 .88rem system-ui,sans-serif;cursor:pointer}
+.tab.on{background:var(--brass);color:#2a1d07;border-color:var(--brass)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.lot{background:linear-gradient(180deg,var(--card),var(--ink2));border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.art{height:96px;border-radius:12px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(135deg,rgba(214,170,92,.18),rgba(214,170,92,.04));border:1px solid var(--line)}
+.lot h3{font-size:1.05rem;font-weight:400}
+.cat{font:700 .68rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:system-ui,sans-serif}
+.lbl{font-size:.72rem;color:var(--mute)}
+.price{font-size:1.35rem;font-weight:700;color:var(--ivory);font-family:Georgia,serif}
+.timer{font:700 .95rem ui-monospace,Menlo,monospace;color:var(--brass)}
+.timer.hot{color:var(--bad)}
+.btn{border:0;border-radius:999px;background:var(--brass);color:#2a1d07;padding:12px 18px;font:800 .9rem system-ui,sans-serif;cursor:pointer;text-align:center}
+.btn.o{background:transparent;color:var(--ivory);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.note{font:.78rem/1.5 system-ui,sans-serif;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.panel h2{font-size:1.2rem;font-weight:400;margin-bottom:4px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:10px;font-family:system-ui,sans-serif}
+.kv b{display:block;font-size:.95rem;margin-top:2px;color:var(--ivory)}
+.hash{font:.74rem ui-monospace,Menlo,monospace;word-break:break-all;background:#0f0d0b;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--brass)}
+.board{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.bid{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:.82rem system-ui,sans-serif}
+.bid .mono{font:.74rem ui-monospace,Menlo,monospace;color:var(--mute);word-break:break-all}
+.ok{color:var(--ok);font-weight:800}.bad{color:var(--bad);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:26px}
+.step{border-top:2px solid var(--brass);padding-top:10px;font-family:system-ui,sans-serif}
+.step b{display:block;font-family:Georgia,serif;font-weight:400;font-size:1.05rem;margin-bottom:3px}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font:.78rem/1.6 system-ui,sans-serif;color:var(--mute);text-align:center}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--brass);border-radius:22px 22px 0 0;padding:18px 16px 26px;z-index:41;transform:translateY(105%);transition:transform .25s ease;max-height:88vh;overflow:auto}
+.sheet.open{transform:none}.sheet-in{max-width:560px;margin:0 auto}
+.sheet h3{font-weight:400;font-size:1.2rem;margin-bottom:4px}
+.field{margin:12px 0}.field label{display:block;font:700 .76rem system-ui,sans-serif;color:var(--mute);margin-bottom:5px}
+.field input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--ivory);font:1.1rem Georgia,serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--ink2);color:var(--ivory);border-radius:999px;padding:8px 14px;font:700 .82rem system-ui,sans-serif;cursor:pointer}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;font:700 .85rem system-ui,sans-serif;background:rgba(127,192,138,.12);border:1px solid var(--ok);color:var(--ok)}
+.msg.err{background:rgba(224,122,106,.1);border-color:var(--bad);color:var(--bad)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="ribbon" id="ribbon"></div>
+<div class="wrap">
+  <header>
+    <div class="logo">AUCTORA<small id="tag"></small></div>
+    <button class="pill" id="langBtn" type="button"></button>
+  </header>
+
+  <section class="hero">
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+
+  <section class="steps" id="steps"></section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet"><div class="sheet-in" id="sheetIn"></div></div>
+
 <script>
 (function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','auctora');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
+'use strict';
+var D={
+tr:{cur:'₺',ribbon:'Örnek gösterim: bu sayfada gerçek teklif, ödeme veya kayıt yoktur.',tag:'AÇIK ARTIRMA · KAPALI TEKLİF · İHALE',
+h1:'Teklifin <em>değişmediğini</em> herkes doğrulayabilsin.',
+lead:'AUCTORA, açık artırma, kapalı teklif ve ihaleyi tek çatıda toplayan plâtformdur. Kapalı tekliflerde teklifin mühür özeti süre bitmeden yayınlanır; açılışda herkes teklifin değişmediğini kendi tarayıcısında kontrol eder.',
+t1:'Açık artırma',t2:'Kapalı teklif',t3:'İhale',
+left:'Kalan süre',cur_:'Güncel teklif',bidb:'Teklif ver',ended:'Süre doldu',bids:'teklif',
+min:'En az',yourbid:'Teklifin',place:'Teklifi gönder',cancel:'Vazgeç',quick:'Hızlı seçim',
+low:'Teklif en az {m} olmalı.',okbid:'Teklifin alındı (örnek). Güncel teklif: {p}.',ext:'Son dakika kuralı: süre {s} sn uzatıldı.',
+hist:'Teklif geçmişi (örnek)',you:'Sen',
+sealed:'Kapalı teklif örneği',stitle:'Tarla sulama sistemi kurulumu (örnek ihale)',sdesc:'En düşük geçerli teklif kazanır. Teklifler süre bitene kadar kimse tarafından görülemez.',
+sdl:'Teklif son tarihi',sopen:'Açılış',sstat:'Durum',sw:'Teklif kabul ediliyor',sc:'Açıldı',
+board:'Yayınlanan mühür özetleri',boardn:'Her satır, bir teklifin özetidir. Tutar ve gizli anahtar görünmez.',
+mine:'Kendi teklifini mühürle',mkb:'Mühür özetini üret',myc:'Yayınlanacak özet',mynonce:'Gizli anahtar: açılışa kadar sakla, kimseye gösterme',
+addb:'Özeti panoya ekle',added:'Özetin panoya eklendi.',open:'Süreyi bitir ve teklifleri aç',
+reveal:'Açılış',amt:'Tutar',match:'özet eşleşti',nomatch:'özet eşleşmedi',winner:'En düşük teklif',tamper:'Bir teklifi değiştirmeyi dene',tampered:'Değiştirilmiş teklif: özet eşleşmiyor, değişiklik anlaşıldı.',
+bidder:'Katılımcı',
+tcard:'İhale örneği',tt:'Belediye parkı bakım hizmeti alımı (örnek)',tref:'Referans: ORN-2026-014',tcr:'Değerlendirme: fiyat %60, tecrübe %25, süre %15',tclar:'Soru sorma son günü',
+tgo:'Kapalı teklif ekranına git',
+how:[['1. İlan ve kurallar','Satıcı veya kurum ilanı, süreyi ve kuralları açıkça yayınlar.'],['2. Teklif ve mühür','Kapalı tekliflerde tutar tarayıcıda mühürlenir, yalnızca özet yayınlanır.'],['3. Açılış ve doğrulama','Süre bitince teklifler açılır; herkes özetleri yeniden hesaplayıp karşılaştırır.']],
+foot:'AUCTORA bir AtlasVerse Digitalia Group Ltd plâtformudur · London, United Kingdom.<br>Bu sayfa örnek gösterimdir. Ödeme ve emanet işlemleri ileride lisanslı ödeme sağlayıcıları üzerinden yürütülecektir; AUCTORA para tutmaz.<br>Mühür özeti zaman ve bütünlük kanıtıdır, hukuki tescil değildir.',
+lots:[['Antika masa saati (örnek)','Koleksiyon','🕰️',4800],['Gümüş çay seti (örnek)','Mutfak','🫖',2350],['Tarla kiralama hakkı, 2 yıl (örnek)','Tarım','🌾',18000],['İkinci el traktör parçası (örnek)','Ekipman','🚜',6400],['Nadir kitap koleksiyonu (örnek)','Kitap','📜',3100],['Ceviz yazı masası (örnek)','Mobilya','🪑',5200]]},
+en:{cur:'£',ribbon:'Sample demonstration: no real bids, payments or sign-ups on this page.',tag:'AUCTIONS · SEALED BIDS · TENDERS',
+h1:'Let everyone verify the bid <em>was not changed</em>.',
+lead:'AUCTORA brings open auctions, sealed bids and tenders under one roof. For sealed bids, the bid\'s seal digest is published before the deadline; at the opening, anyone can check in their own browser that the bid was not altered.',
+t1:'Auctions',t2:'Sealed bid',t3:'Tender',
+left:'Time left',cur_:'Current bid',bidb:'Place bid',ended:'Ended',bids:'bids',
+min:'At least',yourbid:'Your bid',place:'Submit bid',cancel:'Cancel',quick:'Quick pick',
+low:'Your bid must be at least {m}.',okbid:'Bid received (sample). Current bid: {p}.',ext:'Last-minute rule: time extended by {s} s.',
+hist:'Bid history (sample)',you:'You',
+sealed:'Sealed bid example',stitle:'Field irrigation system installation (sample tender)',sdesc:'The lowest valid bid wins. Nobody can see any bid until the deadline.',
+sdl:'Bid deadline',sopen:'Opening',sstat:'Status',sw:'Accepting bids',sc:'Opened',
+board:'Published seal digests',boardn:'Each row is a bid\'s digest. The amount and the secret key stay hidden.',
+mine:'Seal your own bid',mkb:'Generate seal digest',myc:'Digest to publish',mynonce:'Secret key: keep it until the opening, show it to nobody',
+addb:'Add digest to the board',added:'Your digest was added to the board.',open:'End the period and open the bids',
+reveal:'Opening',amt:'Amount',match:'digest matches',nomatch:'no match',winner:'Lowest bid',tamper:'Try altering a bid',tampered:'Altered bid: the digest does not match, so the change is detected.',
+bidder:'Bidder',
+tcard:'Tender example',tt:'Municipal park maintenance service (sample)',tref:'Reference: SMP-2026-014',tcr:'Evaluation: price 60%, experience 25%, time 15%',tclar:'Last day for questions',
+tgo:'Go to the sealed-bid screen',
+how:[['1. Listing and rules','The seller or institution publishes the listing, the deadline and the rules openly.'],['2. Bid and seal','For sealed bids the amount is sealed in the browser and only the digest is published.'],['3. Opening and checking','At the deadline the bids are opened; anyone recomputes the digests and compares.']],
+foot:'AUCTORA is an AtlasVerse Digitalia Group Ltd platform · London, United Kingdom.<br>This page is a sample demonstration. Payment and escrow steps will later run through licensed payment providers; AUCTORA does not hold money.<br>A seal digest is proof of time and integrity, not a legal registration.',
+lots:[['Antique mantel clock (sample)','Collectables','🕰️',480],['Silver tea set (sample)','Kitchen','🫖',235],['2-year field lease right (sample)','Farming','🌾',1800],['Used tractor part (sample)','Equipment','🚜',640],['Rare book collection (sample)','Books','📜',310],['Walnut writing desk (sample)','Furniture','🪑',520]]}
+};
+var S={lang:(navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en',tab:'auction',lots:null,sealed:null};
+var $=function(i){return document.getElementById(i)};
+function t(){return D[S.lang]}
+function money(n){return t().cur+Math.round(n).toLocaleString(S.lang==='tr'?'tr-TR':'en-GB')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---- veri ---- */
+function initLots(){
+  var now=Date.now(),ends=[40*60,95,3*3600,26*3600,55*60,5*3600];
+  S.lots=D.tr.lots.map(function(l,i){return{i:i,end:now+ends[i]*1000,price:l[3],n:2+i*3,ext:0,hist:[]}});
+}
+function sha(txt){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+function nonce(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function initSealed(){
+  var amounts=[118000,104500,126000];
+  S.sealed={open:false,tamper:false,bids:[]};
+  return Promise.all(amounts.map(function(a,i){var n=nonce();return sha(n+':'+a).then(function(c){S.sealed.bids.push({name:'#'+(i+1),amount:a,nonce:n,commit:c,mine:false})})}));
+}
+
+/* ---- ekran ---- */
+function shell(){
+  var x=t();
+  $('ribbon').textContent=x.ribbon;$('tag').textContent=x.tag;$('h1').innerHTML=x.h1;$('lead').textContent=x.lead;
+  $('langBtn').textContent=S.lang==='tr'?'🌐 EN':'🌐 TR';document.documentElement.lang=S.lang;
+  var tabs=[['auction',x.t1],['sealed',x.t2],['tender',x.t3]];
+  $('tabs').innerHTML=tabs.map(function(a){return'<button class="tab'+(S.tab===a[0]?' on':'')+'" data-t="'+a[0]+'" type="button">'+a[1]+'</button>'}).join('');
+  $('steps').innerHTML=x.how.map(function(h){return'<div class="step"><b>'+h[0]+'</b><span class="note">'+h[1]+'</span></div>'}).join('');
+  $('foot').innerHTML=x.foot;
+}
+function view(){
+  var x=t(),v=$('view');
+  if(S.tab==='auction'){
+    v.innerHTML='<div class="grid">'+S.lots.map(function(l){var d=x.lots[l.i];
+      return'<article class="lot"><div class="art">'+d[2]+'</div><div class="cat">'+d[1]+'</div><h3>'+d[0]+'</h3>'+
+      '<div class="row"><div><div class="lbl">'+x.cur_+'</div><div class="price" id="p'+l.i+'">'+money(l.price*(S.lang==='tr'?1:1))+'</div></div>'+
+      '<div style="text-align:right"><div class="lbl">'+x.left+'</div><div class="timer" id="t'+l.i+'" data-i="'+l.i+'"></div></div></div>'+
+      '<div class="note"><span id="n'+l.i+'">'+l.n+'</span> '+x.bids+'</div>'+
+      '<button class="btn" data-bid="'+l.i+'" type="button">'+x.bidb+'</button></article>'}).join('')+'</div>';
+    tick();
+  }else if(S.tab==='sealed'){sealedView()}
+  else{
+    v.innerHTML='<div class="panel"><div class="cat">'+x.tcard+'</div><h2>'+x.tt+'</h2><div class="note">'+x.tref+'</div>'+
+    '<div class="kv"><div><span class="lbl">'+x.sdl+'</span><b>'+dateIn(7)+'</b></div><div><span class="lbl">'+x.sopen+'</span><b>'+dateIn(8)+'</b></div><div><span class="lbl">'+x.tclar+'</span><b>'+dateIn(4)+'</b></div></div>'+
+    '<div class="note">'+x.tcr+'</div><div style="margin-top:14px"><button class="btn" id="goSealed" type="button">'+x.tgo+'</button></div></div>';
+  }
+}
+function dateIn(d){var a=new Date(Date.now()+d*864e5);return a.toLocaleDateString(S.lang==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric'})}
+function sealedView(){
+  var x=t(),s=S.sealed,v=$('view');
+  var list=s.bids.map(function(b){return'<div class="bid"><div><div><b>'+(b.mine?x.you:x.bidder+' '+b.name)+'</b></div><div class="mono">'+b.commit+'</div></div></div>'}).join('');
+  var rev='';
+  if(s.open){
+    var bids=s.bids.slice(),min=Math.min.apply(null,bids.map(function(b){return b.amount}));
+    rev='<div class="panel"><h2>'+x.reveal+'</h2><div class="board" id="revList">…</div></div>';
+  }
+  v.innerHTML='<div class="panel"><div class="cat">'+x.sealed+'</div><h2>'+x.stitle+'</h2><div class="note">'+x.sdesc+'</div>'+
+   '<div class="kv"><div><span class="lbl">'+x.sdl+'</span><b>'+dateIn(7)+'</b></div><div><span class="lbl">'+x.sopen+'</span><b>'+dateIn(8)+'</b></div><div><span class="lbl">'+x.sstat+'</span><b>'+(s.open?x.sc:x.sw)+'</b></div></div></div>'+
+   '<div class="panel"><h2>'+x.board+'</h2><div class="note">'+x.boardn+'</div><div class="board">'+list+'</div>'+
+   (s.open?'':'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" data-mine="1" type="button">'+x.mine+'</button><button class="btn" id="openBids" type="button">'+x.open+'</button></div>')+'</div>'+rev;
+  if(s.open)renderReveal();
+}
+function renderReveal(){
+  var x=t(),s=S.sealed;
+  Promise.all(s.bids.map(function(b,i){var amt=(s.tamper&&i===0)?b.amount+1000:b.amount;return sha(b.nonce+':'+amt).then(function(h){return{b:b,amt:amt,ok:h===b.commit}})})).then(function(r){
+    var okOnes=r.filter(function(z){return z.ok}),min=Math.min.apply(null,okOnes.map(function(z){return z.amt}));
+    var html=r.map(function(z){return'<div class="bid"><div><b>'+(z.b.mine?x.you:x.bidder+' '+z.b.name)+'</b><div class="mono">'+x.amt+': '+money(z.amt)+(z.ok&&z.amt===min?' · '+x.winner:'')+'</div></div><div class="'+(z.ok?'ok':'bad')+'">'+(z.ok?'✓ '+x.match:'✗ '+x.nomatch)+'</div></div>'}).join('');
+    if(s.tamper)html+='<div class="msg err">'+x.tampered+'</div>';
+    html+='<div style="margin-top:12px"><button class="btn o" id="tamper" type="button">'+x.tamper+'</button></div>';
+    $('revList').innerHTML=html;
+  });
+}
+
+/* ---- sayaç ---- */
+function tick(){
+  var x=t();
+  S.lots.forEach(function(l){
+    var el=$('t'+l.i);if(!el)return;
+    var ms=l.end-Date.now();
+    if(ms<=0){el.textContent=x.ended;el.className='timer hot';return}
+    var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+    el.textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+    el.className='timer'+(s<120?' hot':'');
+  });
+}
+setInterval(function(){if(S.tab==='auction')tick()},1000);
+
+/* ---- alt panel ---- */
+function openSheet(html){$('sheetIn').innerHTML=html;$('shade').style.display='block';requestAnimationFrame(function(){$('sheet').classList.add('open')})}
+function closeSheet(){$('sheet').classList.remove('open');setTimeout(function(){$('shade').style.display='none'},220)}
+$('shade').addEventListener('click',closeSheet);
+
+function bidSheet(i){
+  var x=t(),l=S.lots[i],d=x.lots[i],inc=Math.max(10,Math.round(l.price*0.05/10)*10);
+  var minv=l.price+inc;
+  openSheet('<h3>'+d[0]+'</h3><div class="note">'+x.cur_+': <b>'+money(l.price)+'</b> · '+x.min+' <b>'+money(minv)+'</b></div>'+
+   '<div class="field"><label>'+x.yourbid+'</label><input id="bidIn" inputmode="numeric" value="'+minv+'"></div>'+
+   '<div class="chips"><span class="note" style="align-self:center">'+x.quick+'</span>'+[1,2,4].map(function(k){return'<button class="chip" data-add="'+(minv+inc*(k-1))+'" type="button">'+money(minv+inc*(k-1))+'</button>'}).join('')+'</div>'+
+   '<div id="bidMsg"></div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="bidGo" data-i="'+i+'" data-min="'+minv+'" type="button" style="flex:1">'+x.place+'</button><button class="btn o" id="bidX" type="button">'+x.cancel+'</button></div>');
+}
+function sealSheet(){
+  var x=t();
+  openSheet('<h3>'+x.mine+'</h3><div class="note">'+x.sdesc+'</div><div class="field"><label>'+x.yourbid+'</label><input id="sbIn" inputmode="numeric" value="109000"></div>'+
+   '<div style="margin-top:6px"><button class="btn" id="sbGo" type="button">'+x.mkb+'</button></div><div id="sbOut"></div>'+
+   '<div style="margin-top:14px"><button class="btn o" id="bidX" type="button">'+x.cancel+'</button></div>');
+}
+
+/* ---- olaylar ---- */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-t],[data-bid],[data-add],[data-mine],#bidGo,#bidX,#goSealed,#openBids,#tamper,#sbGo,#sbAdd,#langBtn');if(!a)return;
+  var x=t();
+  if(a.id==='langBtn'){S.lang=S.lang==='tr'?'en':'tr';shell();view();closeSheet();return}
+  if(a.dataset.t){S.tab=a.dataset.t;shell();view();return}
+  if(a.id==='goSealed'){S.tab='sealed';shell();view();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(a.dataset.bid){bidSheet(+a.dataset.bid);return}
+  if(a.dataset.add){$('bidIn').value=a.dataset.add;return}
+  if(a.id==='bidX'){closeSheet();return}
+  if(a.id==='bidGo'){
+    var i=+a.dataset.i,min=+a.dataset.min,val=parseInt(String($('bidIn').value).replace(/\D/g,''),10),l=S.lots[i],m=$('bidMsg');
+    if(!val||val<min){m.innerHTML='<div class="msg err">'+x.low.replace('{m}',money(min))+'</div>';return}
+    l.price=val;l.n++;l.hist.unshift(val);
+    var msg=x.okbid.replace('{p}',money(val)),left=l.end-Date.now();
+    if(left>0&&left<60000&&l.ext<3){l.end+=60000;l.ext++;msg+='<br>'+x.ext.replace('{s}','60')}
+    $('p'+i).textContent=money(val);$('n'+i).textContent=l.n;
+    m.innerHTML='<div class="msg">'+msg+'</div>';tick();return
+  }
+  if(a.dataset.mine){sealSheet();return}
+  if(a.id==='sbGo'){
+    var v=parseInt(String($('sbIn').value).replace(/\D/g,''),10);if(!v)return;
+    var n=nonce();sha(n+':'+v).then(function(c){
+      S.pending={name:'',amount:v,nonce:n,commit:c,mine:true};
+      $('sbOut').innerHTML='<div class="field"><label>'+x.myc+'</label><div class="hash">'+c+'</div></div><div class="field"><label>'+x.mynonce+'</label><div class="hash">'+n+'</div></div><button class="btn" id="sbAdd" type="button">'+x.addb+'</button>';
+    });return
+  }
+  if(a.id==='sbAdd'){S.pending.name='#4';S.sealed.bids.push(S.pending);S.pending=null;closeSheet();sealedView();return}
+  if(a.id==='openBids'){S.sealed.open=true;sealedView();return}
+  if(a.id==='tamper'){S.sealed.tamper=!S.sealed.tamper;renderReveal();return}
+});
+
+initLots();
+initSealed().then(function(){shell();view()});
 })();
-</script></body></html>
+</script>
+</body>
+</html>
