@@ -1,37 +1,1172 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>Dorytimer · AtlasVerse</title>
-<meta name="description" content="SHA-256 tabanlı kriptografik zaman damgalama sistemi; doğrulama kaydı işleniyor.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://atlasverse.co.uk/dorytimer/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="Dorytimer · AtlasVerse"><meta property="og:description" content="SHA-256 tabanlı kriptografik zaman damgalama sistemi; doğrulama kaydı işleniyor.">
-<meta property="og:url" content="https://atlasverse.co.uk/dorytimer/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dorytimer · AtlasVerse"><meta name="twitter:description" content="SHA-256 tabanlı kriptografik zaman damgalama sistemi; doğrulama kaydı işleniyor."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
-<style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
-</style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>Dorytimer</h1><div class="d">dorytimer.com</div>
-<p><span class="tr">SHA-256 tabanlı kriptografik zaman damgalama sistemi; doğrulama kaydı işleniyor.</span><span class="en">SHA-256-based cryptographic timestamping system; verification record is being processed.</span></p>
-<div class="s" id="durum"><span class="tr">Yayında</span><span class="en">Live</span></div>
-<a class="b" id="git" href="https://dorytimer.com/?ref=atlasverse&amp;utm_source=atlasverse&amp;utm_medium=hub"><span class="tr">Siteyi aç</span><span class="en">Open the site</span></a><a class="b b2" href="https://atlasverse.co.uk/demo/dorytimer/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
-<script>
-(function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="https://dorytimer.com/?ref=atlasverse&utm_source=atlasverse&utm_medium=hub";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','dorytimer');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&true){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
-})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="tr" data-theme="cagla" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f7a55" />
+  <title>Dorytimer.com — REF-13 / Rev 13 Cryptographic Seal</title>
+  <link rel="canonical" href="https://atlasverse.co.uk/dorytimer/" />
+  <meta name="description" content="Dosyanızın SHA-256 özetini tarayıcınızda üretin; dosya hiçbir sunucuya yüklenmez. / Generate a file's SHA-256 digest in your browser; nothing is uploaded." />
+  <style>
+    /* =====================================================================
+       Dorytimer.com • Powered by dorydat.com & AtlasVerse Digitalia Group Ltd
+       Design Tokens: 3 Color Themes (Çağla, Lady, Boy) + Day/Night Modes
+       Zero external dependencies • 100% Offline-capable • Mobile-first
+       ===================================================================== */
+    :root {
+      --bg: #f4f8f6;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-alt: #eaf2ee;
+      --text: #12261e;
+      --muted: #4b6358;
+      --border: rgba(15, 122, 85, 0.22);
+      --primary: #0f7a55;
+      --primary-hover: #0b5e41;
+      --accent: #c9a227;
+      --hex-stroke: rgba(15, 122, 85, 0.09);
+      --success: #0f7a55;
+      --danger: #b91c1c;
+      --shadow: 0 12px 32px rgba(10, 35, 25, 0.08);
+      --radius: 16px;
+    }
+
+    /* Theme: Çağla (Sage/Emerald Green with Gold Accent) */
+    [data-theme="cagla"] {
+      --primary: #0f7a55;
+      --primary-hover: #0b5e41;
+      --accent: #c9a227;
+      --border: rgba(15, 122, 85, 0.25);
+      --hex-stroke: rgba(15, 122, 85, 0.11);
+    }
+
+    /* Theme: Lady (Bright Purple) */
+    [data-theme="lady"] {
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --accent: #e879f9;
+      --border: rgba(124, 58, 237, 0.25);
+      --hex-stroke: rgba(124, 58, 237, 0.11);
+    }
+
+    /* Theme: Boy (Deep Navy Blue) */
+    [data-theme="boy"] {
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --accent: #38bdf8;
+      --border: rgba(30, 58, 138, 0.26);
+      --hex-stroke: rgba(30, 58, 138, 0.11);
+    }
+
+    /* Night Mode Overrides */
+    [data-mode="dark"] {
+      --bg: #0b1116;
+      --surface: rgba(17, 25, 34, 0.94);
+      --surface-alt: #16222f;
+      --text: #eef4f8;
+      --muted: #9cb0bf;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-mode="dark"][data-theme="cagla"] { --hex-stroke: rgba(201, 162, 39, 0.09); --border: rgba(45, 184, 134, 0.28); }
+    [data-mode="dark"][data-theme="lady"]  { --hex-stroke: rgba(192, 132, 252, 0.11); --border: rgba(168, 85, 247, 0.3); }
+    [data-mode="dark"][data-theme="boy"]   { --hex-stroke: rgba(56, 189, 248, 0.11); --border: rgba(96, 165, 250, 0.28); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Fixed hollow-center equilateral hexagonal honeycomb background */
+    .hex-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.95;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.16 L56 48.5 L28 64.66 L0 48.5 L0 16.16 Z M28 97 L56 80.84 L56 48.5 L28 32.34 L0 48.5 L0 80.84 Z' fill='none' stroke='%230f7a55' stroke-opacity='0.10' stroke-width='1.1'/%3E%3C/svg%3E");
+      background-size: 56px 97px;
+    }
+
+    [data-theme="lady"] .hex-bg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.16 L56 48.5 L28 64.66 L0 48.5 L0 16.16 Z M28 97 L56 80.84 L56 48.5 L28 32.34 L0 48.5 L0 80.84 Z' fill='none' stroke='%237c3aed' stroke-opacity='0.10' stroke-width='1.1'/%3E%3C/svg%3E");
+    }
+
+    [data-theme="boy"] .hex-bg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.16 L56 48.5 L28 64.66 L0 48.5 L0 16.16 Z M28 97 L56 80.84 L56 48.5 L28 32.34 L0 48.5 L0 80.84 Z' fill='none' stroke='%231e3a8a' stroke-opacity='0.11' stroke-width='1.1'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1rem 1rem 3rem;
+    }
+
+    /* Header & Controls */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      margin-bottom: 1.25rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .brand .subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .pill:hover { transform: translateY(-1px); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .motto-strip {
+      margin-top: 0.85rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.78rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      margin-bottom: 1.15rem;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Drop Zone */
+    .drop-zone {
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      padding: 2rem 1rem;
+      text-align: center;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .drop-zone.dragover {
+      background: rgba(15, 122, 85, 0.14);
+      transform: scale(1.01);
+    }
+
+    .drop-zone input[type="file"] { display: none; }
+
+    .drop-icon { font-size: 2.2rem; margin-bottom: 0.4rem; }
+    .drop-title { font-weight: 800; font-size: 0.98rem; margin-bottom: 0.25rem; }
+    .drop-sub { font-size: 0.8rem; color: var(--muted); }
+
+    /* Form Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--muted);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 74px; resize: vertical; }
+
+    /* Hash Display Box */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem;
+      margin: 0.85rem 0;
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .meta-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .meta-value { font-size: 0.84rem; font-weight: 700; word-break: break-word; }
+
+    .hash-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.8rem;
+      word-break: break-all;
+      color: var(--text);
+      margin-top: 0.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #111; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    /* Consent X3 Box */
+    .consent-box {
+      margin-top: 1.1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .consent-progress {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Certificate Card */
+    .cert-card {
+      border: 2px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+
+    .cert-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .ots-guide {
+      margin-top: 1rem;
+      padding: 0.85rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      font-size: 0.82rem;
+    }
+
+    .ots-guide a { color: var(--primary); font-weight: 800; }
+
+    /* Verify Status */
+    .verify-result {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .verify-result.match {
+      display: block;
+      background: rgba(15, 122, 85, 0.14);
+      border: 1px solid var(--success);
+      color: var(--success);
+    }
+
+    .verify-result.mismatch {
+      display: block;
+      background: rgba(185, 28, 28, 0.12);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+    }
+
+    /* Footer & Scroll */
+    footer {
+      margin-top: 2rem;
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer .legal { font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+
+    .loop-link {
+      display: inline-block;
+      margin-top: 0.65rem;
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+
+    #scrollTopBtn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: none;
+      z-index: 50;
+    }
+
+    /* Toast Message */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    #toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      .hex-bg, header .controls-bar, .tabs, #sealInputCard, #verifySection, #scrollTopBtn, footer .loop-link, .actions-row {
+        display: none !important;
+      }
+      body { background: #fff !important; color: #000 !important; }
+      .card, .cert-card { box-shadow: none !important; border: 2px solid #0f7a55 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="topAnchor"></div>
+  <div class="hex-bg" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo">R13</div>
+          <div>
+            <h1 id="appTitle"></h1>
+            <div class="subtitle" id="appSubtitle"></div>
+          </div>
+        </div>
+        <div class="controls-bar">
+          <button class="pill" data-set-theme="cagla" id="themeCagla"></button>
+          <button class="pill" data-set-theme="lady" id="themeLady"></button>
+          <button class="pill" data-set-theme="boy" id="themeBoy"></button>
+          <button class="pill" id="modeToggle"></button>
+          <button class="pill" id="langToggle"></button>
+        </div>
+      </div>
+      <div class="motto-strip">
+        <span id="mottoText"></span>
+        <span id="offlineBadge"></span>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tabSeal"></button>
+      <button class="tab-btn" id="tabVerify"></button>
+    </div>
+
+    <!-- SEAL SECTION -->
+    <main id="sealSection">
+      <section class="card" id="sealInputCard">
+        <h2 id="sealHeading"></h2>
+        <p class="card-desc" id="sealDesc"></p>
+
+        <div class="drop-zone" id="sealDropZone">
+          <input type="file" id="sealFileInput" />
+          <div class="drop-icon">🔐</div>
+          <div class="drop-title" id="dropTitle"></div>
+          <div class="drop-sub" id="dropSub"></div>
+        </div>
+
+        <div id="fileInfoPanel" class="hidden">
+          <div class="meta-grid">
+            <div class="meta-item"><div class="meta-label" id="lblFileName"></div><div class="meta-value" id="valFileName"></div></div>
+            <div class="meta-item"><div class="meta-label" id="lblFileSize"></div><div class="meta-value" id="valFileSize"></div></div>
+            <div class="meta-item"><div class="meta-label" id="lblFileType"></div><div class="meta-value" id="valFileType"></div></div>
+            <div class="meta-item"><div class="meta-label" id="lblFileMod"></div><div class="meta-value" id="valFileMod"></div></div>
+          </div>
+
+          <label id="lblHashOutput"></label>
+          <div class="hash-box" id="hashPreview"></div>
+
+          <div class="grid">
+            <div>
+              <label for="metaProject" id="lblProject"></label>
+              <input type="text" id="metaProject" />
+            </div>
+            <div>
+              <label for="metaOwner" id="lblOwner"></label>
+              <input type="text" id="metaOwner" value="AtlasVerse Digitalia Group Ltd" />
+            </div>
+          </div>
+          <div style="margin-top:0.85rem;">
+            <label for="metaNote" id="lblNote"></label>
+            <textarea id="metaNote"></textarea>
+          </div>
+
+          <!-- Mandatory Triple Consent X3 -->
+          <div class="consent-box">
+            <div>
+              <div class="consent-progress" id="consentStatus"></div>
+              <div style="font-size:0.76rem;color:var(--muted);" id="consentHint"></div>
+            </div>
+            <button type="button" class="btn btn-accent" id="consentBtn"></button>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" id="generateCertBtn" disabled></button>
+            <button type="button" class="btn btn-outline" id="resetSealBtn"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certificate Output Card -->
+      <section class="card cert-card hidden" id="certCard">
+        <div class="cert-badge" id="certStatusBadge"></div>
+        <div class="cert-id" id="certRefId"></div>
+        <div class="meta-grid">
+          <div class="meta-item"><div class="meta-label" id="cLblProject"></div><div class="meta-value" id="cValProject"></div></div>
+          <div class="meta-item"><div class="meta-label" id="cLblOwner"></div><div class="meta-value" id="cValOwner"></div></div>
+          <div class="meta-item"><div class="meta-label" id="cLblFile"></div><div class="meta-value" id="cValFile"></div></div>
+          <div class="meta-item"><div class="meta-label" id="cLblTime"></div><div class="meta-value" id="cValTime"></div></div>
+        </div>
+
+        <label id="cLblSha"></label>
+        <div class="hash-box" id="cValSha"></div>
+
+        <div id="cNoteWrap" style="margin-top:0.75rem;">
+          <label id="cLblNote"></label>
+          <div style="font-size:0.85rem;color:var(--text);" id="cValNote"></div>
+        </div>
+
+        <div class="ots-guide" id="otsGuide"></div>
+        <div class="ots-guide" id="certDisclaimer"></div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="copyHashBtn"></button>
+          <button type="button" class="btn btn-outline" id="dlJsonBtn"></button>
+          <button type="button" class="btn btn-outline" id="dlTxtBtn"></button>
+          <button type="button" class="btn btn-accent" id="printCertBtn"></button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VERIFY SECTION -->
+    <main id="verifySection" class="hidden">
+      <section class="card">
+        <h2 id="verifyHeading"></h2>
+        <p class="card-desc" id="verifyDesc"></p>
+
+        <div class="drop-zone" id="verifyDropZone">
+          <input type="file" id="verifyFileInput" />
+          <div class="drop-icon">🛡️</div>
+          <div class="drop-title" id="vDropTitle"></div>
+          <div class="drop-sub" id="vDropSub"></div>
+        </div>
+
+        <div style="margin-top:1rem;">
+          <label for="verifyExpectedHash" id="lblExpectedHash"></label>
+          <input type="text" id="verifyExpectedHash" placeholder="e.g. a3f5..." />
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="runVerifyBtn"></button>
+        </div>
+
+        <div id="verifyResult" class="verify-result"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="legal">Copyright © 2026 AtlasVerse Digitalia Group Ltd • Powered by dorydat.com • SSICORE &amp; CLOUDAEFRE • REF-13 / Rev 13</div>
+      <div>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom</div>
+      <a href="#topAnchor" class="loop-link" id="footerTopLink"></a>
+    </footer>
+  </div>
+
+  <button id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         1. i18n Dictionary (TR / EN)
+         ----------------------------- */
+      const i18n = {
+        tr: {
+          appTitle: "Dorytimer.com — REF-13 Mühürleyici",
+          appSubtitle: "İstemci Taraflı SHA-256 & OpenTimestamps Hazırlık Aracı",
+          themeCagla: "Çağla",
+          themeLady: "Lady",
+          themeBoy: "Boy",
+          modeLight: "☀️ Gündüz",
+          modeDark: "🌙 Gece",
+          langSwitch: "🌐 EN",
+          motto: "“İhtiyacıma evet, yetere evet, israfa hayır.”",
+          offline: "🟢 %100 Çevrimdışı / Yerel İşlem",
+          tabSeal: "🔐 Dosya Mühürle (REF-13)",
+          tabVerify: "🛡️ Bütünlük Doğrula",
+          sealHeading: "Dosya Seç ve SHA-256 Özeti Üret",
+          sealDesc: "Seçtiğiniz dosya hiçbir sunucuya yüklenmez. Tüm kriptografik hesaplama doğrudan tarayıcınızda (Web Crypto API) yapılır.",
+          dropTitle: "Dosyayı buraya sürükleyin veya seçmek için dokunun",
+          dropSub: "PDF, ZIP, HTML, PNG, JPG veya herhangi bir dosya desteklenir",
+          lblFileName: "Dosya Adı",
+          lblFileSize: "Tam Boyut",
+          lblFileType: "MIME Türü",
+          lblFileMod: "Son Değişiklik",
+          lblHashOutput: "Hesaplanan SHA-256 Kriptografik Özet",
+          lblProject: "Proje / Varlık Adı (İsteğe bağlı)",
+          phProject: "Örn. YakalaTreni.com, Otomobil Tasarımı",
+          lblOwner: "Sahip / Kurum",
+          lblNote: "Açıklama / Not (İsteğe bağlı)",
+          phNote: "Sürüm notu veya tescil amacı...",
+          consentHint: "Mühür sertifikasını oluşturmak için düğmeye 3 kez tıklayarak onaylayın.",
+          consentProgress: (n) => `Üçlü Onay Durumu: ${n}/3`,
+          consentUnlocked: "Üçlü Onay Tamamlandı: 3/3 ✓",
+          generateBtn: "REF-13 / Rev 13 Sertifikası Oluştur",
+          resetBtn: "Temizle",
+          certBadge: "SHA-256 özeti oluşturuldu — OpenTimestamps'e hazır",
+          cLblProject: "Proje / Varlık",
+          cLblOwner: "Sahip / Kurum",
+          cLblFile: "Dosya & Boyut",
+          cLblTime: "Mühür Zamanı (UTC / Yerel)",
+          cLblSha: "SHA-256 Parmak İzi (Doğrulama Özeti)",
+          cLblNote: "Kayıt Notu",
+          otsGuide: `<strong>OpenTimestamps (.ots) Adımı:</strong> Bu mührü Bitcoin blokzincirine ücretsiz olarak sabitlemek için orijinal dosyanızı <a href="https://opentimestamps.org" target="_blank" rel="noopener">opentimestamps.org</a> adresine bırakıp indirilen <code>.ots</code> dosyasını bu sertifika ile birlikte saklayın.`,
+          certDisclaimer: "<strong>Önemli:</strong> Bu sertifika hukuki bir tescil, patent veya marka belgesi değildir. Dosyanın belirli bir andaki özetini kaydeder; zaman kanıtı ancak yukarıdaki .ots adımıyla güçlenir.",
+          consentBtn: "Tam rızamla kabul ediyorum. X3",
+          copyBtn: "📋 SHA-256 Kopyala",
+          dlJsonBtn: "⬇ JSON İndir",
+          dlTxtBtn: "⬇ TXT İndir",
+          printBtn: "🖨️ Yazdır",
+          verifyHeading: "Dosya Bütünlüğünü Doğrula",
+          verifyDesc: "Orijinal dosyayı tekrar seçin ve kayıtlı SHA-256 özetini yapıştırarak dosyanın değiştirilmediğini kontrol edin.",
+          vDropTitle: "Doğrulanacak dosyayı seçin veya sürükleyin",
+          vDropSub: "Hesaplanan özet otomatik olarak karşılaştırılır",
+          lblExpectedHash: "Karşılaştırılacak SHA-256 Özeti",
+          runVerifyBtn: "Doğrulamayı Çalıştır",
+          verifyMissing: "Lütfen önce bir dosya seçin ve geçerli bir SHA-256 özeti girin.",
+          verifyMatch: "✅ EŞLEŞME DOĞRULANDI — Dosya orijinaliyle birebir aynı, tek bir bayt bile değişmemiş.",
+          verifyMismatch: "❌ EŞLEŞME YOK — Dosya içeriği veya girilen SHA-256 özeti uyuşmuyor.",
+          copied: "SHA-256 özeti panoya kopyalandı!",
+          footerTop: "↑ Sayfa Başına Dön (Sürekli Döngü)",
+          unknownType: "Bilinmiyor / İkili Dosya"
+        },
+        en: {
+          appTitle: "Dorytimer.com — REF-13 Sealer",
+          appSubtitle: "Client-Side SHA-256 & OpenTimestamps Readiness Tool",
+          themeCagla: "Çağla",
+          themeLady: "Lady",
+          themeBoy: "Boy",
+          modeLight: "☀️ Day",
+          modeDark: "🌙 Night",
+          langSwitch: "🌐 TR",
+          motto: "“Yes to my needs, yes to enough, no to waste.”",
+          offline: "🟢 100% Offline / Local Compute",
+          tabSeal: "🔐 Seal File (REF-13)",
+          tabVerify: "🛡️ Verify Integrity",
+          sealHeading: "Select File & Compute SHA-256 Digest",
+          sealDesc: "Your selected file is never uploaded to any server. All cryptographic hashing runs locally inside your browser (Web Crypto API).",
+          dropTitle: "Drag & drop your file here or tap to browse",
+          dropSub: "Supports PDF, ZIP, HTML, PNG, JPG, or any file format",
+          lblFileName: "File Name",
+          lblFileSize: "Exact Size",
+          lblFileType: "MIME Type",
+          lblFileMod: "Last Modified",
+          lblHashOutput: "Computed SHA-256 Cryptographic Digest",
+          lblProject: "Project / Asset Name (Optional)",
+          phProject: "e.g. YakalaTreni.com, Automotive Design (Türkiye)",
+          lblOwner: "Owner / Entity",
+          lblNote: "Note / Description (Optional)",
+          phNote: "Version note or registration intent...",
+          consentHint: "Click the oath button 3 times to unlock certificate generation.",
+          consentProgress: (n) => `Triple Consent Progress: ${n}/3`,
+          consentUnlocked: "Triple Consent Unlocked: 3/3 ✓",
+          generateBtn: "Generate REF-13 / Rev 13 Certificate",
+          resetBtn: "Reset",
+          certBadge: "SHA-256 digest generated — OpenTimestamps ready",
+          cLblProject: "Project / Asset",
+          cLblOwner: "Owner / Entity",
+          cLblFile: "File & Size",
+          cLblTime: "Seal Timestamp (UTC / Local)",
+          cLblSha: "SHA-256 Fingerprint (Verification Digest)",
+          cLblNote: "Record Note",
+          otsGuide: `<strong>OpenTimestamps (.ots) Step:</strong> To anchor this exact file on the Bitcoin blockchain for free, drop the original file onto <a href="https://opentimestamps.org" target="_blank" rel="noopener">opentimestamps.org</a> and store the downloaded <code>.ots</code> proof alongside this certificate.`,
+          certDisclaimer: "<strong>Important:</strong> This certificate is not a legal registration, patent or trademark document. It records the digest of a file at a given moment; the time proof is only strengthened by the .ots step above.",
+          consentBtn: "I accept with full consent. X3",
+          copyBtn: "📋 Copy SHA-256",
+          dlJsonBtn: "⬇ Download JSON",
+          dlTxtBtn: "⬇ Download TXT",
+          printBtn: "🖨️ Print",
+          verifyHeading: "Verify File Integrity",
+          verifyDesc: "Re-select the original file and paste your saved SHA-256 digest to verify the file has not been altered.",
+          vDropTitle: "Select or drop file to verify",
+          vDropSub: "Computed hash will be compared automatically",
+          lblExpectedHash: "Expected SHA-256 Digest",
+          runVerifyBtn: "Run Verification",
+          verifyMissing: "Please select a file and enter a valid SHA-256 digest.",
+          verifyMatch: "✅ EXACT MATCH VERIFIED — The file is identical to the sealed original.",
+          verifyMismatch: "❌ MISMATCH DETECTED — The file content or SHA-256 digest does not match.",
+          copied: "SHA-256 digest copied to clipboard!",
+          footerTop: "↑ Return to Top (Continuous Loop)",
+          unknownType: "Unknown / Binary"
+        }
+      };
+
+      /* -----------------------------
+         2. App State
+         ----------------------------- */
+      const browserLang = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+      const state = {
+        lang: browserLang,
+        theme: "cagla",
+        mode: "light",
+        consentCount: 0,
+        currentFile: null,
+        currentHash: "",
+        lastCertificate: null,
+        verifyFile: null
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      function applyLanguage() {
+        const d = i18n[state.lang];
+        document.documentElement.lang = state.lang;
+        el("appTitle").textContent = d.appTitle;
+        el("appSubtitle").textContent = d.appSubtitle;
+        el("themeCagla").textContent = d.themeCagla;
+        el("themeLady").textContent = d.themeLady;
+        el("themeBoy").textContent = d.themeBoy;
+        el("modeToggle").textContent = state.mode === "light" ? d.modeDark : d.modeLight;
+        el("langToggle").textContent = d.langSwitch;
+        el("mottoText").textContent = d.motto;
+        el("offlineBadge").textContent = d.offline;
+        el("tabSeal").textContent = d.tabSeal;
+        el("tabVerify").textContent = d.tabVerify;
+        el("sealHeading").textContent = d.sealHeading;
+        el("sealDesc").textContent = d.sealDesc;
+        el("dropTitle").textContent = d.dropTitle;
+        el("dropSub").textContent = d.dropSub;
+        el("lblFileName").textContent = d.lblFileName;
+        el("lblFileSize").textContent = d.lblFileSize;
+        el("lblFileType").textContent = d.lblFileType;
+        el("lblFileMod").textContent = d.lblFileMod;
+        el("lblHashOutput").textContent = d.lblHashOutput;
+        el("lblProject").textContent = d.lblProject;
+        el("metaProject").placeholder = d.phProject;
+        el("lblOwner").textContent = d.lblOwner;
+        el("lblNote").textContent = d.lblNote;
+        el("metaNote").placeholder = d.phNote;
+        el("consentHint").textContent = d.consentHint;
+        el("consentStatus").textContent = state.consentCount >= 3 ? d.consentUnlocked : d.consentProgress(state.consentCount);
+        el("generateCertBtn").textContent = d.generateBtn;
+        el("resetSealBtn").textContent = d.resetBtn;
+        el("certStatusBadge").textContent = d.certBadge;
+        el("cLblProject").textContent = d.cLblProject;
+        el("cLblOwner").textContent = d.cLblOwner;
+        el("cLblFile").textContent = d.cLblFile;
+        el("cLblTime").textContent = d.cLblTime;
+        el("cLblSha").textContent = d.cLblSha;
+        el("cLblNote").textContent = d.cLblNote;
+        el("otsGuide").innerHTML = d.otsGuide;
+        el("certDisclaimer").innerHTML = d.certDisclaimer;
+        el("consentBtn").textContent = d.consentBtn;
+        el("copyHashBtn").textContent = d.copyBtn;
+        el("dlJsonBtn").textContent = d.dlJsonBtn;
+        el("dlTxtBtn").textContent = d.dlTxtBtn;
+        el("printCertBtn").textContent = d.printBtn;
+        el("verifyHeading").textContent = d.verifyHeading;
+        el("verifyDesc").textContent = d.verifyDesc;
+        el("vDropTitle").textContent = d.vDropTitle;
+        el("vDropSub").textContent = d.vDropSub;
+        el("lblExpectedHash").textContent = d.lblExpectedHash;
+        el("runVerifyBtn").textContent = d.runVerifyBtn;
+        el("footerTopLink").textContent = d.footerTop;
+        updateThemeButtons();
+      }
+
+      function updateThemeButtons() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.documentElement.setAttribute("data-mode", state.mode);
+        document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-set-theme") === state.theme);
+        });
+      }
+
+      /* -----------------------------
+         3. Web Crypto SHA-256 Engine
+         ----------------------------- */
+      async function computeSHA256(file) {
+        const buffer = await file.arrayBuffer();
+        const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function formatBytes(bytes) {
+        if (bytes === 0) return "0 B";
+        const k = 1024;
+        const sizes = ["B", "KB", "MB", "GB"];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return `${(bytes / Math.pow(k, i)).toFixed(2)} ${sizes[i]} (${bytes.toLocaleString()} bytes)`;
+      }
+
+      async function handleSealFile(file) {
+        if (!file) return;
+        const d = i18n[state.lang];
+        state.currentFile = file;
+        state.currentHash = await computeSHA256(file);
+        state.consentCount = 0;
+
+        el("valFileName").textContent = file.name;
+        el("valFileSize").textContent = formatBytes(file.size);
+        el("valFileType").textContent = file.type || d.unknownType;
+        el("valFileMod").textContent = new Date(file.lastModified).toISOString().replace("T", " ").slice(0, 19) + " UTC";
+        el("hashPreview").textContent = state.currentHash;
+        el("consentStatus").textContent = d.consentProgress(0);
+        el("generateCertBtn").disabled = true;
+        el("fileInfoPanel").classList.remove("hidden");
+        el("certCard").classList.add("hidden");
+      }
+
+      /* -----------------------------
+         4. Drop Zone Helpers
+         ----------------------------- */
+      function bindDropZone(zoneId, inputId, onFile) {
+        const zone = el(zoneId);
+        const input = el(inputId);
+        zone.addEventListener("click", () => input.click());
+        input.addEventListener("change", (e) => {
+          if (e.target.files && e.target.files[0]) onFile(e.target.files[0]);
+        });
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          zone.classList.add("dragover");
+        });
+        zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          zone.classList.remove("dragover");
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]);
+        });
+      }
+
+      /* -----------------------------
+         5. Certificate Generation & Downloads
+         ----------------------------- */
+      function generateCertificate() {
+        if (!state.currentFile || !state.currentHash || state.consentCount < 3) return;
+        const now = new Date();
+        const utcStr = now.toISOString();
+        const localStr = now.toLocaleString();
+        const p1 = state.currentHash.slice(0, 4).toUpperCase();
+        const p2 = state.currentHash.slice(4, 8).toUpperCase();
+        const refId = `REF-13-REV13-${p1}-${p2}`;
+
+        const cert = {
+          standard: "REF-13 / Rev 13",
+          certificateId: refId,
+          status: "SHA-256 digest generated — OpenTimestamps ready",
+          issuer: "Dorytimer.com • Powered by dorydat.com & AtlasVerse Digitalia Group Ltd",
+          registeredOffice: "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom",
+          project: el("metaProject").value.trim() || state.currentFile.name,
+          owner: el("metaOwner").value.trim() || "AtlasVerse Digitalia Group Ltd",
+          note: el("metaNote").value.trim(),
+          file: {
+            name: state.currentFile.name,
+            sizeBytes: state.currentFile.size,
+            mimeType: state.currentFile.type || "application/octet-stream",
+            lastModifiedUTC: new Date(state.currentFile.lastModified).toISOString()
+          },
+          cryptography: {
+            algorithm: "SHA-256",
+            digest: state.currentHash,
+            tripleConsent: "I accept with full consent. X3 (3/3)"
+          },
+          timestamps: {
+            sealedAtUTC: utcStr,
+            sealedAtLocal: localStr
+          }
+        };
+
+        state.lastCertificate = cert;
+        el("certRefId").textContent = cert.certificateId;
+        el("cValProject").textContent = cert.project;
+        el("cValOwner").textContent = cert.owner;
+        el("cValFile").textContent = `${cert.file.name} (${formatBytes(cert.file.sizeBytes)})`;
+        el("cValTime").textContent = `${utcStr.replace("T", " ").slice(0, 19)} UTC / ${localStr}`;
+        el("cValSha").textContent = cert.cryptography.digest;
+        el("cValNote").textContent = cert.note || "—";
+        el("certCard").classList.remove("hidden");
+        el("certCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function copyText(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(i18n[state.lang].copied);
+        } catch (err) {
+          showToast(text);
+        }
+        ta.remove();
+      }
+
+      /* -----------------------------
+         6. Event Bindings
+         ----------------------------- */
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.theme = btn.getAttribute("data-set-theme");
+          updateThemeButtons();
+        });
+      });
+
+      el("modeToggle").addEventListener("click", () => {
+        state.mode = state.mode === "light" ? "dark" : "light";
+        applyLanguage();
+      });
+
+      el("langToggle").addEventListener("click", () => {
+        state.lang = state.lang === "tr" ? "en" : "tr";
+        applyLanguage();
+      });
+
+      el("tabSeal").addEventListener("click", () => {
+        el("tabSeal").classList.add("active");
+        el("tabVerify").classList.remove("active");
+        el("sealSection").classList.remove("hidden");
+        el("verifySection").classList.add("hidden");
+      });
+
+      el("tabVerify").addEventListener("click", () => {
+        el("tabVerify").classList.add("active");
+        el("tabSeal").classList.remove("active");
+        el("verifySection").classList.remove("hidden");
+        el("sealSection").classList.add("hidden");
+      });
+
+      bindDropZone("sealDropZone", "sealFileInput", handleSealFile);
+      bindDropZone("verifyDropZone", "verifyFileInput", (file) => {
+        state.verifyFile = file;
+        el("vDropTitle").textContent = `✓ ${file.name}`;
+      });
+
+      el("consentBtn").addEventListener("click", () => {
+        if (state.consentCount < 3) state.consentCount += 1;
+        const d = i18n[state.lang];
+        if (state.consentCount >= 3) {
+          el("consentStatus").textContent = d.consentUnlocked;
+          el("generateCertBtn").disabled = false;
+        } else {
+          el("consentStatus").textContent = d.consentProgress(state.consentCount);
+        }
+      });
+
+      el("generateCertBtn").addEventListener("click", generateCertificate);
+
+      el("resetSealBtn").addEventListener("click", () => {
+        state.currentFile = null;
+        state.currentHash = "";
+        state.consentCount = 0;
+        el("sealFileInput").value = "";
+        el("metaProject").value = "";
+        el("metaNote").value = "";
+        el("fileInfoPanel").classList.add("hidden");
+        el("certCard").classList.add("hidden");
+      });
+
+      el("copyHashBtn").addEventListener("click", () => {
+        if (state.lastCertificate) copyText(state.lastCertificate.cryptography.digest);
+      });
+
+      el("dlJsonBtn").addEventListener("click", () => {
+        if (!state.lastCertificate) return;
+        triggerDownload(
+          `${state.lastCertificate.certificateId}.json`,
+          JSON.stringify(state.lastCertificate, null, 2),
+          "application/json"
+        );
+      });
+
+      el("dlTxtBtn").addEventListener("click", () => {
+        const c = state.lastCertificate;
+        if (!c) return;
+        const txt = [
+          "======================================================",
+          "Dorytimer.com — REF-13 / Rev 13 Cryptographic Seal",
+          "======================================================",
+          `Certificate ID : ${c.certificateId}`,
+          `Status         : ${c.status}`,
+          `Project / Asset: ${c.project}`,
+          `Owner / Entity : ${c.owner}`,
+          `File Name      : ${c.file.name}`,
+          `Exact Size     : ${c.file.sizeBytes} bytes`,
+          `SHA-256 Digest : ${c.cryptography.digest}`,
+          `Triple Consent : ${c.cryptography.tripleConsent}`,
+          `Sealed (UTC)   : ${c.timestamps.sealedAtUTC}`,
+          `Note           : ${c.note || "-"}`,
+          "------------------------------------------------------",
+          "Copyright © 2026 AtlasVerse Digitalia Group Ltd",
+          "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom",
+          "Powered by dorydat.com • SSICORE & CLOUDAEFRE • REF-13 / Rev 13"
+        ].join("\n");
+        triggerDownload(`${c.certificateId}.txt`, txt, "text/plain;charset=utf-8");
+      });
+
+      el("printCertBtn").addEventListener("click", () => window.print());
+
+      el("runVerifyBtn").addEventListener("click", async () => {
+        const d = i18n[state.lang];
+        const expected = el("verifyExpectedHash").value.trim().toLowerCase();
+        const resBox = el("verifyResult");
+        if (!state.verifyFile || !expected) {
+          resBox.className = "verify-result mismatch";
+          resBox.textContent = d.verifyMissing;
+          return;
+        }
+        const actual = (await computeSHA256(state.verifyFile)).toLowerCase();
+        if (actual === expected) {
+          resBox.className = "verify-result match";
+          resBox.textContent = `${d.verifyMatch} (SHA-256: ${actual})`;
+        } else {
+          resBox.className = "verify-result mismatch";
+          resBox.textContent = `${d.verifyMismatch} — Actual: ${actual}`;
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        el("scrollTopBtn").style.display = window.scrollY > 200 ? "block" : "none";
+      });
+      el("scrollTopBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* Initialize */
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
