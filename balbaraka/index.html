@@ -1,37 +1,1473 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>balbaraka.com · AtlasVerse</title>
-<meta name="description" content="Arıcılık ve doğal bal pazaryeri; plâtform MVP&#x27;sinde Balpara sadakat konsepti üzerinde çalışılmıştı.">
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://atlasverse.co.uk/balbaraka/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="balbaraka.com · AtlasVerse"><meta property="og:description" content="Arıcılık ve doğal bal pazaryeri; plâtform MVP&#x27;sinde Balpara sadakat konsepti üzerinde çalışılmıştı.">
-<meta property="og:url" content="https://atlasverse.co.uk/balbaraka/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="balbaraka.com · AtlasVerse"><meta name="twitter:description" content="Arıcılık ve doğal bal pazaryeri; plâtform MVP&#x27;sinde Balpara sadakat konsepti üzerinde çalışılmıştı."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
-<style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
-</style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>balbaraka.com</h1><div class="d">balbaraka.com</div>
-<p><span class="tr">Arıcılık ve doğal bal pazaryeri; plâtform MVP&#x27;sinde Balpara sadakat konsepti üzerinde çalışılmıştı.</span><span class="en">Beekeeping and natural honey marketplace; the Balpara loyalty concept was explored in the platform MVP.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/demo/balbaraka/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
-<script>
-(function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','balbaraka');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
-})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="tr" class="light" data-palette="bal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Balbaraka.com • Doğal Arıcılık ve Ekosistem Plâtformu</title>
+  <meta name="theme-color" content="#b45309" />
+  <meta name="description" content="Balbaraka.com: doğal bal, petek, propolis ve polen için arıcıdan sofraya plâtform. Örnek gösterim." />
+  <link rel="canonical" href="https://atlasverse.co.uk/balbaraka/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Tema Paletleri: Bal (Varsayılan Gündüz & Gece), Lady, Boy */
+    :root, [data-palette="bal"] {
+      --brand-primary: #b45309;
+      --brand-secondary: #f59e0b;
+      --brand-deep: #78350f;
+      --brand-accent: #d97706;
+      --brand-accent-light: #fcd34d;
+    }
+    [data-palette="lady"] {
+      --brand-primary: #9d174d;
+      --brand-secondary: #ec4899;
+      --brand-deep: #500724;
+      --brand-accent: #d4af37;
+      --brand-accent-light: #f3d56b;
+    }
+    [data-palette="boy"] {
+      --brand-primary: #0c4a6e;
+      --brand-secondary: #0284c7;
+      --brand-deep: #082f49;
+      --brand-accent: #d97706;
+      --brand-accent-light: #fbbf24;
+    }
+
+    /* Gündüz Modu: İçi Boş Eşkenar Altıgen Petek Dokusu (Bal Altın Çizgili) */
+    html.light body, body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffdf7;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 0 L56 16.16 L56 48.5 L28 64.66 L0 48.5 L0 16.16 Z M28 32.33 L56 48.5 L56 80.83 L28 97 L0 80.83 L0 48.5 Z' fill='none' stroke='%23d97706' stroke-opacity='0.24' stroke-width='1.25'/%3E%3C/svg%3E");
+      background-size: 56px 98px;
+    }
+
+    /* Gece Modu: İçi Boş Eşkenar Altıgen Petek Dokusu (Koyu Kehribar Parıltılı) */
+    html.dark body {
+      background-color: #0b0907;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 0 L56 16.16 L56 48.5 L28 64.66 L0 48.5 L0 16.16 Z M28 32.33 L56 48.5 L56 80.83 L28 97 L0 80.83 L0 48.5 Z' fill='none' stroke='%23fbbf24' stroke-opacity='0.14' stroke-width='1.2'/%3E%3C/svg%3E");
+      background-size: 56px 98px;
+    }
+
+    .brand-bg { background-color: var(--brand-primary); }
+    .brand-gradient { background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-deep) 100%); }
+    .brand-text { color: var(--brand-primary); }
+    .dark .brand-text { color: var(--brand-secondary); }
+
+    .code-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .code-scroll::-webkit-scrollbar-thumb { background: rgba(180, 83, 9, 0.45); border-radius: 9999px; }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .beacon-dot { animation: pulseBeacon 1.8s infinite ease-in-out; }
+  </style>
+</head>
+<body class="text-slate-900 dark:text-amber-50 transition-colors duration-200 min-h-screen flex flex-col">
+  <div style="background:#d97706;color:#2a1d00;text-align:center;font-size:12px;font-weight:700;padding:7px 12px">Örnek gösterim — ürünler, puanlar ve rakamlar temsilîdir; sipariş yerine ön talep alınır, ödeme alınmaz.</div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. SSICORE & CLOUDAEFRE (AEFEA) ÇİFT TARAFLI ÇEKİRDEK & SUPABASE      -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      if (window.__SSICORE_BALBARAKA_INIT__) return;
+      window.__SSICORE_BALBARAKA_INIT__ = true;
+
+      // Supabase Konfigürasyonu (Hata korumalı bağlayıcı)
+      const SUPABASE_URL = "https://exeacpruciiyhuyvnxlh.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_cJuRnJZrFGJyarizIh6waQ_z7pWK_TL";
+      let supabaseClient = null;
+      try {
+        if (window.supabase && window.supabase.createClient) {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        }
+      } catch (e) {}
+
+      const CORE_GATEWAY = "https://ssicore.atlasverse.co.uk/api/v1/bridge";
+      const EDGE_LAYER = "https://cloudaefre.com (aeFea)";
+      const PLATFORM_ID = "balbaraka.com";
+      const TELEMETRY_KEY = "balbaraka_ssicore_telemetry_v13";
+
+      const ECOSYSTEM_NODES = [
+        "balbaraka.com",
+        "novabank.ing",
+        "applike.app",
+        "appliked.com",
+        "applikestore.com",
+        "bahceden.com",
+        "tamteslim.com",
+        "donedex.ing",
+        "dorytimer.com",
+        "dorydat.com",
+        "atlasverse.co.uk"
+      ];
+
+      function getLogs() {
+        try { return JSON.parse(localStorage.getItem(TELEMETRY_KEY) || "[]"); }
+        catch (e) { return []; }
+      }
+
+      function saveLog(entry) {
+        const logs = getLogs();
+        logs.unshift(entry);
+        localStorage.setItem(TELEMETRY_KEY, JSON.stringify(logs.slice(0, 45)));
+        window.dispatchEvent(new CustomEvent("ssicore:packet", { detail: entry }));
+      }
+
+      async function bridgeSync(direction, route, payload) {
+        const nowIso = new Date().toISOString();
+        const doryStamp = "DT-" + Math.floor(Date.now() / 1000);
+        const packet = {
+          packet_id: "BBK-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
+          protocol: "REF-13 | Rev 13",
+          direction,
+          source: PLATFORM_ID,
+          gateway: CORE_GATEWAY,
+          edge: EDGE_LAYER,
+          time_anchor: "Dorytimer.com (" + doryStamp + ")",
+          route,
+          targets: ECOSYSTEM_NODES,
+          timestamp: nowIso,
+          payload
+        };
+
+        saveLog(packet);
+
+        // Sekmeler arası canlı ekosistem veri yolu
+        try {
+          const bc = new BroadcastChannel("atlasverse_ecosystem_bus");
+          bc.postMessage(packet);
+        } catch (e) {}
+
+        // SSICORE Merkez API Çağrısı
+        try {
+          await fetch(CORE_GATEWAY, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-SSICORE-Protocol": "REF-13",
+              "X-Edge-Layer": "CLOUDAEFRE-aeFea",
+              "X-Source-Platform": PLATFORM_ID
+            },
+            body: JSON.stringify(packet),
+            keepalive: true
+          });
+        } catch (err) {}
+
+        return packet;
+      }
+
+      try {
+        const bc = new BroadcastChannel("atlasverse_ecosystem_bus");
+        bc.onmessage = (ev) => {
+          if (ev.data && ev.data.source !== PLATFORM_ID) {
+            saveLog({ ...ev.data, direction: "PULL ⬅ (BUS)" });
+          }
+        };
+      } catch (e) {}
+
+      window.SSICORE = {
+        supabase: supabaseClient,
+        getLogs,
+        clearLogs: () => {
+          localStorage.removeItem(TELEMETRY_KEY);
+          window.dispatchEvent(new CustomEvent("ssicore:packet", { detail: null }));
+        },
+        runLiveHandshake: (reason = "LIVE_CONSOLE_INSPECTION") =>
+          bridgeSync("PUSH ➔", "SSICORE_CLOUDAEFRE_SYNC", {
+            trigger: reason,
+            domain: "balbaraka.com",
+            country: "Türkiye",
+            edge_layer: "cloudaefre.com (aeFea)",
+            reputation_hub: "NovaBank.ing (Nova Kasa)",
+            social_hub: "Applike.app / Appliked.com / Applikestore.com",
+            logistics_hub: "Tamteslim.com & Donedex.ing (Teslimdex)"
+          }),
+        syncLike: (item) =>
+          bridgeSync("PUSH ➔", "APPLIKE_BEGENI_SYNC", {
+            item_id: item.id,
+            title: item.nameTr,
+            producer: item.beekeeper,
+            total_likes: item.likes,
+            synced_to: ["applike.app", "appliked.com", "applikestore.com", "bahceden.com"]
+          }),
+        syncNovaDelivery: (item, stars, comment, onTime) =>
+          bridgeSync("PUSH ➔", "NOVABANK_TESLIMDEX_SEAL", {
+            item_id: item.id,
+            producer: item.beekeeper,
+            hive_code: item.hiveCode,
+            stars,
+            on_time_delivery: onTime,
+            teslimdex_score: item.teslimdex,
+            comment,
+            synced_to: ["novabank.ing", "tamteslim.com", "donedex.ing", "atlasverse.co.uk"]
+          }),
+        syncKovanOrder: (items, total) =>
+          bridgeSync("PUSH ➔", "KOVAN_ORDER_SEAL", {
+            item_count: items.reduce((acc, i) => acc + i.qty, 0),
+            total_try: total,
+            synced_to: ["tamteslim.com", "novabank.ing", "donedex.ing"]
+          }),
+        syncHarvestListing: (item) =>
+          bridgeSync("PUSH ➔", "BAHCEDEN_HARVEST_SYNC", item)
+      };
+    })();
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- 2. İKİ SATIRLI KOMPAKT MOBİL HEADER (360PX SIFIR ÇAKIŞMA)              -->
+  <!-- ===================================================================== -->
+  <header id="top" class="sticky top-0 z-40 backdrop-blur-md bg-amber-50/95 dark:bg-stone-950/95 border-b border-amber-500/45 shadow-sm">
+    <!-- Üst Yardımcı Şerit: Tek Yuvarlak Tema/Mod Butonu (32x32), Giriş, Hap Dil Seçici (TR/EN) ve Kovan -->
+    <div class="bg-amber-100/80 dark:bg-stone-900/95 border-b border-amber-300/60 dark:border-stone-800">
+      <div class="max-w-7xl mx-auto px-2.5 sm:px-6 py-1.5 flex items-center justify-between gap-1 flex-nowrap">
+        <!-- Sol: 32x32px Tek Yuvarlak Tema & Gece/Gündüz Döngü Butonu -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="cycleThemeAndMode()"
+            id="unified-theme-btn"
+            style="width:32px;height:32px;border-radius:9999px;"
+            class="inline-flex items-center justify-center bg-white dark:bg-stone-800 border-2 border-[#b45309] shadow-sm active:scale-95 transition shrink-0"
+            title="Tema: Bal • Gündüz (Değiştirmek için dokunun)"
+            aria-label="Tema ve Gece/Gündüz Modu Değiştir"
+          >
+            <span id="unified-theme-icon" class="w-3.5 h-3.5 rounded-full bg-[#d97706] inline-block"></span>
+          </button>
+          <span id="unified-theme-tag" class="hidden sm:inline-block text-[10px] font-bold text-amber-950 dark:text-amber-200">
+            Bal • Gündüz
+          </span>
+        </div>
+
+        <!-- Sağ: Kompakt Giriş, Hap TR/EN Seçici ve Kovan (Sepet) Butonu -->
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button type="button" onclick="openModal('auth-modal')" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-amber-50 dark:bg-stone-800 dark:hover:bg-stone-700 border border-amber-300 dark:border-stone-700 text-amber-950 dark:text-amber-100 transition whitespace-nowrap">
+            <span>👤</span>
+            <span id="auth-btn-text" data-tr="Üye ol" data-en="Sign up">Üye ol</span>
+          </button>
+
+          <button type="button" onclick="toggleLanguage()" id="pill-lang-btn" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white dark:bg-stone-800 border border-amber-300 dark:border-stone-700 text-amber-950 dark:text-amber-100 hover:border-amber-500 transition whitespace-nowrap" title="Dil Değiştir / Switch Language">
+            <span id="lang-flag">🇹🇷</span>
+            <span id="lang-label">TR</span>
+          </button>
+
+          <button type="button" onclick="openModal('kovan-modal')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold brand-gradient text-white border border-amber-300/80 shadow-sm active:scale-95 transition whitespace-nowrap">
+            <span>🍯</span>
+            <span data-tr="Kovan" data-en="Hive">Kovan</span>
+            <span id="kovan-badge" class="px-1.5 py-0.2 rounded-full bg-amber-300 text-stone-950 font-extrabold text-[10px]">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- İkinci Header Satırı: Balbaraka.com Özel SVG Yatay Vektör Logo + Sağda Kompakt SSICORE -->
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 py-2 flex items-center justify-between gap-2 flex-nowrap">
+      <!-- Sol: Balbaraka.com Vektör Logosu -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="#top" class="inline-flex items-center bg-white dark:bg-stone-900 px-2 py-1 rounded-xl border border-amber-300/80 dark:border-stone-800 shadow-sm hover:border-amber-500 transition max-w-full" aria-label="Balbaraka.com Ana Sayfa">
+          <svg viewBox="0 0 385 96" class="h-7 sm:h-9 w-auto max-w-[195px] sm:max-w-none" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Balbaraka.com Logo">
+            <!-- Dairesel Kızıl-Bordo Kemer -->
+            <path d="M21 56 C14 34, 30 14, 54 14 C75 14, 90 28, 92 47" stroke="#A61C1C" stroke-width="4.2" stroke-linecap="round"/>
+            <!-- Ev Çatısı -->
+            <path d="M23 55 L52 30 L81 55" stroke="#A61C1C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Baca -->
+            <path d="M35 43 V32 H41 V38" fill="#A61C1C"/>
+            <!-- Ev Gövdesi -->
+            <path d="M33 50 V73 H71 V50" fill="#A61C1C"/>
+            <!-- 4 Bölmeli Pencere -->
+            <rect x="44" y="53" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+            <rect x="53.5" y="53" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+            <rect x="44" y="62.5" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+            <rect x="53.5" y="62.5" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+            <!-- Sağda Yeşil Çift Yapraklı Filiz -->
+            <path d="M84 72 C84 62, 85 55, 86 48" stroke="#1E8E3E" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M85 57 C77 56, 72 49, 75 43 C81 43, 86 49, 85 57 Z" fill="#229944"/>
+            <path d="M86 53 C92 45, 100 44, 103 49 C100 56, 92 57, 86 53 Z" fill="#188038"/>
+            <!-- Zemin Çizgileri -->
+            <path d="M12 78 C36 69, 68 69, 98 76 C68 74, 38 75, 12 78 Z" fill="#A61C1C"/>
+            <path d="M22 83 C44 76, 70 76, 92 81 C70 80, 45 80, 22 83 Z" fill="#A61C1C"/>
+            <!-- Tipografi: 'Bal' Kızıl-Bordo + 'baraka.com' Yaprak Yeşili -->
+            <text x="108" y="69" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="37" letter-spacing="-0.8">
+              <tspan fill="#B31B1B">Bal</tspan><tspan fill="#168A38">baraka.com</tspan>
+            </text>
+          </svg>
+        </a>
+        <span class="hidden lg:inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-400/60 truncate">
+          🍯 <span data-tr="Kovan Kayıtlı Saf Hasat • Türkiye" data-en="Hive-Registered Pure Harvest • Türkiye">Kovan Kayıtlı Saf Hasat • Türkiye</span>
+        </span>
+      </div>
+
+      <!-- Sağ: Kompakt SSICORE Telemetri Durum Rozeti -->
+      <div class="flex items-center shrink-0">
+        <button type="button" onclick="openTelemetryConsole('HEADER_SSICORE_BADGE')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-stone-900 text-amber-300 hover:bg-stone-800 border border-amber-400/70 shadow-sm active:scale-95 transition whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-amber-400 beacon-dot"></span>
+          <span>SSICORE</span>
+          <span id="telemetry-counter" class="px-1.5 py-0.2 rounded-full bg-amber-600 text-white text-[10px]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ANA İÇERİK ALANI                                                   -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-5 pb-12 flex-1 w-full space-y-6">
+
+    <!-- Üst Karşılama & Ekosistem Bağlantı Panosu -->
+    <section class="rounded-3xl brand-gradient p-5 sm:p-8 text-white border border-amber-300/70 shadow-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <!-- Beyaz Rozet İçinde Balbaraka.com Logosu + Türkiye Etiketi -->
+          <div class="inline-flex items-center gap-2.5 bg-white px-3 py-1.5 rounded-2xl border border-amber-400 shadow-sm">
+            <svg viewBox="0 0 385 96" class="h-7 sm:h-8 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Balbaraka.com Rozet">
+              <path d="M21 56 C14 34, 30 14, 54 14 C75 14, 90 28, 92 47" stroke="#A61C1C" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M23 55 L52 30 L81 55" stroke="#A61C1C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M35 43 V32 H41 V38" fill="#A61C1C"/>
+              <path d="M33 50 V73 H71 V50" fill="#A61C1C"/>
+              <rect x="44" y="53" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+              <rect x="53.5" y="53" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+              <rect x="44" y="62.5" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+              <rect x="53.5" y="62.5" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+              <path d="M84 72 C84 62, 85 55, 86 48" stroke="#1E8E3E" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M85 57 C77 56, 72 49, 75 43 C81 43, 86 49, 85 57 Z" fill="#229944"/>
+              <path d="M86 53 C92 45, 100 44, 103 49 C100 56, 92 57, 86 53 Z" fill="#188038"/>
+              <path d="M12 78 C36 69, 68 69, 98 76 C68 74, 38 75, 12 78 Z" fill="#A61C1C"/>
+              <path d="M22 83 C44 76, 70 76, 92 81 C70 80, 45 80, 22 83 Z" fill="#A61C1C"/>
+              <text x="108" y="69" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="37" letter-spacing="-0.8">
+                <tspan fill="#B31B1B">Bal</tspan><tspan fill="#168A38">baraka.com</tspan>
+              </text>
+            </svg>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+              Türkiye
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-amber-200">
+            <span>SSICORE.ATLASVERSE.CO.UK</span>
+            <span>•</span>
+            <span>CLOUDAEFRE.COM (AEFEA)</span>
+            <span>•</span>
+            <span>DORYTIMER.COM</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight" data-tr="Kovandan Sofraya Saf, Analizli ve İzlenebilir Bal" data-en="Pure, Lab-Verified & Traceable Honey from Hive to Table">
+            Kovandan Sofraya Saf, Analizli ve İzlenebilir Bal
+          </h1>
+
+          <p class="text-xs sm:text-sm text-amber-50/95 leading-relaxed" data-tr="Balbaraka.com üzerindeki her kavanoz; kovan kayıt numarası ve soğuk zincir bilgisiyle SSICORE çekirdeğine mühürlenir. Beğenileriniz Applike.app, Appliked.com ve Applikestore.com ile; teslimat onayları ve Teslimdex puanları NovaBank.ing (Nova Kasa), Tamteslim.com ve Donedex.ing ile çift taraflı senkronize çalışır." data-en="Every jar on Balbaraka.com is sealed to SSICORE with hive registration and cold-chain logs. Likes sync bi-directionally with Applike.app, Appliked.com & Applikestore.com; delivery ratings and Teslimdex scores sync with NovaBank.ing (Nova Kasa), Tamteslim.com & Donedex.ing.">
+            Balbaraka.com üzerindeki her kavanoz; kovan kayıt numarası ve soğuk zincir bilgisiyle SSICORE çekirdeğine mühürlenir. Beğenileriniz Applike.app, Appliked.com ve Applikestore.com ile; teslimat onayları ve Teslimdex puanları NovaBank.ing (Nova Kasa), Tamteslim.com ve Donedex.ing ile çift taraflı senkronize çalışır.
+          </p>
+        </div>
+
+        <!-- Ekosistem Düğümleri -->
+        <div class="grid grid-cols-2 gap-2.5 shrink-0 text-xs">
+          <div class="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/40">
+            <div class="text-[10px] text-amber-200 font-bold">ÇEKİRDEK & EDGE</div>
+            <div class="font-bold">SSICORE + CLOUDAEFRE</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/40">
+            <div class="text-[10px] text-amber-200 font-bold">BEĞENİ HAVUZU</div>
+            <div class="font-bold">Applike / Appliked</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/40">
+            <div class="text-[10px] text-amber-200 font-bold">NOVA KASA & TESLİMDEX</div>
+            <div class="font-bold">NovaBank.ing + Donedex</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/40">
+            <div class="text-[10px] text-amber-200 font-bold">MÜHÜR & ZAMAN</div>
+            <div class="font-bold">Dorytimer.com + Dorydat</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekmeler & Bilinçli Tüketim İlkesi -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/95 dark:bg-stone-900/95 p-3.5 sm:p-4 rounded-2xl border border-amber-300/70 dark:border-stone-800 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="switchMainTab('musteri')" id="tab-btn-musteri" class="px-4 py-2 rounded-xl text-xs font-extrabold brand-bg text-white shadow-sm transition">
+          🍯 <span data-tr="Tüketici Vitrini (Doğal Hasatlar)" data-en="Consumer Showcase (Pure Harvests)">Tüketici Vitrini (Doğal Hasatlar)</span>
+        </button>
+        <button type="button" onclick="switchMainTab('arici')" id="tab-btn-arici" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-100/80 dark:bg-stone-800 text-amber-950 dark:text-amber-200 hover:bg-amber-200/70 dark:hover:bg-stone-700 transition">
+          🐝 <span data-tr="Arıcı Paneli (Hasat Ekle)" data-en="Beekeeper Panel (Add Harvest)">Arıcı Paneli (Hasat Ekle)</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-semibold text-amber-950 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 px-3.5 py-2 rounded-xl border border-amber-400/60">
+        <span>🌿</span>
+        <span data-tr="Yetere evet, stoğa hayır, israfa hayır" data-en="Yes to enough, no to hoarding, no to waste">
+          Yetere evet, stoğa hayır, israfa hayır
+        </span>
+      </div>
+    </section>
+
+    <!-- GÖRÜNÜM 1: TÜKETİCİ VİTRİNİ -->
+    <section id="view-musteri" class="space-y-6">
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Ürün kartları JS ile oluşturulur -->
+      </div>
+    </section>
+
+    <!-- GÖRÜNÜM 2: ARICI PANELİ (YENİ HASAT EKLE) -->
+    <section id="view-arici" class="hidden">
+      <div class="max-w-2xl mx-auto rounded-2xl bg-white dark:bg-stone-900 border border-amber-400/70 p-6 shadow-md space-y-4">
+        <div class="border-b border-amber-200/70 dark:border-stone-800 pb-3">
+          <h2 class="font-extrabold text-lg brand-text" data-tr="Yeni Hasat Kaydı Oluştur" data-en="Register New Harvest">
+            Yeni Hasat Kaydı Oluştur
+          </h2>
+          <p class="text-xs text-slate-600 dark:text-amber-200/70" data-tr="Eklediğiniz hasat Balbaraka.com vitrinine eklenir ve SSICORE üzerinden Bahceden.com ile NovaBank.ing (Nova Kasa) siciline çift taraflı işlenir." data-en="Your harvest appears on Balbaraka.com and syncs bi-directionally with Bahceden.com and NovaBank.ing (Nova Kasa) via SSICORE.">
+            Eklediğiniz hasat Balbaraka.com vitrinine eklenir ve SSICORE üzerinden Bahceden.com ile NovaBank.ing (Nova Kasa) siciline çift taraflı işlenir.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="block font-bold mb-1" data-tr="Ürün Adı" data-en="Product Name">Ürün Adı</label>
+            <input id="new-prod-name" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none focus:border-amber-500" placeholder="Örn: Kaçkar Yayla Çiçek Balı" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1" data-tr="Arıcı / Arılık Adı" data-en="Beekeeper / Apiary Name">Arıcı / Arılık Adı</label>
+            <input id="new-prod-keeper" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none focus:border-amber-500" placeholder="Örn: Çamlıhemşin Doğal Arılığı" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1" data-tr="Bölge / Yayla (Türkiye)" data-en="Region / Highland (Türkiye)">Bölge / Yayla (Türkiye)</label>
+            <input id="new-prod-region" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none focus:border-amber-500" placeholder="Örn: Rize • Türkiye" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1" data-tr="Fiyat (₺)" data-en="Price (₺)">Fiyat (₺)</label>
+            <input id="new-prod-price" type="number" min="50" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none focus:border-amber-500" placeholder="Örn: 850" />
+          </div>
+        </div>
+
+        <button type="button" onclick="addNewBeekeeperHarvest()" class="w-full py-3 rounded-xl brand-gradient text-white font-extrabold text-xs shadow hover:opacity-95 transition">
+          🐝 <span data-tr="Hasadı SSICORE Çekirdeğine Mühürle ve Yayınla" data-en="Seal & Publish Harvest to SSICORE">Hasadı SSICORE Çekirdeğine Mühürle ve Yayınla</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- NovaBank.ing (Nova Kasa) & Tamteslim.com & Donedex.ing Şeffaflık Kartı -->
+    <section class="rounded-2xl bg-white/95 dark:bg-stone-900/95 border border-amber-400/60 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-start gap-3 text-xs text-slate-700 dark:text-amber-100/85">
+        <span class="text-xl shrink-0">🛡️</span>
+        <p data-tr="NovaBank.ing (Nova Kasa) Bağımsız İtibar İlkesi: NovaBank.ing bir banka değildir; mevduat toplamaz, para saklamaz, kredi vermez veya ödeme hizmeti sunmaz. Balbaraka.com arıcılarının tam ve zamanında teslimat, yıldız, yorum ve Teslimdex puanlarını Tamteslim.com ve Donedex.ing ile birlikte SSICORE üzerinden tutan bağımsız dijital güven havuzudur." data-en="NovaBank.ing (Nova Kasa) Independent Reputation Principle: NovaBank.ing is not a bank; it does not accept deposits, hold funds, issue credit, or provide payment services. It maintains independent on-time delivery, star ratings, reviews, and Teslimdex scores alongside Tamteslim.com and Donedex.ing via SSICORE.">
+          <strong>NovaBank.ing (Nova Kasa) Bağımsız İtibar İlkesi:</strong> NovaBank.ing bir banka değildir; mevduat toplamaz, para saklamaz, kredi vermez veya ödeme hizmeti sunmaz. Balbaraka.com arıcılarının tam ve zamanında teslimat, yıldız, yorum ve Teslimdex puanlarını Tamteslim.com ve Donedex.ing ile birlikte SSICORE üzerinden tutan bağımsız dijital güven havuzudur.
+        </p>
+      </div>
+      <button type="button" onclick="openTelemetryConsole('CARD_LIVE_API_BTN')" class="shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-stone-900 text-amber-300 border border-amber-400/70 hover:bg-stone-800 active:scale-95 transition">
+        📡 <span data-tr="Canlı API Akışını İzle" data-en="Inspect Live API Stream">Canlı API Akışını İzle</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. ALT BİLGİ (FOOTER) - YÜZEN BUTONLA ASLA ÇAKIŞMAZ (pb-24)           -->
+  <!-- ===================================================================== -->
+  <footer class="bg-amber-50/95 dark:bg-stone-950/95 border-t border-amber-400/50 pt-6 pb-24 px-4 sm:px-6 text-center space-y-2.5">
+    <div class="inline-flex items-center justify-center bg-white dark:bg-stone-900 px-3.5 py-1.5 rounded-2xl border border-amber-300 dark:border-stone-800 shadow-sm">
+      <svg viewBox="0 0 385 96" class="h-8 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Balbaraka.com Footer Logo">
+        <path d="M21 56 C14 34, 30 14, 54 14 C75 14, 90 28, 92 47" stroke="#A61C1C" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M23 55 L52 30 L81 55" stroke="#A61C1C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M35 43 V32 H41 V38" fill="#A61C1C"/>
+        <path d="M33 50 V73 H71 V50" fill="#A61C1C"/>
+        <rect x="44" y="53" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+        <rect x="53.5" y="53" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+        <rect x="44" y="62.5" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+        <rect x="53.5" y="62.5" width="6.5" height="6.5" rx="0.8" fill="#FFFFFF"/>
+        <path d="M84 72 C84 62, 85 55, 86 48" stroke="#1E8E3E" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M85 57 C77 56, 72 49, 75 43 C81 43, 86 49, 85 57 Z" fill="#229944"/>
+        <path d="M86 53 C92 45, 100 44, 103 49 C100 56, 92 57, 86 53 Z" fill="#188038"/>
+        <path d="M12 78 C36 69, 68 69, 98 76 C68 74, 38 75, 12 78 Z" fill="#A61C1C"/>
+        <path d="M22 83 C44 76, 70 76, 92 81 C70 80, 45 80, 22 83 Z" fill="#A61C1C"/>
+        <text x="108" y="69" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="37" letter-spacing="-0.8">
+          <tspan fill="#B31B1B">Bal</tspan><tspan fill="#168A38">baraka.com</tspan>
+        </text>
+      </svg>
+    </div>
+
+    <!-- Tek Satırlık Küresel Slogan -->
+    <p class="text-xs sm:text-sm font-extrabold brand-text">
+      "İhtiyacıma evet, yetere evet, israfa hayır"
+    </p>
+
+    <p class="text-[11px] text-slate-600 dark:text-amber-200/70">
+      Resmî Destek: <a href="mailto:atlas@atlasverse.co.uk" class="underline font-semibold">atlas@atlasverse.co.uk</a> • Türkiye
+    </p>
+
+    <p class="text-[10px] sm:text-[11px] font-mono text-slate-600 dark:text-amber-200/60 max-w-2xl mx-auto leading-relaxed">
+      REF-13 | Rev 13 • Dorytimer.com & Powered by Dorydat.com • Core API: ssicore.atlasverse.co.uk via cloudaefre.com (aeFea) • AtlasVerse Digitalia Group Ltd
+    </p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 5. KOVAN (SEPET) MODALI                                               -->
+  <!-- ===================================================================== -->
+  <div id="kovan-modal" class="fixed inset-0 z-[2147483645] bg-stone-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-stone-900 rounded-2xl border border-amber-400 shadow-2xl overflow-hidden flex flex-col max-h-[84vh]" onclick="event.stopPropagation()">
+      <div class="p-3.5 bg-amber-50 dark:bg-stone-950 border-b border-amber-200 dark:border-stone-800 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 class="font-extrabold text-sm sm:text-base brand-text truncate">🍯 <span data-tr="Kovanım (Sipariş Özeti)" data-en="My Hive (Order Summary)">Kovanım (Sipariş Özeti)</span></h3>
+          <p class="text-[11px] text-slate-500 truncate" data-tr="Doğrudan arıcıdan sofranıza • İsrafa hayır" data-en="Direct from beekeeper to your table • No to waste">Doğrudan arıcıdan sofranıza • İsrafa hayır</p>
+        </div>
+        <button type="button" data-close-modal="kovan-modal" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shrink-0">Kapat ✕</button>
+      </div>
+
+      <div id="kovan-items-container" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+
+      <div class="p-3.5 bg-amber-50/70 dark:bg-stone-950/80 border-t border-amber-200 dark:border-stone-800 space-y-2.5">
+        <div class="flex items-center justify-between text-sm font-extrabold">
+          <span data-tr="Toplam Tutar:" data-en="Total Amount:">Toplam Tutar:</span>
+          <span id="kovan-total-price" class="brand-text text-lg">0 ₺</span>
+        </div>
+        <button type="button" onclick="checkoutKovan()" class="w-full py-2.5 rounded-xl brand-gradient text-white font-extrabold text-xs shadow hover:opacity-95 transition">
+          ✓ <span data-tr="Ön Talebi Gönder (ödeme yok)" data-en="Send Pre-Request (no payment)">Ön Talebi Gönder (ödeme yok)</span>
+        </button>
+        <button type="button" data-close-modal="kovan-modal" class="w-full py-2 rounded-xl bg-amber-100 dark:bg-stone-800 text-amber-950 dark:text-amber-100 font-bold text-xs">
+          ← Geri Dön / Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. NOVABANK.ING & TAMTESLİM & DONEDEX TESLİMAT ONAY MODALI            -->
+  <!-- ===================================================================== -->
+  <div id="nova-modal" class="fixed inset-0 z-[2147483645] bg-stone-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-stone-900 rounded-2xl border border-amber-400 overflow-hidden shadow-2xl flex flex-col max-h-[85vh]" onclick="event.stopPropagation()">
+      <div class="p-3.5 bg-amber-50 dark:bg-stone-950 border-b border-amber-200 dark:border-stone-800 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider brand-text block truncate">NovaBank.ing (Nova Kasa) • Tamteslim • Donedex</span>
+          <h3 id="nova-keeper-title" class="font-extrabold text-sm mt-0.5 truncate">Arıcı İtibar & Teslimat Onayı</h3>
+        </div>
+        <button type="button" data-close-modal="nova-modal" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shrink-0">Kapat ✕</button>
+      </div>
+
+      <div class="p-4 space-y-3 text-xs overflow-y-auto">
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400/50 cursor-pointer">
+          <input id="nova-ontime-checkbox" type="checkbox" checked class="w-4 h-4 accent-amber-600" />
+          <span class="font-semibold text-amber-950 dark:text-amber-200">Kavanoz mührü bozulmadan tam ve zamanında teslim edildi</span>
+        </label>
+
+        <div>
+          <label class="block font-bold mb-1">Güven Yıldızınız (1 - 5):</label>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="selectNovaStar(1)" class="nstar-btn px-3 py-1.5 rounded-lg border font-bold">1 ★</button>
+            <button type="button" onclick="selectNovaStar(2)" class="nstar-btn px-3 py-1.5 rounded-lg border font-bold">2 ★</button>
+            <button type="button" onclick="selectNovaStar(3)" class="nstar-btn px-3 py-1.5 rounded-lg border font-bold">3 ★</button>
+            <button type="button" onclick="selectNovaStar(4)" class="nstar-btn px-3 py-1.5 rounded-lg border font-bold">4 ★</button>
+            <button type="button" onclick="selectNovaStar(5)" class="nstar-btn px-3 py-1.5 rounded-lg border font-bold bg-amber-400 text-stone-950 border-amber-500">5 ★</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">Deneyim ve Kalite Yorumunuz:</label>
+          <textarea id="nova-review-text" rows="2" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent text-xs outline-none focus:border-amber-500" placeholder="Örn: Ham balın aroması ve soğuk zincir paketlemesi mükemmel, tam vaktinde geldi."></textarea>
+        </div>
+
+        <button type="button" onclick="submitNovaApproval()" class="w-full py-2.5 rounded-xl brand-gradient text-white font-extrabold text-xs shadow transition">
+          ✓ SSICORE Üzerinden NovaBank.ing'e Mühürle
+        </button>
+      </div>
+
+      <div class="p-3 bg-amber-50/70 dark:bg-stone-950 border-t border-amber-200 dark:border-stone-800">
+        <button type="button" data-close-modal="nova-modal" class="w-full py-2 rounded-xl bg-amber-100 dark:bg-stone-800 text-amber-950 dark:text-amber-100 font-bold text-xs">
+          ← Geri Dön / Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. SUPABASE KİMLİK DOĞRULAMA MODALI                                   -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal" class="fixed inset-0 z-[2147483645] bg-stone-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-stone-900 rounded-2xl border border-amber-400 overflow-hidden shadow-2xl flex flex-col max-h-[85vh]" onclick="event.stopPropagation()">
+      <div class="p-3.5 bg-amber-50 dark:bg-stone-950 border-b border-amber-200 dark:border-stone-800 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base brand-text">Balbaraka.com Hesabı</h3>
+          <p class="text-[11px] text-slate-500">Hesap ve giriş ekranı henüz açık değil; e-postanı bırak, açılınca haber verelim.</p>
+        </div>
+        <button type="button" data-close-modal="auth-modal" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Kapat ✕</button>
+      </div>
+
+      <div class="p-4 space-y-3 overflow-y-auto">
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+          <button type="button" onclick="selectAuthRole('Tüketici')" id="role-btn-tuketici" class="py-2 rounded-xl brand-bg text-white">🍯 Tüketici</button>
+          <button type="button" onclick="selectAuthRole('Arıcı (Üretici)')" id="role-btn-arici" class="py-2 rounded-xl bg-amber-100 dark:bg-stone-800 text-amber-950 dark:text-amber-200">🐝 Arıcı</button>
+        </div>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-amber-200 dark:border-stone-800"></div>
+          <span class="flex-shrink mx-3 text-[10px] text-slate-400 uppercase">erken üyelik</span>
+          <div class="flex-grow border-t border-amber-200 dark:border-stone-800"></div>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <input id="auth-email-input" type="email" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="ornek@balbaraka.com" />
+          
+          <button type="button" onclick="signInWithEmailSupabase()" class="w-full py-2.5 rounded-xl brand-gradient text-white font-extrabold shadow transition">
+            Erken Üyelik Listesine Katıl
+          </button>
+        </div>
+      </div>
+
+      <div class="p-3 bg-amber-50/70 dark:bg-stone-950 border-t border-amber-200 dark:border-stone-800">
+        <button type="button" data-close-modal="auth-modal" class="w-full py-2 rounded-xl bg-amber-100 dark:bg-stone-800 text-amber-950 dark:text-amber-100 font-bold text-xs">
+          ← Geri Dön / Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. CANLI DOLU & GARANTİ KAPATILABİLİR SSICORE TELEMETRİ KONSOLU       -->
+  <!-- ===================================================================== -->
+  <div id="telemetry-modal" class="fixed inset-0 z-[2147483647] bg-stone-950/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-stone-900 text-amber-50 rounded-2xl border-2 border-amber-400 shadow-2xl overflow-hidden flex flex-col max-h-[82vh]" onclick="event.stopPropagation()">
+      <!-- Yapışkan Üst Başlık: Kırmızı Kapat ✕ ve Test Sinyali Butonu -->
+      <div class="p-3 bg-stone-950 border-b border-stone-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 beacon-dot shrink-0"></span>
+          <div class="min-w-0">
+            <h3 class="font-bold text-xs sm:text-sm text-amber-300 truncate">SSICORE + CLOUDAEFRE • Örnek Veri Akışı</h3>
+            <p class="text-[10px] text-amber-200/70 font-mono truncate">ssicore.atlasverse.co.uk • Dorytimer.com</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="window.SSICORE.runLiveHandshake('MANUAL_PING_TEST')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold">
+            ⚡ Test Sinyali
+          </button>
+          <button type="button" data-close-modal="telemetry-modal" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow">
+            Kapat ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Canlı Çift Taraflı Veri Günlüğü (Asla Boş Kalmaz) -->
+      <div id="telemetry-list" class="p-3.5 overflow-y-auto code-scroll space-y-2.5 font-mono text-xs flex-1"></div>
+
+      <!-- Yapışkan Alt Geri Dön / Kapat Çubuğu -->
+      <div class="p-3 bg-stone-950 border-t border-stone-800 flex items-center gap-2">
+        <button type="button" data-close-modal="telemetry-modal" class="w-full py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 border border-amber-400/60 font-extrabold text-xs transition">
+          ← Geri Dön / Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="bbk-toast" class="fixed top-20 right-4 z-[2147483646] hidden max-w-xs sm:max-w-sm px-4 py-3 rounded-xl bg-stone-900 text-amber-50 text-xs font-semibold shadow-xl border border-amber-400"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. BALBARAKA.COM UYGULAMA MANTIĞI & MOBİL GERİ TUŞU YÖNETİMİ           -->
+  <!-- ===================================================================== -->
+  <script>
+    const PRODUCTS = [
+      {
+        id: "BBK-101",
+        nameTr: "Kestane Balı (Ham & Analizli)",
+        nameEn: "Chestnut Honey (Raw & Lab-Verified)",
+        beekeeper: "Zonguldak & Bartın Orman Arılığı",
+        hiveCode: "TR-67-KOVAN-104",
+        regionTr: "Batı Karadeniz • Türkiye",
+        regionEn: "Western Black Sea • Türkiye",
+        weightLabel: "450 g Cam Kavanoz • Prolin & Diastaz Raporlu",
+        priceTry: 1290,
+        novaScore: 4.98,
+        teslimdex: 99.6,
+        likes: 742,
+        liked: false,
+        emoji: "🍯"
+      },
+      {
+        id: "BBK-102",
+        nameTr: "Muğla Çam Balı (Doğal Salgı)",
+        nameEn: "Muğla Pine Honey (Natural Forest Dew)",
+        beekeeper: "Marmaris Çam & Kekik Arılığı",
+        hiveCode: "TR-48-KOVAN-218",
+        regionTr: "Muğla • Türkiye",
+        regionEn: "Muğla • Türkiye",
+        weightLabel: "850 g Cam Kavanoz • Dorytimer Hasat Mühürlü",
+        priceTry: 890,
+        novaScore: 4.97,
+        teslimdex: 99.5,
+        likes: 618,
+        liked: false,
+        emoji: "🌲"
+      },
+      {
+        id: "BBK-103",
+        nameTr: "Karakovan Petek Balı (Şekersiz Ham)",
+        nameEn: "Karakovan Raw Comb Honey (Sugar-Free)",
+        beekeeper: "Pervari Botanik Arıcılık",
+        hiveCode: "TR-56-KOVAN-312",
+        regionTr: "Siirt • Türkiye (2.200m Rakım)",
+        regionEn: "Siirt • Türkiye (2,200m Altitude)",
+        weightLabel: "850 g Doğal Kara Kovan Petek",
+        priceTry: 1380,
+        novaScore: 4.99,
+        teslimdex: 99.8,
+        likes: 829,
+        liked: false,
+        emoji: "🐝"
+      },
+      {
+        id: "BBK-104",
+        nameTr: "Ham Propolis Özütü (Suda Çözünür)",
+        nameEn: "Raw Propolis Extract (Water-Soluble)",
+        beekeeper: "Kazdağları Doğal Kovan",
+        hiveCode: "TR-10-KOVAN-889",
+        regionTr: "Balıkesir • Türkiye",
+        regionEn: "Balıkesir • Türkiye",
+        weightLabel: "30 ml Damlalıklı Cam Şişe • %30 Saf Ekstrakt",
+        priceTry: 420,
+        novaScore: 4.96,
+        teslimdex: 99.4,
+        likes: 486,
+        liked: false,
+        emoji: "💧"
+      },
+      {
+        id: "BBK-105",
+        nameTr: "Çok Çiçekli Taze Arı Poleni",
+        nameEn: "Multi-Floral Fresh Bee Pollen",
+        beekeeper: "İkizdere Yayla Arılığı",
+        hiveCode: "TR-53-KOVAN-519",
+        regionTr: "Rize • Türkiye",
+        regionEn: "Rize • Türkiye",
+        weightLabel: "250 g Soğuk Zincir Cam Kavanoz",
+        priceTry: 490,
+        novaScore: 4.97,
+        teslimdex: 99.7,
+        likes: 534,
+        liked: false,
+        emoji: "🌼"
+      }
+    ];
+
+    let kovanList = [];
+    let activeNovaProduct = null;
+    let activeNovaStars = 5;
+    let selectedAuthRoleName = "Tüketici";
+    let currentLang = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+    const MODAL_IDS = ["telemetry-modal", "kovan-modal", "nova-modal", "auth-modal"];
+
+    // --- KESİN KAPATMA & MOBİL GERİ TUŞU (POPSTATE) YÖNETİMİ ---
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      try {
+        window.history.pushState({ avModalOpen: id }, "", "#modal-" + id);
+      } catch (e) {}
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function closeAllModals() {
+      MODAL_IDS.forEach(closeModal);
+      const wwuOverlay = document.getElementById("av-wwu-overlay");
+      if (wwuOverlay) wwuOverlay.style.display = "none";
+    }
+
+    window.addEventListener("popstate", () => {
+      closeAllModals();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllModals();
+    });
+
+    function bindUniversalCloseHandlers() {
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        const targetId = btn.getAttribute("data-close-modal");
+        const handler = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          closeModal(targetId);
+        };
+        btn.addEventListener("click", handler);
+        btn.addEventListener("touchend", handler, { passive: false });
+      });
+
+      MODAL_IDS.forEach(id => {
+        const backdrop = document.getElementById(id);
+        if (!backdrop) return;
+        const backdropHandler = (e) => {
+          if (e.target === backdrop) {
+            e.preventDefault();
+            closeModal(id);
+          }
+        };
+        backdrop.addEventListener("click", backdropHandler);
+        backdrop.addEventListener("touchend", backdropHandler, { passive: false });
+      });
+    }
+
+    function openTelemetryConsole(triggerReason) {
+      openModal("telemetry-modal");
+      window.SSICORE.runLiveHandshake(triggerReason || "USER_INSPECTION");
+      renderTelemetry();
+    }
+
+    // --- 6 MODLU TEK YUVARLAK TEMA & GECE/GÜNDÜZ DÖNGÜSÜ (VARSAYILAN: BAL GÜNDÜZ) ---
+    const THEME_CYCLE_STATES = [
+      { palette: "bal",  dark: false, labelTr: "Bal • Gündüz",  labelEn: "Honey • Day",   color: "#d97706", isMoon: false },
+      { palette: "bal",  dark: true,  labelTr: "Bal • Gece",    labelEn: "Honey • Night", color: "#f59e0b", isMoon: true  },
+      { palette: "lady", dark: false, labelTr: "Lady • Gündüz", labelEn: "Lady • Day",    color: "#9d174d", isMoon: false },
+      { palette: "lady", dark: true,  labelTr: "Lady • Gece",   labelEn: "Lady • Night",  color: "#ec4899", isMoon: true  },
+      { palette: "boy",  dark: false, labelTr: "Boy • Gündüz",  labelEn: "Boy • Day",     color: "#0c4a6e", isMoon: false },
+      { palette: "boy",  dark: true,  labelTr: "Boy • Gece",    labelEn: "Boy • Night",   color: "#0284c7", isMoon: true  }
+    ];
+    let themeStateIdx = 0;
+
+    function applyThemeCycleState() {
+      const state = THEME_CYCLE_STATES[themeStateIdx];
+      const html = document.documentElement;
+      html.setAttribute("data-palette", state.palette);
+      if (state.dark) {
+        html.classList.add("dark");
+        html.classList.remove("light");
+      } else {
+        html.classList.add("light");
+        html.classList.remove("dark");
+      }
+
+      const btn = document.getElementById("unified-theme-btn");
+      const icon = document.getElementById("unified-theme-icon");
+      const tag = document.getElementById("unified-theme-tag");
+      const label = currentLang === "tr" ? state.labelTr : state.labelEn;
+
+      if (btn && icon) {
+        btn.style.borderColor = state.color;
+        btn.title = `${label} (${currentLang === "tr" ? "Değiştirmek için dokunun" : "Tap to switch"})`;
+        if (state.isMoon) {
+          icon.className = "text-xs leading-none flex items-center justify-center";
+          icon.style.backgroundColor = "transparent";
+          icon.textContent = "🌙";
+        } else {
+          icon.className = "w-3.5 h-3.5 rounded-full inline-block";
+          icon.style.backgroundColor = state.color;
+          icon.textContent = "";
+        }
+      }
+      if (tag) tag.textContent = label;
+    }
+
+    function cycleThemeAndMode() {
+      themeStateIdx = (themeStateIdx + 1) % THEME_CYCLE_STATES.length;
+      applyThemeCycleState();
+      const state = THEME_CYCLE_STATES[themeStateIdx];
+      showToast(currentLang === "tr" ? `Görünüm: ${state.labelTr}` : `Theme: ${state.labelEn}`);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("bbk-toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__bbkToastTimer);
+      window.__bbkToastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+    }
+
+    function applyLanguage() {
+      document.getElementById("lang-flag").textContent = currentLang === "tr" ? "🇹🇷" : "🇬🇧";
+      document.getElementById("lang-label").textContent = currentLang === "tr" ? "TR" : "EN";
+      document.querySelectorAll("[data-tr]").forEach(el => {
+        el.textContent = el.getAttribute(currentLang === "tr" ? "data-tr" : "data-en");
+      });
+      applyThemeCycleState();
+      renderProducts();
+      renderKovan();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "tr" ? "en" : "tr";
+      applyLanguage();
+    }
+
+    function switchMainTab(tab) {
+      const musteriView = document.getElementById("view-musteri");
+      const ariciView = document.getElementById("view-arici");
+      const btnMusteri = document.getElementById("tab-btn-musteri");
+      const btnArici = document.getElementById("tab-btn-arici");
+
+      if (tab === "musteri") {
+        musteriView.classList.remove("hidden");
+        ariciView.classList.add("hidden");
+        btnMusteri.className = "px-4 py-2 rounded-xl text-xs font-extrabold brand-bg text-white shadow-sm transition";
+        btnArici.className = "px-4 py-2 rounded-xl text-xs font-bold bg-amber-100/80 dark:bg-stone-800 text-amber-950 dark:text-amber-200 transition";
+      } else {
+        musteriView.classList.add("hidden");
+        ariciView.classList.remove("hidden");
+        btnArici.className = "px-4 py-2 rounded-xl text-xs font-extrabold brand-bg text-white shadow-sm transition";
+        btnMusteri.className = "px-4 py-2 rounded-xl text-xs font-bold bg-amber-100/80 dark:bg-stone-800 text-amber-950 dark:text-amber-200 transition";
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      grid.innerHTML = PRODUCTS.map(p => {
+        const name = currentLang === "tr" ? p.nameTr : p.nameEn;
+        const region = currentLang === "tr" ? p.regionTr : p.regionEn;
+        const likeClass = p.liked
+          ? "bg-rose-50 text-rose-600 border-rose-300 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700"
+          : "bg-amber-50 text-amber-950 border-amber-300/80 dark:bg-stone-800 dark:text-amber-200 dark:border-stone-700";
+
+        return `
+          <article class="rounded-2xl bg-white/95 dark:bg-stone-900/95 border border-amber-300/70 dark:border-stone-800 hover:border-amber-500 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+            <div class="p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-400/50">
+                  🐝 ${p.hiveCode}
+                </span>
+                <span class="text-[11px] font-medium text-slate-600 dark:text-amber-200/70">
+                  ${region}
+                </span>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100/80 dark:bg-stone-800 border border-amber-400/50 flex items-center justify-center text-2xl shrink-0">
+                  ${p.emoji}
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900 dark:text-amber-50 leading-snug">${name}</h3>
+                  <p class="text-xs font-semibold brand-text mt-0.5">${p.beekeeper}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-amber-200/60 mt-0.5">${p.weightLabel}</p>
+                </div>
+              </div>
+
+              <!-- NovaBank.ing (Nova Kasa) & Tamteslim.com & Donedex.ing (Teslimdex) Rozeti -->
+              <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-stone-800/70 border border-amber-200/90 dark:border-stone-700 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div>
+                  <span class="text-slate-600 dark:text-amber-200/70 block">NovaBank.ing • Tamteslim • Donedex</span>
+                  <span class="font-bold text-amber-700 dark:text-amber-400">★ ${p.novaScore.toFixed(2)} • Teslimdex: %${p.teslimdex.toFixed(1)}</span>
+                </div>
+                <button type="button" onclick="openNovaModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-950 dark:text-amber-300 font-bold border border-amber-500/40 transition shrink-0">
+                  ★ ${currentLang === "tr" ? "Tam Teslim Onayla" : "Confirm Delivery"}
+                </button>
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-5 py-3.5 bg-amber-50/60 dark:bg-stone-950/60 border-t border-amber-200/80 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-lg font-extrabold brand-text">${p.priceTry.toLocaleString("tr-TR")} ₺</div>
+
+              <div class="flex items-center gap-2">
+                <!-- Beğen (Applike.app) Butonu -->
+                <button type="button" onclick="handleLike('${p.id}')" class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition ${likeClass}" title="Beğen (Applike.app)">
+                  <span>${p.liked ? "❤️" : "🤍"}</span>
+                  <span>${currentLang === "tr" ? "Beğen" : "Like"} (${p.likes})</span>
+                </button>
+
+                <!-- Kovana Ekle Butonu -->
+                <button type="button" onclick="addToKovan('${p.id}')" class="px-3.5 py-2 rounded-xl brand-bg hover:opacity-95 text-white text-xs font-bold shadow-sm transition">
+                  + ${currentLang === "tr" ? "Kovana Ekle" : "Add to Hive"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function handleLike(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      prod.liked = !prod.liked;
+      prod.likes += prod.liked ? 1 : -1;
+      renderProducts();
+      window.SSICORE.syncLike(prod);
+      showToast(`SSICORE ⇄ Applike.app: "${prod.nameTr}" beğenisi senkronize edildi.`);
+    }
+
+    function addToKovan(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      const found = kovanList.find(k => k.id === id);
+      if (found) found.qty += 1;
+      else kovanList.push({ ...prod, qty: 1 });
+      renderKovan();
+      showToast(`"${currentLang === "tr" ? prod.nameTr : prod.nameEn}" Kovanınıza eklendi.`);
+    }
+
+    function updateKovanQty(id, delta) {
+      const idx = kovanList.findIndex(k => k.id === id);
+      if (idx === -1) return;
+      kovanList[idx].qty += delta;
+      if (kovanList[idx].qty <= 0) kovanList.splice(idx, 1);
+      renderKovan();
+    }
+
+    function renderKovan() {
+      const count = kovanList.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("kovan-badge").textContent = count;
+
+      const box = document.getElementById("kovan-items-container");
+      if (!kovanList.length) {
+        box.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">${currentLang === "tr" ? "Kovanınız şu an boş. Doğal hasatlardan ihtiyacınız kadar ekleyebilirsiniz." : "Your hive is currently empty."}</div>`;
+        document.getElementById("kovan-total-price").textContent = "0 ₺";
+        return;
+      }
+
+      let total = 0;
+      box.innerHTML = kovanList.map(item => {
+        total += item.priceTry * item.qty;
+        return `
+          <div class="p-3 rounded-xl border border-amber-200 dark:border-stone-800 bg-amber-50/70 dark:bg-stone-800/60 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold">${currentLang === "tr" ? item.nameTr : item.nameEn}</div>
+              <div class="text-[11px] text-slate-500">${item.beekeeper} • ${item.priceTry.toLocaleString("tr-TR")} ₺</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="updateKovanQty('${item.id}', -1)" class="w-6 h-6 rounded bg-amber-200 dark:bg-stone-700 font-bold">-</button>
+              <span class="font-bold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="updateKovanQty('${item.id}', 1)" class="w-6 h-6 rounded brand-bg text-white font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("kovan-total-price").textContent = `${total.toLocaleString("tr-TR")} ₺`;
+    }
+
+    function checkoutKovan() {
+      if (!kovanList.length) {
+        showToast(currentLang === "tr" ? "Lütfen önce kovana ürün ekleyin." : "Please add items to your hive first.");
+        return;
+      }
+      const total = kovanList.reduce((s, i) => s + i.priceTry * i.qty, 0);
+      window.SSICORE.syncKovanOrder(kovanList, total);
+      kovanList = [];
+      renderKovan();
+      closeModal("kovan-modal");
+      showToast(currentLang === "tr" ? "Ön talebiniz alındı (örnek gösterim). Ödeme alınmaz." : "Pre-request noted (sample demo). No payment is taken.");
+    }
+
+    function openNovaModal(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      activeNovaProduct = prod;
+      document.getElementById("nova-keeper-title").textContent = `${prod.beekeeper} (${prod.hiveCode})`;
+      selectNovaStar(5);
+      openModal("nova-modal");
+    }
+
+    function selectNovaStar(s) {
+      activeNovaStars = s;
+      document.querySelectorAll(".nstar-btn").forEach((btn, i) => {
+        btn.className = (i + 1 === s)
+          ? "nstar-btn px-3 py-1.5 rounded-lg border font-bold bg-amber-400 text-stone-950 border-amber-500"
+          : "nstar-btn px-3 py-1.5 rounded-lg border border-amber-300 dark:border-stone-700 font-bold";
+      });
+    }
+
+    function submitNovaApproval() {
+      if (!activeNovaProduct) return;
+      const onTime = document.getElementById("nova-ontime-checkbox").checked;
+      const comment = document.getElementById("nova-review-text").value.trim() || "Tam ve zamanında teslimat.";
+      activeNovaProduct.novaScore = Math.min(5.0, +(activeNovaProduct.novaScore + 0.01).toFixed(2));
+      activeNovaProduct.teslimdex = Math.min(100.0, +(activeNovaProduct.teslimdex + 0.1).toFixed(1));
+      renderProducts();
+      window.SSICORE.syncNovaDelivery(activeNovaProduct, activeNovaStars, comment, onTime);
+      closeModal("nova-modal");
+      document.getElementById("nova-review-text").value = "";
+      showToast(`SSICORE ➔ NovaBank.ing & Donedex.ing: ${activeNovaStars} ★ teslimat sicili mühürlendi.`);
+    }
+
+    function addNewBeekeeperHarvest() {
+      const name = document.getElementById("new-prod-name").value.trim();
+      const keeper = document.getElementById("new-prod-keeper").value.trim();
+      const region = document.getElementById("new-prod-region").value.trim() || "Türkiye";
+      const price = parseInt(document.getElementById("new-prod-price").value, 10) || 680;
+
+      if (!name || !keeper) {
+        showToast("Lütfen ürün adı ve arıcı bilgisini doldurun.");
+        return;
+      }
+
+      const newItem = {
+        id: "BBK-" + (101 + PRODUCTS.length),
+        nameTr: name,
+        nameEn: name,
+        beekeeper: keeper,
+        hiveCode: "TR-KOVAN-" + Math.floor(100 + Math.random() * 899),
+        regionTr: region,
+        regionEn: region,
+        weightLabel: "850 g Cam Kavanoz",
+        priceTry: price,
+        novaScore: 4.92,
+        teslimdex: 99.1,
+        likes: 1,
+        liked: true,
+        emoji: "🍯"
+      };
+
+      PRODUCTS.unshift(newItem);
+      window.SSICORE.syncHarvestListing(newItem);
+      document.getElementById("new-prod-name").value = "";
+      document.getElementById("new-prod-keeper").value = "";
+      document.getElementById("new-prod-region").value = "";
+      document.getElementById("new-prod-price").value = "";
+      switchMainTab("musteri");
+      renderProducts();
+      showToast("Yeni hasat eklendi ve SSICORE üzerinden Bahceden.com'a senkronize edildi!");
+    }
+
+    function selectAuthRole(role) {
+      selectedAuthRoleName = role;
+      const btnT = document.getElementById("role-btn-tuketici");
+      const btnA = document.getElementById("role-btn-arici");
+      if (role === "Tüketici") {
+        btnT.className = "py-2 rounded-xl brand-bg text-white";
+        btnA.className = "py-2 rounded-xl bg-amber-100 dark:bg-stone-800 text-amber-950 dark:text-amber-200";
+      } else {
+        btnA.className = "py-2 rounded-xl brand-bg text-white";
+        btnT.className = "py-2 rounded-xl bg-amber-100 dark:bg-stone-800 text-amber-950 dark:text-amber-200";
+      }
+    }
+
+    function signInWithEmailSupabase() {
+      const email = document.getElementById("auth-email-input").value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showToast("Lütfen geçerli bir e-posta adresi girin.");
+        return;
+      }
+      const role = selectedAuthRoleName === "Tüketici" ? "member" : "supplier";
+      fetch("https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/join_waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: "sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA" },
+        body: JSON.stringify({ p_platform: "balbaraka", p_email: email, p_source: role, p_lang: currentLang })
+      }).then(r => r.ok ? r.json() : Promise.reject()).then(ok => {
+        if (ok === true) { closeModal("auth-modal"); showToast("Teşekkürler! Erken üyelik listesine eklendin."); }
+        else showToast("Lütfen geçerli bir e-posta adresi girin.");
+      }).catch(() => showToast("Şu an kaydedilemedi. Biraz sonra tekrar dene."));
+    }
+
+    function renderTelemetry() {
+      const logs = window.SSICORE.getLogs();
+      document.getElementById("telemetry-counter").textContent = logs.length;
+      const list = document.getElementById("telemetry-list");
+      if (!logs.length) {
+        window.SSICORE.runLiveHandshake("AUTO_POPULATE_CONSOLE");
+        return;
+      }
+      list.innerHTML = logs.map(log => {
+        const isPush = log.direction.startsWith("PUSH");
+        const pill = isPush
+          ? "bg-amber-900/80 text-amber-200 border-amber-500/50"
+          : "bg-emerald-900/70 text-emerald-300 border-emerald-500/40";
+        return `
+          <div class="p-3 rounded-xl bg-stone-950 border border-stone-800 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${pill}">${log.direction} • ${log.route}</span>
+              <span class="text-[10px] text-amber-200/60">${log.packet_id}</span>
+            </div>
+            <div class="text-[10px] text-amber-300/85">${log.time_anchor || "Dorytimer.com"} • ${log.edge}</div>
+            <pre class="text-[10px] sm:text-[11px] text-amber-50/90 overflow-x-auto">${JSON.stringify(log.payload, null, 2)}</pre>
+          </div>
+        `;
+      }).join("");
+    }
+    window.addEventListener("ssicore:packet", renderTelemetry);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      bindUniversalCloseHandlers();
+      applyLanguage();
+      window.SSICORE.runLiveHandshake("CLOUDAEFRE_AEFEA_BOOT");
+      renderTelemetry();
+    });
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- 10. ATLASVERSE DIGITALIA GROUP LTD - BIRLIKTE CALISALIM (REF-13 | Rev 13) -->
+  <!-- ===================================================================== -->
+  <div id="av-wwu-root"></div>
+  <script>
+  (function () {
+    if (window.__AV_WWU_LOADED__) return;
+    window.__AV_WWU_LOADED__ = true;
+
+    const AV_STORAGE_KEY = "av_wwu_applications_v13";
+    const isTR = (navigator.language || "tr").toLowerCase().startsWith("tr");
+
+    const TXT = {
+      btnLabel: isTR ? "Birlikte Çalışalım" : "Work With Us",
+      title: isTR ? "Birlikte Çalışalım" : "Work With Us",
+      subtitle: isTR
+        ? "Yazılımcı ve içerik üreticileri için iş birliği ve başvuru kapısı"
+        : "Collaboration & talent application portal for developers and writers",
+      motto: "İhtiyacıma evet, yetere evet, israfa hayır",
+      optSalariedTitle: isTR ? "Projeni Yap, Teslim Et, Maaşını Al" : "Build Your Project, Deliver & Get Salaried",
+      optSalariedDesc: isTR ? "Düzenli proje bazlı maaşlı çalışma modeli" : "Structured project-based salaried model",
+      optFreelanceTitle: isTR ? "Görevini Yap, Paranı Al (Freelancer)" : "Complete Your Task & Get Paid (Freelancer)",
+      optFreelanceDesc: isTR ? "Esnek görev bazlı bağımsız çalışma modeli" : "Flexible task-based independent model",
+      roleLabel: isTR ? "Çalışma Alanınız" : "Your Role",
+      roleDev: isTR ? "Yazılımcı / Geliştirici" : "Software Developer",
+      roleWriter: isTR ? "Yazıcı / İçerik Üreticisi" : "Writer / Content Creator",
+      roleBoth: isTR ? "Her İkisi de" : "Both",
+      namePlaceholder: isTR ? "Adınız Soyadınız" : "Full Name",
+      contactPlaceholder: isTR ? "E-posta veya WhatsApp Numaranız" : "Email or WhatsApp Number",
+      skillsLabel: isTR ? "Uzmanlık Konularınız (Birden fazla seçebilirsiniz)" : "Areas of Expertise (Select all that apply)",
+      refPlaceholder: isTR
+        ? "Referanslarınız, GitHub, Portföy linkleri veya daha önce yaptığınız işler..."
+        : "Your references, GitHub, portfolio links, or previous works...",
+      submitBtn: isTR ? "Başvuruyu Gönder" : "Submit Application",
+      successMsg: isTR
+        ? "Başvurunuz SSICORE çekirdeğine mühürlendi. İnceleme sonrası onay durumunuz bildirilecektir."
+        : "Your application is sealed to SSICORE. You will be notified once reviewed.",
+      adminTitle: isTR ? "Yönetici Onay Paneli" : "Founder Approval Panel",
+      pinPlaceholder: isTR ? "Yönetici Şifresi" : "Admin PIN",
+      pinBtn: isTR ? "Giriş" : "Unlock",
+      pinErr: isTR ? "Hatalı şifre!" : "Invalid PIN!",
+      noApps: isTR ? "Henüz bekleyen başvuru bulunmuyor." : "No applications yet.",
+      approve: isTR ? "Onayla" : "Approve",
+      reject: isTR ? "Reddet" : "Reject",
+      statusPending: isTR ? "Onay Bekliyor" : "Pending",
+      statusApproved: isTR ? "Onaylandı" : "Approved",
+      statusRejected: isTR ? "Reddedildi" : "Rejected",
+      footerSeal: "REF-13 | Rev 13 • Dorytimer.com & Powered by Dorydat.com • SSICORE • AtlasVerse Digitalia Group Ltd"
+    };
+
+    const SKILLS = [
+      "HTML / CSS / JS", "Next.js / React", "Python / AI", "Supabase / Backend",
+      "UI / UX Tasarım", "Senaryo & Hikâye", "Teknik Yazarlık", "SEO & İçerik"
+    ];
+
+    const style = document.createElement("style");
+    style.textContent = `
+      #av-wwu-btn {
+        position: fixed; right: 14px; bottom: 14px; z-index: 2147483640;
+        display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px;
+        border-radius: 999px; border: 1.5px solid #fcd34d;
+        background: linear-gradient(135deg, #b45309 0%, #78350f 100%);
+        color: #ffffff; font-family: system-ui, -apple-system, sans-serif;
+        font-size: 12px; font-weight: 700; cursor: pointer;
+        box-shadow: 0 6px 20px rgba(180, 83, 9, 0.38);
+      }
+      #av-wwu-btn .av-dot { width: 7px; height: 7px; border-radius: 50%; background: #fcd34d; display: inline-block; }
+      #av-wwu-overlay {
+        position: fixed; inset: 0; z-index: 2147483646; background: rgba(12, 9, 6, 0.8);
+        backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+        padding: 16px; font-family: system-ui, -apple-system, sans-serif;
+      }
+      #av-wwu-modal {
+        width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto;
+        background: #ffffff; color: #1c1917; border-radius: 16px; border: 1.5px solid #d97706;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); padding: 18px; position: relative;
+      }
+      .av-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #fde68a; padding-bottom: 12px; margin-bottom: 14px; gap: 8px; }
+      .av-title { margin: 0; font-size: 17px; font-weight: 700; color: #b45309; }
+      .av-sub { margin: 3px 0 0; font-size: 12px; color: #57534e; }
+      .av-actions { display: flex; gap: 6px; shrink: 0; }
+      .av-icon-btn { background: #fffbeb; border: 1px solid #fcd34d; color: #b45309; border-radius: 8px; padding: 0 10px; height: 32px; cursor: pointer; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+      .av-close-red { background: #e11d48; border-color: #e11d48; color: #ffffff; }
+      .av-model-card { border: 1.5px solid #fde68a; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+      .av-model-card.active { border-color: #b45309; background: #fffbeb; }
+      .av-model-card input { accent-color: #b45309; width: 16px; height: 16px; }
+      .av-model-title { font-size: 13px; font-weight: 700; color: #b45309; display: block; }
+      .av-model-desc { font-size: 11px; color: #57534e; }
+      .av-label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 5px; color: #292524; }
+      .av-row { display: flex; gap: 8px; margin-bottom: 8px; }
+      .av-input, .av-textarea, .av-select { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #fcd34d; border-radius: 8px; font-size: 13px; outline: none; font-family: inherit; color: #1c1917; background: #ffffff; }
+      .av-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+      .av-skill-tag { font-size: 11px; padding: 5px 9px; border-radius: 999px; border: 1px solid #fcd34d; background: #fffbeb; color: #1c1917; cursor: pointer; user-select: none; }
+      .av-skill-tag.selected { background: #b45309; color: #ffffff; border-color: #b45309; }
+      .av-submit { width: 100%; padding: 11px; border: none; border-radius: 10px; background: linear-gradient(135deg, #b45309 0%, #d97706 100%); color: #ffffff; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 6px; }
+      .av-back-bar { width: 100%; padding: 10px; border: 1px solid #fcd34d; border-radius: 10px; background: #fffbeb; color: #78350f; font-weight: 700; font-size: 12px; cursor: pointer; margin-top: 8px; }
+      .av-motto { text-align: center; font-size: 11px; font-style: italic; color: #92400e; margin-top: 10px; }
+      .av-footer { text-align: center; font-size: 10px; color: #78716c; margin-top: 6px; border-top: 1px solid #fef3c7; padding-top: 8px; }
+      .av-app-item { border: 1px solid #fde68a; border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 12px; background: #fffbeb; color: #1c1917; }
+      .av-badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+      .av-badge.pending { background: #fef3c7; color: #92400e; }
+      .av-badge.approved { background: #d1fae5; color: #065f46; }
+      .av-badge.rejected { background: #fee2e2; color: #991b1b; }
+      .av-admin-btns { display: flex; gap: 6px; margin-top: 8px; }
+      .av-btn-ok { background: #b45309; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 11px; }
+      .av-btn-no { background: #b91c1c; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 11px; }
+    `;
+    document.head.appendChild(style);
+
+    const root = document.getElementById("av-wwu-root");
+    root.innerHTML = `
+      <button id="av-wwu-btn" type="button">
+        <span class="av-dot"></span>
+        <span>${TXT.btnLabel}</span>
+      </button>
+
+      <div id="av-wwu-overlay">
+        <div id="av-wwu-modal" onclick="event.stopPropagation()">
+          <div class="av-header">
+            <div>
+              <h3 class="av-title" id="av-modal-heading">${TXT.title}</h3>
+              <p class="av-sub">${TXT.subtitle}</p>
+            </div>
+            <div class="av-actions">
+              
+              <button type="button" class="av-icon-btn av-close-red" id="av-close-modal">Kapat ✕</button>
+            </div>
+          </div>
+
+          <div id="av-form-view">
+            <label class="av-model-card active" id="av-card-salaried">
+              <input type="radio" name="av_work_model" value="Maaşlı / Salaried" checked>
+              <div>
+                <span class="av-model-title">${TXT.optSalariedTitle}</span>
+                <span class="av-model-desc">${TXT.optSalariedDesc}</span>
+              </div>
+            </label>
+
+            <label class="av-model-card" id="av-card-freelance">
+              <input type="radio" name="av_work_model" value="Freelancer">
+              <div>
+                <span class="av-model-title">${TXT.optFreelanceTitle}</span>
+                <span class="av-model-desc">${TXT.optFreelanceDesc}</span>
+              </div>
+            </label>
+
+            <label class="av-label">${TXT.roleLabel}</label>
+            <div class="av-skills" id="av-role-box">
+              <span class="av-skill-tag selected" data-v="Developer">${TXT.roleDev}</span>
+              <span class="av-skill-tag" data-v="Writer">${TXT.roleWriter}</span>
+              <span class="av-skill-tag" data-v="Both">${TXT.roleBoth}</span>
+            </div>
+
+            <div class="av-row" style="margin-top:8px;">
+              <input type="text" id="av-name" class="av-input" placeholder="${TXT.namePlaceholder}" required>
+              <input type="text" id="av-contact" class="av-input" placeholder="${TXT.contactPlaceholder}" required>
+            </div>
+
+            <label class="av-label">${TXT.skillsLabel}</label>
+            <div class="av-skills" id="av-skills-box"></div>
+
+            <textarea id="av-refs" class="av-textarea" rows="3" placeholder="${TXT.refPlaceholder}"></textarea>
+
+            <button type="button" class="av-submit" id="av-submit-btn">${TXT.submitBtn}</button>
+            <div id="av-feedback" style="display:none; margin-top:10px; padding:10px; border-radius:8px; background:#fef3c7; color:#92400e; font-size:12px; font-weight:600;"></div>
+          </div>
+
+          <button type="button" class="av-back-bar" id="av-bottom-close-btn">← Geri Dön / Kapat</button>
+          <div class="av-motto">"${TXT.motto}"</div>
+          <div class="av-footer">${TXT.footerSeal}</div>
+        </div>
+      </div>
+    `;
+
+    const overlay = document.getElementById("av-wwu-overlay");
+    const openBtn = document.getElementById("av-wwu-btn");
+    const closeBtn = document.getElementById("av-close-modal");
+    const bottomCloseBtn = document.getElementById("av-bottom-close-btn");
+    const formView = document.getElementById("av-form-view");
+    const skillsBox = document.getElementById("av-skills-box");
+    let selectedSkills = [];
+    let isAdminMode = false;
+
+    SKILLS.forEach(skill => {
+      const tag = document.createElement("span");
+      tag.className = "av-skill-tag";
+      tag.textContent = skill;
+      tag.onclick = () => {
+        tag.classList.toggle("selected");
+        selectedSkills = selectedSkills.includes(skill)
+          ? selectedSkills.filter(s => s !== skill)
+          : [...selectedSkills, skill];
+      };
+      skillsBox.appendChild(tag);
+    });
+
+    document.querySelectorAll('input[name="av_work_model"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        document.getElementById("av-card-salaried").classList.toggle("active", radio.value.includes("Maaşlı"));
+        document.getElementById("av-card-freelance").classList.toggle("active", radio.value === "Freelancer");
+      });
+    });
+
+    function openWwuModal(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      overlay.style.display = "flex";
+      try { window.history.pushState({ avWwuOpen: true }, "", "#birlikte-calisalim"); } catch (err) {}
+    }
+
+    function closeWwuModal(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      overlay.style.display = "none";
+    }
+
+    openBtn.addEventListener("click", openWwuModal);
+    closeBtn.addEventListener("click", closeWwuModal);
+    closeBtn.addEventListener("touchend", closeWwuModal, { passive: false });
+    bottomCloseBtn.addEventListener("click", closeWwuModal);
+    bottomCloseBtn.addEventListener("touchend", closeWwuModal, { passive: false });
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeWwuModal(e); });
+    overlay.addEventListener("touchend", (e) => { if (e.target === overlay) closeWwuModal(e); }, { passive: false });
+
+    let roleVal = "Developer";
+    document.querySelectorAll("#av-role-box .av-skill-tag").forEach(t => {
+      t.onclick = () => {
+        roleVal = t.getAttribute("data-v");
+        document.querySelectorAll("#av-role-box .av-skill-tag").forEach(x => x.classList.toggle("selected", x === t));
+      };
+    });
+
+    function getApps() {
+      try { return JSON.parse(localStorage.getItem(AV_STORAGE_KEY) || "[]"); }
+      catch (e) { return []; }
+    }
+
+    function saveApps(list) {
+      localStorage.setItem(AV_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    document.getElementById("av-submit-btn").onclick = async () => {
+      const name = document.getElementById("av-name").value.trim();
+      const contact = document.getElementById("av-contact").value.trim();
+      const refs = document.getElementById("av-refs").value.trim();
+      const role = roleVal;
+      const model = document.querySelector('input[name="av_work_model"]:checked').value;
+
+      if (!name || !contact) {
+        const fbErr = document.getElementById("av-feedback");
+        fbErr.style.background = "#fee2e2";
+        fbErr.style.color = "#991b1b";
+        fbErr.textContent = isTR ? "Lütfen adınızı ve iletişim bilginizi girin." : "Please enter your name and contact details.";
+        fbErr.style.display = "block";
+        return;
+      }
+
+      const body = (isTR ? "Merhaba, Balbaraka.com için iş birliği başvurusu:" : "Hello, collaboration application for Balbaraka.com:") +
+        "\n\n" + model + " • " + role + "\n" + name + "\n" + contact + "\n" + (selectedSkills.join(", ") || "-") + "\n" + (refs || "-") + "\n";
+      location.href = "mailto:atlas@atlasverse.co.uk?subject=" + encodeURIComponent("Balbaraka.com • Birlikte Çalışalım") + "&body=" + encodeURIComponent(body);
+      const fb = document.getElementById("av-feedback");
+      fb.style.background = "#fef3c7";
+      fb.style.color = "#92400e";
+      fb.textContent = isTR ? "E-posta uygulaman açılıyor; mesajı göndererek başvurunu tamamla." : "Your email app is opening; send the message to complete your application.";
+      fb.style.display = "block";
+      document.getElementById("av-name").value = "";
+      document.getElementById("av-contact").value = "";
+      document.getElementById("av-refs").value = "";
+    };
+
+  })();
+  </script>
+</body>
+</html>
