@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e3b2a"><link rel="icon" href="/icons/icon-192.png">
+<title>imamgil · Yönetim</title>
+<style>
+:root{--bg:#f6f1e4;--card:#fffdf6;--text:#17301f;--text2:#52665a;--accent:#0b6b3a;--accent2:#b8892b;--line:rgba(23,48,31,.16);--shadow:0 6px 22px rgba(23,48,31,.10)}
+:root[data-theme="night"]{--bg:#07130f;--card:#0f221b;--text:#eaf3ec;--text2:#9ab5a4;--accent:#4fd18b;--accent2:#e0b457;--line:rgba(234,243,236,.16);--shadow:0 6px 22px rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",sans-serif;line-height:1.55;padding-bottom:30px}
+button,input,textarea{font:inherit;color:inherit}
+.ribbon{background:var(--accent2);color:#2a1d00;text-align:center;font-size:12px;font-weight:700;padding:7px 12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:21px}.brand b{color:var(--accent)}
+.tools{display:flex;gap:8px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{text-align:center;padding:34px 8px 20px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+h1{font-size:30px;line-height:1.2;margin:10px 0 8px;overflow-wrap:anywhere}
+.lead{color:var(--text2);max-width:520px;margin:0 auto}
+.cta{display:inline-block;margin-top:20px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-weight:800;cursor:pointer;text-decoration:none}
+h2{font-size:20px;margin:34px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips .pill{white-space:nowrap;flex:0 0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);text-align:start;padding:0}
+.p .sw{height:96px;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px;background-size:cover}
+.p .sw span{font-size:10px;font-weight:800;background:rgba(255,255,255,.85);color:#17301f;border-radius:999px;padding:2px 8px}
+.p .b{padding:10px 12px 13px}.p .n{font-weight:800;font-size:14px;line-height:1.3}.p .c2{font-size:12px;color:var(--text2);margin-top:3px}
+.steps{display:grid;gap:10px}
+.st{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.st i{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.st b{display:block}.st span{color:var(--text2);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.list span{border:1px dashed var(--accent);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.note{font-size:13px;color:var(--text2)}
+footer{max-width:760px;margin:36px auto 0;padding:18px 16px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--text2);text-align:center}
+footer a{color:var(--accent);font-weight:700}
+/* bottom sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:50}.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px 26px;transform:translateY(105%);transition:transform .25s;z-index:51;max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 4px;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.lab{font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.08em}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.fld{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;margin:6px 0 10px}
+.qty{display:flex;align-items:center;gap:14px;margin:6px 0 12px}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer}.qty b{min-width:26px;text-align:center;font-size:18px}
+.langrow{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 14px;margin-bottom:8px;cursor:pointer;font-weight:700;text-align:start}
+.langrow.on{border-color:var(--accent);outline:2px solid var(--accent)}.langrow .fl{font-size:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17301f;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}.toast.on{opacity:1}
+
+.card2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card2 .t{font-weight:800}.card2 .m{font-size:13px;color:var(--text2);margin-top:2px;overflow-wrap:anywhere}
+.btn2{display:inline-block;border:0;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;background:var(--accent);color:#fff;margin:8px 8px 0 0}
+.btn2.no{background:transparent;color:var(--text);border:1px solid var(--line)}
+.thumb{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);float:right;margin-left:10px}
+.st2{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid var(--line);margin-inline-start:6px}
+.st2.approved{color:var(--accent);border-color:var(--accent)}.st2.rejected{color:#b3261e;border-color:#b3261e}
+.big{font-family:ui-monospace,monospace;font-size:24px;letter-spacing:.12em;font-weight:900;text-align:center;background:var(--bg);border:1px dashed var(--accent);border-radius:12px;padding:14px;margin:12px 0;user-select:all}
+</style></head><body>
+<header><div class="brand">ima<b>mgil</b> · Yönetim</div><div class="tools"><button class="pill" id="outb" style="display:none">Çıkış</button></div></header>
+<main id="app" style="padding-top:18px"></main>
+<div class="ov" id="ov"></div><div class="sheet" id="sheet"></div><div class="toast" id="toast"></div>
+<script>
+
+var SB={url:'https://wnlskzjsyaxmgiakvwop.supabase.co',key:'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA'};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rpc(fn,args){return fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify(args||{})}).then(function(r){return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok)throw {status:r.status,msg:(j&&j.message)||''};return j})})}
+function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},3200)}
+function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('ov').classList.add('on');$('sheet').classList.add('on')}
+function closeSheet(){$('ov').classList.remove('on');$('sheet').classList.remove('on')}
+$('ov').onclick=closeSheet;
+try{if(localStorage.getItem('av_theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}
+
+var key='',tab='apps';
+try{key=sessionStorage.getItem('imamgil_admin')||''}catch(e){}
+var KIND={supplier:'Tedarikçi',artisan:'Usta / Bacı',raw:'Ham madde',market:'İmamgil Market'};
+function fdate(s){try{return new Date(s).toLocaleString('tr-TR')}catch(e){return s}}
+function start(){
+  rpc('imamgil_admin_state').then(function(set){
+    if(!set){
+      $('app').innerHTML='<h1 style="font-size:22px">İlk kurulum</h1><p class="note">Yönetici anahtarını belirle. En az 12 karakter, kimseyle paylaşma. Bunu yalnızca bir kez yapabilirsin.</p><input class="fld" id="k1" type="password" autocomplete="new-password" placeholder="Yeni yönetici anahtarı"><input class="fld" id="k2" type="password" autocomplete="new-password" placeholder="Tekrar yaz"><button class="cta" style="margin-top:0;width:100%" id="setk">Anahtarı kaydet</button>';
+      $('setk').onclick=function(){var a=$('k1').value,b=$('k2').value;if(a.length<12){toast('En az 12 karakter yaz.');return}if(a!==b){toast('İki yazım aynı değil.');return}
+        rpc('imamgil_admin_set',{p_key:a}).then(function(){key=a;try{sessionStorage.setItem('imamgil_admin',key)}catch(e){}toast('Anahtar kaydedildi.');home()}).catch(function(){toast('Kaydedilemedi.')})};
+    }else if(key){home()}else{
+      $('app').innerHTML='<h1 style="font-size:22px">Yönetici girişi</h1><input class="fld" id="k1" type="password" autocomplete="current-password" placeholder="Yönetici anahtarı"><button class="cta" style="margin-top:0;width:100%" id="gok">Giriş</button>';
+      $('gok').onclick=function(){key=$('k1').value;home()};
+    }
+  }).catch(function(){$('app').innerHTML='<p class="note">Bağlantı kurulamadı. Biraz sonra tekrar dene.</p>'});
+}
+function home(){
+  rpc('imamgil_admin_apps',{p_key:key}).then(function(apps){
+    try{sessionStorage.setItem('imamgil_admin',key)}catch(e){}
+    $('outb').style.display='';$('outb').onclick=function(){key='';try{sessionStorage.removeItem('imamgil_admin')}catch(e){}location.reload()};
+    show(apps);
+  }).catch(function(){key='';try{sessionStorage.removeItem('imamgil_admin')}catch(e){}toast('Anahtar yanlış.');start_login()});
+}
+function start_login(){
+  $('app').innerHTML='<h1 style="font-size:22px">Yönetici girişi</h1><input class="fld" id="k1" type="password" autocomplete="current-password" placeholder="Yönetici anahtarı"><button class="cta" style="margin-top:0;width:100%" id="gok">Giriş</button>';
+  $('gok').onclick=function(){key=$('k1').value;home()};
+}
+function show(apps){
+  $('app').innerHTML='<div class="row" id="tabs"><button class="pill" data-t="apps">Başvurular</button><button class="pill" data-t="prods">Ürünler</button><button class="pill" data-t="reqs">Talepler</button></div><div id="body"></div>';
+  $('tabs').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===tab);b.onclick=function(){tab=b.getAttribute('data-t');home()}});
+  if(tab==='apps'){
+    $('body').innerHTML=apps.length?apps.map(function(a){return '<div class="card2"><div class="t">'+esc(a.name)+'<span class="st2 '+a.status+'">'+esc({pending:'Bekliyor',approved:'Onaylı',rejected:'Reddedildi'}[a.status])+'</span></div><div class="m">'+esc(KIND[a.kind]||a.kind)+' · '+esc(a.email)+(a.phone?' · '+esc(a.phone):'')+(a.city?' · '+esc(a.city):'')+'</div>'+(a.note?'<div class="m">'+esc(a.note)+'</div>':'')+'<div class="m">'+esc(fdate(a.created_at))+'</div>'+(a.status==='pending'?'<button class="btn2" data-ok="'+a.id+'" data-n="'+esc(a.name)+'" data-e="'+esc(a.email)+'">Onayla</button><button class="btn2 no" data-no="'+a.id+'">Reddet</button>':(a.status==='approved'?'<button class="btn2 no" data-re="'+a.id+'" data-n="'+esc(a.name)+'" data-e="'+esc(a.email)+'">Yeni kod ver</button>':''))+'</div>'}).join(''):'<p class="note">Henüz başvuru yok.</p>';
+    $('body').querySelectorAll('[data-ok],[data-re]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-ok')||b.getAttribute('data-re');decide(id,true,b.getAttribute('data-n'),b.getAttribute('data-e'))}});
+    $('body').querySelectorAll('[data-no]').forEach(function(b){b.onclick=function(){decide(b.getAttribute('data-no'),false)}});
+  }else if(tab==='prods'){
+    rpc('imamgil_admin_products',{p_key:key}).then(function(r){
+      $('body').innerHTML=r.length?r.map(function(p){return '<div class="card2">'+(p.photo?'<img class="thumb" src="'+p.photo+'" alt="">':'')+'<div class="t">'+esc(p.title)+'<span class="st2 '+p.status+'">'+esc({pending:'Bekliyor',approved:'Yayında',rejected:'Reddedildi'}[p.status])+'</span></div><div class="m">'+esc(p.supplier)+' · '+esc(p.category)+'</div>'+(p.descr?'<div class="m">'+esc(p.descr)+'</div>':'')+'<div style="clear:both"></div>'+(p.status!=='approved'?'<button class="btn2" data-pa="'+p.id+'">Yayınla</button>':'')+(p.status!=='rejected'?'<button class="btn2 no" data-pr="'+p.id+'">'+(p.status==='approved'?'Yayından kaldır':'Reddet')+'</button>':'')+'</div>'}).join(''):'<p class="note">Henüz ürün yok.</p>';
+      $('body').querySelectorAll('[data-pa]').forEach(function(b){b.onclick=function(){pdec(b.getAttribute('data-pa'),true)}});
+      $('body').querySelectorAll('[data-pr]').forEach(function(b){b.onclick=function(){pdec(b.getAttribute('data-pr'),false)}});
+    });
+  }else{
+    rpc('imamgil_admin_requests',{p_key:key}).then(function(r){
+      $('body').innerHTML=r.length?r.map(function(q){return '<div class="card2"><div class="t">'+esc(q.product)+'</div><div class="m">Tedarikçi: '+esc(q.supplier)+'</div><div class="m">Ebat: '+esc(q.size||'-')+' · Renk: '+esc(q.colour||'-')+' · Adet: '+q.qty+'</div><div class="m"><b>'+esc(q.name)+'</b> · '+esc(q.contact)+'</div>'+(q.note?'<div class="m">'+esc(q.note)+'</div>':'')+'<div class="m">'+esc(fdate(q.created_at))+'</div></div>'}).join(''):'<p class="note">Henüz talep yok.</p>';
+    });
+  }
+}
+function pdec(id,ok){rpc('imamgil_admin_product_decide',{p_key:key,p_id:id,p_approve:ok}).then(function(){home()}).catch(function(){toast('Olmadı.')})}
+function decide(id,ok,name,email){
+  rpc('imamgil_admin_decide',{p_key:key,p_id:id,p_approve:ok}).then(function(c){
+    if(!ok){home();return}
+    var url=location.origin+'/imamgil/tedarikci/';
+    var msg='Merhaba '+name+', imamgil tedarikçi başvurun onaylandı. Ürün ekleme panelin: '+url+' — erişim kodun: '+c+' (kimseyle paylaşma).';
+    openSheet('<h3>Onaylandı</h3><div class="note">Bu kodu tedarikçiye gönder. Kod bir daha gösterilmez; kaybolursa "Yeni kod ver" de.</div><div class="big">'+esc(c)+'</div>'
+      +'<a class="btn2" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">WhatsApp ile gönder</a>'
+      +'<a class="btn2" style="text-decoration:none" href="mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('imamgil tedarikçi başvurun onaylandı')+'&body='+encodeURIComponent(msg)+'">E-posta ile gönder</a>'
+      +'<button class="btn2 no" id="cpy">Mesajı kopyala</button><button class="btn2 no" id="cl">Kapat</button>');
+    $('cpy').onclick=function(){try{navigator.clipboard.writeText(msg);toast('Kopyalandı.')}catch(e){toast('Kopyalanamadı.')}};
+    $('cl').onclick=function(){closeSheet();home()};
+  }).catch(function(){toast('Olmadı.')});
+}
+start();
+</script></body></html>

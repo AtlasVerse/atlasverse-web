@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e3b2a"><link rel="icon" href="/icons/icon-192.png">
+<title>imamgil · Tedarikçi paneli</title>
+<style>
+:root{--bg:#f6f1e4;--card:#fffdf6;--text:#17301f;--text2:#52665a;--accent:#0b6b3a;--accent2:#b8892b;--line:rgba(23,48,31,.16);--shadow:0 6px 22px rgba(23,48,31,.10)}
+:root[data-theme="night"]{--bg:#07130f;--card:#0f221b;--text:#eaf3ec;--text2:#9ab5a4;--accent:#4fd18b;--accent2:#e0b457;--line:rgba(234,243,236,.16);--shadow:0 6px 22px rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",sans-serif;line-height:1.55;padding-bottom:30px}
+button,input,textarea{font:inherit;color:inherit}
+.ribbon{background:var(--accent2);color:#2a1d00;text-align:center;font-size:12px;font-weight:700;padding:7px 12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:21px}.brand b{color:var(--accent)}
+.tools{display:flex;gap:8px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{text-align:center;padding:34px 8px 20px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+h1{font-size:30px;line-height:1.2;margin:10px 0 8px;overflow-wrap:anywhere}
+.lead{color:var(--text2);max-width:520px;margin:0 auto}
+.cta{display:inline-block;margin-top:20px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-weight:800;cursor:pointer;text-decoration:none}
+h2{font-size:20px;margin:34px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips .pill{white-space:nowrap;flex:0 0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);text-align:start;padding:0}
+.p .sw{height:96px;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px;background-size:cover}
+.p .sw span{font-size:10px;font-weight:800;background:rgba(255,255,255,.85);color:#17301f;border-radius:999px;padding:2px 8px}
+.p .b{padding:10px 12px 13px}.p .n{font-weight:800;font-size:14px;line-height:1.3}.p .c2{font-size:12px;color:var(--text2);margin-top:3px}
+.steps{display:grid;gap:10px}
+.st{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.st i{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.st b{display:block}.st span{color:var(--text2);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.list span{border:1px dashed var(--accent);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.note{font-size:13px;color:var(--text2)}
+footer{max-width:760px;margin:36px auto 0;padding:18px 16px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--text2);text-align:center}
+footer a{color:var(--accent);font-weight:700}
+/* bottom sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:50}.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px 26px;transform:translateY(105%);transition:transform .25s;z-index:51;max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 4px;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.lab{font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.08em}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.fld{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;margin:6px 0 10px}
+.qty{display:flex;align-items:center;gap:14px;margin:6px 0 12px}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer}.qty b{min-width:26px;text-align:center;font-size:18px}
+.langrow{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 14px;margin-bottom:8px;cursor:pointer;font-weight:700;text-align:start}
+.langrow.on{border-color:var(--accent);outline:2px solid var(--accent)}.langrow .fl{font-size:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17301f;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}.toast.on{opacity:1}
+
+.card2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card2 .t{font-weight:800}.card2 .m{font-size:13px;color:var(--text2);margin-top:2px;overflow-wrap:anywhere}
+.btn2{display:inline-block;border:0;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;background:var(--accent);color:#fff;margin:8px 8px 0 0}
+.btn2.no{background:transparent;color:var(--text);border:1px solid var(--line)}
+.thumb{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);float:right;margin-left:10px}
+.st2{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid var(--line);margin-inline-start:6px}
+.st2.approved{color:var(--accent);border-color:var(--accent)}.st2.rejected{color:#b3261e;border-color:#b3261e}
+.big{font-family:ui-monospace,monospace;font-size:24px;letter-spacing:.12em;font-weight:900;text-align:center;background:var(--bg);border:1px dashed var(--accent);border-radius:12px;padding:14px;margin:12px 0;user-select:all}
+</style></head><body>
+<header><div class="brand">ima<b>mgil</b></div><div class="tools" id="lt"></div></header>
+<main id="app" style="padding-top:18px"></main>
+<div class="ov" id="ov"></div><div class="sheet" id="sheet"></div><div class="toast" id="toast"></div>
+<script>
+
+var SB={url:'https://wnlskzjsyaxmgiakvwop.supabase.co',key:'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA'};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rpc(fn,args){return fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify(args||{})}).then(function(r){return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok)throw {status:r.status,msg:(j&&j.message)||''};return j})})}
+function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},3200)}
+function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('ov').classList.add('on');$('sheet').classList.add('on')}
+function closeSheet(){$('ov').classList.remove('on');$('sheet').classList.remove('on')}
+$('ov').onclick=closeSheet;
+try{if(localStorage.getItem('av_theme')==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}
+
+var L={
+tr:{code:'TR',title:'Tedarikçi paneli',lead:'Başvurun onaylandığında sana gönderilen kodu yaz.',codeLab:'Erişim kodun',enter:'Giriş',bad:'Kod geçersiz. Başvurun henüz onaylanmamış olabilir.',hello:'Merhaba',out:'Çıkış',
+addH:'Yeni ürün ekle',pt:'Ürün adı',pten:'Ürün adı (İngilizce, isteğe bağlı)',ptar:'Ürün adı (Arapça, isteğe bağlı)',pd:'Açıklama',cat:'Kategori',cats:{ihram:'Erkek ihram',abaya:'Abaya / kadın giyimi',prayer:'Seccade & tesbih',scarf:'Eşarp',kids:'Çocuk',shoes:'Ayakkabı & çorap',other:'Diğer'},sizes:'Ebatlar (virgülle: S, M, L)',cols:'Renkler (virgülle: Beyaz, Siyah)',price:'Fiyat notu (isteğe bağlı, örn. 25 USD)',photo:'Fotoğraf seç',photoOk:'Fotoğraf hazır',save:'Ürünü gönder',saved:'Ürünün alındı. Kontrolden sonra yayına çıkar.',err:'Kaydedilemedi. Bilgileri kontrol edip tekrar dene.',need:'Ürün adı gerekli.',
+myH:'Ürünlerim',none:'Henüz ürün yok.',st:{pending:'İncelemede',approved:'Yayında',rejected:'Reddedildi'},reqH:'Gelen ön talepler',noreq:'Henüz talep yok.',size:'Ebat',col:'Renk',qty:'Adet',note:'Not',back:'← imamgil ana sayfa',
+notice:'Platform ödeme almaz. Müşteriyle fiyat, ödeme ve gönderimi kendi aranızda netleştirirsiniz.'},
+en:{code:'EN',title:'Supplier panel',lead:'Enter the code you received when your application was approved.',codeLab:'Your access code',enter:'Sign in',bad:'Invalid code. Your application may not be approved yet.',hello:'Hello',out:'Sign out',
+addH:'Add a new product',pt:'Product name',pten:'Product name (English, optional)',ptar:'Product name (Arabic, optional)',pd:'Description',cat:'Category',cats:{ihram:'Men’s ihram',abaya:'Abaya / women’s clothing',prayer:'Prayer mats & beads',scarf:'Scarf',kids:'Children',shoes:'Shoes & socks',other:'Other'},sizes:'Sizes (comma-separated: S, M, L)',cols:'Colours (comma-separated: White, Black)',price:'Price note (optional, e.g. 25 USD)',photo:'Choose photo',photoOk:'Photo ready',save:'Submit product',saved:'Your product was received. It goes live after review.',err:'Could not save. Check the details and try again.',need:'Product name is required.',
+myH:'My products',none:'No products yet.',st:{pending:'In review',approved:'Live',rejected:'Rejected'},reqH:'Incoming pre-requests',noreq:'No requests yet.',size:'Size',col:'Colour',qty:'Qty',note:'Note',back:'← imamgil home',
+notice:'The platform takes no payment. You agree price, payment and shipping directly with the customer.'},
+ar:{code:'AR',title:'لوحة المورّد',lead:'اكتب الرمز الذي وصلك عند الموافقة على طلبك.',codeLab:'رمز الدخول',enter:'دخول',bad:'الرمز غير صحيح. قد لا تكون الموافقة على طلبك قد تمت بعد.',hello:'مرحباً',out:'خروج',
+addH:'إضافة منتج جديد',pt:'اسم المنتج',pten:'اسم المنتج (بالإنجليزية، اختياري)',ptar:'اسم المنتج (بالعربية، اختياري)',pd:'الوصف',cat:'الفئة',cats:{ihram:'إحرام الرجال',abaya:'عباية / ملابس نسائية',prayer:'سجادات ومسابح',scarf:'وشاح',kids:'الأطفال',shoes:'أحذية وجوارب',other:'أخرى'},sizes:'المقاسات (مفصولة بفاصلة: S, M, L)',cols:'الألوان (مفصولة بفاصلة: أبيض, أسود)',price:'ملاحظة السعر (اختياري، مثل 25 USD)',photo:'اختر صورة',photoOk:'الصورة جاهزة',save:'إرسال المنتج',saved:'تم استلام منتجك. سيُنشر بعد المراجعة.',err:'تعذّر الحفظ. تحقق من البيانات وحاول مجدداً.',need:'اسم المنتج مطلوب.',
+myH:'منتجاتي',none:'لا توجد منتجات بعد.',st:{pending:'قيد المراجعة',approved:'منشور',rejected:'مرفوض'},reqH:'الطلبات المسبقة الواردة',noreq:'لا توجد طلبات بعد.',size:'المقاس',col:'اللون',qty:'الكمية',note:'ملاحظة',back:'← الصفحة الرئيسية',
+notice:'المنصة لا تستلم أي دفعة. تتفق مع العميل مباشرة على السعر والدفع والشحن.'}
+};
+var lang='tr';try{var sl=localStorage.getItem('av_lang');if(L[sl])lang=sl}catch(e){}
+function t(k){return L[lang][k]}
+var code='',me=null,cat='ihram',photo='';
+try{code=sessionStorage.getItem('imamgil_code')||''}catch(e){}
+function tools(){
+  $('lt').innerHTML=Object.keys(L).map(function(k){return '<button class="pill'+(k===lang?' on':'')+'" data-l="'+k+'">'+L[k].code+'</button>'}).join('');
+  $('lt').querySelectorAll('button').forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-l');try{localStorage.setItem('av_lang',lang)}catch(e){}render()}});
+}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';tools();
+  if(!me){
+    $('app').innerHTML='<h1 style="font-size:24px">'+esc(t('title'))+'</h1><p class="lead" style="margin-left:0">'+esc(t('lead'))+'</p><div class="lab" style="margin-top:14px">'+esc(t('codeLab'))+'</div><input class="fld" id="cd" autocomplete="off" autocapitalize="characters" value="'+esc(code)+'"><button class="cta" style="margin-top:0;width:100%" id="go">'+esc(t('enter'))+'</button><p class="note" style="margin-top:14px"><a href="../" style="color:var(--accent);font-weight:700">'+esc(t('back'))+'</a></p>';
+    $('go').onclick=function(){code=$('cd').value.trim().toUpperCase();login()};return;
+  }
+  var h='<h1 style="font-size:22px">'+esc(t('hello'))+', '+esc(me.name)+'</h1><p class="note">'+esc(t('notice'))+'</p><button class="btn2 no" id="out">'+esc(t('out'))+'</button>';
+  h+='<h2>'+esc(t('addH'))+'</h2><div class="box">';
+  h+='<input class="fld" id="pt" maxlength="120" placeholder="'+esc(t('pt'))+'"><input class="fld" id="pten" maxlength="120" placeholder="'+esc(t('pten'))+'"><input class="fld" id="ptar" maxlength="120" placeholder="'+esc(t('ptar'))+'" dir="rtl"><textarea class="fld" id="pd" rows="3" maxlength="1500" placeholder="'+esc(t('pd'))+'"></textarea>';
+  h+='<div class="lab">'+esc(t('cat'))+'</div><div class="row" id="cats">'+Object.keys(t('cats')).map(function(k){return '<button class="pill'+(k===cat?' on':'')+'" data-c="'+k+'">'+esc(t('cats')[k])+'</button>'}).join('')+'</div>';
+  h+='<input class="fld" id="psz" placeholder="'+esc(t('sizes'))+'"><input class="fld" id="pcl" placeholder="'+esc(t('cols'))+'"><input class="fld" id="ppr" maxlength="60" placeholder="'+esc(t('price'))+'">';
+  h+='<label class="pill" style="cursor:pointer" id="phl">📷 '+esc(photo?t('photoOk'):t('photo'))+'<input type="file" id="pf" accept="image/*" style="display:none"></label>'+(photo?'<img class="thumb" src="'+photo+'" alt="">':'');
+  h+='<div style="clear:both"></div><button class="cta" style="margin-top:14px;width:100%" id="sv">'+esc(t('save'))+'</button></div>';
+  h+='<h2>'+esc(t('myH'))+'</h2><div id="mine"></div><h2>'+esc(t('reqH'))+'</h2><div id="reqs"></div>';
+  $('app').innerHTML=h;
+  $('out').onclick=function(){me=null;code='';try{sessionStorage.removeItem('imamgil_code')}catch(e){}render()};
+  $('cats').querySelectorAll('button').forEach(function(b){b.onclick=function(){cat=b.getAttribute('data-c');$('cats').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+  $('pf').onchange=function(){var f=this.files[0];if(f)shrink(f,function(d){photo=d;var keep=snap();render();restore(keep)})};
+  $('sv').onclick=save;
+  lists();
+}
+function snap(){var o={};['pt','pten','ptar','pd','psz','pcl','ppr'].forEach(function(i){o[i]=$(i).value});return o}
+function restore(o){Object.keys(o).forEach(function(i){$(i).value=o[i]})}
+function shrink(file,cb){
+  var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){var m=900,r=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    var q=.72,d=c.toDataURL('image/jpeg',q);while(d.length>200000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}URL.revokeObjectURL(u);cb(d)};
+  img.onerror=function(){toast(t('err'))};img.src=u;
+}
+function split(v){return v.split(',').map(function(x){return x.trim()}).filter(Boolean).slice(0,20)}
+function save(){
+  var ti=$('pt').value.trim();if(ti.length<2){toast(t('need'));return}
+  $('sv').disabled=true;
+  rpc('imamgil_sup_add',{p_code:code,p_title:ti,p_title_en:$('pten').value.trim(),p_title_ar:$('ptar').value.trim(),p_descr:$('pd').value.trim(),p_category:cat,p_sizes:split($('psz').value),p_colours:split($('pcl').value),p_price_note:$('ppr').value.trim(),p_photo:photo||null})
+  .then(function(){photo='';toast(t('saved'));render()}).catch(function(){$('sv').disabled=false;toast(t('err'))});
+}
+function lists(){
+  rpc('imamgil_sup_list',{p_code:code}).then(function(r){
+    $('mine').innerHTML=(r&&r.length)?r.map(function(p){return '<div class="card2"><span class="t">'+esc(p.title)+'</span><span class="st2 '+p.status+'">'+esc(t('st')[p.status])+'</span></div>'}).join(''):'<p class="note">'+esc(t('none'))+'</p>';
+  });
+  rpc('imamgil_sup_requests',{p_code:code}).then(function(r){
+    $('reqs').innerHTML=(r&&r.length)?r.map(function(q){return '<div class="card2"><div class="t">'+esc(q.product)+'</div><div class="m">'+esc(t('size'))+': '+esc(q.size||'-')+' · '+esc(t('col'))+': '+esc(q.colour||'-')+' · '+esc(t('qty'))+': '+q.qty+'</div><div class="m"><b>'+esc(q.name)+'</b> · '+esc(q.contact)+'</div>'+(q.note?'<div class="m">'+esc(t('note'))+': '+esc(q.note)+'</div>':'')+'</div>'}).join(''):'<p class="note">'+esc(t('noreq'))+'</p>';
+  });
+}
+function login(){
+  rpc('imamgil_sup_me',{p_code:code}).then(function(r){
+    if(r&&r.length){me=r[0];try{sessionStorage.setItem('imamgil_code',code)}catch(e){}render()}else{toast(t('bad'))}
+  }).catch(function(){toast(t('bad'))});
+}
+render();if(code)login();
+</script></body></html>
