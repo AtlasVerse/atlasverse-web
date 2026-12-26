@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf4e8" />
+  <base href="/kuruyemish/" />
+  <link rel="canonical" href="https://atlasverse.co.uk/kuruyemish/" />
+  <title>kuruyemish.com — Kuruyemiş Ekosistemi</title>
+  <style>
+    :root {
+      --petek-size: 26px; --petek-bg: #fbf4e8; --petek-renk: #c9954f; --petek-opak: .28; --petek-yuz: none;
+      --surface: rgba(255,251,244,.96); --ink: #3a2314; --muted: #7a5c45;
+      --accent: #a8471a; --accent-2: #5e7425; --line: rgba(122,74,34,.2); --tint: rgba(201,149,79,.14); --radius: 16px;
+    }
+    @media (max-width: 600px) { :root { --petek-size: clamp(28px, 8.3vw, 34px); } }
+    @media (min-width: 1920px) { :root { --petek-size: 32px; } }
+    @media (min-width: 2560px) { :root { --petek-size: 42px; } }
+
+    html[data-theme="dark"] {
+      --petek-bg: #1a100a; --petek-renk: #d9a45b; --petek-opak: .16; --petek-yuz: none;
+      --surface: rgba(43,28,18,.96); --ink: #f8ecdb; --muted: #cdb093;
+      --accent: #f2a24b; --accent-2: #b7cc6a; --line: rgba(232,190,135,.22); --tint: rgba(242,162,75,.12);
+    }
+
+    html { background: var(--petek-bg); scroll-behavior: smooth; }
+    html[data-theme="dark"] {
+      background: radial-gradient(120% 90% at 50% 0%, #2e1d10 0%, #1a100a 55%, #100a06 100%) fixed;
+    }
+    body {
+      margin: 0; background: transparent; color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: var(--petek-yuz, none), var(--petek-renk);
+      opacity: var(--petek-opak);
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='square'/></svg>");
+      mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='square'/></svg>");
+      -webkit-mask-size: var(--petek-size) calc(var(--petek-size) * 97 / 56);
+      mask-size: var(--petek-size) calc(var(--petek-size) * 97 / 56);
+      -webkit-mask-repeat: repeat; mask-repeat: repeat;
+    }
+
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button, input, select, textarea {
+      font: inherit; color: var(--ink); border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface); padding: 8px 12px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    html[data-theme="dark"] button.primary { color: #2a1608; }
+    button.active { outline: 2px solid var(--accent-2); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 18px 14px 72px; }
+    .hero, .panel, .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .hero { padding: 20px; margin-bottom: 16px; }
+    .panel { padding: 16px; margin-top: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .card { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .badge {
+      display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--tint); width: fit-content;
+    }
+    .price { font-size: 18px; font-weight: 800; color: var(--accent); }
+    .motto { font-size: 12px; font-weight: 700; color: var(--accent-2); }
+    .az-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+    .az-bar button { padding: 4px 8px; font-size: 12px; }
+    .cat-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .cat-bar button { padding: 5px 10px; font-size: 12px; border-radius: 999px; }
+    .hidden { display: none !important; }
+    .scroll-top { position: fixed; right: 16px; bottom: 16px; z-index: 45; border-radius: 999px; padding: 10px 14px; }
+    footer {
+      max-width: 1180px; margin: 24px auto 40px; padding: 16px;
+      border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);
+    }
+
+    .share-bar {
+      margin-top: 14px; padding: 12px; border: 1px dashed var(--line);
+      border-radius: 12px; background: var(--tint);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .share-bar .share-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-right: 4px; }
+    .share-bar button { font-size: 12px; padding: 6px 10px; }
+    .share-bar .ref-code { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+    html[data-theme="dark"] .share-bar { background: var(--tint); }
+
+    .actor-meta{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+    .actor-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+    .actor-actions a{font-size:12px;padding:6px 10px;border-radius:10px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600}
+    .actor-actions a.wa{background:#25D366;color:#fff;border-color:transparent}
+    .actor-actions a.tg{background:#229ED9;color:#fff;border-color:transparent}
+    .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:flex;align-items:flex-end;justify-content:center}
+    .sheet{width:100%;max-width:620px;background:var(--surface);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:70vh;overflow:auto}
+    .sheet h3{margin:0 0 10px}.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+    .pick{text-align:left}
+    header.topbar{flex-wrap:nowrap;padding:8px 10px;gap:6px}
+    .brand{min-width:0;font-size:15px}.brand small{display:none}
+    .nav-row{flex-wrap:nowrap;gap:5px}.nav-row button{padding:6px 9px;font-size:13px;white-space:nowrap}
+    .cat-bar,.az-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px}
+    .cat-bar button,.az-bar button{flex:0 0 auto;white-space:nowrap}
+    .hero{padding:14px}.hero h1{font-size:21px;line-height:1.25}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font-size:13px;padding:6px 10px;border-radius:999px}
+    .chips button.active,.sheet button.active{background:var(--tint)}
+    .field{width:100%;box-sizing:border-box}
+    .kg-opts{display:flex;gap:5px;margin-top:6px}.kg-opts button{flex:1;font-size:12px;padding:6px 4px}
+    .imece{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0;text-decoration:none;color:inherit}
+    .qty{display:flex;gap:8px;align-items:center;margin-top:8px}.qty span{flex:1}.qty input{width:90px}
+    .strip{font-size:12px;text-align:center;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+    .home-hero{text-align:center}.home-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,6vw,40px)!important}
+    .home-hero h1 em{color:var(--accent)}
+    .pill{display:inline-block;font-size:11px;letter-spacing:.08em;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--tint);color:var(--accent-2)}
+    .cta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+    .petek{display:flex;flex-wrap:wrap;justify-content:center;max-width:336px;margin:6px auto 22px;padding-bottom:12px}
+    .petek button{width:104px;height:116px;margin:0 4px -22px;border:0;border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--accent);color:#fff;font-size:12px;line-height:1.25}
+    .petek button:nth-child(even){background:var(--accent-2)}
+    .petek button b{display:block;font-size:24px}
+    html[data-theme="dark"] .petek button{color:#21130a}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+    .links{display:flex;flex-wrap:wrap;gap:6px}.links a,footer a{color:var(--accent)}
+    .links a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:13px}
+    footer{line-height:1.8}footer .legal{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}footer .legal button{font-size:12px;padding:4px 10px}
+    pre.mail{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13px}
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+    .modal-card{width:100%;max-width:560px;max-height:82vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+    .stat{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+    .share-wa,.share-tg{display:inline-block;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;text-decoration:none;color:#fff;background:#25D366}
+    .share-tg{background:#229ED9}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>kuruyemish.com</strong>
+      <small id="routeBanner">Kuruyemiş Ekosistemi · Üretici · Satıcı · Dükkan · Shop · Hizmet</small>
+    </div>
+    <nav class="nav-row">
+      <button id="marketSelect" onclick="pick('marketSelect')">₺ ▾</button>
+      <button id="themeBtn" onclick="toggleTheme()" aria-label="Gece / gündüz">🌙</button>
+      <button data-tab="kesem" onclick="setTab('kesem')" aria-label="Kesem">🛍 <span id="kesemCount">0</span></button>
+      <button class="primary" onclick="openMenu()">☰ Menü</button>
+    </nav>
+  </header>
+  <div class="strip">🤝 <strong>Aracı pazar yeri:</strong> ürünü satıcı hazırlar ve gönderir · bu sayfada ödeme alınmaz</div>
+
+  <main>
+    <section class="hero home-hero">
+      <span class="pill">● LONDRA'DAN DÜNYAYA</span>
+      <h1 id="heroTitle">Üreticiden Sofraya <em>Kuruyemiş</em> Pazarı</h1>
+      <div class="motto">İhtiyacıma evet, yetere evet, israfa hayır</div>
+      <p style="color:var(--muted);margin:8px 0">Dalından &amp; harmanından fırına. Alıcıyı üretici ve satıcıyla buluşturan aracı plâtform.</p>
+      <input class="field" id="searchInput" placeholder="Ara: fıstık, fındık, kayısı..." oninput="renderAll()" />
+      <div class="cta">
+        <button class="primary" onclick="document.getElementById('catBar').scrollIntoView()">Ürün Ara</button>
+        <button onclick="beSupplier()">Satıcı Ol</button>
+        <button onclick="setTab('wholesale')">Toptan Teklif</button>
+        <button onclick="openShare()">Tavsiye Et</button>
+      </div>
+
+      <div class="cat-bar" id="catBar"></div>
+      <div class="az-bar" id="azBar"></div>
+    </section>
+
+    <section id="tab-market">
+      <div class="petek"><button onclick="goCat('kuruyemis')"><b>🥜</b>Kuruyemiş</button><button onclick="goCat('kurumeyve')"><b>🍑</b>Kuru Meyve</button><button onclick="goCat('baharat')"><b>🌶️</b>Baharat</button><button onclick="setTab('wholesale')"><b>📦</b>Toptan</button><button onclick="setTab('producers')"><b>👩‍🌾</b>Üreticiler</button><button onclick="setTab('shops')"><b>🏪</b>Dükkanlar</button><button onclick="setTab('services')"><b>🛠️</b>Hizmetler</button><button onclick="setTab('roast')"><b>🔥</b>Kavrum</button><button onclick="goCat('ambalaj')"><b>🛍️</b>Ambalaj</button></div>
+      <div class="panel imece" id="imeceStrip"></div>
+      <div class="grid" id="marketGrid"></div>
+      <div style="text-align:center;margin-top:12px"><button id="moreBtn" onclick="showAll=true;renderAll()">Tümünü göster</button></div>
+      <div class="panel"><h3 style="margin-top:0">Nasıl çalışır?</h3><div class="steps">
+        <div class="stat"><b>1 · Seç</b><br>Ürünü kesene ekle.</div>
+        <div class="stat"><b>2 · Gönder</b><br>Sipariş talebin bize ulaşır, satıcıya iletilir.</div>
+        <div class="stat"><b>3 · Onayla</b><br>Fiyat, teslimat ve ödeme yolu sana teyit edilir.</div>
+        <div class="stat"><b>4 · Teslim al</b><br>Satıcı hazırlar ve sana gönderir.</div>
+      </div></div>
+      <div class="panel"><h3 style="margin-top:0">Atlasverse ekosistemi</h3><div class="links"><a href="https://atlasverse.co.uk/" target="_blank" rel="noopener">AtlasVerse</a><a href="https://danakoyun.com/" target="_blank" rel="noopener">DanaKoyun</a><a href="https://turshucu.com/" target="_blank" rel="noopener">Turşucu</a><a href="https://bahceden.com/" target="_blank" rel="noopener">Bahçeden</a><a href="https://digitaliagroup.uk/" target="_blank" rel="noopener">DigitaliaGroup</a><a href="https://dorydat.com/" target="_blank" rel="noopener">Dorydat</a></div></div>
+    </section>
+
+    <section id="tab-producers" class="hidden">
+      <div class="grid" id="producersGrid"></div>
+    </section>
+
+    <section id="tab-shops" class="hidden">
+      <div class="grid" id="shopsGrid"></div>
+    </section>
+
+    <section id="tab-services" class="hidden">
+      <div class="grid" id="servicesGrid"></div>
+    </section>
+
+    <section id="tab-roast" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h3>Kavrum Profili Hesaplayıcı (yaklaşık değerler)</h3>
+        <div class="two-col">
+          <div>
+            <label style="display:block;font-size:12px">Ürün Tipi</label>
+            <button id="rpCrop" style="width:100%" onclick="pick('rpCrop')">Antep Fıstığı ▾</button>
+            <label style="display:block;font-size:12px;margin-top:8px">Parti Ağırlığı (kg)</label>
+            <input id="rpKg" type="number" min="1" max="500" value="15" oninput="calcRoast()" />
+            <label style="display:block;font-size:12px;margin-top:8px">Çiğ Nem Oranı (%)</label>
+            <input id="rpMoisture" type="number" step="0.5" min="2" max="15" value="5.5" oninput="calcRoast()" />
+            <label style="display:block;font-size:12px;margin-top:8px">Kavrum Derecesi</label>
+            <button id="rpLevel" style="width:100%" onclick="pick('rpLevel')">Orta (Standart) ▾</button>
+          </div>
+          <div class="panel" style="margin-top:0">
+            <div id="rpOutput" style="font-size:14px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="roastGrid" style="margin-top:14px"></div>
+    </section>
+
+    <section id="tab-wholesale" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h3 style="margin-top:0">Toptan Satış</h3>
+        <p style="color:var(--muted);font-size:14px">Dükkan, kafe, otel, pastane ve kurumlar için. Ürünleri seçin, kilo yazın; fiyat teklifini size iletelim.</p>
+        <div class="chips" id="wsChips"></div>
+        <div id="wsRows"></div>
+        <div class="two-col" style="margin-top:12px">
+          <input class="field" id="wsFirm" placeholder="Firma / Dükkan adı" />
+          <input class="field" id="wsPerson" placeholder="Yetkili adı ve telefon" />
+          <input class="field" id="wsCity" placeholder="Teslimat şehri" />
+          <input class="field" id="wsNote" placeholder="Not (ambalaj, sıklık...)" />
+        </div>
+        <button class="primary" style="margin-top:12px" onclick="sendWholesale()">Teklif İste</button>
+        <p style="font-size:12px;color:var(--muted)">Bilgileriniz yalnızca sizin gönderdiğiniz mesajla bize ulaşır.</p>
+      </div>
+    </section>
+
+    <section id="tab-region" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h3>Bölge Ekleme Müracaatı</h3>
+        <div class="two-col">
+          <input id="regCity" placeholder="İl" /><input id="regDistrict" placeholder="İlçe" />
+          <input id="regVillage" placeholder="Köy / Belde" /><input id="regRole" placeholder="Birinci Üretici / Tedarikçi Zinciri" />
+        </div>
+        <button class="primary" style="margin-top:10px" onclick="submitRegion()">Başvuruyu Gönder</button>
+      </div>
+    </section>
+
+    <section id="tab-kesem" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h3>Kesem &amp; Sipariş</h3>
+        <div id="kesemItems"></div>
+        <p id="kesemTotal" style="font-weight:800"></p>
+        <div class="two-col">
+          <input id="buyerName" placeholder="Ad Soyad" />
+          <input id="buyerContact" placeholder="WhatsApp veya E-posta" />
+          <button class="pick" id="payMethod" onclick="pick('payMethod')">Ödeme tercihi: Havale / EFT ▾</button>
+          <input id="buyerAddress" placeholder="Yerel Teslimat Adresi (Aynı Ülke)" />
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px">
+          <input id="consentX3" type="checkbox" style="width:auto" />
+          <span>Mesafeli satış, iade ve KVKK şartlarını okudum — <strong>Onaylıyorum.</strong></span>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="primary" onclick="checkoutKesem()">Siparişi Gönder</button>
+          <a id="kesemWaBtn" class="share-wa" target="_blank" rel="noopener">Kesemi WhatsApp'ta Paylaş</a>
+          <a id="kesemTgBtn" class="share-tg" target="_blank" rel="noopener">Kesemi Telegram'da Paylaş</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="legalModal" class="modal-bg hidden" onclick="if(event.target===this)closeLegal()">
+    <div class="modal-card">
+      <h3 id="legalTitle" style="margin-top:0"></h3>
+      <div id="legalBody" style="font-size:14px;color:var(--muted)"></div>
+      <button class="primary" style="margin-top:14px" onclick="closeLegal()">Kapat</button>
+    </div>
+  </div>
+
+  <div id="sheet" class="sheet-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="sheet"><h3 id="sheetTitle"></h3><div class="sheet-grid" id="sheetGrid"></div></div>
+  </div>
+
+  <button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <footer>
+    <strong>ATLASVERSE DIGITALIA GROUP LTD</strong><br>
+    İngiltere ve Galler'de kayıtlı limited şirket (Private limited company)<br>
+    Şirket No: <a href="https://find-and-update.company-information.service.gov.uk/company/17450225" target="_blank" rel="noopener">17450225 (Companies House'da doğrula)</a><br>
+    Kuruluş tarihi: 9 Eylül 2026<br>
+    Kayıtlı ofis: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom<br>
+    E-posta: <a href="mailto:atlas@atlasverse.co.uk">atlas@atlasverse.co.uk</a><br>
+    Web: <a href="https://atlasverse.co.uk">atlasverse.co.uk</a><br>
+    kuruyemish.com, AtlasVerse Digitalia Group Ltd tarafından işletilen aracı bir pazar yeridir.
+    <div class="legal">
+      <button onclick="openLegal('aracilik')">Aracılık Koşulları</button>
+      <button onclick="openLegal('satis')">Satış &amp; İade</button>
+      <button onclick="openLegal('kvkk')">Gizlilik (UK GDPR) &amp; KVKK</button>
+      <button onclick="openLegal('mevzuat')">Mevzuat Rehberi</button>
+    </div>
+    Atlasverse → DigitaliaGroup · Powered by Dorydat Technologies<br>
+    © 2026 AtlasVerse Digitalia Group Ltd. Tüm hakları saklıdır.
+  </footer>
+
+  <div id="kvToast" style="position:fixed;left:50%;bottom:76px;transform:translateX(-50%);max-width:90vw;background:#3a2314;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;z-index:90;opacity:0;pointer-events:none;transition:.25s;text-align:center"></div>
+  <script>window.alert=function(m){var e=document.getElementById("kvToast");e.textContent=m;e.style.opacity=1;clearTimeout(window.__kvT);window.__kvT=setTimeout(function(){e.style.opacity=0},4200)};</script>
+  <script>
+    const RATES = { TR: ["₺", 1], UK: ["£", 0.0152], ES: ["€", 0.0181], IT: ["€", 0.0181], PT: ["€", 0.0181], EL: ["€", 0.0181] };
+
+    /* --- EKOSİSTEM KATALOĞU: 99+ kayıt --- */
+    const CATALOG = [
+      // 1-18 Kuruyemiş
+      { id:"m01", area:"market", cat:"kuruyemis", name:"Antep Fıstığı (Çifte Kavrulmuş)", origin:"Dalından & Harmanından Fırına", priceTry:980, featured:true },
+      { id:"m02", area:"market", cat:"kuruyemis", name:"Badem İçi (Akdeniz Seçkisi)", origin:"Birinci Üretici", priceTry:640 },
+      { id:"m03", area:"market", cat:"kuruyemis", name:"Fındık İçi (Giresun)", origin:"Birinci Üretici", priceTry:690, featured:true },
+      { id:"m04", area:"market", cat:"kuruyemis", name:"Ceviz İçi", origin:"Tedarikçi Zinciri", priceTry:560 },
+      { id:"m05", area:"market", cat:"kuruyemis", name:"Kaju İçi (Kavrulmuş)", origin:"İthal / Seçilmiş", priceTry:720 },
+      { id:"m06", area:"market", cat:"kuruyemis", name:"Antep Fıstığı (Kabuklu)", origin:"Birinci Üretici", priceTry:520 },
+      { id:"m07", area:"market", cat:"kuruyemis", name:"Badem (Kabuklu)", origin:"Birinci Üretici", priceTry:480 },
+      { id:"m08", area:"market", cat:"kuruyemis", name:"Fındık (Kabuklu)", origin:"Giresun / Ordu", priceTry:430 },
+      { id:"m09", area:"market", cat:"kuruyemis", name:"Antep Fıstığı Ezmesi", origin:"Taş Değirmen", priceTry:890, featured:true },
+      { id:"m10", area:"market", cat:"kuruyemis", name:"Tahin (Susam Ezmesi)", origin:"Taş Değirmen", priceTry:410 },
+      { id:"m11", area:"market", cat:"kuruyemis", name:"Fıstık Ezmesi", origin:"Taş Değirmen", priceTry:390 },
+      { id:"m12", area:"market", cat:"kuruyemis", name:"Antep Fıstıklı Lokum", origin:"El Yapımı", priceTry:320 },
+      { id:"m13", area:"market", cat:"kuruyemis", name:"Tahin Helva (Sade)", origin:"Geleneksel", priceTry:260 },
+      { id:"m14", area:"market", cat:"kuruyemis", name:"Fıstıklı Helva", origin:"Geleneksel", priceTry:340 },
+      { id:"m15", area:"market", cat:"kuruyemis", name:"Türk Kahvesi (Kavrulmuş Çekirdek)", origin:"Orta Kavrum", priceTry:290 },
+      { id:"m16", area:"market", cat:"kuruyemis", name:"Fıstık Kahvesi", origin:"Özel Harman", priceTry:520 },
+      { id:"m17", area:"market", cat:"kuruyemis", name:"Kuru Kayısı (Malatya)", origin:"Birinci Üretici", priceTry:380 },
+      { id:"m18", area:"market", cat:"kuruyemis", name:"Kuru Üzüm (Çekirdeksiz)", origin:"Birinci Üretici", priceTry:240 },
+
+      // 19-30 Kuru meyve & baharat
+      { id:"m19", area:"market", cat:"kurumeyve", name:"Kuru İncir (Aydın)", origin:"Birinci Üretici", priceTry:360 },
+      { id:"m20", area:"market", cat:"kurumeyve", name:"Kuru Erik (Mürdüm)", origin:"Birinci Üretici", priceTry:300 },
+      { id:"m21", area:"market", cat:"kurumeyve", name:"Kuru Vişne", origin:"Birinci Üretici", priceTry:340 },
+      { id:"m22", area:"market", cat:"baharat", name:"Sumak (Öğütülmüş)", origin:"Geleneksel", priceTry:180 },
+      { id:"m23", area:"market", cat:"baharat", name:"Pul Biber (Antep)", origin:"Birinci Üretici", priceTry:220 },
+      { id:"m24", area:"market", cat:"baharat", name:"Karabiber (Öğütülmüş)", origin:"İthal", priceTry:260 },
+      { id:"m25", area:"market", cat:"baharat", name:"Kimyon", origin:"Geleneksel", priceTry:190 },
+      { id:"m26", area:"market", cat:"baharat", name:"Tarçın (Çubuk)", origin:"İthal", priceTry:210 },
+      { id:"m27", area:"market", cat:"baharat", name:"Zerdeçal", origin:"İthal", priceTry:230 },
+      { id:"m28", area:"market", cat:"baharat", name:"Karanfil", origin:"İthal", priceTry:280 },
+      { id:"m29", area:"market", cat:"baharat", name:"Yenibahar", origin:"İthal", priceTry:250 },
+      { id:"m30", area:"market", cat:"baharat", name:"Vanilya Çubuğu", origin:"İthal", priceTry:420 },
+
+      // 31-45 Ambalaj & sarf
+      { id:"p01", area:"market", cat:"ambalaj", name:"Kilitli Doypack 500g (100 adet)", origin:"Ambalaj Tedarikçisi", priceTry:420 },
+      { id:"p02", area:"market", cat:"ambalaj", name:"Pencereli Kraft Poşet 1kg", origin:"Ambalaj Tedarikçisi", priceTry:360 },
+      { id:"p03", area:"market", cat:"ambalaj", name:"Vakumlu Teneke Kutu", origin:"Ambalaj Tedarikçisi", priceTry:280 },
+      { id:"p04", area:"market", cat:"ambalaj", name:"Şeffaf Doypack 250g", origin:"Ambalaj Tedarikçisi", priceTry:210 },
+      { id:"p05", area:"market", cat:"ambalaj", name:"Kraft Kutu (Hediye)", origin:"Ambalaj Tedarikçisi", priceTry:340 },
+      { id:"p06", area:"market", cat:"ambalaj", name:"Etiket Rulosu (Termal)", origin:"Etiket Matbaası", priceTry:150 },
+      { id:"p07", area:"market", cat:"ambalaj", name:"Barkod Etiketi (1000 adet)", origin:"Etiket Matbaası", priceTry:180 },
+      { id:"p08", area:"market", cat:"ambalaj", name:"QR Kod Etiketi", origin:"Etiket Matbaası", priceTry:200 },
+      { id:"p09", area:"market", cat:"ambalaj", name:"Kilitli Klips", origin:"Sarf Malzeme", priceTry:60 },
+      { id:"p10", area:"market", cat:"ambalaj", name:"Streç Film (Endüstriyel)", origin:"Sarf Malzeme", priceTry:190 },
+      { id:"p11", area:"market", cat:"ambalaj", name:"Palet Streç Film", origin:"Sarf Malzeme", priceTry:240 },
+      { id:"p12", area:"market", cat:"ambalaj", name:"Koli Bandı (Baskılı)", origin:"Sarf Malzeme", priceTry:70 },
+      { id:"p13", area:"market", cat:"ambalaj", name:"Hediye Kutusu", origin:"Ambalaj Tedarikçisi", priceTry:300 },
+      { id:"p14", area:"market", cat:"ambalaj", name:"Kurdele & Süsleme Seti", origin:"Sarf Malzeme", priceTry:110 },
+      { id:"p15", area:"market", cat:"ambalaj", name:"Boş Teneke Kutu (1kg)", origin:"Ambalaj Tedarikçisi", priceTry:230 },
+
+      // 46-60 Makine & ekipman
+      { id:"r01", area:"roast", cat:"makine", name:"Tamburlu Kavrum Makinesi 5 kg", origin:"Atölye Serisi", priceTry:148000 },
+      { id:"r02", area:"roast", cat:"makine", name:"Akışkan Yataklı Kavrum 15 kg", origin:"Üretim Serisi", priceTry:310000, featured:true },
+      { id:"r03", area:"roast", cat:"makine", name:"Tamburlu Kavrum Makinesi 30 kg", origin:"Endüstriyel", priceTry:540000 },
+      { id:"r04", area:"roast", cat:"makine", name:"Tamburlu Kavrum Makinesi 60 kg", origin:"Endüstriyel", priceTry:890000 },
+      { id:"r05", area:"roast", cat:"makine", name:"Soğutma Tüneli 20 kg/dk", origin:"Yardımcı Ünite", priceTry:96000 },
+      { id:"r06", area:"roast", cat:"makine", name:"Vakum Paketleme Makinesi", origin:"Yardımcı Ünite", priceTry:72000 },
+      { id:"r07", area:"roast", cat:"makine", name:"Doypack Dolum Hattı", origin:"Ambalaj Hattı", priceTry:215000 },
+      { id:"r08", area:"roast", cat:"makine", name:"Tartım Ünitesi (Çoklu Kafa)", origin:"Ambalaj Hattı", priceTry:128000 },
+      { id:"r09", area:"roast", cat:"makine", name:"Nem Ölçer (Dijitâl)", origin:"Kalite Kontrol", priceTry:6800 },
+      { id:"r10", area:"roast", cat:"makine", name:"Etiket Yazıcı (Termal)", origin:"Kalite Kontrol", priceTry:14200 },
+      { id:"r11", area:"roast", cat:"makine", name:"Palet Sarmal Makinesi", origin:"Lojistik", priceTry:84000 },
+      { id:"r12", area:"roast", cat:"makine", name:"Kavrum Odası Nemlendirici", origin:"Yardımcı Ünite", priceTry:18500 },
+      { id:"r13", area:"roast", cat:"makine", name:"Çuval Açma Ünitesi", origin:"Hazırlık Hattı", priceTry:24000 },
+      { id:"r14", area:"roast", cat:"makine", name:"Taş Değirmen (Tahin/Fıstık Ezmesi)", origin:"Öğütme Hattı", priceTry:64000 },
+      { id:"r15", area:"roast", cat:"makine", name:"Eleme & Kalibrasyon Makinesi", origin:"Hazırlık Hattı", priceTry:58000 },
+
+      // 61-75 Üreticiler & Satıcılar
+      { id:"u01", area:"producers", cat:"uretici", name:"Gaziantep Fıstık Üreticileri Kooperatifi", origin:"Üretici Birliği", priceTry:0 },
+      { id:"u02", area:"producers", cat:"uretici", name:"Giresun Fındık Üreticileri Birliği", origin:"Üretici Birliği", priceTry:0 },
+      { id:"u03", area:"producers", cat:"uretici", name:"Aydın İncir Üreticileri Kooperatifi", origin:"Üretici Birliği", priceTry:0 },
+      { id:"u04", area:"producers", cat:"uretici", name:"Malatya Kayısı Üreticileri Birliği", origin:"Üretici Birliği", priceTry:0 },
+      { id:"u05", area:"producers", cat:"uretici", name:"Antep Fıstığı Kavurucuları Derneği", origin:"Kavurucu", priceTry:0 },
+      { id:"u06", area:"producers", cat:"uretici", name:"Ege Badem Üreticileri", origin:"Üretici", priceTry:0 },
+      { id:"u07", area:"producers", cat:"uretici", name:"Ceviz Üreticileri Plâtformu", origin:"Üretici", priceTry:0 },
+      { id:"u08", area:"producers", cat:"uretici", name:"Kaju İthalatçıları Birliği", origin:"İthalatçı", priceTry:0 },
+      { id:"u09", area:"producers", cat:"uretici", name:"Tahin & Helva Üreticileri", origin:"Üretici", priceTry:0 },
+      { id:"u10", area:"producers", cat:"uretici", name:"Lokum & Şekerleme Üreticileri", origin:"Üretici", priceTry:0 },
+      { id:"u11", area:"producers", cat:"uretici", name:"Kahve Kavurucuları Plâtformu", origin:"Kavurucu", priceTry:0 },
+      { id:"u12", area:"producers", cat:"uretici", name:"Baharat Üreticileri Birliği", origin:"Üretici", priceTry:0 },
+      { id:"u13", area:"producers", cat:"uretici", name:"Kuru Meyve İhracatçıları Birliği", origin:"İhracatçı", priceTry:0 },
+      { id:"u14", area:"producers", cat:"uretici", name:"Organik Kuruyemiş Üreticileri", origin:"Üretici", priceTry:0 },
+      { id:"u15", area:"producers", cat:"uretici", name:"Private Label Üreticileri", origin:"Fason Üretici", priceTry:0 },
+
+      // 76-90 Dükkanlar & Shoplar
+      { id:"s01", area:"shops", cat:"dukkan", name:"Mahalle Kuruyemişçisi", origin:"Dükkan", priceTry:0 },
+      { id:"s02", area:"shops", cat:"dukkan", name:"Kuruyemiş Shop (AVM)", origin:"Shop", priceTry:0 },
+      { id:"s03", area:"shops", cat:"dukkan", name:"Toptan Kuruyemiş Deposu", origin:"Toptancı", priceTry:0 },
+      { id:"s04", area:"shops", cat:"dukkan", name:"Online Kuruyemiş Mağazası", origin:"E-ticaret", priceTry:0 },
+      { id:"s05", area:"shops", cat:"dukkan", name:"Hediye Paketi Shop", origin:"Shop", priceTry:0 },
+      { id:"s06", area:"shops", cat:"dukkan", name:"Kurumsal İkram Tedarikçisi", origin:"Kurumsal", priceTry:0 },
+      { id:"s07", area:"shops", cat:"dukkan", name:"Pastane & Helvacı", origin:"Horeca", priceTry:0 },
+      { id:"s08", area:"shops", cat:"dukkan", name:"Lokumcu", origin:"Horeca", priceTry:0 },
+      { id:"s09", area:"shops", cat:"dukkan", name:"Baharatçı", origin:"Dükkan", priceTry:0 },
+      { id:"s10", area:"shops", cat:"dukkan", name:"Market Zinciri Tedarikçisi", origin:"Perakende", priceTry:0 },
+      { id:"s11", area:"shops", cat:"dukkan", name:"Otel & Restoran Tedarikçisi", origin:"Horeca", priceTry:0 },
+      { id:"s12", area:"shops", cat:"dukkan", name:"Kafe & Kahve Shop", origin:"Horeca", priceTry:0 },
+      { id:"s13", area:"shops", cat:"dukkan", name:"Köy Pazarı Satıcısı", origin:"Yerel", priceTry:0 },
+      { id:"s14", area:"shops", cat:"dukkan", name:"İhracatçı Firma", origin:"İhracat", priceTry:0 },
+      { id:"s15", area:"shops", cat:"dukkan", name:"İthalatçı Firma", origin:"İthalat", priceTry:0 },
+
+      // 91-105 Hizmetler
+      { id:"h01", area:"services", cat:"hizmet", name:"Ambalaj Tasarımı", origin:"Tasarım", priceTry:0 },
+      { id:"h02", area:"services", cat:"hizmet", name:"Etiket & Barkod Matbaası", origin:"Matbaa", priceTry:0 },
+      { id:"h03", area:"services", cat:"hizmet", name:"Lojistik & Nakliye", origin:"Lojistik", priceTry:0 },
+      { id:"h04", area:"services", cat:"hizmet", name:"Soğuk Zincir & Soğuk Hava Deposu", origin:"Lojistik", priceTry:0 },
+      { id:"h05", area:"services", cat:"hizmet", name:"Gümrük Müşavirliği", origin:"Gümrük", priceTry:0 },
+      { id:"h06", area:"services", cat:"hizmet", name:"Kalite Laboratuvarı & Analiz", origin:"Kalite", priceTry:0 },
+      { id:"h07", area:"services", cat:"hizmet", name:"Helal Sertifikasyon", origin:"Sertifikasyon", priceTry:0 },
+      { id:"h08", area:"services", cat:"hizmet", name:"Organik Sertifikasyon", origin:"Sertifikasyon", priceTry:0 },
+      { id:"h09", area:"services", cat:"hizmet", name:"İyi Tarım Uygulamaları (GAP)", origin:"Sertifikasyon", priceTry:0 },
+      { id:"h10", area:"services", cat:"hizmet", name:"İzlenebilirlik Yazılımı (QR/Blokzincir)", origin:"Yazılım", priceTry:0 },
+      { id:"h11", area:"services", cat:"hizmet", name:"ERP / Depo Yönetimi", origin:"Yazılım", priceTry:0 },
+      { id:"h12", area:"services", cat:"hizmet", name:"POS & Ödeme Çözümleri", origin:"Finans", priceTry:0 },
+      { id:"h13", area:"services", cat:"hizmet", name:"Muhasebe & Hukuk", origin:"Danışmanlık", priceTry:0 },
+      { id:"h14", area:"services", cat:"hizmet", name:"Marka Tescil & Patent", origin:"Danışmanlık", priceTry:0 },
+      { id:"h15", area:"services", cat:"hizmet", name:"Eğitim & Sertifika Programları", origin:"Eğitim", priceTry:0 },
+      { id:"h16", area:"services", cat:"hizmet", name:"Fuar & Organizasyon", origin:"Fuar", priceTry:0 },
+      { id:"h17", area:"services", cat:"hizmet", name:"İhracat Finansmanı & Akreditif", origin:"Finans", priceTry:0 },
+      { id:"h18", area:"services", cat:"hizmet", name:"Mikrofinans & Kooperatif Kredisi", origin:"Finans", priceTry:0 },
+      { id:"h19", area:"services", cat:"hizmet", name:"Sigorta & Taşıma Sigortası", origin:"Sigorta", priceTry:0 },
+      { id:"h20", area:"services", cat:"hizmet", name:"Melek Yatırımcı & Hızlandırıcı", origin:"Yatırım", priceTry:0 },
+      { id:"h21", area:"services", cat:"hizmet", name:"Ziraat Mühendisi & Tarım Danışmanı", origin:"Danışmanlık", priceTry:0 },
+      { id:"h22", area:"services", cat:"hizmet", name:"Makine Bakım & Kalibrasyon", origin:"Servis", priceTry:0 },
+      { id:"h23", area:"services", cat:"hizmet", name:"İkinci El Makine Alım-Satım", origin:"Ticaret", priceTry:0 },
+      { id:"h24", area:"services", cat:"hizmet", name:"Yayın & Medya", origin:"Medya", priceTry:0 },
+      { id:"h25", area:"services", cat:"hizmet", name:"Dernek / Vakıf / Birlik Hizmetleri", origin:"STK", priceTry:0 }
+    ];
+
+    const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+    const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+    let state={market:"TR",letter:"",cat:"",kesem:[]};
+    const CAT_NAMES={kuruyemis:"Kuruyemiş",kurumeyve:"Kuru Meyve",baharat:"Baharat",ambalaj:"Ambalaj",makine:"Makine",uretici:"Üretici",dukkan:"Dükkan",hizmet:"Hizmet",producers:"Üretici",shops:"Dükkan",services:"Hizmet",market:"Ürün",roast:"Makine"};
+    const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const PICKS={
+      marketSelect:{title:"Pazar seçin",value:"TR",opts:{TR:"Türkiye (₺)",UK:"Büyük Britanya (£)",ES:"İspanya (€)",IT:"İtalya (€)",PT:"Portekiz (€)",EL:"Yunanistan (€)"},after:v=>setMarket(v)},
+      rpCrop:{title:"Ürün seçin",value:"fistik",opts:{fistik:"Antep Fıstığı",badem:"Badem",findik:"Fındık",ceviz:"Ceviz",kaju:"Kaju"},after:()=>calcRoast()},
+      rpLevel:{title:"Kavrum derecesi",value:"medium",opts:{light:"Hafif (Aroma Koruma)",medium:"Orta (Standart)",dark:"Koyu (Çifte Kavrum)"},after:()=>calcRoast()},
+      payMethod:{title:"Ödeme tercihi",value:"Havale / EFT",prefix:"Ödeme tercihi: ",opts:{"Havale / EFT":"Havale / EFT","Wise":"Wise","PayPal":"PayPal","Payoneer":"Payoneer","Kart (bağlantı ile)":"Kart (bağlantı ile)"}}
+    };
+    function pick(id){
+      const p=PICKS[id],grid=document.getElementById("sheetGrid");
+      document.getElementById("sheetTitle").textContent=p.title;
+      grid.innerHTML="";
+      Object.entries(p.opts).forEach(([v,label])=>{
+        const b=document.createElement("button");b.textContent=label;if(v===p.value)b.className="active";
+        b.onclick=()=>{p.value=v;document.getElementById(id).textContent=(id==="marketSelect"?label.slice(-2,-1):(p.prefix||"")+label)+" ▾";document.getElementById("sheet").classList.add("hidden");if(p.after)p.after(v);};
+        grid.appendChild(b);
+      });
+      document.getElementById("sheet").classList.remove("hidden");
+    }
+    function ref13() {
+      const ch = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      return "REF-" + Array.from({ length: 9 }, () => ch[Math.floor(Math.random() * ch.length)]).join("");
+    }
+    function fmtPrice(v) {
+      const [sym, m] = RATES[state.market] || ["₺", 1];
+      return sym + (v * m).toFixed(state.market === "TR" ? 0 : 2);
+    }
+    function setTab(tab){
+      ["market","producers","shops","services","roast","region","kesem","wholesale"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hidden",t!==tab));
+      document.querySelectorAll("header nav button[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+      if(tab==="roast")calcRoast();
+      if(tab==="kesem")renderKesem();
+      if(tab==="wholesale")renderWholesale();
+      document.querySelector(".hero").classList.toggle("hidden",["kesem","region","wholesale"].includes(tab));
+      window.scrollTo({top:0});
+    }
+    function setMarket(m){state.market=m;renderAll();renderKesem();}
+    function applyTheme(dark){
+      document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+      document.getElementById("themeBtn").textContent=dark?"☀️":"🌙";
+      document.querySelector('meta[name="theme-color"]').content=dark?"#1a100a":"#fbf4e8";
+      save("kv_dark",dark);
+    }
+    function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")!=="dark");}
+    function openSheet(title,items){
+      const grid=document.getElementById("sheetGrid");grid.innerHTML="";
+      document.getElementById("sheetTitle").textContent=title;
+      items.forEach(([label,run,on])=>{const b=document.createElement("button");b.textContent=label;if(on)b.className="active";b.onclick=()=>{document.getElementById("sheet").classList.add("hidden");run();};grid.appendChild(b);});
+      document.getElementById("sheet").classList.remove("hidden");
+    }
+    function openMenu(){
+      const tabs={market:"Pazar Yeri",wholesale:"Toptan Satış",producers:"Üreticiler & Satıcılar",shops:"Dükkanlar & Shoplar",services:"Hizmetler",roast:"Kavrum & Makineler",region:"Bölge Ekle",kesem:"Kesem"};
+      openSheet("Menü",Object.entries(tabs).map(([t,label])=>[label,()=>setTab(t),!document.getElementById("tab-"+t).classList.contains("hidden")]));
+    }
+    function openShare(){
+      openSheet("Tavsiye Et",[["WhatsApp",shareWhatsApp],["Telegram",shareTelegram],["E-posta",shareEmail],["Bağlantıyı Kopyala",shareCopy]]);
+    }
+    const wsPicked=new Map();
+    function renderWholesale(){
+      const chips=document.getElementById("wsChips"),rows=document.getElementById("wsRows");chips.innerHTML="";rows.innerHTML="";
+      CATALOG.filter(i=>["kuruyemis","kurumeyve","baharat"].includes(i.cat)).forEach(i=>{
+        const b=document.createElement("button");b.textContent=i.name;if(wsPicked.has(i.id))b.className="active";
+        b.onclick=()=>{wsPicked.has(i.id)?wsPicked.delete(i.id):wsPicked.set(i.id,{name:i.name,kg:""});renderWholesale();};chips.appendChild(b);
+      });
+      wsPicked.forEach(v=>{
+        const row=document.createElement("label");row.className="qty";
+        const name=document.createElement("span");name.textContent=v.name;
+        const input=document.createElement("input");input.type="number";input.min="1";input.inputMode="numeric";input.placeholder="kg";input.value=v.kg;input.oninput=()=>v.kg=input.value;
+        row.append(name,input,"kg");rows.appendChild(row);
+      });
+    }
+    function sendWholesale(){
+      const items=[...wsPicked.values()];
+      if(!items.length)return alert("En az bir ürün seçin.");
+      if(items.some(x=>!(Number(x.kg)>0)))return alert("Seçtiğiniz her ürün için kilo yazın.");
+      if(!val("wsFirm")||!val("wsPerson")||!val("wsCity"))return alert("Firma, yetkili ve şehir bilgilerini doldurun.");
+      sendMail("Toptan teklif talebi",[`Toptan teklif talebi ${ref13()} (${PICKS.marketSelect.opts[state.market]})`,...items.map(x=>`• ${x.name}: ${x.kg} kg`),`Firma: ${val("wsFirm")}`,`Yetkili: ${val("wsPerson")}`,`Şehir: ${val("wsCity")}`,`Not: ${val("wsNote")||"-"}`].join("\n"));
+    }
+    function buildCatBar() {
+      const cats = [...new Set(CATALOG.map(i => i.cat))].sort((a,b)=>catRank(a)-catRank(b)||a.localeCompare(b,"tr"));
+      document.getElementById("catBar").innerHTML =
+        `<button class="${state.cat===""?"active":""}" onclick="pickCat('')">Tümü</button>` +
+        cats.map(c => `<button class="${state.cat===c?"active":""}" data-cat="${esc(c)}" onclick="pickCat(this.dataset.cat)">${esc(CAT_NAMES[c]||c)}</button>`).join("");
+    }
+    function pickCat(c) { state.cat = c; buildCatBar(); renderAll(); }
+    function buildAzBar() {
+      const letters = ["", ..."ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ".split("")];
+      document.getElementById("azBar").innerHTML = letters.map(l =>
+        `<button class="${state.letter === l ? "active" : ""}" onclick="pickLetter('${l}')">${l || "Tümü"}</button>`
+      ).join("");
+    }
+    function pickLetter(l) { state.letter = l; buildAzBar(); renderAll(); }
+
+    // Sıra: önce kuruyemiş, en son ambalaj.
+    function catRank(c){if(c==="ambalaj")return 99;const n=["kuruyemis","kurumeyve","baharat","uretici","dukkan","hizmet","makine"].indexOf(c);return n<0?50:n;}
+    let showAll=false;
+    function goCat(c){setTab("market");pickCat(c);document.getElementById("catBar").scrollIntoView();}
+    // Kurulumdan sonra API adresi buraya yazılır; boşken siparişler e-posta ile gider.
+    const API_URL="https://wnlskzjsyaxmgiakvwop.supabase.co/functions/v1/ky-api";
+    async function loadApiProducts(){
+      if(!API_URL)return;
+      try{
+        const list=await (await fetch(API_URL+"/products")).json();
+        list.forEach(p=>CATALOG.push({id:p.id,area:"market",cat:p.category,name:p.name+(p.unit?" "+p.unit:""),origin:p.supplier,priceTry:Number(p.price_try),price5Try:Number(p.price5_try)||0,unit:p.unit,api:true,custom:true}));
+        restoreCart();renderAll();renderKesem();
+      }catch(e){}
+    }
+    let sending=false;
+    async function apiOrder(name,contact,address){
+      if(sending)return;sending=true;
+      try{
+        const res=await fetch(API_URL+"/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,contact,address,market:state.market,items:state.kesem.map(x=>({id:x.id,qty:x.qty}))})});
+        const out=await res.json();if(!res.ok)throw new Error(out.error);
+        state.kesem=[];save("kv_kesem",[]);updateCount();renderKesem();alert("Siparişiniz alındı. Numaranız: "+out.ref);
+      }catch(e){alert("Sipariş gönderilemedi, lütfen tekrar deneyin.");}
+      finally{sending=false;}
+    }
+    // İmece Treni yayına girince adres buraya yazılır; şerit o zaman tıklanır olur.
+    const IMECE_URL="";
+    function drawImece(){
+      const t="<span>🚂 <strong>Birlikte alalım, fiyat düşsün</strong></span>";
+      document.getElementById("imeceStrip").innerHTML=IMECE_URL?`${t}<a href="${IMECE_URL}" target="_blank" rel="noopener">İmece Treni'ne bin →</a>`:`${t}<span class="pill">İmece Treni yakında</span>`;
+    }
+    // Kilo seçenekleri yalnız kiloyla satılan gıdada çıkar. 5 kg fiyatını satıcı belirler.
+    const byKg=i=>["kuruyemis","kurumeyve","baharat"].includes(i.cat)&&i.priceTry>0&&(!i.api||i.unit==="kg");
+    const unitPrice=x=>x.qty>=5&&byKg(x)&&x.price5Try>0?x.price5Try:x.priceTry;
+    function askBulk(id,kg){const it=CATALOG.find(x=>x.id===id);if(!it)return;wsPicked.set(id,{name:it.name,kg:String(kg)});setTab("wholesale");renderWholesale();document.getElementById("tab-wholesale").scrollIntoView();}
+    function kgButtons(i){
+      const d=`data-id="${esc(i.id)}"`;
+      const five=i.price5Try>0?`<button ${d} onclick="addKesem(this.dataset.id,5)">5 kg+ · ${fmtPrice(i.price5Try)}/kg</button>`:`<button ${d} onclick="askBulk(this.dataset.id,5)">5 kg+ teklif al</button>`;
+      return `<div class="kg-opts">${five}<button ${d} onclick="askBulk(this.dataset.id,25)">25 kg+ toptan</button></div>`;
+    }
+    function card(i){
+      const links="";
+      const sample=!i.custom&&!i.priceTry;
+      const button=i.priceTry>0?(byKg(i)?"1 kg · Keseme Ekle":"Keseme Ekle"):links?"":"Bilgi İste";
+      return `<article class="card">
+        <span class="badge">${esc(i.origin)}${i.featured?" · ÖNE ÇIKAN":""}${sample?" · temsili kayıt":""}</span>
+        <h3 style="margin:0;font-size:16px">${esc(i.name)}</h3>
+        ${i.priceTry>0?`<div class="price">${fmtPrice(i.priceTry)}</div><small style="color:var(--muted)">örnek fiyat</small>`:""}
+        <div class="actor-meta">${i.city?`<span>📍 ${esc(i.city)}</span>`:""}${i.note?`<span>${esc(i.note)}</span>`:""}</div>
+        ${links?`<div class="actor-actions">${links}</div>`:""}
+        ${button?`<button class="primary" data-id="${esc(i.id)}" onclick="addKesem(this.dataset.id)">${button}</button>`:""}
+        ${byKg(i)?kgButtons(i):""}
+      </article>`;
+    }
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLocaleLowerCase("tr");
+      const draw = (area, id) => {
+        const items = CATALOG.filter(i => i.area === area)
+          .filter(i => (!q || i.name.toLocaleLowerCase("tr").includes(q) || (i.cat||"").toLowerCase().includes(q) || i.origin.toLocaleLowerCase("tr").includes(q)))
+          .filter(i => (!state.cat || i.cat === state.cat))
+          .filter(i => (!state.letter || i.name.toLocaleUpperCase("tr").startsWith(state.letter)))
+          .sort((a,b) => catRank(a.cat)-catRank(b.cat) || (b.featured?1:0)-(a.featured?1:0) || a.name.localeCompare(b.name,"tr"));
+        const limited=area==="market"&&!showAll&&!q&&!state.cat&&!state.letter;
+        if(area==="market")document.getElementById("moreBtn").classList.toggle("hidden",!limited);
+        document.getElementById(id).innerHTML=(limited?items.slice(0,8):items).map(card).join("")||"<p>Kayıt yok.</p>";
+      };
+      draw("market","marketGrid");
+      draw("producers","producersGrid");
+      draw("shops","shopsGrid");
+      draw("services","servicesGrid");
+      draw("roast","roastGrid");
+    }
+    function renderAll() { renderCatalog(); buildCatBar(); }
+
+    function shareKesem(){const t=state.kesem.map(x=>x.name+' x '+x.qty).join(', ');const w=document.getElementById('kesemWaBtn'),g=document.getElementById('kesemTgBtn');if(w)w.href='https://wa.me/?text='+encodeURIComponent('kuruyemish.com kesem: '+t);if(g)g.href='https://t.me/share/url?url='+encodeURIComponent('https://atlasverse.co.uk/kuruyemish/')+'&text='+encodeURIComponent(t);}
+    function updateCount(){shareKesem();const n=state.kesem.reduce((s,x)=>s+x.qty,0);document.getElementById("kesemCount").textContent=n;return n;}
+    const total=()=>state.kesem.reduce((s,x)=>s+unitPrice(x)*x.qty,0);
+    function addKesem(id,n=1){const it=CATALOG.find(x=>x.id===id);if(!it)return;if(!(it.priceTry>0))return sendMail("Bilgi talebi",`Merhaba, "${it.name}" hakkında bilgi almak istiyorum.`);const ex=state.kesem.find(x=>x.id===id);if(ex)ex.qty+=n;else state.kesem.push({...it,qty:n});save("kv_kesem",state.kesem);updateCount();}
+    function changeQty(id,d){const x=state.kesem.find(k=>k.id===id);if(!x)return;x.qty+=d;if(x.qty<1)state.kesem=state.kesem.filter(k=>k!==x);save("kv_kesem",state.kesem);updateCount();renderKesem();}
+    function renderKesem(){
+      const b=document.getElementById("kesemItems"),t=document.getElementById("kesemTotal");
+      if(!state.kesem.length){b.innerHTML="<p>Kesem boş.</p>";t.textContent="";return;}
+      b.innerHTML=state.kesem.map(x=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap"><span style="flex:1;min-width:180px">${esc(x.name)}</span><button onclick="changeQty('${x.id}',-1)" aria-label="Azalt">−</button><b>${x.qty}</b><button onclick="changeQty('${x.id}',1)" aria-label="Artır">+</button><strong>${fmtPrice(unitPrice(x)*x.qty)}</strong></div>`).join("");
+      t.textContent="Toplam: "+fmtPrice(total());
+    }
+    // Posta uygulaması açılmazsa metin ekranda kalır, kopyalanabilir.
+    function sendMail(subject,body){
+      document.getElementById("legalTitle").textContent="E-posta ile gönderin";
+      const box=document.getElementById("legalBody");box.innerHTML="";
+      const info=document.createElement("p");info.textContent="Açılan e-postada Gönder'e basın. Açılmadıysa metni kopyalayıp atlas@atlasverse.co.uk adresine yollayın.";
+      const pre=document.createElement("pre");pre.className="mail";pre.textContent=body;
+      const copy=document.createElement("button");copy.textContent="Metni Kopyala";copy.onclick=()=>navigator.clipboard.writeText(body).then(()=>copy.textContent="Kopyalandı");
+      box.append(info,pre,copy);document.getElementById("legalModal").classList.remove("hidden");
+      location.href="mailto:atlas@atlasverse.co.uk?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    }
+    function beSupplier(){sendMail("Satıcı başvurusu","Firma adı:\nŞehir:\nSattığınız ürünler:\nYetkili ve iletişim:");}
+    const val=id=>document.getElementById(id).value.trim();
+    function checkoutKesem(){
+      if(!state.kesem.length)return alert("Önce ürün ekleyin.");
+      const name=val("buyerName"),contact=val("buyerContact"),address=val("buyerAddress");
+      if(!name||!contact||!address)return alert("Ad soyad, iletişim ve teslimat adresini doldurun.");
+      if(!document.getElementById("consentX3").checked)return alert("Onay kutusunu işaretleyin.");
+      if(API_URL&&state.kesem.every(x=>x.api))return apiOrder(name,contact,address);
+      sendMail("Sipariş talebi",[`Sipariş ${ref13()} (${PICKS.marketSelect.opts[state.market]})`,...state.kesem.map(x=>`• ${x.name} × ${x.qty} = ${fmtPrice(unitPrice(x)*x.qty)}`),`Toplam: ${fmtPrice(total())}`,`Ödeme tercihi: ${PICKS.payMethod.value}`,`Ad: ${name}`,`İletişim: ${contact}`,`Adres: ${address}`,...(load("kv_invited_by","")?[`Davet kodu: ${load("kv_invited_by","")}`]:[])].join("\n"));
+    }
+    function calcRoast() {
+      const crop = PICKS.rpCrop.value;
+      const kg = Math.max(1, Number(document.getElementById("rpKg").value || 15));
+      const moist = Number(document.getElementById("rpMoisture").value || 5.5);
+      const lvl = PICKS.rpLevel.value;
+      const baseTemp = { light:158, medium:168, dark:179 }[lvl];
+      const temp = Math.round(baseTemp + Math.max(0, moist-5)*1.4);
+      const mins = Math.round(14 + kg*0.35 + (lvl==="dark"?4:0));
+      const pack = kg >= 25 ? "Vakumlu Teneke + Palet" : "Kilitli Doypack / Kraft";
+      document.getElementById("rpOutput").innerHTML =
+        `<strong>Profil Özeti (${PICKS.rpCrop.opts[crop]})</strong><br>` +
+        `Çıkış Sıcaklığı: <strong>${temp}°C</strong> · Süre: <strong>~${mins} dk</strong><br>` +
+        `Soğutma: <strong>6 dk aktif hava</strong> · Önerilen Ambalaj: <strong>${pack}</strong>`;
+      return { crop, kg, moist, lvl, temp, mins, pack };
+    }
+    function submitRegion(){
+      const city=val("regCity"),district=val("regDistrict");
+      if(!city||!district)return alert("İl ve ilçe girin.");
+      sendMail("Bölge başvurusu",[`Bölge başvurusu ${ref13()}`,`İl: ${city}`,`İlçe: ${district}`,`Köy / Belde: ${val("regVillage")||"-"}`,`Rol: ${val("regRole")||"Birinci Üretici"}`].join("\n"));
+    }
+    function openLegal(k){
+      const map={
+        aracilik:["Aracılık Koşulları","AtlasVerse Digitalia Group Ltd bu plâtformda aracıdır; ürünlerin üreticisi veya satıcısı değildir. Ürünün niteliği, gıda güvenliği, etiketi, faturası, paketlenmesi ve gönderimi satıcının sorumluluğundadır. Aracılık hizmet bedeli satıcı sözleşmesinde belirlenir. Tüketicinin yasadan doğan hakları saklıdır."],
+        satis:["Satış & İade","Sipariş talebi, fiyat ve teslimat teyit edilmeden kesinleşmez. Gönderim ve iade satıcı tarafından yürütülür; talebinizi bize iletirseniz satıcıya ulaştırırız. Çabuk bozulan veya ambalajı açılmış gıdalarda cayma hakkı yasal istisnalara tabi olabilir. Hasarlı ya da yanlış ürünlerde yasal haklarınız geçerlidir."],
+        kvkk:["Gizlilik (UK GDPR) & KVKK","Ad, iletişim ve adres bilgileriniz yalnızca siparişiniz için işlenir ve siparişi karşılayacak satıcıyla paylaşılır. Kart bilgisi istenmez. Verilerinize erişim veya silme talebi: atlas@atlasverse.co.uk"],
+        mevzuat:["Mevzuat Rehberi","Satıcılar; faaliyet gösterdikleri ülkenin gıda işletmesi kaydı, lot/TETT ve alerjen etiketi kurallarına uymakla yükümlüdür."]};
+      document.getElementById("legalTitle").textContent=map[k][0];document.getElementById("legalBody").textContent=map[k][1];document.getElementById("legalModal").classList.remove("hidden");
+    }
+    function closeLegal(){document.getElementById("legalModal").classList.add("hidden");}
+    // Güncel kur; ulaşılamazsa yukarıdaki yedek oranlar kullanılır.
+    async function loadRates(){
+      try{
+        const r=(await (await fetch("https://api.frankfurter.dev/v1/latest?base=TRY&symbols=GBP,EUR")).json()).rates;
+        if(!(r.GBP>0&&r.EUR>0))return;
+        RATES.UK[1]=r.GBP;["ES","IT","PT","EL"].forEach(k=>RATES[k][1]=r.EUR);renderAll();renderKesem();
+      }catch(e){}
+    }
+    // Yönetim dosyasından indirilen aktorler.json yayındaysa herkese görünür.
+    async function loadActors(){
+      try{
+        const list=await (await fetch("aktorler.json",{cache:"no-store"})).json();
+        list.forEach(a=>{if(a&&a.id&&a.name&&!CATALOG.some(c=>c.id===a.id))CATALOG.push({...a,priceTry:Number(a.priceTry)||0,custom:true})});
+        restoreCart();renderAll();renderKesem();
+      }catch(e){}
+    }
+    function getRefCode() {
+      let r = load("kv_ref_code","");
+      if (!r) {
+        const ch = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        r = Array.from({ length: 8 }, () => ch[Math.floor(Math.random()*ch.length)]).join("");
+        save("kv_ref_code", r);
+      }
+      return r;
+    }
+    function shareMessage() {
+      const ref = getRefCode();
+      const url = "https://atlasverse.co.uk/kuruyemish/?davet=" + ref;
+      return { text:`kuruyemish.com — Kuruyemiş Ekosistemi. Davet kodum: ${ref}`, url };
+    }
+    function shareWhatsApp() { const m = shareMessage(); window.open("https://wa.me/?text="+encodeURIComponent(m.text+" "+m.url), "_blank","noopener"); }
+    function shareTelegram() { const m = shareMessage(); window.open("https://t.me/share/url?url="+encodeURIComponent(m.url)+"&text="+encodeURIComponent(m.text), "_blank","noopener"); }
+    function shareEmail() { const m = shareMessage(); window.location.href = "mailto:?subject="+encodeURIComponent("kuruyemish.com Tavsiye")+"&body="+encodeURIComponent(m.text+"\n"+m.url); }
+    function shareCopy() {
+      const m = shareMessage(); 
+      const payload = m.text + " " + m.url;
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(payload).then(()=>alert("Kopyalandı.")).catch(()=>alert("Kopyalanamadı."));
+      else prompt("Kopyala:", payload);
+    }
+    function shareNative() { const m = shareMessage(); if (navigator.share) { navigator.share({ title:"kuruyemish.com", text:m.text, url:m.url }).catch(()=>{}); } }
+    function initShare() {
+      
+    }
+
+    function restoreCart(){
+      const saved=load("kv_kesem",[]);
+      state.kesem=saved.flatMap(k=>{const it=CATALOG.find(c=>c.id===k.id);return it&&it.priceTry>0&&k.qty>0?[{...it,qty:k.qty}]:[]});
+      updateCount();
+    }
+    const invite=new URLSearchParams(location.search).get("davet");
+    if(/^[A-Z2-9]{8}$/.test(invite||""))save("kv_invited_by",invite);
+    applyTheme(load("kv_dark",false));buildAzBar();renderAll();restoreCart();loadRates();loadActors();drawImece();loadApiProducts();
+  </script>
+</body>
+</html>
