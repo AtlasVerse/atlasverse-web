@@ -1055,7 +1055,7 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
 
   function cardHtml(item) {
     return `
-      <div data-id="${item.id}" class="card${item.hero ? ' hero' : ''}${item.pulse ? ' card-pulse' : ''}">
+      <div data-id="${item.id}" class="card${item.hero ? ' hero' : ''}${item.status === 'live' ? ' card-pulse' : ''}">
         <div>
           <div class="card-top">
             <span class="id-badge">#${String(item.id).padStart(2, '0')}</span>
