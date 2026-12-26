@@ -635,25 +635,38 @@
       box.append(info,pre,copy);document.getElementById("legalModal").classList.remove("hidden");
       location.href="mailto:atlas@atlasverse.co.uk?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
     }
+    function shrinkImg(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{let w=im.width,h=im.height,m=1400;if(Math.max(w,h)>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>420000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q);}d.length>440000?rej():res(d);};im.src=fr.result;};fr.readAsDataURL(file);});}
     function beSupplier(){
       document.getElementById("legalTitle").textContent="Satıcı başvurusu";
       const box=document.getElementById("legalBody");box.innerHTML="";
-      const mk=(id,ph,tag)=>{const e=document.createElement(tag||"input");e.id=id;e.placeholder=ph;e.maxLength=tag?600:160;e.style.cssText="width:100%;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit";return e;};
+      const KINDS={uretici:"Baş üretici (tarla, bahçe)",isleyici:"İşleyici / kavurmacı",toptanci:"Toptancı",dukkan:"Dükkan"};
+      const DOCS={uretici:["Çiftçi kayıt belgesi","Vergi levhası (varsa)","Diğer belge"],isleyici:["İşletme / vergi levhası","Gıda işletme kaydı","Diğer belge"],toptanci:["Vergi levhası","Ticaret sicil / oda belgesi","Diğer belge"],dukkan:["Vergi levhası","İşyeri açma belgesi","Diğer belge"]};
+      let kind="uretici";const files=[null,null,null];
+      const st="width:100%;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit";
+      const mk=(id,ph,tag)=>{const e=document.createElement(tag||"input");e.id=id;e.placeholder=ph;e.maxLength=tag?600:160;e.style.cssText=st;return e;};
       const info=document.createElement("p");info.textContent="Başvurunuz incelenir, onaylanırsa size bir giriş kodu gönderilir. Kodla ürünlerinizi ve siparişlerinizi yönetirsiniz.";
+      const kl=document.createElement("p");kl.textContent="Satıcı türü";kl.style.cssText="font-weight:700;margin:10px 0 4px";
+      const kr=document.createElement("div");kr.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+      const dl=document.createElement("p");dl.style.cssText="font-weight:700;margin:12px 0 2px";dl.textContent="Resmi belgeler (fotoğraf)";
+      const warn=document.createElement("p");warn.style.cssText="font-size:12px;color:var(--muted);margin:0 0 6px";warn.textContent="Belgede T.C. kimlik numarası varsa kapatın veya karalayın. Belgeleri yalnızca yönetici görür, karar verildikten sonra silinir.";
+      const dr=document.createElement("div");
+      const drawDocs=()=>{dr.innerHTML="";DOCS[kind].forEach((lab,i)=>{const row=document.createElement("div");row.style.cssText="display:flex;align-items:center;gap:8px;margin:6px 0";const b=document.createElement("button");b.type="button";b.className="chip";b.style.cssText="padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--tint);color:var(--ink);font:inherit;cursor:pointer";b.textContent=files[i]?"✓ "+lab:"📷 "+lab;const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.hidden=true;inp.onchange=async()=>{if(!inp.files[0])return;try{files[i]={label:lab,data:await shrinkImg(inp.files[0])};drawDocs();}catch(e){alert("Fotoğraf eklenemedi. Başka bir fotoğraf deneyin.");}};b.onclick=()=>inp.click();row.append(b,inp);dr.append(row);});};
+      const drawKinds=()=>{kr.innerHTML="";Object.keys(KINDS).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=KINDS[k];b.style.cssText="padding:8px 12px;border:1px solid var(--line);border-radius:999px;font:inherit;cursor:pointer;color:var(--ink);background:"+(k===kind?"var(--tint)":"var(--surface)")+(k===kind?";outline:2px solid var(--accent)":"");b.onclick=()=>{kind=k;files.fill(null);drawKinds();drawDocs();};kr.append(b);});};
+      const f=[mk("sbName","Firma / ad soyad"),mk("sbEmail","E-posta"),mk("sbPhone","Telefon / WhatsApp"),mk("sbCity","Şehir / köy"),mk("sbNote","Sattığınız ürünler","textarea")];
       const ok=document.createElement("button");ok.className="primary";ok.textContent="Başvuruyu Gönder";
-      const f=[mk("sbName","Firma / ad soyad"),mk("sbEmail","E-posta"),mk("sbPhone","Telefon / WhatsApp"),mk("sbCity","Şehir"),mk("sbNote","Sattığınız ürünler","textarea")];
       ok.onclick=async()=>{
         const v=id=>document.getElementById(id).value.trim();
         if(v("sbName").length<2)return alert("Firma veya adınızı yazın.");
         if(v("sbEmail").length<5&&v("sbPhone").length<5)return alert("E-posta ya da telefon yazın.");
         ok.disabled=true;
         try{
-          const r=await fetch("https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/kuruyemish_apply",{method:"POST",headers:{"content-type":"application/json",apikey:"sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA"},body:JSON.stringify({p_name:v("sbName"),p_email:v("sbEmail"),p_phone:v("sbPhone"),p_city:v("sbCity"),p_note:v("sbNote")})});
+          const r=await fetch("https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/kuruyemish_apply",{method:"POST",headers:{"content-type":"application/json",apikey:"sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA"},body:JSON.stringify({p_kind:kind,p_name:v("sbName"),p_email:v("sbEmail"),p_phone:v("sbPhone"),p_city:v("sbCity"),p_note:v("sbNote"),p_docs:files.filter(Boolean)})});
           if(!r.ok)throw 0;
           box.innerHTML="";const d=document.createElement("p");d.textContent="Başvurunuz alındı. Onaylanınca size ulaşacağız. Teşekkürler.";box.append(d);
         }catch(e){ok.disabled=false;alert("Gönderilemedi. Biraz sonra tekrar deneyin.");}
       };
-      box.append(info,...f,ok);document.getElementById("legalModal").classList.remove("hidden");
+      drawKinds();drawDocs();
+      box.append(info,kl,kr,...f,dl,warn,dr,ok);document.getElementById("legalModal").classList.remove("hidden");
     }
     const val=id=>document.getElementById(id).value.trim();
     function checkoutKesem(){

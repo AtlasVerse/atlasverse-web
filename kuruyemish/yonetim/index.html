@@ -46,7 +46,7 @@ function fdate(s){try{return new Date(s).toLocaleString('tr-TR')}catch(e){return
 function tl(n){return Number(n).toLocaleString('tr-TR')+' ₺'}
 
 
-var key='',tab='apps';
+var key='',tab='apps';var KIND={uretici:'Baş üretici',isleyici:'İşleyici',toptanci:'Toptancı',dukkan:'Dükkan'};
 try{key=sessionStorage.getItem('ky_admin')||''}catch(e){}
 function loginForm(){$('app').innerHTML='<h1>Yönetici girişi</h1><input class="fld" id="k1" type="password" autocomplete="current-password" placeholder="Yönetici anahtarı"><button class="cta" id="gok">Giriş</button>';$('gok').onclick=function(){key=$('k1').value;home()}}
 function start(){
@@ -72,8 +72,9 @@ function show(d){
   var B=$('body');
   if(tab==='apps'){
     B.innerHTML=d.length?d.map(function(a){var s={pending:['Bekliyor',''],approved:['Onaylı','ok'],rejected:['Reddedildi','bad']}[a.status];
-      return '<div class="card"><div class="t">'+esc(a.name)+'<span class="st '+s[1]+'">'+s[0]+'</span></div><div class="m">'+esc(a.email||'')+(a.phone?' · '+esc(a.phone):'')+(a.city?' · '+esc(a.city):'')+'</div>'+(a.note?'<div class="m">'+esc(a.note)+'</div>':'')+'<div class="m">'+esc(fdate(a.created_at))+'</div>'+(a.status==='pending'?'<button class="btn" data-ok="'+a.id+'" data-n="'+esc(a.name)+'" data-e="'+esc(a.email||'')+'" data-p="'+esc(a.phone||'')+'">Onayla</button><button class="btn no" data-no="'+a.id+'">Reddet</button>':'')+'</div>'}).join(''):'<p class="note">Henüz başvuru yok.</p>';
+      return '<div class="card"><div class="t">'+esc(a.name)+'<span class="st '+s[1]+'">'+s[0]+'</span></div><div class="m">'+esc(KIND[a.kind]||a.kind)+' · '+esc(a.email||'')+(a.phone?' · '+esc(a.phone):'')+(a.city?' · '+esc(a.city):'')+'</div>'+(a.note?'<div class="m">'+esc(a.note)+'</div>':'')+'<div class="m">'+esc(fdate(a.created_at))+'</div>'+(a.docs>0?'<button class="btn no" data-d="'+a.id+'">Belgeleri gör ('+a.docs+')</button>':'')+(a.status==='pending'?'<button class="btn" data-ok="'+a.id+'" data-n="'+esc(a.name)+'" data-e="'+esc(a.email||'')+'" data-p="'+esc(a.phone||'')+'">Onayla</button><button class="btn no" data-no="'+a.id+'">Reddet</button>':'')+'</div>'}).join(''):'<p class="note">Henüz başvuru yok.</p>';
     B.querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){decide(b.getAttribute('data-ok'),true,b.getAttribute('data-n'),b.getAttribute('data-e'),b.getAttribute('data-p'))}});
+    B.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){docs(b.getAttribute('data-d'))}});
     B.querySelectorAll('[data-no]').forEach(function(b){b.onclick=function(){decide(b.getAttribute('data-no'),false)}});
   }else if(tab==='sups'){
     B.innerHTML=d.length?d.map(function(s){return '<div class="card"><div class="t">'+esc(s.name)+'<span class="st '+(s.active?'ok':'bad')+'">'+(s.active?'Aktif':'Kapalı')+'</span></div><div class="m">'+s.products+' ürün · '+s.orders+' sipariş kalemi</div><button class="btn no" data-t="'+s.id+'" data-a="'+(s.active?0:1)+'">'+(s.active?'Durdur':'Yeniden aç')+'</button></div>'}).join(''):'<p class="note">Henüz satıcı yok.</p>';
@@ -83,6 +84,10 @@ function show(d){
     B.innerHTML=d.length?d.map(function(o){return '<div class="card"><div class="t">'+esc(o.ref)+' · '+tl(o.total_try)+'</div><div class="m"><b>'+esc(o.name)+'</b> · '+esc(o.contact)+'</div><div class="m">'+esc(o.address)+'</div><div class="m">'+esc(fdate(o.created_at))+'</div>'+(o.items||[]).map(function(i){return '<div class="m">• '+esc(i.name)+' × '+i.qty+' · '+esc(i.supplier)+' · '+esc(SN[i.status]||i.status)+(i.tracking?' · '+esc(i.tracking):'')+'</div>'}).join('')+'</div>'}).join(''):'<p class="note">Henüz sipariş yok.</p>';
   }
 }
+function docs(id){rpc('kuruyemish_admin_docs',{p_key:key,p_app:id}).then(function(r){
+  openSheet('<h3 style="margin:0 0 8px">Belgeler</h3>'+r.map(function(d){return '<div class="m" style="margin-top:8px"><b>'+esc(d.label)+'</b></div><img alt="" style="width:100%;border-radius:10px;border:1px solid var(--line)" src="'+d.data+'">'}).join('')+'<button class="btn no" id="dd">Belgeleri sil</button><button class="btn no" id="dc">Kapat</button>');
+  $('dc').onclick=closeSheet;$('dd').onclick=function(){rpc('kuruyemish_admin_docs_delete',{p_key:key,p_app:id}).then(function(){closeSheet();toast('Belgeler silindi.');home()}).catch(function(){toast('Olmadı.')})};
+}).catch(function(){toast('Belgeler alınamadı.')})}
 function decide(id,ok,name,email,phone){
   rpc('kuruyemish_admin_decide',{p_key:key,p_id:id,p_approve:ok}).then(function(code){
     if(!ok){toast('Reddedildi.');home();return}
