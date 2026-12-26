@@ -16829,6 +16829,8 @@ M["app"]=function(module,exports,require,process){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = NoteDream;
 const react_1 = require("react");
+// E-posta toplama adresi (örn. Supabase REST ya da Make.com webhook). Boşsa e-postalar yalnızca bu cihazda tutulur.
+const WAITLIST_URL = "";
 const API_URL = "https://api.anthropic.com/v1/messages";
 const PRIVACY = [
     { value: "private", label: "🔒 Sadece Ben", desc: "Kimse göremez" },
@@ -17395,6 +17397,8 @@ function NoteDream() {
     const [statsTab, setStatsTab] = (0, react_1.useState)("calendar");
     const [ddTab, setDdTab] = (0, react_1.useState)("same");
     const [sdSel, setSdSel] = (0, react_1.useState)(null);
+    const [googleStep, setGoogleStep] = (0, react_1.useState)(false);
+    const [waitMail, setWaitMail] = (0, react_1.useState)("");
     const [sdReq, setSdReq] = (0, react_1.useState)({});
     const [notif, setNotif] = (0, react_1.useState)(null);
     const [ambience, setAmbience] = (0, react_1.useState)("none");
@@ -17468,6 +17472,35 @@ function NoteDream() {
         return streak;
     };
     const filteredDreams = searchQ.trim() ? dreams.filter(d => d.title.toLowerCase().includes(searchQ.toLowerCase()) || d.text.toLowerCase().includes(searchQ.toLowerCase()) || d.tags.some(t => t.toLowerCase().includes(searchQ.toLowerCase()))) : dreams;
+    const saveMail = (email, src) => {
+        try {
+            const k = "nd_waitlist";
+            const a = JSON.parse(localStorage.getItem(k) || "[]");
+            if (!a.find(x => x.email === email))
+                a.push({ email, src, at: new Date().toISOString() });
+            localStorage.setItem(k, JSON.stringify(a));
+        }
+        catch (e) { }
+        if (WAITLIST_URL) {
+            try {
+                fetch(WAITLIST_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, source: src, lang }) }).catch(() => { });
+            }
+            catch (e) { }
+        }
+    };
+    const submitWait = () => {
+        const m = waitMail.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) {
+            setAuthError(L("Geçerli bir e-posta yaz.", "Enter a valid e-mail."));
+            return;
+        }
+        setAuthError("");
+        saveMail(m, "google-waitlist");
+        setWaitMail("");
+        setGoogleStep(false);
+        setShowAuth(false);
+        toast(L("Listeye eklendin. Google girişi açılınca haber vereceğiz 🌙", "You are on the list. We will tell you when Google sign-in opens 🌙"), "success");
+    };
     const handleAuth = () => {
         setAuthError("");
         if (authMode === "register") {
@@ -17483,6 +17516,7 @@ function NoteDream() {
                 setAuthError("Şifre en az 6 karakter olmalı.");
                 return;
             }
+            saveMail(authForm.email.trim().toLowerCase(), "register");
             setAuthLoading(true);
             // Gerçek Next.js'de: supabase.auth.signUp({ email, password, options:{ data:{ name } } })
             setTimeout(() => {
@@ -17661,15 +17695,9 @@ function NoteDream() {
     };
     // ── Auth Modal ─────────────────────────────────────────────────
     const handleGoogleAuth = () => {
-        setAuthLoading(true);
+        // Canlı sürümde: supabase.auth.signInWithOAuth({ provider: "google" }). Önizlemede sahte giriş yapılmaz.
         setAuthError("");
-        // Gerçek Next.js'de: supabase.auth.signInWithOAuth({ provider: "google" })
-        setTimeout(() => {
-            setUser({ name: "Rüya Yolcusu", email: "kullanici@gmail.com", avatar: "🌙", provider: "google" });
-            setShowAuth(false);
-            setAuthLoading(false);
-            toast("Google ile giriş yapıldı 🌙", "success");
-        }, 1200);
+        setGoogleStep(true);
     };
     const AuthModal = () => (React.createElement("div", { style: S.overlay, onClick: () => { setShowAuth(false); setAuthError(""); } },
         React.createElement("div", { style: { ...S.sheet, paddingBottom: 28 }, onClick: e => e.stopPropagation() },
@@ -17684,7 +17712,14 @@ function NoteDream() {
                     React.createElement("path", { fill: "#FF3D00", d: "M6.3 14.7l6.6 4.8C14.6 15.9 19 13 24 13c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" }),
                     React.createElement("path", { fill: "#4CAF50", d: "M24 44c5.2 0 9.9-1.9 13.5-5l-6.2-5.2C29.4 35.5 26.8 36.5 24 36.5c-5.2 0-9.7-3.3-11.3-7.9L6 34.1C9.4 39.6 16.2 44 24 44z" }),
                     React.createElement("path", { fill: "#1976D2", d: "M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.2 5.2C41.1 35.4 44 30.1 44 24c0-1.3-.1-2.6-.4-3.9z" })),
-                React.createElement("span", { style: { fontSize: 14, fontWeight: 600, color: "#1a1a1a" } }, authLoading ? "Bağlanıyor..." : authMode === "login" ? "Google ile Giriş Yap" : "Google ile Kayıt Ol")),
+                React.createElement("span", { style: { fontSize: 14, fontWeight: 600, color: "#1a1a1a" } }, authMode === "login" ? "Google ile Giriş Yap" : "Google ile Kayıt Ol")),
+            googleStep && (React.createElement("div", { style: { background: "rgba(124,111,224,0.14)", border: "1px solid rgba(124,111,224,0.4)", borderRadius: 12, padding: "13px 14px", marginBottom: 16 } },
+                React.createElement("div", { style: { fontSize: 13, color: "#F5F3FF", lineHeight: 1.6, marginBottom: 9 } },
+                    "\uD83E\uDDEA ",
+                    L("Önizleme sürümündeyiz: Google ile giriş canlı sürümde açılacak. Gmail adresini yaz, açılınca ilk sen haberdar ol.", "This is the preview: Google sign-in opens in the live version. Leave your Gmail and you will hear first.")),
+                React.createElement("input", { style: S.inp, placeholder: "ornek@gmail.com", type: "email", value: waitMail, onChange: e => setWaitMail(e.target.value), onKeyDown: e => e.key === "Enter" && submitWait() }),
+                React.createElement("button", { onClick: submitWait, style: { ...S.btn("primary"), width: "100%", justifyContent: "center", padding: "11px 0", marginTop: 9 } }, L("Beni listeye ekle", "Add me to the list")),
+                React.createElement("div", { style: { fontSize: 11, color: "#C8C0E8", marginTop: 8, lineHeight: 1.5 } }, L("E-postan yalnızca açılış haberi için saklanır; istediğin an silinmesini isteyebilirsin.", "Your e-mail is kept only for the launch notice; you can ask for it to be deleted at any time.")))),
             React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10, marginBottom: 16 } },
                 React.createElement("div", { style: { flex: 1, height: 1, background: "rgba(124,111,224,0.2)" } }),
                 React.createElement("span", { style: { fontSize: 11, color: "#6B6490" } }, "veya e-posta ile"),
