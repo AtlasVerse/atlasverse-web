@@ -567,7 +567,7 @@
     async function apiOrder(name,contact,address){
       if(sending)return;sending=true;
       try{
-        const res=await fetch(API_URL+"/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,contact,address,market:state.market,items:state.kesem.map(x=>({id:x.id,qty:x.qty}))})});
+        const res=await fetch(API_URL+"/orders",{method:"POST",headers:{"content-type":"application/json",...((getMember()||{}).token?{authorization:"Bearer "+getMember().token}:{})},body:JSON.stringify({name,contact,address,market:state.market,items:state.kesem.map(x=>({id:x.id,qty:x.qty}))})});
         const out=await res.json();if(!res.ok)throw new Error(out.error);
         state.kesem=[];save("kv_kesem",[]);updateCount();renderKesem();alert("Siparişiniz alındı. Numaranız: "+out.ref);
       }catch(e){alert("Sipariş gönderilemedi, lütfen tekrar deneyin.");}
@@ -679,7 +679,23 @@
         const p=document.createElement("p");p.textContent=(m.name?m.name+" · ":"")+m.email;
         const out=document.createElement("button");out.className="primary";out.textContent="Çıkış Yap";
         out.onclick=async()=>{try{if(m.token)await authCall("/logout",null,m.token);}catch(e){}localStorage.removeItem("kv_member");paintMember();closeLegal();};
-        box.append(p,out);document.getElementById("legalModal").classList.remove("hidden");return;
+        const my=document.createElement("button");my.className="primary";my.textContent="Siparişlerim";my.style.marginRight="8px";
+        const list=document.createElement("div");list.style.marginTop="10px";
+        const SN={new:"Yeni",accepted:"Kabul edildi",shipped:"Yolda",delivered:"Teslim edildi",cancelled:"İptal"};
+        my.onclick=async()=>{
+          list.textContent="Yükleniyor...";
+          try{
+            const r=await fetch(API_URL+"/my-orders",{headers:{authorization:"Bearer "+m.token}});
+            if(r.status===401){localStorage.removeItem("kv_member");paintMember();list.textContent="Oturum süresi doldu. Lütfen tekrar giriş yapın.";return;}
+            const rows=await r.json();list.innerHTML="";
+            if(!rows.length){list.textContent="Henüz siparişiniz yok. Giriş yaptıktan sonra verdiğiniz siparişler burada görünür.";return;}
+            rows.forEach(o=>{const d=document.createElement("div");d.style.cssText="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px";
+              const h=document.createElement("b");h.textContent=o.ref+" · "+fmtPrice(Number(o.total_try));d.append(h);
+              (o.ky_order_items||[]).forEach(i=>{const l=document.createElement("div");l.style.cssText="font-size:13px;color:var(--muted)";l.textContent="• "+((i.ky_products||{}).name||"Ürün")+" × "+i.qty+" · "+(SN[i.status]||i.status)+(i.tracking?" · Takip: "+i.tracking:"");d.append(l);});
+              list.append(d);});
+          }catch(e){list.textContent="Siparişler alınamadı. Biraz sonra tekrar deneyin.";}
+        };
+        box.append(p,my,out,list);document.getElementById("legalModal").classList.remove("hidden");return;
       }
       let mode="in";
       const st="width:100%;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit";
