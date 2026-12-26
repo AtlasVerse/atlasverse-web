@@ -279,7 +279,8 @@
   .card:nth-child(2){background:linear-gradient(160deg,#8A6D3B,#0A1530 70%);}
   .card:nth-child(3){background:linear-gradient(160deg,#4a3320,#0A1530 70%);}
 </style>
-<link rel="icon" href="../icons/icon-192.png"><link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2B0A3D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Silkistania"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="canonical" href="https://atlasverse.co.uk/silkistania/">
 <meta name="description" content="Silkistania — ipeğin dünyası. Örnek gösterim / sample demonstration.">
 <style>
@@ -303,7 +304,7 @@
 
 
 <nav>
-  <div class="logo"><img src="../icons/icon-192.png" width="34" height="34" alt="Atlasverse"><div>SILKI<span>STANIA</span></div></div>
+  <div class="logo"><img src="icons/icon-192.png" width="38" height="38" alt="Silkistania"><div>SILKI<span>STANIA</span></div></div>
   <div class="nav-links">
     <a href="#koleksiyon"><span class="lang-tr">Koleksiyon</span><span class="lang-en">Collections</span></a>
     <a href="#hikaye"><span class="lang-tr">Hikâye</span><span class="lang-en">Story</span></a>
@@ -423,6 +424,7 @@
       st.textContent=tr?'Teşekkürler, listeye yazıldınız.':'Thank you, you are on the list.';document.getElementById('nlEmail').value='';})
     .catch(function(){st.textContent=tr?'Şu an kaydedilemedi, lütfen biraz sonra tekrar deneyin.':'Could not save right now, please try again shortly.';});
   });
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 })();
 </script>
 </body>
