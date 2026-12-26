@@ -24,8 +24,8 @@
     --brass:#6E5730; --brass-soft:#5A4726;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;overflow-x:hidden;}
-  body{overflow-x:hidden;
+  html{scroll-behavior:smooth;overflow-x:clip;}
+  body{overflow-x:clip;
     background:var(--bg); color:var(--text); font-family:'Jost',sans-serif; font-weight:300; line-height:1.6;
     -webkit-font-smoothing:antialiased; transition:background .45s ease, color .45s ease;
   }
@@ -255,6 +255,11 @@
   .phone-screen .cta-mini:hover{background:var(--brass);color:var(--bg);}
 
   footer{padding:50px 0;}
+  .co-block{text-align:center;padding-bottom:22px;font-size:12px;color:var(--muted);line-height:1.7;}
+  .co-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--text);letter-spacing:.06em;}
+  .co-lbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;opacity:.8;}
+  .co-line{font-style:normal;}
+  .co-block a{color:var(--brass);}
   .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:12px;}
 
   /* MODAL */
@@ -321,35 +326,14 @@
   /* ===== PETEK ARKA PLAN — küçük hücre, #0B3D2E, ekrana sabit (animasyon yok) ===== */
   body::before{
     content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cpath d='M14 0L28 8V24L14 32L0 24V8Z M14 32V48' fill='none' stroke='%230B3D2E' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cpath d='M14 0L28 8V24L14 32L0 24V8Z M14 32V48' fill='none' stroke='%230B3D2E' stroke-opacity='0.4' stroke-width='1.5'/%3E%3C/svg%3E");
     background-size:28px 48px; background-repeat:repeat;
   }
   body.light::before{opacity:.3;}
 
-  /* ===== PETEK ÜZERİNDE 7 RENK — başlığın altından 3. sıra, tam ortada, sabit; soldan sağa parlar ===== */
-  body::before{ background-position:50% var(--hdr,79px); }
-  #honeyColors{
-    position:fixed; z-index:-1; pointer-events:none;
-    top:calc(var(--hdr,79px) + 48px); left:50%; margin-left:-98px; width:196px; height:32px;
-    display:flex;
-  }
-  #honeyColors .hc{
-    display:block; flex:0 0 28px; opacity:1; overflow:visible;
-    filter:drop-shadow(0 0 0 var(--c)) drop-shadow(0 0 0 var(--c));
-    animation:hcGlow 3.2s ease-in-out infinite;
-  }
-  #honeyColors .hc:nth-child(1){--c:#1FA64A; animation-delay:2.4s;}
-  #honeyColors .hc:nth-child(2){--c:#F7F7F2; animation-delay:2.6s;}
-  #honeyColors .hc:nth-child(3){--c:#1F5FE0; animation-delay:2.8s;}
-  #honeyColors .hc:nth-child(4){--c:#D82A2A; animation-delay:3.0s;}
-  #honeyColors .hc:nth-child(5){--c:#8A5026; animation-delay:3.2s;}
-  #honeyColors .hc:nth-child(6){--c:#FFC800; animation-delay:3.4s;}
-  #honeyColors .hc:nth-child(7){--c:#B5B5B5; animation-delay:3.6s;}
-  @keyframes hcGlow{
-    0%,30%,100%{opacity:1; filter:drop-shadow(0 0 0 var(--c)) drop-shadow(0 0 0 var(--c));}
-    10%{opacity:1; filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 16px var(--c));}
-  }
-  @media (prefers-reduced-motion: reduce){ #honeyColors .hc{animation:none;} }
+  /* ===== 7 RENK PETEK ŞERİDİ — başlığın içinde, sabit, hareketsiz (göz yormaz) ===== */
+  #honeyColors{display:flex;justify-content:center;gap:2px;padding:3px 0 6px;pointer-events:none;}
+  #honeyColors .hc{display:block;width:22px;height:25px;flex:0 0 22px;}
   /* ===== GİRİŞ ANİMASYONU — 7 Temel Renk Dalgası ===== */
   #introOverlay{
     position:fixed; inset:0; z-index:9999; background:var(--onyx);
@@ -405,7 +389,6 @@
   <div class="intro-bar"></div><div class="intro-bar"></div><div class="intro-bar"></div>
   <div class="intro-bar"></div><div class="intro-bar"></div><div class="intro-bar"></div><div class="intro-bar"></div>
 </div><span class="intro-word">7RENKMONT</span></div>
-<div id="honeyColors" aria-hidden="true"><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#1FA64A" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#F7F7F2" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#1F5FE0" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#D82A2A" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#8A5026" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#FFC800" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#111111" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg></div>
 
 <header id="siteHeader">
   <nav class="wrap">
@@ -424,6 +407,7 @@
       </div>
     </div>
   </nav>
+  <div id="honeyColors" aria-hidden="true"><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#1FA64A" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#F7F7F2" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#1F5FE0" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#D82A2A" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#8A5026" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#FFC800" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg><svg class="hc" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true" focusable="false"><polygon points="14,0.6 27.4,8.3 27.4,23.7 14,31.4 0.6,23.7 0.6,8.3" fill="#111111" stroke="rgba(140,140,140,0.6)" stroke-width="1"/></svg></div>
 </header>
 
 <section class="hero">
@@ -558,12 +542,20 @@
 </section>
 
 <footer>
-  <div class="wrap" style="text-align:center;padding-bottom:16px;font-size:11.5px;letter-spacing:0.08em;">
+  <div class="wrap" style="text-align:center;padding-bottom:14px;font-size:11.5px;letter-spacing:0.08em;">
     <a href="../" style="color:var(--brass);font-weight:600;">ATLASVERSE</a>
     <span style="color:var(--muted);margin:0 8px;">→</span>
     <a href="../digitalia/" style="color:var(--brass);font-weight:600;">DIGITALIA GROUP</a>
     <span style="color:var(--muted);margin:0 8px;">→</span>
-    <a href="../dorydat/" style="color:var(--brass);font-weight:600;">Powered by DORYDAT.com</a>
+    <a href="../dorydat/" style="color:var(--brass);font-weight:600;">Powered by Dorydat Technologies</a>
+  </div>
+  <div class="wrap co-block">
+    <div class="co-name">AtlasVerse Digitalia Group Ltd</div>
+    <div class="co-line" data-i18n="ft_reg">İngiltere ve Galler'de kayıtlı şirket · Şirket No: 17450225</div>
+    <div class="co-line"><a href="https://find-and-update.company-information.service.gov.uk/company/17450225" target="_blank" rel="noopener" data-i18n="ft_verify">Companies House'da doğrula</a></div>
+    <div class="co-lbl" data-i18n="ft_office">Kayıtlı ofis</div>
+    <address class="co-line">71-75 Shelton Street, Covent Garden<br>London WC2H 9JQ, United Kingdom</address>
+    <div class="co-line"><a href="https://atlasverse.co.uk">atlasverse.co.uk</a> · <a href="mailto:atlas@atlasverse.co.uk">atlas@atlasverse.co.uk</a></div>
   </div>
   <div class="wrap foot-row">
     <div class="mono">7RENKMONT.COM</div>
@@ -1327,6 +1319,7 @@ const translations = {
     err_kvkk:"Devam etmek için Gizlilik Politikası'nı kabul etmelisiniz.",
     nav_logout:"Çıkış Yap", status_pending_short:"Onay Bekliyor",
     sample_ribbon:"Örnek gösterim — renkler, ürünler ve tarama sonuçları temsilidir.",
+    ft_reg:"İngiltere ve Galler'de kayıtlı şirket · Şirket No: 17450225", ft_verify:"Companies House'da doğrula", ft_office:"Kayıtlı ofis",
     demo_note:"Örnek gösterim: hesaplar kaydedilmez, sayfa yenilenince silinir. Gerçek şifrenizi yazmayın.",
   },
   en:{
@@ -1389,6 +1382,7 @@ const translations = {
     err_kvkk:"You must accept the Privacy Policy to continue.",
     nav_logout:"Sign Out", status_pending_short:"Pending Approval",
     sample_ribbon:"Sample demonstration — colours, products and scan results are illustrative.",
+    ft_reg:"Registered in England and Wales · Company No. 17450225", ft_verify:"Verify on Companies House", ft_office:"Registered office",
     demo_note:"Sample demonstration: accounts are not saved and are cleared when the page reloads. Do not type a real password.",
   }
 };
