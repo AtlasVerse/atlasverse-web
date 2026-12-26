@@ -195,6 +195,9 @@
   .id-badge { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 2px 8px; border-radius: 6px; background: var(--chip-bg); color: var(--chip-fg); border: 1px solid var(--chip-bd); }
   .badges-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .badge { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid; white-space: nowrap; }
+  .badge-live, .sun-card-badge.sun-live { animation: avBadge 1.6s ease-in-out infinite; }
+  @keyframes avBadge { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(47,191,113,0); } 50% { opacity: .55; box-shadow: 0 0 10px 2px rgba(47,191,113,.6); } }
+  @media (prefers-reduced-motion: reduce) { .badge-live, .sun-card-badge.sun-live { animation: none; } }
   .card-pulse { position: relative; border-color: #2fbf71 !important; animation: avPulse 2.2s ease-in-out infinite; }
   @keyframes avPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(47,191,113,.0), 0 0 6px rgba(47,191,113,.25); } 50% { box-shadow: 0 0 0 3px rgba(47,191,113,.30), 0 0 22px rgba(47,191,113,.55); } }
   @media (prefers-reduced-motion: reduce) { .card-pulse { animation: none; box-shadow: 0 0 0 2px rgba(47,191,113,.4); } }
