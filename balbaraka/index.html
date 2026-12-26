@@ -405,7 +405,7 @@
           🍯 <span data-tr="Tüketici Vitrini (Doğal Hasatlar)" data-en="Consumer Showcase (Pure Harvests)">Tüketici Vitrini (Doğal Hasatlar)</span>
         </button>
         <button type="button" onclick="switchMainTab('arici')" id="tab-btn-arici" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-100/80 dark:bg-stone-800 text-amber-950 dark:text-amber-200 hover:bg-amber-200/70 dark:hover:bg-stone-700 transition">
-          🐝 <span data-tr="Arıcı Paneli (Hasat Ekle)" data-en="Beekeeper Panel (Add Harvest)">Arıcı Paneli (Hasat Ekle)</span>
+          🐝 <span data-tr="Arıcı Başvurusu" data-en="Beekeeper Application">Arıcı Başvurusu</span>
         </button>
       </div>
 
@@ -428,36 +428,21 @@
     <section id="view-arici" class="hidden">
       <div class="max-w-2xl mx-auto rounded-2xl bg-white dark:bg-stone-900 border border-amber-400/70 p-6 shadow-md space-y-4">
         <div class="border-b border-amber-200/70 dark:border-stone-800 pb-3">
-          <h2 class="font-extrabold text-lg brand-text" data-tr="Yeni Hasat Kaydı Oluştur" data-en="Register New Harvest">
-            Yeni Hasat Kaydı Oluştur
+          <h2 class="font-extrabold text-lg brand-text" data-tr="Arıcı Başvurusu" data-en="Beekeeper Application">
+            Arıcı Başvurusu
           </h2>
-          <p class="text-xs text-slate-600 dark:text-amber-200/70" data-tr="Eklediğiniz hasat Balbaraka.com vitrinine eklenir ve SSICORE üzerinden Bahceden.com ile NovaBank.ing (Nova Kasa) siciline çift taraflı işlenir." data-en="Your harvest appears on Balbaraka.com and syncs bi-directionally with Bahceden.com and NovaBank.ing (Nova Kasa) via SSICORE.">
-            Eklediğiniz hasat Balbaraka.com vitrinine eklenir ve SSICORE üzerinden Bahceden.com ile NovaBank.ing (Nova Kasa) siciline çift taraflı işlenir.
-          </p>
+          <p class="text-xs text-slate-600 dark:text-amber-200/70">Başvurun incelenir; onaylanırsa sana ürün ekleme kodu gönderilir. Her ürün yayından önce kontrol edilir. Ödeme bilgisi istenmez.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div>
-            <label class="block font-bold mb-1" data-tr="Ürün Adı" data-en="Product Name">Ürün Adı</label>
-            <input id="new-prod-name" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none focus:border-amber-500" placeholder="Örn: Kaçkar Yayla Çiçek Balı" />
-          </div>
-          <div>
-            <label class="block font-bold mb-1" data-tr="Arıcı / Arılık Adı" data-en="Beekeeper / Apiary Name">Arıcı / Arılık Adı</label>
-            <input id="new-prod-keeper" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none focus:border-amber-500" placeholder="Örn: Çamlıhemşin Doğal Arılığı" />
-          </div>
-          <div>
-            <label class="block font-bold mb-1" data-tr="Bölge / Yayla (Türkiye)" data-en="Region / Highland (Türkiye)">Bölge / Yayla (Türkiye)</label>
-            <input id="new-prod-region" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none focus:border-amber-500" placeholder="Örn: Rize • Türkiye" />
-          </div>
-          <div>
-            <label class="block font-bold mb-1" data-tr="Fiyat (₺)" data-en="Price (₺)">Fiyat (₺)</label>
-            <input id="new-prod-price" type="number" min="50" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none focus:border-amber-500" placeholder="Örn: 850" />
-          </div>
+          <input id="ap-name" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="Ad soyad / arılık adı" />
+          <input id="ap-mail" type="email" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="E-posta" />
+          <input id="ap-phone" type="tel" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="Telefon (isteğe bağlı)" />
+          <input id="ap-city" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="Bölge / yayla (Türkiye)" />
+          <textarea id="ap-note" rows="2" class="sm:col-span-2 w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="Ne tür ürünler sunuyorsun?"></textarea>
         </div>
-
-        <button type="button" onclick="addNewBeekeeperHarvest()" class="w-full py-3 rounded-xl brand-gradient text-white font-extrabold text-xs shadow hover:opacity-95 transition">
-          🐝 <span data-tr="Hasadı SSICORE Çekirdeğine Mühürle ve Yayınla" data-en="Seal & Publish Harvest to SSICORE">Hasadı SSICORE Çekirdeğine Mühürle ve Yayınla</span>
-        </button>
+        <button type="button" onclick="applyBeekeeper()" class="w-full py-3 rounded-xl brand-gradient text-white font-extrabold text-xs shadow hover:opacity-95 transition">🐝 Arıcı Başvurusunu Gönder</button>
+        <a href="aricipaneli/" class="block text-center text-xs font-bold underline brand-text">Onaylı arıcı girişi (ürün ekle) →</a>
       </div>
     </section>
 
@@ -671,6 +656,24 @@
     </div>
   </div>
 
+  <div id="req-modal" class="fixed inset-0 z-[2147483645] bg-stone-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-stone-900 rounded-2xl border border-amber-400 overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="p-3.5 bg-amber-50 dark:bg-stone-950 border-b border-amber-200 dark:border-stone-800 flex items-center justify-between gap-2">
+        <h3 id="req-title" class="font-extrabold text-sm brand-text truncate">Ön talep</h3>
+        <button type="button" data-close-modal="req-modal" class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold shrink-0">Kapat ✕</button>
+      </div>
+      <div class="p-4 space-y-2.5 text-xs">
+        <div id="req-sizes" class="flex flex-wrap gap-1.5"></div>
+        <div id="req-cols" class="flex flex-wrap gap-1.5"></div>
+        <input id="req-qty" type="number" min="1" max="99" value="1" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="Adet" />
+        <input id="req-name" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="Adın soyadın" />
+        <input id="req-contact" type="text" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="Telefon veya e-posta" />
+        <textarea id="req-note" rows="2" class="w-full p-2.5 rounded-xl border border-amber-300 dark:border-stone-700 bg-transparent outline-none" placeholder="Notun (isteğe bağlı)"></textarea>
+        <button type="button" onclick="sendRealRequest()" class="w-full py-2.5 rounded-xl brand-gradient text-white font-extrabold">Ön Talebi Gönder (ödeme yok)</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Bildirimi -->
   <div id="bbk-toast" class="fixed top-20 right-4 z-[2147483646] hidden max-w-xs sm:max-w-sm px-4 py-3 rounded-xl bg-stone-900 text-amber-50 text-xs font-semibold shadow-xl border border-amber-400"></div>
 
@@ -766,7 +769,7 @@
     let activeNovaStars = 5;
     let selectedAuthRoleName = "Tüketici";
     let currentLang = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
-    const MODAL_IDS = ["telemetry-modal", "kovan-modal", "nova-modal", "auth-modal"];
+    const MODAL_IDS = ["telemetry-modal", "kovan-modal", "nova-modal", "auth-modal", "req-modal"];
 
     // --- KESİN KAPATMA & MOBİL GERİ TUŞU (POPSTATE) YÖNETİMİ ---
     function openModal(id) {
@@ -936,7 +939,8 @@
           : "bg-amber-50 text-amber-950 border-amber-300/80 dark:bg-stone-800 dark:text-amber-200 dark:border-stone-700";
 
         return `
-          <article class="rounded-2xl bg-white/95 dark:bg-stone-900/95 border border-amber-300/70 dark:border-stone-800 hover:border-amber-500 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+          ${p.real ? realCard(p, name, region) : ""}
+          ${p.real ? "" : `<article class="rounded-2xl bg-white/95 dark:bg-stone-900/95 border border-amber-300/70 dark:border-stone-800 hover:border-amber-500 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
             <div class="p-4 sm:p-5 space-y-3.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-400/50">
@@ -986,9 +990,64 @@
                 </button>
               </div>
             </div>
-          </article>
+          </article>`}
         `;
       }).join("");
+    }
+
+    const SB_URL = "https://wnlskzjsyaxmgiakvwop.supabase.co", SB_KEY = "sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA";
+    function rpc(fn, args) {
+      return fetch(SB_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY }, body: JSON.stringify(args || {}) })
+        .then(r => r.text().then(x => { if (!r.ok) throw new Error(r.status); return x ? JSON.parse(x) : null; }));
+    }
+    function esc2(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+    function realCard(p, name, region) {
+      const bg = p.photo ? `background:url(${p.photo}) center/cover no-repeat` : "background:#fde68a";
+      return `<article class="rounded-2xl bg-white/95 dark:bg-stone-900/95 border border-amber-300/70 dark:border-stone-800 hover:border-amber-500 shadow-sm overflow-hidden flex flex-col">
+        <div style="height:150px;${bg}"></div>
+        <div class="p-4 space-y-1.5">
+          <h3 class="font-extrabold text-base leading-snug">${esc2(name)}</h3>
+          <p class="text-xs font-semibold brand-text">${esc2(p.beekeeper)}</p>
+          ${p.descr ? `<p class="text-[12px] text-slate-600 dark:text-amber-200/70">${esc2(p.descr)}</p>` : ""}
+          <p class="text-[11px] text-slate-500">${esc2((p.sizes || []).join(" • "))}${p.price ? " • " + esc2(p.price) : ""}</p>
+        </div>
+        <div class="px-4 pb-4 mt-auto"><button type="button" onclick="openReq('${p.id}')" class="w-full py-2.5 rounded-xl brand-bg text-white text-xs font-bold">${currentLang === "tr" ? "Ön Talep Bırak" : "Leave Pre-Request"}</button></div>
+      </article>`;
+    }
+    let reqProd = null, reqSize = "", reqCol = "";
+    function chipRow(id, arr, setter) {
+      const box = document.getElementById(id);
+      box.innerHTML = (arr || []).map((v, i) => `<button type="button" data-v="${esc2(v)}" class="px-3 py-1.5 rounded-full border border-amber-300 font-bold ${i === 0 ? "bg-amber-400 text-stone-950" : ""}">${esc2(v)}</button>`).join("");
+      box.querySelectorAll("button").forEach(b => b.onclick = () => { setter(b.getAttribute("data-v")); box.querySelectorAll("button").forEach(x => x.classList.remove("bg-amber-400", "text-stone-950")); b.classList.add("bg-amber-400", "text-stone-950"); });
+      setter(arr && arr.length ? arr[0] : "");
+    }
+    function openReq(id) {
+      reqProd = PRODUCTS.find(p => String(p.id) === String(id)); if (!reqProd) return;
+      document.getElementById("req-title").textContent = reqProd.nameTr;
+      chipRow("req-sizes", reqProd.sizes, v => reqSize = v);
+      chipRow("req-cols", reqProd.cols, v => reqCol = v);
+      openModal("req-modal");
+    }
+    function sendRealRequest() {
+      const n = document.getElementById("req-name").value.trim(), c = document.getElementById("req-contact").value.trim();
+      if (n.length < 2 || c.length < 3) { showToast("Lütfen adını ve iletişim bilgini yaz."); return; }
+      rpc("balbaraka_request", { p_product: reqProd.id, p_size: reqSize, p_colour: reqCol, p_qty: parseInt(document.getElementById("req-qty").value, 10) || 1, p_name: n, p_contact: c, p_note: document.getElementById("req-note").value.trim() })
+        .then(() => { closeModal("req-modal"); showToast("Ön talebin alındı. Arıcı seninle iletişime geçecek."); })
+        .catch(() => showToast("Şu an gönderilemedi. Biraz sonra tekrar dene."));
+    }
+    function applyBeekeeper() {
+      const n = document.getElementById("ap-name").value.trim(), m = document.getElementById("ap-mail").value.trim().toLowerCase();
+      if (n.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { showToast("Lütfen adını ve geçerli bir e-posta yaz."); return; }
+      rpc("balbaraka_apply", { p_kind: "beekeeper", p_name: n, p_email: m, p_phone: document.getElementById("ap-phone").value.trim(), p_city: document.getElementById("ap-city").value.trim(), p_note: document.getElementById("ap-note").value.trim() })
+        .then(() => { showToast("Başvurun alındı. İncelenince e-postayla yazacağız."); ["ap-name","ap-mail","ap-phone","ap-city","ap-note"].forEach(i => document.getElementById(i).value = ""); })
+        .catch(() => showToast("Şu an gönderilemedi. Biraz sonra tekrar dene."));
+    }
+    function loadReal() {
+      rpc("balbaraka_products").then(rows => {
+        if (!rows || !rows.length) return;
+        const real = rows.map(r => ({ id: r.id, real: true, nameTr: r.title, nameEn: r.title_en || r.title, beekeeper: r.supplier, descr: r.descr, photo: r.photo, sizes: r.sizes, cols: r.colours, price: r.price_note, regionTr: "Türkiye", regionEn: "Türkiye" }));
+        PRODUCTS.unshift(...real); renderProducts();
+      }).catch(() => {});
     }
 
     function handleLike(id) {
@@ -1194,6 +1253,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       bindUniversalCloseHandlers();
       applyLanguage();
+      loadReal();
       window.SSICORE.runLiveHandshake("CLOUDAEFRE_AEFEA_BOOT");
       renderTelemetry();
     });
