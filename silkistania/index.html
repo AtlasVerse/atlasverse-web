@@ -404,13 +404,15 @@
     root.setAttribute('lang',l);
     document.getElementById('nlEmail').placeholder=l==='tr'?'e-posta adresiniz':'your e-mail';
   }
-  root.setAttribute('data-lang',get('av_lang','tr'));
-  root.setAttribute('data-theme',get('av_theme','dark'));
+  var sl=get('silk_lang','');if(sl!=='tr'&&sl!=='en'){var nl=(navigator.language||'').slice(0,2).toLowerCase();sl=(nl==='tr')?'tr':(nl?'en':'tr');}
+  var st0=get('silk_theme','dark');if(st0!=='dark'&&st0!=='light')st0='dark';
+  root.setAttribute('data-lang',sl);
+  root.setAttribute('data-theme',st0);
   paint();
   document.getElementById('langToggle').addEventListener('click',function(){
-    var n=root.getAttribute('data-lang')==='tr'?'en':'tr';root.setAttribute('data-lang',n);set('av_lang',n);paint();});
+    var n=root.getAttribute('data-lang')==='tr'?'en':'tr';root.setAttribute('data-lang',n);set('silk_lang',n);paint();});
   document.getElementById('themeToggle').addEventListener('click',function(){
-    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);set('av_theme',n);paint();});
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);set('silk_theme',n);paint();});
   var SB='https://wnlskzjsyaxmgiakvwop.supabase.co', KEY='sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA';
   document.getElementById('nlForm').addEventListener('submit',function(ev){
     ev.preventDefault();
