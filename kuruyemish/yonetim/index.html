@@ -105,6 +105,7 @@ function decide(id,ok,name,email,phone){
     $('cl').onclick=function(){closeSheet();home()};
   }).catch(function(e){toast(e&&e.msg==='zaten karar verildi'?'Bu başvuruya zaten karar verilmiş.':'Olmadı.');home()});
 }
+function addEyes(root){(root||document).querySelectorAll('input[type=password]').forEach(function(i){if(i.dataset.eye)return;i.dataset.eye='1';var w=document.createElement('div');w.style.cssText='position:relative';i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight='46px';var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Şifreyi göster / gizle');b.style.cssText='position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;cursor:pointer;color:inherit;opacity:.75;display:flex;align-items:center;justify-content:center;padding:0';var on='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',off='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.1A10.7 10.7 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M1 1l22 22"/></svg>';b.innerHTML=on;b.onclick=function(){var show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?off:on;i.focus();};w.appendChild(b);});}
+new MutationObserver(function(){addEyes($('app'))}).observe($('app'),{childList:true,subtree:true});
 start();
-
 </script></body></html>

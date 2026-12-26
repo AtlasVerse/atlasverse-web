@@ -723,7 +723,12 @@
         }catch(x){msg.textContent="Bağlantı kurulamadı.";}
         go.disabled=false;
       };
-      row.append(bi,bu);box.append(row,name,mail,pw,go,msg);draw();
+      const eyeOn='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',eyeOff='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.1A10.7 10.7 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M1 1l22 22"/></svg>';
+      const pww=document.createElement("div");pww.style.position="relative";pw.style.paddingRight="46px";
+      const eye=document.createElement("button");eye.type="button";eye.setAttribute("aria-label","Şifreyi göster / gizle");eye.innerHTML=eyeOn;eye.style.cssText="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;cursor:pointer;color:inherit;opacity:.75;display:flex;align-items:center;justify-content:center;padding:0";
+      eye.onclick=()=>{const sh=pw.type==="password";pw.type=sh?"text":"password";eye.innerHTML=sh?eyeOff:eyeOn;pw.focus();};
+      pww.append(pw,eye);
+      row.append(bi,bu);box.append(row,name,mail,pww,go,msg);draw();
       document.getElementById("legalModal").classList.remove("hidden");
     }
     function beSupplier(){
