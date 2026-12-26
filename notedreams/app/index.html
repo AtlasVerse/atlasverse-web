@@ -16829,8 +16829,8 @@ M["app"]=function(module,exports,require,process){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = NoteDream;
 const react_1 = require("react");
-// E-posta toplama adresi (örn. Supabase REST ya da Make.com webhook). Boşsa e-postalar yalnızca bu cihazda tutulur.
-const WAITLIST_URL = "";
+// AtlasVerse ortak e-posta listesi (Supabase, yalnızca ekleme; liste yönetim panelinde platforma göre görünür).
+const WAITLIST = { url: "https://wnlskzjsyaxmgiakvwop.supabase.co", key: "sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA", platform: "notedreams" };
 const API_URL = "https://api.anthropic.com/v1/messages";
 const PRIVACY = [
     { value: "private", label: "🔒 Sadece Ben", desc: "Kimse göremez" },
@@ -17481,12 +17481,10 @@ function NoteDream() {
             localStorage.setItem(k, JSON.stringify(a));
         }
         catch (e) { }
-        if (WAITLIST_URL) {
-            try {
-                fetch(WAITLIST_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, source: src, lang }) }).catch(() => { });
-            }
-            catch (e) { }
+        try {
+            fetch(WAITLIST.url + "/rest/v1/rpc/join_waitlist", { method: "POST", headers: { "Content-Type": "application/json", apikey: WAITLIST.key }, body: JSON.stringify({ p_platform: WAITLIST.platform, p_email: email, p_source: src, p_lang: lang }) }).catch(() => { });
         }
+        catch (e) { }
     };
     const submitWait = () => {
         const m = waitMail.trim().toLowerCase();
