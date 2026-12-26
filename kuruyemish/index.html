@@ -139,6 +139,12 @@
     .stat{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
     .share-wa,.share-tg{display:inline-block;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;text-decoration:none;color:#fff;background:#25D366}
     .share-tg{background:#229ED9}
+    .live{margin:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);max-height:56vh;overflow:auto;text-align:start}
+    .live .lr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:start;opacity:0;animation:lrIn .25s ease forwards}
+    .live .lr b{display:block;font-size:14px}.live .lr small{color:var(--muted);font-size:12px}
+    .live .lr .tg{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--tint);color:var(--accent-2)}
+    .live .lh{padding:8px 12px;font-size:12px;color:var(--muted);position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line)}
+    @keyframes lrIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   </style>
 </head>
 <body>
@@ -163,7 +169,8 @@
       <h1 id="heroTitle">Üreticiden Sofraya <em>Kuruyemiş</em> Pazarı</h1>
       <div class="motto">İhtiyacıma evet, yetere evet, israfa hayır</div>
       <p style="color:var(--muted);margin:8px 0">Dalından &amp; harmanından fırına. Alıcıyı üretici ve satıcıyla buluşturan aracı plâtform.</p>
-      <input class="field" id="searchInput" placeholder="Ara: fıstık, fındık, kayısı..." oninput="renderAll()" />
+      <input class="field" id="searchInput" placeholder="Ara: ürün, satıcı, üretici, dükkan..." oninput="renderAll();renderLive()" autocomplete="off" />
+      <div id="liveResults" class="live hidden"></div>
       <div class="cta">
         <button class="primary" onclick="document.getElementById('catBar').scrollIntoView()">Ürün Ara</button>
         <button onclick="beSupplier()">Satıcı Ol</button>
@@ -614,6 +621,28 @@
       draw("roast","roastGrid");
     }
     function renderAll() { renderCatalog(); buildCatBar(); }
+    const AREA_NAMES={market:"Ürün",producers:"Üretici",shops:"Dükkan",services:"Hizmet",roast:"Kavrum"};
+    let liveMax=40;
+    function renderLive(more){
+      const box=document.getElementById("liveResults");
+      const q=document.getElementById("searchInput").value.trim().toLocaleLowerCase("tr");
+      if(!q){box.classList.add("hidden");box.innerHTML="";liveMax=40;return;}
+      if(!more)liveMax=40;
+      const hit=CATALOG.filter(i=>i&&i.name&&[i.name,i.origin||"",CAT_NAMES[i.cat]||i.cat||"",AREA_NAMES[i.area]||""].some(t=>String(t).toLocaleLowerCase("tr").includes(q)))
+        .sort((a,b)=>String(a.name).localeCompare(String(b.name),"tr"));
+      box.classList.remove("hidden");
+      if(!hit.length){box.innerHTML='<div class="lh">Sonuç yok. Başka bir harf deneyin.</div>';return;}
+      const shown=hit.slice(0,liveMax);
+      box.innerHTML='<div class="lh">'+hit.length+' sonuç · A-Z sırayla</div>'+shown.map((i,n)=>`<button class="lr" style="animation-delay:${Math.min(n,14)*35}ms" data-id="${esc(i.id)}" onclick="openLive(this.dataset.id)"><span><b>${esc(i.name)}</b><small>${esc(i.origin||"")}${i.priceTry>0?" · "+fmtPrice(i.priceTry):""}</small></span><span class="tg">${esc(AREA_NAMES[i.area]||"")}</span></button>`).join("")+(hit.length>liveMax?'<button class="lr" style="opacity:1;animation:none;justify-content:center;font-weight:700" onclick="liveMax+=40;renderLive(true)">Daha fazla göster</button>':"");
+    }
+    function openLive(id){
+      const it=CATALOG.find(x=>x.id===id);if(!it)return;
+      if(it.area==="market"&&it.priceTry>0){addKesem(id);alert(it.name+" kesemize eklendi.");return;}
+      setTab(it.area==="market"?"market":it.area);
+      const g=document.getElementById({market:"marketGrid",producers:"producersGrid",shops:"shopsGrid",services:"servicesGrid",roast:"roastGrid"}[it.area]);
+      if(g)g.scrollIntoView({behavior:"smooth"});
+    }
+
 
     function shareKesem(){const t=state.kesem.map(x=>x.name+' x '+x.qty).join(', ');const w=document.getElementById('kesemWaBtn'),g=document.getElementById('kesemTgBtn');if(w)w.href='https://wa.me/?text='+encodeURIComponent('kuruyemish.com kesem: '+t);if(g)g.href='https://t.me/share/url?url='+encodeURIComponent('https://atlasverse.co.uk/kuruyemish/')+'&text='+encodeURIComponent(t);}
     function updateCount(){shareKesem();const n=state.kesem.reduce((s,x)=>s+x.qty,0);document.getElementById("kesemCount").textContent=n;return n;}
