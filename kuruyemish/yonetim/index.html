@@ -59,7 +59,7 @@ function start(){
   }).catch(function(){$('app').innerHTML='<p class="note">Bağlantı kurulamadı. Biraz sonra tekrar dene.</p>'});
 }
 function home(){
-  var fn={apps:'kuruyemish_admin_apps',sups:'kuruyemish_admin_suppliers',orders:'kuruyemish_admin_orders'}[tab];
+  var fn={apps:'kuruyemish_admin_apps',sups:'kuruyemish_admin_suppliers',orders:'kuruyemish_admin_orders',members:'kuruyemish_admin_members'}[tab];
   rpc(fn,{p_key:key}).then(function(d){
     try{sessionStorage.setItem('ky_admin',key)}catch(e){}
     $('outb').style.display='';$('outb').onclick=function(){key='';try{sessionStorage.removeItem('ky_admin')}catch(e){}location.reload()};
@@ -67,7 +67,7 @@ function home(){
   }).catch(function(){key='';try{sessionStorage.removeItem('ky_admin')}catch(e){}toast('Anahtar yanlış.');loginForm()});
 }
 function show(d){
-  $('app').innerHTML='<div class="row" id="tabs"><button class="pill" data-t="apps">Başvurular</button><button class="pill" data-t="sups">Satıcılar</button><button class="pill" data-t="orders">Siparişler</button></div><div id="body"></div>';
+  $('app').innerHTML='<div class="row" id="tabs"><button class="pill" data-t="apps">Başvurular</button><button class="pill" data-t="sups">Satıcılar</button><button class="pill" data-t="orders">Siparişler</button><button class="pill" data-t="members">Üyeler</button></div><div id="body"></div>';
   $('tabs').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===tab);b.onclick=function(){tab=b.getAttribute('data-t');home()}});
   var B=$('body');
   if(tab==='apps'){
@@ -79,6 +79,8 @@ function show(d){
   }else if(tab==='sups'){
     B.innerHTML=d.length?d.map(function(s){return '<div class="card"><div class="t">'+esc(s.name)+'<span class="st '+(s.active?'ok':'bad')+'">'+(s.active?'Aktif':'Kapalı')+'</span></div><div class="m">'+s.products+' ürün · '+s.orders+' sipariş kalemi</div><button class="btn no" data-t="'+s.id+'" data-a="'+(s.active?0:1)+'">'+(s.active?'Durdur':'Yeniden aç')+'</button></div>'}).join(''):'<p class="note">Henüz satıcı yok.</p>';
     B.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){rpc('kuruyemish_admin_toggle',{p_key:key,p_id:b.getAttribute('data-t'),p_active:b.getAttribute('data-a')==='1'}).then(function(){toast('Tamam.');home()}).catch(function(){toast('Olmadı.')})}});
+  }else if(tab==='members'){
+    B.innerHTML=d.length?'<p class="note">'+d.length+' üye</p>'+d.map(function(u){return '<div class="card"><div class="t">'+esc(u.name||'-')+'</div><div class="m">'+esc(u.email)+'</div><div class="m">Üye olma: '+esc(fdate(u.created_at))+(u.last_sign_in_at?' · Son giriş: '+esc(fdate(u.last_sign_in_at)):'')+'</div></div>'}).join(''):'<p class="note">Henüz üye yok.</p>';
   }else{
     var SN={new:'Yeni',accepted:'Kabul edildi',shipped:'Yolda',delivered:'Teslim',cancelled:'İptal'};
     B.innerHTML=d.length?d.map(function(o){return '<div class="card"><div class="t">'+esc(o.ref)+' · '+tl(o.total_try)+'</div><div class="m"><b>'+esc(o.name)+'</b> · '+esc(o.contact)+'</div><div class="m">'+esc(o.address)+'</div><div class="m">'+esc(fdate(o.created_at))+'</div>'+(o.items||[]).map(function(i){return '<div class="m">• '+esc(i.name)+' × '+i.qty+' · '+esc(i.supplier)+' · '+esc(SN[i.status]||i.status)+(i.tracking?' · '+esc(i.tracking):'')+'</div>'}).join('')+'</div>'}).join(''):'<p class="note">Henüz sipariş yok.</p>';

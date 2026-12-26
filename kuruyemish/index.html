@@ -670,7 +670,7 @@
         if(mode==="up"&&n.length<2)return msg.textContent="Adınızı yazın.";
         go.disabled=true;msg.textContent="";
         try{
-          const r=mode==="up"?await authCall("/signup",{email:e,password:pwv,data:{name:n}}):await authCall("/token?grant_type=password",{email:e,password:pwv});
+          const r=mode==="up"?await authCall("/signup",{email:e,password:pwv,data:{name:n,site:"kuruyemish"}}):await authCall("/token?grant_type=password",{email:e,password:pwv});
           if(r.ok&&r.j.access_token){const u=r.j.user||{};localStorage.setItem("kv_member",JSON.stringify({email:e,name:(u.user_metadata&&u.user_metadata.name)||n||"",token:r.j.access_token}));paintMember();closeLegal();alert(mode==="up"?"Üyeliğiniz oluşturuldu.":"Hoş geldiniz.");}
           else if(r.ok&&mode==="up"){msg.textContent="Üyelik oluşturuldu. E-postanıza gelen bağlantıyla doğrulayın, sonra giriş yapın.";}
           else{const t=String(r.j.error_code||r.j.msg||r.j.error_description||"");
