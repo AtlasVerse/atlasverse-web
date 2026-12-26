@@ -17383,7 +17383,16 @@ const I18N_ENDPOINT = ""; // Next.js sürümünde "/api/i18n" (Supabase önbelle
 const RTL_LANGS = ["ar", "he", "fa", "ur"];
 function NoteDream() {
     const [view, setView] = (0, react_1.useState)("home");
-    const [dreams, setDreams] = (0, react_1.useState)(INITIAL_DREAMS);
+    const [dreams, setDreams] = (0, react_1.useState)(() => { try {
+        const x = JSON.parse(localStorage.getItem("nd_dreams") || "null");
+        if (Array.isArray(x) && x.length)
+            return x;
+    }
+    catch (e) { } return INITIAL_DREAMS; });
+    (0, react_1.useEffect)(() => { try {
+        localStorage.setItem("nd_dreams", JSON.stringify(dreams));
+    }
+    catch (e) { } }, [dreams]);
     const [form, setForm] = (0, react_1.useState)({ title: "", text: "", mood: "😴", privacy: "private", tags: "", pledge: false });
     const [dreamDT, setDreamDT] = (0, react_1.useState)(null);
     const [showDTP, setShowDTP] = (0, react_1.useState)(false);
@@ -18248,6 +18257,9 @@ function NoteDream() {
         React.createElement("div", { style: S.ph },
             React.createElement("button", { style: S.back, onClick: () => setView("home") }, "\u2190"),
             React.createElement("h2", { style: { fontFamily: "Georgia,serif", fontSize: 19, color: "#F5F3FF", margin: 0 } }, "R\u00FCya Kaydet")),
+        React.createElement("div", { style: { fontSize: 12, color: "#C8C0E8", background: "rgba(124,111,224,0.14)", border: "1px solid rgba(124,111,224,0.3)", borderRadius: 10, padding: "8px 12px", marginBottom: 10, lineHeight: 1.5 } },
+            "\uD83D\uDCBE ",
+            L("Önizleme: rüyaların bu cihazda saklanır. Hesaplar arası eşitleme canlı sürümde açılacak.", "Preview: your dreams are kept on this device. Syncing across devices opens in the live version.")),
         React.createElement("div", { style: { ...S.card, padding: 14 } },
             React.createElement("label", { style: S.lbl }, "\uD83C\uDFB5 Ortam Sesi"),
             React.createElement("div", { style: { display: "flex", gap: 7, flexWrap: "wrap" } }, AMBIENCE.map(a => React.createElement("button", { key: a.id, onClick: () => setAmbience(a.id), style: { padding: "6px 11px", background: ambience === a.id ? "rgba(124,111,224,0.3)" : "rgba(10,11,26,0.4)", border: ambience === a.id ? "1px solid #7C6FE0" : "1px solid rgba(124,111,224,0.17)", borderRadius: 10, color: ambience === a.id ? "#F5F3FF" : "#9B8EC4", cursor: "pointer", fontSize: 12, fontWeight: ambience === a.id ? 600 : 400, transition: "all 0.2s" } },
