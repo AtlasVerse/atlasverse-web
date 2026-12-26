@@ -63,14 +63,14 @@ footer a{color:var(--accent);font-weight:700}
 <div class="ribbon" data-i="ribbon"></div>
 <header>
   <div class="brand">ima<b>mgil</b></div>
-  <div class="tools"><button class="pill" id="langBtn" aria-label="Language"><span id="langFl">🇹🇷</span><span id="langCode">TR</span></button><button class="pill" id="themeBtn" aria-label="Theme">◐</button></div>
+  <div class="tools"><button class="pill on" id="joinBtn" data-i="join"></button><button class="pill" id="langBtn" aria-label="Language"><span id="langFl">🇹🇷</span><span id="langCode">TR</span></button><button class="pill" id="themeBtn" aria-label="Theme">◐</button></div>
 </header>
 <main>
   <section class="hero">
     <span class="tag" data-i="tag"></span>
     <h1 data-i="h1"></h1>
     <p class="lead" data-i="lead"></p>
-    <a class="cta" href="#urunler" data-i="cta"></a>
+    <a class="cta" href="#urunler" data-i="cta"></a> <button class="cta" id="joinHero" style="background:var(--accent2);color:#2a1d00" data-i="join"></button>
   </section>
 
   <h2 id="urunler" data-i="hProducts"></h2>
@@ -117,7 +117,7 @@ sup:['Tesbih ustası','Nakkaş bacı','Tülbent & oya','Seccade üreticisi','İh
 size:'Ebat',colour:'Renk',qty:'Adet',fname:'Adın soyadın',contact:'Telefon veya e-posta',note:'Notun (isteğe bağlı)',send:'Ön talebi e-posta ile gönder',close:'Kapat',
 toastSent:'E-posta uygulaman açılıyor…',need:'Lütfen adını ve iletişim bilgini yaz.',
 lang:'Dil seç',foot1:'imamgil, aracı plâtformdur; ürünler tedarikçiler tarafından gönderilir. Bu sayfa şu an ödeme almaz.',back:'AtlasVerse ana sayfa',
-mailSub:'imamgil ön talep',mailHi:'Merhaba, aşağıdaki ürün için ön talep bırakıyorum:',mProd:'Ürün',mSize:'Ebat',mCol:'Renk',mQty:'Adet',mName:'Ad soyad',mContact:'İletişim',mNote:'Not',supSub:'imamgil tedarikçi başvurusu',supBody:'Merhaba, imamgil için tedarikçi / usta olmak istiyorum.\n\nAd soyad:\nFirma / atölye adı:\nÜrün türü:\nİletişim:\n'},
+join:'Üye ol',joinTitle:'imamgil’e üye ol',joinLead:'Erken üyelik listesine katıl. Hesap ve giriş ekranı açıldığında ilk sen haberdar olursun.',jr:{member:'Üye (alıcı)',supplier:'Tedarikçi',artisan:'Usta / Bacı',raw:'Ham madde',market:'İmamgil Market'},jrLab:'Nasıl katılmak istersin?',email:'E-posta adresin',joinBtn:'Listeye katıl',joinOk:'Teşekkürler! Kaydın alındı. Giriş ekranı açılınca sana yazacağız.',joinBad:'Lütfen geçerli bir e-posta adresi yaz.',joinErr:'Şu an kaydedilemedi. Biraz sonra tekrar dene.',joinPriv:'Yalnızca e-posta adresin ve seçtiğin tür saklanır. İstediğin zaman silinmesini isteyebilirsin: atlas@atlasverse.co.uk',mailSub:'imamgil ön talep',mailHi:'Merhaba, aşağıdaki ürün için ön talep bırakıyorum:',mProd:'Ürün',mSize:'Ebat',mCol:'Renk',mQty:'Adet',mName:'Ad soyad',mContact:'İletişim',mNote:'Not',supSub:'imamgil tedarikçi başvurusu',supBody:'Merhaba, imamgil için tedarikçi / usta olmak istiyorum.\n\nAd soyad:\nFirma / atölye adı:\nÜrün türü:\nİletişim:\n'},
 en:{fl:'🇬🇧',code:'EN',lname:'English',
 ribbon:'Sample demonstration — products and images are illustrative; pre-requests are taken instead of orders.',
 tag:'Hajj & Umrah clothing platform',h1:'The right clothing for your Hajj and Umrah journey',lead:'Ihram, women’s Hajj & Umrah clothing, children’s ihram, prayer mats and prayer beads. Choose a product, leave a pre-request; the supplier ships it to you.',cta:'Browse products',
@@ -129,7 +129,7 @@ sup:['Prayer-bead maker','Embroidery artisan','Headscarf & lace','Prayer-mat mak
 size:'Size',colour:'Colour',qty:'Quantity',fname:'Full name',contact:'Phone or email',note:'Your note (optional)',send:'Send pre-request by email',close:'Close',
 toastSent:'Opening your email app…',need:'Please enter your name and contact details.',
 lang:'Choose language',foot1:'imamgil is an intermediary platform; products are shipped by suppliers. This page does not take payments at the moment.',back:'AtlasVerse home',
-mailSub:'imamgil pre-request',mailHi:'Hello, I would like to leave a pre-request for the product below:',mProd:'Product',mSize:'Size',mCol:'Colour',mQty:'Quantity',mName:'Full name',mContact:'Contact',mNote:'Note',supSub:'imamgil supplier application',supBody:'Hello, I would like to become a supplier / craftsperson for imamgil.\n\nFull name:\nCompany / workshop name:\nProduct type:\nContact:\n'},
+join:'Sign up',joinTitle:'Join imamgil',joinLead:'Join the early membership list. You will hear first when the account and sign-in screen opens.',jr:{member:'Member (buyer)',supplier:'Supplier',artisan:'Craftsperson',raw:'Raw materials',market:'Imamgil Market'},jrLab:'How would you like to join?',email:'Your email address',joinBtn:'Join the list',joinOk:'Thank you! You are on the list. We will write to you when sign-in opens.',joinBad:'Please enter a valid email address.',joinErr:'Could not save right now. Please try again shortly.',joinPriv:'Only your email address and chosen type are stored. You can ask for deletion at any time: atlas@atlasverse.co.uk',mailSub:'imamgil pre-request',mailHi:'Hello, I would like to leave a pre-request for the product below:',mProd:'Product',mSize:'Size',mCol:'Colour',mQty:'Quantity',mName:'Full name',mContact:'Contact',mNote:'Note',supSub:'imamgil supplier application',supBody:'Hello, I would like to become a supplier / craftsperson for imamgil.\n\nFull name:\nCompany / workshop name:\nProduct type:\nContact:\n'},
 ar:{fl:'🇸🇦',code:'AR',lname:'العربية',
 ribbon:'عرض تجريبي — المنتجات والصور تمثيلية؛ يتم استلام طلب مسبق بدلاً من الطلب.',
 tag:'منصة ملابس الحج والعمرة',h1:'الملابس المناسبة لرحلة الحج والعمرة',lead:'إحرام، وملابس نسائية للحج والعمرة، وإحرام للأطفال، وسجادات صلاة ومسابح. اختر المنتج واترك طلبك المسبق؛ يصلك المنتج من المورّد.',cta:'تصفّح المنتجات',
@@ -141,7 +141,7 @@ sup:['صانع مسابح','حِرفية تطريز','أوشحة ودانتيل'
 size:'المقاس',colour:'اللون',qty:'الكمية',fname:'الاسم الكامل',contact:'الهاتف أو البريد الإلكتروني',note:'ملاحظتك (اختياري)',send:'إرسال الطلب المسبق بالبريد',close:'إغلاق',
 toastSent:'جارٍ فتح تطبيق البريد…',need:'يرجى كتابة اسمك ووسيلة التواصل.',
 lang:'اختر اللغة',foot1:'imamgil منصة وسيطة؛ تُشحن المنتجات من الموردين. هذه الصفحة لا تستقبل مدفوعات حالياً.',back:'الصفحة الرئيسية لـ AtlasVerse',
-mailSub:'طلب مسبق imamgil',mailHi:'مرحباً، أترك طلباً مسبقاً للمنتج التالي:',mProd:'المنتج',mSize:'المقاس',mCol:'اللون',mQty:'الكمية',mName:'الاسم',mContact:'التواصل',mNote:'ملاحظة',supSub:'طلب مورّد imamgil',supBody:'مرحباً، أرغب في أن أصبح مورّداً / حِرفياً لدى imamgil.\n\nالاسم الكامل:\nاسم الشركة / الورشة:\nنوع المنتج:\nالتواصل:\n'}
+join:'التسجيل',joinTitle:'انضم إلى imamgil',joinLead:'انضم إلى قائمة العضوية المبكرة. ستكون أول من يعلم عند فتح شاشة الحساب وتسجيل الدخول.',jr:{member:'عضو (مشترٍ)',supplier:'مورّد',artisan:'حِرفي',raw:'مواد خام',market:'سوق إمامجيل'},jrLab:'كيف تريد الانضمام؟',email:'بريدك الإلكتروني',joinBtn:'انضم إلى القائمة',joinOk:'شكراً! تم تسجيلك. سنراسلك عند فتح تسجيل الدخول.',joinBad:'يرجى كتابة بريد إلكتروني صحيح.',joinErr:'تعذّر الحفظ الآن. حاول مرة أخرى بعد قليل.',joinPriv:'نحفظ بريدك الإلكتروني ونوع الانضمام فقط. يمكنك طلب الحذف في أي وقت: atlas@atlasverse.co.uk',mailSub:'طلب مسبق imamgil',mailHi:'مرحباً، أترك طلباً مسبقاً للمنتج التالي:',mProd:'المنتج',mSize:'المقاس',mCol:'اللون',mQty:'الكمية',mName:'الاسم',mContact:'التواصل',mNote:'ملاحظة',supSub:'طلب مورّد imamgil',supBody:'مرحباً، أرغب في أن أصبح مورّداً / حِرفياً لدى imamgil.\n\nالاسم الكامل:\nاسم الشركة / الورشة:\nنوع المنتج:\nالتواصل:\n'}
 };
 var C={ihram:'#e9e4d3',women:'#2b3a4a',kids:'#cfe3d4',prayer:'#7a2f3a',acc:'#b8892b'};
 var P=[
@@ -211,6 +211,28 @@ $('langBtn').onclick=function(){
   $('sheet').querySelectorAll('.langrow').forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-l');try{localStorage.setItem('av_lang',lang)}catch(e){}applyLang();closeSheet()}});
 };
 $('themeBtn').onclick=function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='night';if(n)d.removeAttribute('data-theme');else d.setAttribute('data-theme','night');try{localStorage.setItem('av_theme',n?'day':'night')}catch(e){}};
+
+var SB={url:'https://wnlskzjsyaxmgiakvwop.supabase.co',key:'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA',platform:'imamgil'};
+function openJoin(){
+  var role='member',R=t('jr');
+  var h='<h3>'+esc(t('joinTitle'))+'</h3><div class="note">'+esc(t('joinLead'))+'</div>';
+  h+='<div class="lab" style="margin-top:14px">'+esc(t('jrLab'))+'</div><div class="row" id="jRoles">'+Object.keys(R).map(function(k){return '<button class="pill'+(k===role?' on':'')+'" data-r="'+k+'">'+esc(R[k])+'</button>'}).join('')+'</div>';
+  h+='<input class="fld" id="jMail" type="email" inputmode="email" autocomplete="email" placeholder="'+esc(t('email'))+'">';
+  h+='<button class="cta" style="margin-top:0;width:100%" id="jSend">'+esc(t('joinBtn'))+'</button><p class="note" style="margin:10px 0 0">'+esc(t('joinPriv'))+'</p><button class="pill" style="width:100%;justify-content:center;margin-top:8px" id="jClose">'+esc(t('close'))+'</button>';
+  openSheet(h);
+  $('jRoles').querySelectorAll('button').forEach(function(b){b.onclick=function(){role=b.getAttribute('data-r');$('jRoles').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+  $('jClose').onclick=closeSheet;
+  $('jSend').onclick=function(){
+    var m=$('jMail').value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){toast(t('joinBad'));return}
+    $('jSend').disabled=true;
+    fetch(SB.url+'/rest/v1/rpc/join_waitlist',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify({p_platform:SB.platform,p_email:m,p_source:role,p_lang:lang})})
+    .then(function(r){return r.ok?r.json():Promise.reject()}).then(function(ok){
+      if(ok===true){closeSheet();toast(t('joinOk'))}else{$('jSend').disabled=false;toast(t('joinBad'))}
+    }).catch(function(){$('jSend').disabled=false;toast(t('joinErr'))});
+  };
+}
+$('joinBtn').onclick=openJoin;$('joinHero').onclick=openJoin;
 $('ov').onclick=closeSheet;
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
 try{var th=localStorage.getItem('av_theme');if(th==='night'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','night')}catch(e){}
