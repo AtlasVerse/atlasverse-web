@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#a8471a"><title>kuruyemish.com · Yönetim</title>
+<style>
+:root{--bg:#f7efe1;--card:#fffbf4;--ink:#3a2314;--muted:#7a5c45;--accent:#a8471a;--ok:#5e7425;--line:rgba(122,74,34,.22);--tint:rgba(201,149,79,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;padding-bottom:40px}
+button,input,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:20px}.brand b{color:var(--accent)}
+main{max-width:720px;margin:0 auto;padding:18px 16px}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:22px 0 8px}
+.note{font-size:13px;color:var(--muted)}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:13px}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.fld{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;margin:6px 0 10px}
+.cta{display:block;width:100%;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card .t{font-weight:800}.card .m{font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.btn{display:inline-block;border:0;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;background:var(--accent);color:#fff;margin:8px 8px 0 0}
+.btn.no{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.st{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid var(--line);margin-inline-start:6px}
+.st.ok{color:var(--ok);border-color:var(--ok)}.st.bad{color:#b3261e;border-color:#b3261e}
+.big{font-family:ui-monospace,monospace;font-size:24px;letter-spacing:.12em;font-weight:900;text-align:center;background:var(--bg);border:1px dashed var(--accent);border-radius:12px;padding:14px;margin:12px 0;user-select:all}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:50}.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px 26px;transform:translateY(105%);transition:transform .25s;z-index:51;max-width:640px;margin:0 auto}
+.sheet.on{transform:none}.grab{width:44px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3a2314;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}.toast.on{opacity:1}
+footer{max-width:720px;margin:20px auto 0;padding:14px 16px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head><body>
+<header><div class="brand">kuruyemish<b>.com</b> · Yönetim</div><button class="pill" id="outb" style="display:none">Çıkış</button></header><main id="app"></main>
+<div class="ov" id="ov"></div><div class="sheet" id="sheet"></div><div class="toast" id="toast"></div>
+<footer>AtlasVerse Digitalia Group Ltd · Company No 17450225 · atlas@atlasverse.co.uk</footer>
+<script>
+var SB={url:'https://wnlskzjsyaxmgiakvwop.supabase.co',key:'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA'};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rpc(fn,args){return fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify(args||{})}).then(function(r){return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok)throw {status:r.status,msg:(j&&j.message)||''};return j})})}
+function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},3200)}
+function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('ov').classList.add('on');$('sheet').classList.add('on')}
+function closeSheet(){$('ov').classList.remove('on');$('sheet').classList.remove('on')}
+$('ov').onclick=closeSheet;
+function fdate(s){try{return new Date(s).toLocaleString('tr-TR')}catch(e){return s}}
+function tl(n){return Number(n).toLocaleString('tr-TR')+' ₺'}
+
+
+var key='',tab='apps';
+try{key=sessionStorage.getItem('ky_admin')||''}catch(e){}
+function loginForm(){$('app').innerHTML='<h1>Yönetici girişi</h1><input class="fld" id="k1" type="password" autocomplete="current-password" placeholder="Yönetici anahtarı"><button class="cta" id="gok">Giriş</button>';$('gok').onclick=function(){key=$('k1').value;home()}}
+function start(){
+  rpc('kuruyemish_admin_state').then(function(set){
+    if(!set){
+      $('app').innerHTML='<h1>İlk kurulum</h1><p class="note">Yönetici anahtarını belirle. En az 12 karakter, kimseyle paylaşma. Bunu yalnızca bir kez yapabilirsin.</p><input class="fld" id="k1" type="password" autocomplete="new-password" placeholder="Yeni yönetici anahtarı"><input class="fld" id="k2" type="password" autocomplete="new-password" placeholder="Tekrar yaz"><button class="cta" id="setk">Anahtarı kaydet</button>';
+      $('setk').onclick=function(){var a=$('k1').value,b=$('k2').value;if(a.length<12){toast('En az 12 karakter yaz.');return}if(a!==b){toast('İki yazım aynı değil.');return}
+        rpc('kuruyemish_admin_set',{p_key:a}).then(function(){key=a;toast('Anahtar kaydedildi.');home()}).catch(function(){toast('Kaydedilemedi.')})};
+    }else if(key){home()}else{loginForm()}
+  }).catch(function(){$('app').innerHTML='<p class="note">Bağlantı kurulamadı. Biraz sonra tekrar dene.</p>'});
+}
+function home(){
+  var fn={apps:'kuruyemish_admin_apps',sups:'kuruyemish_admin_suppliers',orders:'kuruyemish_admin_orders'}[tab];
+  rpc(fn,{p_key:key}).then(function(d){
+    try{sessionStorage.setItem('ky_admin',key)}catch(e){}
+    $('outb').style.display='';$('outb').onclick=function(){key='';try{sessionStorage.removeItem('ky_admin')}catch(e){}location.reload()};
+    show(d||[]);
+  }).catch(function(){key='';try{sessionStorage.removeItem('ky_admin')}catch(e){}toast('Anahtar yanlış.');loginForm()});
+}
+function show(d){
+  $('app').innerHTML='<div class="row" id="tabs"><button class="pill" data-t="apps">Başvurular</button><button class="pill" data-t="sups">Satıcılar</button><button class="pill" data-t="orders">Siparişler</button></div><div id="body"></div>';
+  $('tabs').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===tab);b.onclick=function(){tab=b.getAttribute('data-t');home()}});
+  var B=$('body');
+  if(tab==='apps'){
+    B.innerHTML=d.length?d.map(function(a){var s={pending:['Bekliyor',''],approved:['Onaylı','ok'],rejected:['Reddedildi','bad']}[a.status];
+      return '<div class="card"><div class="t">'+esc(a.name)+'<span class="st '+s[1]+'">'+s[0]+'</span></div><div class="m">'+esc(a.email||'')+(a.phone?' · '+esc(a.phone):'')+(a.city?' · '+esc(a.city):'')+'</div>'+(a.note?'<div class="m">'+esc(a.note)+'</div>':'')+'<div class="m">'+esc(fdate(a.created_at))+'</div>'+(a.status==='pending'?'<button class="btn" data-ok="'+a.id+'" data-n="'+esc(a.name)+'" data-e="'+esc(a.email||'')+'" data-p="'+esc(a.phone||'')+'">Onayla</button><button class="btn no" data-no="'+a.id+'">Reddet</button>':'')+'</div>'}).join(''):'<p class="note">Henüz başvuru yok.</p>';
+    B.querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){decide(b.getAttribute('data-ok'),true,b.getAttribute('data-n'),b.getAttribute('data-e'),b.getAttribute('data-p'))}});
+    B.querySelectorAll('[data-no]').forEach(function(b){b.onclick=function(){decide(b.getAttribute('data-no'),false)}});
+  }else if(tab==='sups'){
+    B.innerHTML=d.length?d.map(function(s){return '<div class="card"><div class="t">'+esc(s.name)+'<span class="st '+(s.active?'ok':'bad')+'">'+(s.active?'Aktif':'Kapalı')+'</span></div><div class="m">'+s.products+' ürün · '+s.orders+' sipariş kalemi</div><button class="btn no" data-t="'+s.id+'" data-a="'+(s.active?0:1)+'">'+(s.active?'Durdur':'Yeniden aç')+'</button></div>'}).join(''):'<p class="note">Henüz satıcı yok.</p>';
+    B.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){rpc('kuruyemish_admin_toggle',{p_key:key,p_id:b.getAttribute('data-t'),p_active:b.getAttribute('data-a')==='1'}).then(function(){toast('Tamam.');home()}).catch(function(){toast('Olmadı.')})}});
+  }else{
+    var SN={new:'Yeni',accepted:'Kabul edildi',shipped:'Yolda',delivered:'Teslim',cancelled:'İptal'};
+    B.innerHTML=d.length?d.map(function(o){return '<div class="card"><div class="t">'+esc(o.ref)+' · '+tl(o.total_try)+'</div><div class="m"><b>'+esc(o.name)+'</b> · '+esc(o.contact)+'</div><div class="m">'+esc(o.address)+'</div><div class="m">'+esc(fdate(o.created_at))+'</div>'+(o.items||[]).map(function(i){return '<div class="m">• '+esc(i.name)+' × '+i.qty+' · '+esc(i.supplier)+' · '+esc(SN[i.status]||i.status)+(i.tracking?' · '+esc(i.tracking):'')+'</div>'}).join('')+'</div>'}).join(''):'<p class="note">Henüz sipariş yok.</p>';
+  }
+}
+function decide(id,ok,name,email,phone){
+  rpc('kuruyemish_admin_decide',{p_key:key,p_id:id,p_approve:ok}).then(function(code){
+    if(!ok){toast('Reddedildi.');home();return}
+    var link=location.origin+'/kuruyemish/satici/';
+    var msg='Merhaba '+name+', kuruyemish.com satıcı başvurunuz onaylandı. Giriş: '+link+' · Giriş kodunuz: '+code+' (kimseyle paylaşmayın).';
+    var h='<h3 style="margin:0 0 4px">Onaylandı</h3><p class="note">Bu kodu yalnızca bir kez görürsün. Satıcıya hemen gönder.</p><div class="big">'+esc(code)+'</div><button class="btn" id="cp">Kopyala</button>';
+    var tel=(phone||'').replace(/[^0-9]/g,'');
+    if(tel)h+='<a class="btn" style="text-decoration:none" href="https://wa.me/'+tel+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">WhatsApp</a>';
+    if(email)h+='<a class="btn" style="text-decoration:none" href="mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('kuruyemish.com satıcı kodunuz')+'&body='+encodeURIComponent(msg)+'">E-posta</a>';
+    h+='<button class="btn no" id="cl">Kapat</button>';
+    openSheet(h);
+    $('cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(function(){toast('Kopyalandı.')}).catch(function(){toast('Kodu elle kopyala.')})};
+    $('cl').onclick=function(){closeSheet();home()};
+  }).catch(function(e){toast(e&&e.msg==='zaten karar verildi'?'Bu başvuruya zaten karar verilmiş.':'Olmadı.');home()});
+}
+start();
+
+</script></body></html>

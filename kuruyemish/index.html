@@ -635,7 +635,26 @@
       box.append(info,pre,copy);document.getElementById("legalModal").classList.remove("hidden");
       location.href="mailto:atlas@atlasverse.co.uk?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
     }
-    function beSupplier(){sendMail("Satıcı başvurusu","Firma adı:\nŞehir:\nSattığınız ürünler:\nYetkili ve iletişim:");}
+    function beSupplier(){
+      document.getElementById("legalTitle").textContent="Satıcı başvurusu";
+      const box=document.getElementById("legalBody");box.innerHTML="";
+      const mk=(id,ph,tag)=>{const e=document.createElement(tag||"input");e.id=id;e.placeholder=ph;e.maxLength=tag?600:160;e.style.cssText="width:100%;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit";return e;};
+      const info=document.createElement("p");info.textContent="Başvurunuz incelenir, onaylanırsa size bir giriş kodu gönderilir. Kodla ürünlerinizi ve siparişlerinizi yönetirsiniz.";
+      const ok=document.createElement("button");ok.className="primary";ok.textContent="Başvuruyu Gönder";
+      const f=[mk("sbName","Firma / ad soyad"),mk("sbEmail","E-posta"),mk("sbPhone","Telefon / WhatsApp"),mk("sbCity","Şehir"),mk("sbNote","Sattığınız ürünler","textarea")];
+      ok.onclick=async()=>{
+        const v=id=>document.getElementById(id).value.trim();
+        if(v("sbName").length<2)return alert("Firma veya adınızı yazın.");
+        if(v("sbEmail").length<5&&v("sbPhone").length<5)return alert("E-posta ya da telefon yazın.");
+        ok.disabled=true;
+        try{
+          const r=await fetch("https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/kuruyemish_apply",{method:"POST",headers:{"content-type":"application/json",apikey:"sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA"},body:JSON.stringify({p_name:v("sbName"),p_email:v("sbEmail"),p_phone:v("sbPhone"),p_city:v("sbCity"),p_note:v("sbNote")})});
+          if(!r.ok)throw 0;
+          box.innerHTML="";const d=document.createElement("p");d.textContent="Başvurunuz alındı. Onaylanınca size ulaşacağız. Teşekkürler.";box.append(d);
+        }catch(e){ok.disabled=false;alert("Gönderilemedi. Biraz sonra tekrar deneyin.");}
+      };
+      box.append(info,...f,ok);document.getElementById("legalModal").classList.remove("hidden");
+    }
     const val=id=>document.getElementById(id).value.trim();
     function checkoutKesem(){
       if(!state.kesem.length)return alert("Önce ürün ekleyin.");
