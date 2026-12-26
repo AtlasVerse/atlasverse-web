@@ -1,37 +1,219 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>İmamgil · AtlasVerse</title>
-<meta name="description" content="Hac ve umre giyimi için dropshipping plâtformu (TR/EN/AR). Prototip ya da açılış sayfası hazır.">
-<meta name="robots" content="noindex,follow">
+<html lang="tr" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>imamgil — Hac &amp; Umre giyim plâtformu · AtlasVerse</title>
+<meta name="description" content="imamgil: Hac ve Umre için ihram, kadın giyimi, çocuk ihramı, seccade ve tesbih. Ön talep ile sipariş; ürünler tedarikçiden gönderilir. Örnek gösterim.">
 <link rel="canonical" href="https://atlasverse.co.uk/imamgil/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="İmamgil · AtlasVerse"><meta property="og:description" content="Hac ve umre giyimi için dropshipping plâtformu (TR/EN/AR). Prototip ya da açılış sayfası hazır.">
+<meta property="og:title" content="imamgil — Hac &amp; Umre giyim plâtformu"><meta property="og:description" content="Hac ve Umre giyimi için ön talep plâtformu (TR · EN · AR). Örnek gösterim.">
 <meta property="og:url" content="https://atlasverse.co.uk/imamgil/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="İmamgil · AtlasVerse"><meta name="twitter:description" content="Hac ve umre giyimi için dropshipping plâtformu (TR/EN/AR). Prototip ya da açılış sayfası hazır."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e3b2a"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-180.png">
 <style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
+:root{--bg:#f6f1e4;--card:#fffdf6;--text:#17301f;--text2:#52665a;--accent:#0b6b3a;--accent2:#b8892b;--line:rgba(23,48,31,.16);--shadow:0 6px 22px rgba(23,48,31,.10)}
+:root[data-theme="night"]{--bg:#07130f;--card:#0f221b;--text:#eaf3ec;--text2:#9ab5a4;--accent:#4fd18b;--accent2:#e0b457;--line:rgba(234,243,236,.16);--shadow:0 6px 22px rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",sans-serif;line-height:1.55;padding-bottom:30px}
+button,input,textarea{font:inherit;color:inherit}
+.ribbon{background:var(--accent2);color:#2a1d00;text-align:center;font-size:12px;font-weight:700;padding:7px 12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:21px;letter-spacing:.02em}.brand b{color:var(--accent)}
+.tools{display:flex;gap:8px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{text-align:center;padding:34px 8px 20px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase}
+h1{font-size:30px;line-height:1.2;margin:10px 0 8px;overflow-wrap:anywhere}
+.lead{color:var(--text2);max-width:520px;margin:0 auto}
+.cta{display:inline-block;margin-top:20px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-weight:800;cursor:pointer;text-decoration:none}
+h2{font-size:20px;margin:34px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips .pill{white-space:nowrap;flex:0 0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);text-align:start;padding:0}
+.p .sw{height:96px;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px;background-size:cover}
+.p .sw span{font-size:10px;font-weight:800;background:rgba(255,255,255,.85);color:#17301f;border-radius:999px;padding:2px 8px}
+.p .b{padding:10px 12px 13px}.p .n{font-weight:800;font-size:14px;line-height:1.3}.p .c2{font-size:12px;color:var(--text2);margin-top:3px}
+.steps{display:grid;gap:10px}
+.st{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.st i{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.st b{display:block}.st span{color:var(--text2);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.list span{border:1px dashed var(--accent);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.note{font-size:13px;color:var(--text2)}
+footer{max-width:760px;margin:36px auto 0;padding:18px 16px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--text2);text-align:center}
+footer a{color:var(--accent);font-weight:700}
+/* bottom sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:50}.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px 26px;transform:translateY(105%);transition:transform .25s;z-index:51;max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 4px;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.lab{font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.08em}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.fld{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;margin:6px 0 10px}
+.qty{display:flex;align-items:center;gap:14px;margin:6px 0 12px}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer}.qty b{min-width:26px;text-align:center;font-size:18px}
+.langrow{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 14px;margin-bottom:8px;cursor:pointer;font-weight:700;text-align:start}
+.langrow.on{border-color:var(--accent);outline:2px solid var(--accent)}.langrow .fl{font-size:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17301f;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}.toast.on{opacity:1}
 </style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>İmamgil</h1><div class="d">imamgil.com</div>
-<p><span class="tr">Hac ve umre giyimi için dropshipping plâtformu (TR/EN/AR). Prototip ya da açılış sayfası hazır.</span><span class="en">A dropshipping platform for Hajj and Umrah clothing. A prototype or landing page is ready.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/demo/imamgil/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
+<div class="ribbon" data-i="ribbon"></div>
+<header>
+  <div class="brand">ima<b>mgil</b></div>
+  <div class="tools"><button class="pill" id="langBtn" aria-label="Language"><span id="langFl">🇹🇷</span><span id="langCode">TR</span></button><button class="pill" id="themeBtn" aria-label="Theme">◐</button></div>
+</header>
+<main>
+  <section class="hero">
+    <span class="tag" data-i="tag"></span>
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <a class="cta" href="#urunler" data-i="cta"></a>
+  </section>
+
+  <h2 id="urunler" data-i="hProducts"></h2>
+  <div class="chips" id="cats"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-i="sampleNote" style="margin-top:12px"></p>
+
+  <h2 data-i="hHow"></h2>
+  <div class="steps">
+    <div class="st"><i>1</i><div><b data-i="s1t"></b><span data-i="s1d"></span></div></div>
+    <div class="st"><i>2</i><div><b data-i="s2t"></b><span data-i="s2d"></span></div></div>
+    <div class="st"><i>3</i><div><b data-i="s3t"></b><span data-i="s3d"></span></div></div>
+  </div>
+
+  <h2 data-i="hSup"></h2>
+  <div class="box">
+    <p style="margin:0" data-i="supP"></p>
+    <div class="list" id="supList"></div>
+    <button class="cta" style="margin-top:0" id="supBtn" data-i="supBtn"></button>
+    <p class="note" style="margin:12px 0 0" data-i="supNote"></p>
+  </div>
+</main>
+<footer>
+  <div data-i="foot1"></div>
+  <div style="margin-top:6px">AtlasVerse Digitalia Group Ltd · London, UK · <a href="../" data-i="back"></a></div>
+  <div style="margin-top:6px">imamgil.atlasverse.co.uk</div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
 <script>
-(function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','imamgil');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
-})();
-</script></body></html>
+var MAIL='atlas@atlasverse.co.uk';
+var L={
+tr:{fl:'🇹🇷',code:'TR',name:'Türkçe',
+ribbon:'Örnek gösterim — ürünler ve görseller temsilidir; sipariş yerine ön talep alınır.',
+tag:'Hac & Umre giyim plâtformu',h1:'Hac ve Umre yolculuğun için doğru giyim',lead:'İhram, kadın Hac & Umre giyimi, çocuk ihramı, seccade ve tesbih. Ürünü seç, ön talebini bırak; ürün tedarikçiden sana gönderilir.',cta:'Ürünlere bak',
+hProducts:'Ürünler',all:'Tümü',cat_ihram:'Erkek ihram',cat_women:'Kadın giyimi',cat_kids:'Çocuk',cat_prayer:'Seccade & tesbih',cat_acc:'Aksesuar',
+sample:'Örnek',sampleNote:'Bu sayfa örnek bir gösterimdir. Ürünler, renkler ve ebatlar temsilidir; yayın öncesi tedarikçilerle netleşir.',
+hHow:'Nasıl çalışır?',s1t:'Ürünü seç',s1d:'Rengini ve ebatını belirle.',s2t:'Ön talebini bırak',s2d:'Bilgilerini yaz; talebin bize e-posta ile ulaşır. Bu aşamada ödeme alınmaz.',s3t:'Tedarikçi gönderir',s3d:'imamgil aracıdır; ürün tedarikçiden gönderilir, iade ve değişim tedarikçi ile birlikte yürütülür.',
+hSup:'Tedarikçi ve usta olmak ister misin?',supP:'Kendi ürününü Hac ve Umre yolcularına ulaştırmak istiyorsan bize yaz:',supBtn:'Başvuru e-postası yaz',supNote:'Başvurular e-posta ile alınır. Şirket ve ödeme bilgileri e-postada istenmez; ilerideki başvuru ekranında alınacaktır.',
+sup:['Tesbih ustası','Nakkaş bacı','Tülbent & oya','Seccade üreticisi','İhram dokuma','İpek, kumaş, boncuk & kordon tedarikçisi'],
+size:'Ebat',colour:'Renk',qty:'Adet',name:'Adın soyadın',contact:'Telefon veya e-posta',note:'Notun (isteğe bağlı)',send:'Ön talebi e-posta ile gönder',close:'Kapat',
+toastSent:'E-posta uygulaman açılıyor…',need:'Lütfen adını ve iletişim bilgini yaz.',
+lang:'Dil seç',foot1:'imamgil, aracı plâtformdur; ürünler tedarikçiler tarafından gönderilir. Bu sayfa şu an ödeme almaz.',back:'AtlasVerse ana sayfa',
+mailSub:'imamgil ön talep',mailHi:'Merhaba, aşağıdaki ürün için ön talep bırakıyorum:',mProd:'Ürün',mSize:'Ebat',mCol:'Renk',mQty:'Adet',mName:'Ad soyad',mContact:'İletişim',mNote:'Not',supSub:'imamgil tedarikçi başvurusu',supBody:'Merhaba, imamgil için tedarikçi / usta olmak istiyorum.\n\nAd soyad:\nFirma / atölye adı:\nÜrün türü:\nİletişim:\n'},
+en:{fl:'🇬🇧',code:'EN',name:'English',
+ribbon:'Sample demonstration — products and images are illustrative; pre-requests are taken instead of orders.',
+tag:'Hajj & Umrah clothing platform',h1:'The right clothing for your Hajj and Umrah journey',lead:'Ihram, women’s Hajj & Umrah clothing, children’s ihram, prayer mats and prayer beads. Choose a product, leave a pre-request; the supplier ships it to you.',cta:'Browse products',
+hProducts:'Products',all:'All',cat_ihram:'Men’s ihram',cat_women:'Women’s clothing',cat_kids:'Children',cat_prayer:'Prayer mats & beads',cat_acc:'Accessories',
+sample:'Sample',sampleNote:'This page is a sample demonstration. Products, colours and sizes are illustrative and will be confirmed with suppliers before launch.',
+hHow:'How it works',s1t:'Choose a product',s1d:'Pick your colour and size.',s2t:'Leave a pre-request',s2d:'Write your details; your request reaches us by email. No payment is taken at this stage.',s3t:'The supplier ships',s3d:'imamgil is an intermediary; the product is shipped by the supplier, and returns and exchanges are handled together with the supplier.',
+hSup:'Want to become a supplier or craftsperson?',supP:'If you want to reach Hajj and Umrah travellers with your own products, write to us:',supBtn:'Write an application email',supNote:'Applications are taken by email. Company and payment details are not requested by email; they will be collected on a future application screen.',
+sup:['Prayer-bead maker','Embroidery artisan','Headscarf & lace','Prayer-mat maker','Ihram weaver','Silk, fabric, bead & cord supplier'],
+size:'Size',colour:'Colour',qty:'Quantity',name:'Full name',contact:'Phone or email',note:'Your note (optional)',send:'Send pre-request by email',close:'Close',
+toastSent:'Opening your email app…',need:'Please enter your name and contact details.',
+lang:'Choose language',foot1:'imamgil is an intermediary platform; products are shipped by suppliers. This page does not take payments at the moment.',back:'AtlasVerse home',
+mailSub:'imamgil pre-request',mailHi:'Hello, I would like to leave a pre-request for the product below:',mProd:'Product',mSize:'Size',mCol:'Colour',mQty:'Quantity',mName:'Full name',mContact:'Contact',mNote:'Note',supSub:'imamgil supplier application',supBody:'Hello, I would like to become a supplier / craftsperson for imamgil.\n\nFull name:\nCompany / workshop name:\nProduct type:\nContact:\n'},
+ar:{fl:'🇸🇦',code:'AR',name:'العربية',
+ribbon:'عرض تجريبي — المنتجات والصور تمثيلية؛ يتم استلام طلب مسبق بدلاً من الطلب.',
+tag:'منصة ملابس الحج والعمرة',h1:'الملابس المناسبة لرحلة الحج والعمرة',lead:'إحرام، وملابس نسائية للحج والعمرة، وإحرام للأطفال، وسجادات صلاة ومسابح. اختر المنتج واترك طلبك المسبق؛ يصلك المنتج من المورّد.',cta:'تصفّح المنتجات',
+hProducts:'المنتجات',all:'الكل',cat_ihram:'إحرام الرجال',cat_women:'ملابس نسائية',cat_kids:'الأطفال',cat_prayer:'سجادات ومسابح',cat_acc:'إكسسوارات',
+sample:'نموذج',sampleNote:'هذه الصفحة عرض تجريبي. المنتجات والألوان والمقاسات تمثيلية وستُؤكَّد مع الموردين قبل الإطلاق.',
+hHow:'كيف تعمل المنصة؟',s1t:'اختر المنتج',s1d:'حدّد اللون والمقاس.',s2t:'اترك طلبك المسبق',s2d:'اكتب بياناتك؛ يصلنا طلبك بالبريد الإلكتروني. لا يتم أخذ أي دفعة في هذه المرحلة.',s3t:'المورّد يشحن',s3d:'imamgil وسيط؛ يُشحن المنتج من المورّد، ويتم التعامل مع الإرجاع والاستبدال مع المورّد.',
+hSup:'هل تريد أن تصبح مورّداً أو حِرفياً؟',supP:'إذا أردت إيصال منتجاتك إلى حجاج ومعتمري بيت الله، راسلنا:',supBtn:'اكتب رسالة تقديم',supNote:'يتم استلام الطلبات بالبريد الإلكتروني. لا نطلب بيانات الشركة أو الدفع عبر البريد؛ ستُجمع في شاشة تقديم لاحقاً.',
+sup:['صانع مسابح','حِرفية تطريز','أوشحة ودانتيل','صانع سجاد صلاة','نسّاج إحرام','مورّد حرير وأقمشة وخرز وخيوط'],
+size:'المقاس',colour:'اللون',qty:'الكمية',name:'الاسم الكامل',contact:'الهاتف أو البريد الإلكتروني',note:'ملاحظتك (اختياري)',send:'إرسال الطلب المسبق بالبريد',close:'إغلاق',
+toastSent:'جارٍ فتح تطبيق البريد…',need:'يرجى كتابة اسمك ووسيلة التواصل.',
+lang:'اختر اللغة',foot1:'imamgil منصة وسيطة؛ تُشحن المنتجات من الموردين. هذه الصفحة لا تستقبل مدفوعات حالياً.',back:'الصفحة الرئيسية لـ AtlasVerse',
+mailSub:'طلب مسبق imamgil',mailHi:'مرحباً، أترك طلباً مسبقاً للمنتج التالي:',mProd:'المنتج',mSize:'المقاس',mCol:'اللون',mQty:'الكمية',mName:'الاسم',mContact:'التواصل',mNote:'ملاحظة',supSub:'طلب مورّد imamgil',supBody:'مرحباً، أرغب في أن أصبح مورّداً / حِرفياً لدى imamgil.\n\nالاسم الكامل:\nاسم الشركة / الورشة:\nنوع المنتج:\nالتواصل:\n'}
+};
+var C={ihram:'#e9e4d3',women:'#2b3a4a',kids:'#cfe3d4',prayer:'#7a2f3a',acc:'#b8892b'};
+var P=[
+{id:1,cat:'ihram',bg:'linear-gradient(135deg,#f4f1e6,#d9d3bd)',n:{tr:'Erkek ihram seti (havlu dokuma)',en:'Men’s ihram set (terry weave)',ar:'طقم إحرام رجالي (قماش منشفة)'},d:{tr:'İki parça, emici ve yumuşak.',en:'Two pieces, soft and absorbent.',ar:'قطعتان، ناعم وماص.'},sizes:['one'],cols:[['#ffffff',{tr:'Beyaz',en:'White',ar:'أبيض'}]]},
+{id:2,cat:'ihram',bg:'linear-gradient(135deg,#fbfaf4,#e3dfcf)',n:{tr:'Hafif yazlık ihram (ince pamuk)',en:'Lightweight summer ihram (thin cotton)',ar:'إحرام صيفي خفيف (قطن رقيق)'},d:{tr:'Sıcak havaya uygun, hafif.',en:'Light, suited to hot weather.',ar:'خفيف ومناسب للطقس الحار.'},sizes:['one'],cols:[['#ffffff',{tr:'Beyaz',en:'White',ar:'أبيض'}]]},
+{id:3,cat:'women',bg:'linear-gradient(135deg,#3a4d63,#1d2733)',n:{tr:'Kadın Umre abaya seti (abaya + eşarp)',en:'Women’s Umrah abaya set (abaya + scarf)',ar:'طقم عباية عمرة نسائي (عباية + وشاح)'},d:{tr:'Geniş kesim, rahat yolculuk.',en:'Loose cut for a comfortable journey.',ar:'قَصّة واسعة لرحلة مريحة.'},sizes:['36','38','40','42','44'],cols:[['#111111',{tr:'Siyah',en:'Black',ar:'أسود'}],['#1b2a49',{tr:'Lacivert',en:'Navy',ar:'كحلي'}],['#4a4a4a',{tr:'Gri',en:'Grey',ar:'رمادي'}]]},
+{id:4,cat:'women',bg:'linear-gradient(135deg,#f4efe4,#cfe3d4)',n:{tr:'Kadın namaz elbisesi (tek parça)',en:'Women’s prayer dress (one piece)',ar:'فستان صلاة نسائي (قطعة واحدة)'},d:{tr:'Başlıklı, kolay giyilir.',en:'Hooded and easy to wear.',ar:'بغطاء رأس وسهل اللبس.'},sizes:['S','M','L','XL'],cols:[['#ffffff',{tr:'Beyaz',en:'White',ar:'أبيض'}],['#d8c7a6',{tr:'Bej',en:'Beige',ar:'بيج'}],['#bfe0c4',{tr:'Çağla',en:'Almond green',ar:'أخضر لوزي'}]]},
+{id:5,cat:'kids',bg:'linear-gradient(135deg,#eaf3e6,#bcd9c4)',n:{tr:'Çocuk ihram seti',en:'Children’s ihram set',ar:'طقم إحرام للأطفال'},d:{tr:'Küçük ebatlarda, iki parça.',en:'Two pieces in small sizes.',ar:'قطعتان بمقاسات صغيرة.'},sizes:['4-6','7-9','10-12'],cols:[['#ffffff',{tr:'Beyaz',en:'White',ar:'أبيض'}]]},
+{id:6,cat:'prayer',bg:'linear-gradient(135deg,#8c3b49,#4c1823)',n:{tr:'Seyahat seccadesi (katlanır)',en:'Travel prayer mat (foldable)',ar:'سجادة صلاة للسفر (قابلة للطي)'},d:{tr:'Hafif, çantaya sığar.',en:'Light and fits in a bag.',ar:'خفيفة وتتسع في الحقيبة.'},sizes:['one'],cols:[['#7a2f3a',{tr:'Bordo',en:'Burgundy',ar:'عنابي'}],['#1f4d3a',{tr:'Yeşil',en:'Green',ar:'أخضر'}],['#1b2a49',{tr:'Lacivert',en:'Navy',ar:'كحلي'}]]},
+{id:7,cat:'prayer',bg:'linear-gradient(135deg,#d8b86a,#7d5a14)',n:{tr:'El yapımı taş tesbih',en:'Handmade stone prayer beads',ar:'مسبحة حجرية يدوية'},d:{tr:'Usta işi, 33’lük.',en:'Craftsman-made, 33 beads.',ar:'صناعة حِرفي، 33 حبة.'},sizes:['one'],cols:[['#2d6a4f',{tr:'Zümrüt',en:'Emerald',ar:'زمردي'}],['#1b1b1b',{tr:'Oniks',en:'Onyx',ar:'عقيق أسود'}],['#b8892b',{tr:'Kehribar',en:'Amber',ar:'كهرمان'}]]},
+{id:8,cat:'acc',bg:'linear-gradient(135deg,#cfa850,#8a6a1f)',n:{tr:'İhram kemeri (gizli cüzdanlı)',en:'Ihram belt (hidden wallet)',ar:'حزام إحرام (بمحفظة مخفية)'},d:{tr:'Belge ve harçlık için.',en:'For documents and pocket money.',ar:'للوثائق والمصروف.'},sizes:['one'],cols:[['#d8c7a6',{tr:'Bej',en:'Beige',ar:'بيج'}],['#1b1b1b',{tr:'Siyah',en:'Black',ar:'أسود'}]]}
+];
+var lang='tr',cat='all',cur=null,sel={};
+try{var sl=localStorage.getItem('av_lang');if(L[sl])lang=sl;else{var nl=(navigator.language||'').slice(0,2);if(L[nl])lang=nl}}catch(e){}
+function $(i){return document.getElementById(i)}
+function t(k){return L[lang][k]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sizeLabel(s){return s==='one'?({tr:'Tek ebat',en:'One size',ar:'مقاس واحد'})[lang]:s}
+function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},3000)}
+function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('ov').classList.add('on');$('sheet').classList.add('on');document.body.style.overflow='hidden'}
+function closeSheet(){$('ov').classList.remove('on');$('sheet').classList.remove('on');document.body.style.overflow=''}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.getAttribute('data-i'))});
+  $('langFl').textContent=t('fl');$('langCode').textContent=t('code');
+  $('supList').innerHTML=t('sup').map(function(x){return '<span>'+esc(x)+'</span>'}).join('');
+  renderCats();renderGrid();
+}
+function renderCats(){
+  var ids=['all','ihram','women','kids','prayer','acc'];
+  $('cats').innerHTML=ids.map(function(c){return '<button class="pill'+(c===cat?' on':'')+'" data-c="'+c+'">'+esc(c==='all'?t('all'):t('cat_'+c))+'</button>'}).join('');
+  $('cats').querySelectorAll('button').forEach(function(b){b.onclick=function(){cat=b.getAttribute('data-c');renderCats();renderGrid()}});
+}
+function renderGrid(){
+  $('grid').innerHTML=P.filter(function(p){return cat==='all'||p.cat===cat}).map(function(p){
+    return '<button class="p" data-id="'+p.id+'"><div class="sw" style="background:'+p.bg+'"><span>'+esc(t('sample'))+'</span></div><div class="b"><div class="n">'+esc(p.n[lang])+'</div><div class="c2">'+esc(p.d[lang])+'</div></div></button>';
+  }).join('');
+  $('grid').querySelectorAll('.p').forEach(function(b){b.onclick=function(){openProduct(+b.getAttribute('data-id'))}});
+}
+function openProduct(id){
+  cur=P.filter(function(p){return p.id===id})[0];sel={size:cur.sizes[0],col:0,qty:1};
+  var h='<h3>'+esc(cur.n[lang])+'</h3><div class="note">'+esc(cur.d[lang])+'</div>';
+  h+='<div class="lab" style="margin-top:14px">'+esc(t('size'))+'</div><div class="row" id="rSize">'+cur.sizes.map(function(s,i){return '<button class="pill'+(i===0?' on':'')+'" data-s="'+esc(s)+'">'+esc(sizeLabel(s))+'</button>'}).join('')+'</div>';
+  h+='<div class="lab">'+esc(t('colour'))+'</div><div class="row" id="rCol">'+cur.cols.map(function(c,i){return '<button class="pill'+(i===0?' on':'')+'" data-c="'+i+'"><span class="dot" style="background:'+c[0]+'"></span>'+esc(c[1][lang])+'</button>'}).join('')+'</div>';
+  h+='<div class="lab">'+esc(t('qty'))+'</div><div class="qty"><button id="qm" aria-label="-">−</button><b id="qn">1</b><button id="qp" aria-label="+">+</button></div>';
+  h+='<input class="fld" id="fName" placeholder="'+esc(t('name'))+'" autocomplete="name"><input class="fld" id="fCon" placeholder="'+esc(t('contact'))+'" autocomplete="email"><textarea class="fld" id="fNote" rows="2" placeholder="'+esc(t('note'))+'"></textarea>';
+  h+='<button class="cta" style="margin-top:4px;width:100%" id="fSend">'+esc(t('send'))+'</button><button class="pill" style="width:100%;justify-content:center;margin-top:8px" id="fClose">'+esc(t('close'))+'</button>';
+  openSheet(h);
+  $('rSize').querySelectorAll('button').forEach(function(b){b.onclick=function(){sel.size=b.getAttribute('data-s');$('rSize').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+  $('rCol').querySelectorAll('button').forEach(function(b){b.onclick=function(){sel.col=+b.getAttribute('data-c');$('rCol').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+  $('qm').onclick=function(){sel.qty=Math.max(1,sel.qty-1);$('qn').textContent=sel.qty};
+  $('qp').onclick=function(){sel.qty=Math.min(99,sel.qty+1);$('qn').textContent=sel.qty};
+  $('fClose').onclick=closeSheet;
+  $('fSend').onclick=function(){
+    var n=$('fName').value.trim(),c=$('fCon').value.trim();
+    if(!n||!c){toast(t('need'));return}
+    var body=t('mailHi')+'\n\n'+t('mProd')+': '+cur.n[lang]+'\n'+t('mSize')+': '+sizeLabel(sel.size)+'\n'+t('mCol')+': '+cur.cols[sel.col][1][lang]+'\n'+t('mQty')+': '+sel.qty+'\n\n'+t('mName')+': '+n+'\n'+t('mContact')+': '+c+'\n'+t('mNote')+': '+$('fNote').value.trim()+'\n';
+    toast(t('toastSent'));
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(t('mailSub')+' #'+cur.id)+'&body='+encodeURIComponent(body);
+    closeSheet();
+  };
+}
+$('supBtn').onclick=function(){toast(t('toastSent'));location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(t('supSub'))+'&body='+encodeURIComponent(t('supBody'))};
+$('langBtn').onclick=function(){
+  var h='<h3>'+esc(t('lang'))+'</h3><div style="margin-top:12px">'+Object.keys(L).map(function(k){return '<button class="langrow'+(k===lang?' on':'')+'" data-l="'+k+'"><span class="fl">'+L[k].fl+'</span><span>'+L[k].name+'</span></button>'}).join('')+'</div>';
+  openSheet(h);
+  $('sheet').querySelectorAll('.langrow').forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-l');try{localStorage.setItem('av_lang',lang)}catch(e){}applyLang();closeSheet()}});
+};
+$('themeBtn').onclick=function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='night';if(n)d.removeAttribute('data-theme');else d.setAttribute('data-theme','night');try{localStorage.setItem('av_theme',n?'day':'night')}catch(e){}};
+$('ov').onclick=closeSheet;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+try{var th=localStorage.getItem('av_theme');if(th==='night'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','night')}catch(e){}
+applyLang();
+</script>
+</body></html>
