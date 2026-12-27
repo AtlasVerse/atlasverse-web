@@ -510,7 +510,30 @@
       const tabs={market:"Pazar Yeri",wholesale:"Toptan Satış",producers:"Üreticiler & Satıcılar",shops:"Dükkanlar & Shoplar",services:"Hizmetler",roast:"Kavrum & Makineler",region:"Bölge Ekle",kesem:"Kesem"};
       openSheet("Menü",Object.entries(tabs).map(([t,label])=>[label,()=>setTab(t),!document.getElementById("tab-"+t).classList.contains("hidden")]));
     }
+    const ATLAS_URL="https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/";
+    const ATLAS_KEY="sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA";
+    async function atlasRpc(fn,payload){
+      try{
+        const r=await fetch(ATLAS_URL+fn,{method:"POST",headers:{"Content-Type":"application/json","apikey":ATLAS_KEY,"Authorization":"Bearer "+ATLAS_KEY},body:JSON.stringify(payload)});
+        if(!r.ok)return null;
+        return await r.json();
+      }catch(e){return null;}
+    }
+    const RELATIONS=[["es","Eş / Partner"],["dost","Dost / Arkadaş"],["aile","Aile / Akraba"],["komsu","Komşu / Tanıdık"]];
+    const RELATION_MSG={
+      es:"Birlikte kuruyemiş keyfi yapalım diye seni kuruyemish.com'a davet ediyorum.",
+      dost:"Dostum, kuruyemish.com'da güzel bir kuruyemiş/kuru meyve seçkisi var, sana da gelsin istedim.",
+      aile:"Ailece/akraba olarak beğeneceğinizi düşündüm, sizi de kuruyemish.com'a davet ediyorum.",
+      komsu:"Komşum, kuruyemish.com'u keşfet diye seni davet ediyorum."
+    };
+    let currentInvite=null; // {code, relation}
     function openShare(){
+      openSheet("Kimi davet ediyorsun?", RELATIONS.map(([rt,label])=>[label,()=>pickRelation(rt)]));
+    }
+    async function pickRelation(relationType){
+      currentInvite={code:getRefCode(),relation:relationType};
+      const res=await atlasRpc("atlas_create_invite",{p_source_platform:"kuruyemish",p_inviter_ref:getRefCode(),p_relation_type:relationType});
+      if(res && typeof res==="string") currentInvite.code=res;
       openSheet("Tavsiye Et",[["WhatsApp",shareWhatsApp],["Telegram",shareTelegram],["E-posta",shareEmail],["Bağlantıyı Kopyala",shareCopy]]);
     }
     const wsPicked=new Map();
@@ -827,9 +850,10 @@
       return r;
     }
     function shareMessage() {
-      const ref = getRefCode();
+      const ref = currentInvite?.code || getRefCode();
       const url = "https://atlasverse.co.uk/kuruyemish/?davet=" + ref;
-      return { text:`kuruyemish.com — Kuruyemiş Ekosistemi. Davet kodum: ${ref}`, url };
+      const msg = currentInvite ? RELATION_MSG[currentInvite.relation] : "kuruyemish.com — Kuruyemiş Ekosistemi. Davet kodum: " + ref;
+      return { text: msg, url };
     }
     function shareWhatsApp() { const m = shareMessage(); window.open("https://wa.me/?text="+encodeURIComponent(m.text+" "+m.url), "_blank","noopener"); }
     function shareTelegram() { const m = shareMessage(); window.open("https://t.me/share/url?url="+encodeURIComponent(m.url)+"&text="+encodeURIComponent(m.text), "_blank","noopener"); }
@@ -851,7 +875,13 @@
       updateCount();
     }
     const invite=new URLSearchParams(location.search).get("davet");
-    if(/^[A-Z2-9]{8}$/.test(invite||""))save("kv_invited_by",invite);
+    if(/^[A-Z2-9]{8}$/.test(invite||"")){
+      save("kv_invited_by",invite);
+      if(!load("kv_invite_join_sent",false)){
+        save("kv_invite_join_sent",true);
+        atlasRpc("atlas_record_invite_join",{p_invite_code:invite,p_joined_platform:"kuruyemish",p_joined_ref:getRefCode()});
+      }
+    }
     applyTheme(load("kv_dark",false));buildAzBar();renderAll();restoreCart();loadRates();loadActors();drawImece();loadApiProducts();paintMember();
   </script>
 </body>
