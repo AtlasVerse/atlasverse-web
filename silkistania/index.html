@@ -429,5 +429,102 @@
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 })();
 </script>
+
+<!-- Atlas Davet widget -->
+<style>
+#atlasDavetBtn{position:fixed;left:16px;bottom:16px;z-index:999999;background:#1b1b1b;color:#fff;border:none;border-radius:999px;padding:10px 16px;font:14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#atlasDavetSheet{position:fixed;inset:0;z-index:999998;display:none;background:rgba(0,0,0,.5)}
+#atlasDavetSheet.open{display:block}
+#atlasDavetCard{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#111;border-radius:18px 18px 0 0;padding:18px;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-height:70vh;overflow:auto}
+#atlasDavetCard h3{margin:0 0 12px;font-size:16px}
+#atlasDavetCard .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+#atlasDavetCard button.opt{border:1px solid #ddd;background:#f7f7f7;border-radius:12px;padding:12px;font-size:14px;cursor:pointer}
+#atlasDavetCard button.chan{display:block;width:100%;text-align:left;border:none;background:#f1f1f1;border-radius:10px;padding:12px;margin-bottom:8px;font-size:14px;cursor:pointer}
+#atlasDavetClose{float:right;border:none;background:none;font-size:18px;cursor:pointer;color:#888}
+</style>
+<button id="atlasDavetBtn" type="button">🎁 Davet Et</button>
+<div id="atlasDavetSheet"><div id="atlasDavetCard">
+<button id="atlasDavetClose" type="button">✕</button>
+<div id="atlasDavetBody"></div>
+</div></div>
+<script>
+(function(){
+  var SOURCE_PLATFORM = "silkistania";
+  var SITE_URL = "https://atlasverse.co.uk/silkistania/?davet=";
+  var ATLAS_URL = "https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/";
+  var ATLAS_KEY = "sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA";
+  function getRef(){
+    var k = "atlas_ref_"+SOURCE_PLATFORM, r;
+    try{ r = localStorage.getItem(k); }catch(e){}
+    if(!r){
+      var ch="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s="";
+      for(var i=0;i<8;i++) s+=ch[Math.floor(Math.random()*ch.length)];
+      r=s; try{ localStorage.setItem(k,r); }catch(e){}
+    }
+    return r;
+  }
+  async function atlasRpc(fn,payload){
+    try{
+      var r = await fetch(ATLAS_URL+fn,{method:"POST",headers:{"Content-Type":"application/json","apikey":ATLAS_KEY,"Authorization":"Bearer "+ATLAS_KEY},body:JSON.stringify(payload)});
+      if(!r.ok) return null;
+      return await r.json();
+    }catch(e){ return null; }
+  }
+  var RELATIONS=[["es","Eş / Partner"],["dost","Dost / Arkadaş"],["aile","Aile / Akraba"],["komsu","Komşu / Tanıdık"]];
+  var MSG={
+    es:"Birlikte keyifle kullanalım diye seni davet ediyorum:",
+    dost:"Dostum, bence bu hoşuna gidecek, seni davet ediyorum:",
+    aile:"Ailece/akraba olarak beğeneceğinizi düşündüm, sizi de davet ediyorum:",
+    komsu:"Komşum, seni de davet ediyorum:"
+  };
+  var sheet=document.getElementById('atlasDavetSheet');
+  var body=document.getElementById('atlasDavetBody');
+  function openSheet(html){ body.innerHTML = html; sheet.classList.add('open'); }
+  function closeSheet(){ sheet.classList.remove('open'); }
+  document.getElementById('atlasDavetClose').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function(e){ if(e.target===sheet) closeSheet(); });
+  document.getElementById('atlasDavetBtn').addEventListener('click', function(){
+    openSheet('<h3>Kimi davet ediyorsun?</h3><div class="row">'+
+      RELATIONS.map(function(r){ return '<button class="opt" data-rt="'+r[0]+'">'+r[1]+'</button>'; }).join('')+
+      '</div>');
+    Array.prototype.forEach.call(body.querySelectorAll('.opt'), function(b){
+      b.addEventListener('click', function(){ pick(b.dataset.rt); });
+    });
+  });
+  async function pick(rt){
+    var ref = getRef();
+    openSheet('<h3>Hazırlanıyor…</h3>');
+    var code = await atlasRpc('atlas_create_invite', {p_source_platform:SOURCE_PLATFORM, p_inviter_ref:ref, p_relation_type:rt});
+    if(typeof code !== 'string') code = ref;
+    var url = SITE_URL + code;
+    var text = MSG[rt] + ' ' + url;
+    openSheet('<h3>Nereden göndermek istersin?</h3>'+
+      '<button class="chan" id="aWa">WhatsApp</button>'+
+      '<button class="chan" id="aTg">Telegram</button>'+
+      '<button class="chan" id="aEm">E-posta</button>'+
+      '<button class="chan" id="aCp">Bağlantıyı Kopyala</button>');
+    document.getElementById('aWa').addEventListener('click', function(){ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener'); });
+    document.getElementById('aTg').addEventListener('click', function(){ window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(MSG[rt]),'_blank','noopener'); });
+    document.getElementById('aEm').addEventListener('click', function(){ window.location.href='mailto:?subject='+encodeURIComponent('Davet')+'&body='+encodeURIComponent(text); });
+    document.getElementById('aCp').addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ alert('Kopyalandı.'); }); }
+      else { prompt('Kopyala:', text); }
+    });
+  }
+  (function(){
+    var davet = new URLSearchParams(location.search).get('davet');
+    if(/^[A-Z2-9]{8}$/.test(davet||'')){
+      var sentKey = 'atlas_invite_join_sent_'+SOURCE_PLATFORM;
+      try{
+        if(!localStorage.getItem(sentKey)){
+          localStorage.setItem(sentKey,'1');
+          atlasRpc('atlas_record_invite_join', {p_invite_code:davet, p_joined_platform:SOURCE_PLATFORM, p_joined_ref:getRef()});
+        }
+      }catch(e){}
+    }
+  })();
+})();
+</script>
+
 </body>
 </html>
