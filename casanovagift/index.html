@@ -1578,6 +1578,19 @@
 const CG_SUPA_URL = 'https://wnlskzjsyaxmgiakvwop.supabase.co';
 const CG_SUPA_KEY = 'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA';
 const cg = window.supabase.createClient(CG_SUPA_URL, CG_SUPA_KEY);
+const ATLAS_URL = 'https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/';
+const ATLAS_KEY = 'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA';
+async function atlasRpc(fn, payload){
+  try{
+    const r = await fetch(ATLAS_URL + fn, { method:'POST', headers:{ 'Content-Type':'application/json', apikey:ATLAS_KEY, Authorization:'Bearer '+ATLAS_KEY }, body: JSON.stringify(payload) });
+    if (!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+(function(){
+  const davet = new URLSearchParams(location.search).get('davet');
+  if (/^[A-Z2-9]{8}$/.test(davet || '')) try{ localStorage.setItem('cg_invited_by', davet); }catch(e){}
+})();
 
 let ORDER_PRODUCTS = [];
 let oSelectedProduct = null;
@@ -1659,6 +1672,13 @@ $('cgVerifyBtn').addEventListener('click', async () => {
   if (error){ st.className='err'; st.textContent = t('Kod hatalı/süresi dolmuş.','Invalid or expired code.'); return; }
   cgSession = data.session;
   await cg.from('cg_profiles').upsert({ id: data.user.id, email, display_name:$('oSenderName').value.trim()||null, phone:$('oSenderPhone').value.trim()||null });
+  try{
+    const davet = localStorage.getItem('cg_invited_by');
+    if (davet && !localStorage.getItem('cg_invite_join_sent')){
+      localStorage.setItem('cg_invite_join_sent','1');
+      atlasRpc('atlas_record_invite_join', { p_invite_code:davet, p_joined_platform:'casanovagift', p_joined_ref:data.user.id });
+    }
+  }catch(e){}
   st.className='ok'; st.textContent = t('Doğrulandı — artık sipariş oluşturabilirsiniz.','Verified — you can now create an order.');
   $('cgSendCodeBtn').disabled = true; $('cgOtpCode').disabled = true; $('cgVerifyBtn').disabled = true;
   validateOrderStep1();
