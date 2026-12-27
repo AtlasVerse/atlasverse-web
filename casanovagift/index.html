@@ -645,8 +645,14 @@
   .ig-success{ display:none; }
   .ig-success.show{ display:block; }
   .ig-form.hidden{ display:none; }
+  #cgAuthBox{ border:1px dashed var(--gold-deep); border-radius:12px; padding:12px 14px; margin-top:16px; }
+  #cgAuthBox .row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px; }
+  #cgAuthStatus{ font-size:11.5px; color:var(--ink-soft); margin-top:6px; }
+  #cgAuthStatus.ok{ color:var(--ok); }
+  #cgAuthStatus.err{ color:var(--danger); }
 </style>
 </head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <body data-theme="light">
 
 <!-- ============================================================
@@ -913,11 +919,20 @@
       <div class="order-prod-grid" id="orderProdGrid"></div>
 
       <div class="field-grid">
-        <div class="field"><label class="i18n" data-en="Your name">Adınız</label><input id="oSenderName" placeholder="AX5" value="AX5"></div>
-        <div class="field"><label class="i18n" data-en="Your WhatsApp">WhatsApp Numaranız</label><input id="oSenderPhone" placeholder="+90 5xx xxx xx xx" value="+90 555 000 0005"></div>
-        <div class="field"><label class="i18n" data-en="Your e-mail">E-postanız</label><input id="oSenderEmail" placeholder="ornek@mail.com" value="ax5@mail.com"></div>
-        <div class="field"><label class="i18n" data-en="Recipient alias">Alıcı Rumuzu</label><input id="oRecipAlias" placeholder="D0713" value="D0713"></div>
-        <div class="field full"><label class="i18n" data-en="Recipient WhatsApp">Alıcı WhatsApp Numarası</label><input id="oRecipPhone" placeholder="+90 5xx xxx xx xx" value="+90 555 000 0713"></div>
+        <div class="field"><label class="i18n" data-en="Your name">Adınız</label><input id="oSenderName" placeholder="Adınız Soyadınız"></div>
+        <div class="field"><label class="i18n" data-en="Your WhatsApp">WhatsApp Numaranız</label><input id="oSenderPhone" placeholder="+90 5xx xxx xx xx"></div>
+        <div class="field"><label class="i18n" data-en="Your e-mail">E-postanız</label><input id="oSenderEmail" type="email" placeholder="ornek@mail.com"></div>
+        <div class="field"><label class="i18n" data-en="Recipient alias">Alıcı Rumuzu</label><input id="oRecipAlias" placeholder="Örn. D0713"></div>
+        <div class="field full"><label class="i18n" data-en="Recipient WhatsApp">Alıcı WhatsApp Numarası</label><input id="oRecipPhone" placeholder="+90 5xx xxx xx xx"></div>
+      </div>
+      <div id="cgAuthBox">
+        <label class="i18n" data-en="E-mail verification (required to send a gift)">E-posta doğrulaması (hediye göndermek için gerekli)</label>
+        <div class="row">
+          <button type="button" class="btn-ghost" id="cgSendCodeBtn"><span class="i18n" data-en="Send code">Kod Gönder</span></button>
+          <input id="cgOtpCode" placeholder="6 haneli kod" style="max-width:140px;" disabled>
+          <button type="button" class="btn-gold" id="cgVerifyBtn" disabled><span class="i18n" data-en="Verify">Doğrula</span></button>
+        </div>
+        <div id="cgAuthStatus" class="i18n" data-en="Verify your e-mail to create an order.">Sipariş oluşturmak için e-postanızı doğrulayın.</div>
       </div>
       <label class="checkline"><input type="checkbox" id="oKvkkCheck"><span class="i18n" data-en="I have read the KVKK notice and the Distance Sales Agreement; I approve.">KVKK aydınlatma metnini ve Mesafeli Satış Sözleşmesi'ni okudum; onaylıyorum.</span></label>
       <div class="order-actions">
@@ -1508,36 +1523,40 @@
    Yukarıdaki ana script'te tanımlı t(), fireToast(), $() ve
    Casanova.lang aynen kullanılır — hiçbiri yeniden tanımlanmaz.
    ============================================================ */
-const ORDER_PRODUCTS = [
-  { id:'op1', gate:'For Him', tr:'İsviçre Kronograf', en:'Swiss Chronograph', price:6200 },
-  { id:'op2', gate:'For Him', tr:'Şık Kol Düğmesi — 18K', en:'Cufflinks — 18K Vermeil', price:580 },
-  { id:'op3', gate:'For Him', tr:'Dokuma İpek Kravat', en:'Woven Silk Tie', price:240 },
-  { id:'op4', gate:'For Her', tr:'Pırlanta Kolye — Rivière', en:'Diamond Necklace — Rivière', price:11800 },
-  { id:'op5', gate:'For Her', tr:'Pırlanta Tektaş Yüzük', en:'Solitaire Ring', price:8400 },
-  { id:'op6', gate:'For Her', tr:'Zümrüt Detaylı Takı Seti', en:'Emerald Jewelry Set', price:5900 },
-];
-const TRYH_ORANI = 0.10;
+/* ---------- Gerçek Supabase bağlantısı (paylaşımlı AtlasVerse projesi, cg_ ön ekli tablolar) ---------- */
+const CG_SUPA_URL = 'https://wnlskzjsyaxmgiakvwop.supabase.co';
+const CG_SUPA_KEY = 'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA';
+const cg = window.supabase.createClient(CG_SUPA_URL, CG_SUPA_KEY);
+
+let ORDER_PRODUCTS = [];
 let oSelectedProduct = null;
-let oOrder = null;
+let oOrder = null;         // { id, approval_token, product, sender, recipAlias, recipPhone }
 let oStep = 1;
+let cgSession = null;      // doğrulanmış e-posta oturumu (gerçek Supabase Auth)
 const oTimers = {};
 
-/* ---------- Ürün ızgarası + 7RENKMONT banner ---------- */
+/* ---------- Ürün ızgarası (gerçek veritabanından) + 7RENKMONT banner ---------- */
 const oGrid = $('orderProdGrid');
-ORDER_PRODUCTS.forEach(p => {
-  const el = document.createElement('div');
-  el.className = 'order-prod'; el.tabIndex = 0; el.dataset.pid = p.id;
-  el.innerHTML = `<div class="gate-tag">${p.gate}</div><h4>${t(p.tr,p.en)}</h4><div class="price">$${p.price.toLocaleString('en-US')}</div>`;
-  const pick = () => {
-    document.querySelectorAll('.order-prod').forEach(x=>x.classList.remove('selected'));
-    el.classList.add('selected');
-    oSelectedProduct = p;
-    validateOrderStep1();
-  };
-  el.addEventListener('click', pick);
-  el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } });
-  oGrid.appendChild(el);
-});
+async function cgLoadProducts(){
+  const { data, error } = await cg.from('cg_products_public').select('*').order('price');
+  if (error){ fireToast(t('Ürünler yüklenemedi.','Could not load products.')); return; }
+  ORDER_PRODUCTS = data.map(p => ({ id:p.id, gate:p.gate, tr:p.name_tr, en:p.name_en, price:Number(p.price) }));
+  ORDER_PRODUCTS.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'order-prod'; el.tabIndex = 0; el.dataset.pid = p.id;
+    el.innerHTML = `<div class="gate-tag">${p.gate}</div><h4>${t(p.tr,p.en)}</h4><div class="price">$${p.price.toLocaleString('en-US')}</div>`;
+    const pick = () => {
+      document.querySelectorAll('.order-prod').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+      oSelectedProduct = p;
+      validateOrderStep1();
+    };
+    el.addEventListener('click', pick);
+    el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } });
+    oGrid.appendChild(el);
+  });
+}
+cgLoadProducts();
 const renkmontBanner = document.createElement('div');
 renkmontBanner.className = 'order-renkmont-banner';
 renkmontBanner.innerHTML = `<div><div class="gate-tag i18n" data-en="✦ DORYDAT ECOSYSTEM">✦ DORYDAT EKOSİSTEMİ</div><h4 style="margin:4px 0;font-size:14px;">🧥 7RENKMONT — <span class="i18n" data-en="Gift a Look">Kombin Hediye Et</span></h4></div><div class="cta i18n" data-en="Visit 7RENKMONT →">7RENKMONT'a Git →</div>`;
@@ -1565,9 +1584,38 @@ function oLogEvent(from, to, actor){
   $('oEventLog').prepend(li);
 }
 
+/* ---------- Gerçek e-posta doğrulaması (Supabase Auth OTP) ---------- */
+$('cgSendCodeBtn').addEventListener('click', async () => {
+  const email = $('oSenderEmail').value.trim();
+  if (!email || !email.includes('@')){
+    fireToast(t('Geçerli bir e-posta girin.','Please enter a valid e-mail.'));
+    return;
+  }
+  $('cgSendCodeBtn').disabled = true;
+  const st = $('cgAuthStatus'); st.className=''; st.textContent = t('Kod gönderiliyor…','Sending code…');
+  const { error } = await cg.auth.signInWithOtp({ email, options:{ shouldCreateUser:true } });
+  $('cgSendCodeBtn').disabled = false;
+  if (error){ st.className='err'; st.textContent = t('Kod gönderilemedi: ','Could not send code: ') + error.message; return; }
+  st.className='ok'; st.textContent = t('Kod e-postanıza gönderildi.','Code sent to your e-mail.');
+  $('cgOtpCode').disabled = false; $('cgVerifyBtn').disabled = false;
+});
+$('cgVerifyBtn').addEventListener('click', async () => {
+  const email = $('oSenderEmail').value.trim();
+  const token = $('cgOtpCode').value.trim();
+  if (!token){ return; }
+  const st = $('cgAuthStatus');
+  const { data, error } = await cg.auth.verifyOtp({ email, token, type:'email' });
+  if (error){ st.className='err'; st.textContent = t('Kod hatalı/süresi dolmuş.','Invalid or expired code.'); return; }
+  cgSession = data.session;
+  await cg.from('cg_profiles').upsert({ id: data.user.id, email, display_name:$('oSenderName').value.trim()||null, phone:$('oSenderPhone').value.trim()||null });
+  st.className='ok'; st.textContent = t('Doğrulandı — artık sipariş oluşturabilirsiniz.','Verified — you can now create an order.');
+  $('cgSendCodeBtn').disabled = true; $('cgOtpCode').disabled = true; $('cgVerifyBtn').disabled = true;
+  validateOrderStep1();
+});
+
 /* ---------- ADIM 1 ---------- */
 function validateOrderStep1(){
-  const ok = oSelectedProduct && $('oKvkkCheck').checked &&
+  const ok = oSelectedProduct && cgSession && $('oKvkkCheck').checked &&
     $('oSenderName').value.trim() && $('oSenderPhone').value.trim() &&
     $('oSenderEmail').value.trim() && $('oRecipAlias').value.trim() && $('oRecipPhone').value.trim();
   $('oCreateBtn').disabled = !ok;
@@ -1575,43 +1623,59 @@ function validateOrderStep1(){
 ['oSenderName','oSenderPhone','oSenderEmail','oRecipAlias','oRecipPhone'].forEach(id => $(id).addEventListener('input', validateOrderStep1));
 $('oKvkkCheck').addEventListener('change', validateOrderStep1);
 
-$('oCreateBtn').addEventListener('click', () => {
-  if (!oSelectedProduct) return;
-  oOrder = {
-    product: oSelectedProduct,
-    sender: { name:$('oSenderName').value.trim(), phone:$('oSenderPhone').value.trim(), email:$('oSenderEmail').value.trim() },
-    recipAlias: $('oRecipAlias').value.trim(),
-    recipPhone: $('oRecipPhone').value.trim(),
-    createdAt: new Date()
-  };
-  oLogEvent('order_created', 'awaiting_recipient_approval', oOrder.sender.name);
-  fireToast(t('Sipariş oluşturuldu — alıcıya WhatsApp onay mesajı gönderildi.','Order created — a WhatsApp approval message was sent to the recipient.'));
+$('oCreateBtn').addEventListener('click', async () => {
+  if (!oSelectedProduct || !cgSession) return;
+  $('oCreateBtn').disabled = true;
+  const sender = { name:$('oSenderName').value.trim(), phone:$('oSenderPhone').value.trim(), email:$('oSenderEmail').value.trim() };
+  const recipAlias = $('oRecipAlias').value.trim(), recipPhone = $('oRecipPhone').value.trim();
+  const { data: orderId, error } = await cg.rpc('cg_create_order', {
+    p_product_id: oSelectedProduct.id, p_sender_name: sender.name, p_sender_phone: sender.phone,
+    p_sender_email: sender.email, p_recipient_alias: recipAlias, p_recipient_phone: recipPhone, p_kvkk: true
+  });
+  if (error){ fireToast(t('Sipariş oluşturulamadı: ','Could not create the order: ') + error.message); $('oCreateBtn').disabled = false; return; }
+  const { data: row } = await cg.from('cg_orders').select('id, approval_token').eq('id', orderId).single();
+  oOrder = { id: row.id, token: row.approval_token, product: oSelectedProduct, sender, recipAlias, recipPhone };
+  oLogEvent('order_created', 'awaiting_recipient_approval', sender.name);
   renderStep2();
   goOrderStep(2);
 });
 
-/* ---------- ADIM 2 — Alıcı Onayı (WhatsApp simülasyonu) ---------- */
+/* ---------- ADIM 2 — Alıcı Onayı (gerçek, güvenli bağlantı token'ı ile) ---------- */
+function cgApprovalLink(token){
+  return 'https://atlasverse.co.uk/casanovagift/?onay=' + token;
+}
 function renderStep2(){
   const p = oOrder.product;
-  $('oWaBody').innerHTML = `<div class="wa-msg">${t('Merhaba! <b>'+oOrder.recipAlias+'</b> için sana özel bir hediye gönderildi 🎁<br><br><b>'+t(p.tr,p.en)+'</b><br>Kabul edersen adresini gir, gerisini concierge halleder. Onaylamazsan hiçbir ücret tahsil edilmez.','Hi! A gift was sent for you, <b>'+oOrder.recipAlias+'</b> 🎁<br><br><b>'+t(p.tr,p.en)+'</b><br>Accept it and enter your address — the concierge takes it from there. Nothing is charged unless you approve.')}</div>`;
+  const link = cgApprovalLink(oOrder.token);
+  const waText = encodeURIComponent(t(
+    'Merhaba! '+oOrder.recipAlias+' için sana özel bir hediye gönderildi 🎁 '+t(p.tr,p.en)+'. Kabul etmek için: '+link,
+    'Hi! A gift was sent for you, '+oOrder.recipAlias+' 🎁 '+t(p.tr,p.en)+'. To accept it, open: '+link
+  ));
+  const waNumber = oOrder.recipPhone.replace(/[^0-9]/g,'');
+  $('oWaBody').innerHTML = `<div class="wa-msg">${t('Aşağıdaki düğmeyle gerçek WhatsApp\'ınızdan alıcıya onay bağlantısını gönderin. Alıcı kendi cihazında bağlantıyı açıp adresini girecek — siz asla görmeyeceksiniz.','Use the button below to send the real approval link to the recipient from your own WhatsApp. They will open it on their own device and enter their address — you will never see it.')}</div>
+    <a class="btn-gold" style="display:inline-block;margin-top:4px;" target="_blank" rel="noopener" href="https://wa.me/${waNumber}?text=${waText}">${t('WhatsApp\'tan Gönder ✓','Send via WhatsApp ✓')}</a>`;
   startCountdown('oCd2', 24*3600, () => {
     fireToast(t('Onay penceresi doldu — sipariş otomatik iptal edildi.','Approval window expired — the order was automatically cancelled.'));
     oLogEvent('awaiting_recipient_approval', 'expired', 'system');
     goOrderStep(1);
   });
 }
-$('oApproveBtn').addEventListener('click', () => {
+$('oApproveBtn').addEventListener('click', async () => {
   if (!$('oRecipName').value.trim() || !$('oRecipAddress').value.trim()){
     fireToast(t('Lütfen adınızı ve teslimat adresinizi girin.','Please enter your name and delivery address.'));
     return;
   }
+  const { error } = await cg.rpc('cg_recipient_approve', { p_token: oOrder.token, p_name:$('oRecipName').value.trim(), p_address:$('oRecipAddress').value.trim() });
+  if (error){ fireToast(error.message); return; }
   clearInterval(oTimers.oCd2);
   oOrder.recipient = { name:$('oRecipName').value.trim(), address:$('oRecipAddress').value.trim() };
   oLogEvent('awaiting_recipient_approval', 'approved → payment_pending', oOrder.recipient.name);
   renderStep3();
   goOrderStep(3);
 });
-$('oDeclineBtn').addEventListener('click', () => {
+$('oDeclineBtn').addEventListener('click', async () => {
+  const { error } = await cg.rpc('cg_recipient_decline', { p_token: oOrder.token });
+  if (error){ fireToast(error.message); return; }
   clearInterval(oTimers.oCd2);
   oLogEvent('awaiting_recipient_approval', 'declined', $('oRecipName').value.trim() || oOrder.recipAlias);
   fireToast(t('Hediye nazikçe reddedildi — ücret tahsil edilmedi.','The gift was politely declined — nothing was charged.'));
@@ -1629,10 +1693,14 @@ function renderStep3(){
     goOrderStep(1);
   });
 }
-$('oPayBtn').addEventListener('click', () => {
+$('oPayBtn').addEventListener('click', async () => {
+  // NOT: Gerçek para tahsilatı henüz bağlanmadı (ödeme sağlayıcısı kararı bekleniyor).
+  // Durum geçişi ve komisyon hesaplaması veritabanında gerçek ve kalıcıdır; yalnızca kart tahsilatı temsilidir.
+  const { error } = await cg.rpc('cg_mark_paid', { p_order_id: oOrder.id });
+  if (error){ fireToast(error.message); return; }
   clearInterval(oTimers.oCd3);
-  oLogEvent('payment_pending', 'paid → supplier_notified', oOrder.sender.name);
-  fireToast(t('Ödeme alındı (temsili) — tedarikçiye bildirim gönderildi.','Payment received (simulated) — the supplier has been notified.'));
+  oLogEvent('payment_pending', 'paid → supplier_notified', (oOrder.sender && oOrder.sender.name) || oOrder.recipAlias || 'concierge');
+  fireToast(t('Ödeme kaydedildi (tahsilat temsili) — tedarikçiye bildirim gönderildi.','Payment recorded (charge simulated) — the supplier has been notified.'));
   renderStep4();
   goOrderStep(4);
 });
@@ -1649,11 +1717,14 @@ function renderStep4(){
       ${t('Alıcı rumuzu','Recipient alias')}: ${oOrder.recipAlias}
     </div>`;
 }
-$('oShipBtn').addEventListener('click', () => {
+$('oShipBtn').addEventListener('click', async () => {
   if (!$('oShipCarrier').value.trim() || !$('oShipTracking').value.trim()){
     fireToast(t('Lütfen kargo firması ve takip numarasını girin.','Please enter the carrier and tracking number.'));
     return;
   }
+  // Gerçek dropshipping modeli: tedarikçi kargoya verdiğini bildirir, hakediş o anda veritabanında hesaplanıp kaydedilir.
+  const { error } = await cg.rpc('cg_mark_shipped', { p_order_id: oOrder.id, p_carrier:$('oShipCarrier').value.trim(), p_tracking:$('oShipTracking').value.trim() });
+  if (error){ fireToast(error.message); return; }
   oLogEvent('supplier_notified', 'shipped → settlement_released', $('oShipCarrier').value.trim());
   fireToast(t('Kargoya verildi — hakediş serbest bırakıldı.','Shipped — settlement released.'));
   renderStep5();
@@ -1661,22 +1732,39 @@ $('oShipBtn').addEventListener('click', () => {
 });
 
 /* ---------- ADIM 5 — Hakediş ---------- */
-function renderStep5(){
-  // Komisyon oranı (TRYH_ORANI) yalnızca iç hesap/sözleşme amaçlı tutulur;
-  // tek bir toplam tutar gösterilir, dahili dağılım public ekranda ASLA görünmez.
-  $('oPayoutTotal').textContent = '$' + oOrder.product.price.toLocaleString('en-US');
+async function renderStep5(){
+  // Komisyon oranı veritabanında (cg_suppliers.commission_rate) saklanır; bu ekranda ASLA gösterilmez,
+  // yalnızca toplam ödenen tutar görünür — platform/tedarikçi payı hiçbir public ekranda ayrı gösterilmez.
+  const { data } = await cg.from('cg_orders').select('price').eq('id', oOrder.id).single();
+  $('oPayoutTotal').textContent = '$' + Number(data?.price ?? oOrder.product.price).toLocaleString('en-US');
 }
 $('oRestartBtn').addEventListener('click', () => {
   oSelectedProduct = null; oOrder = null;
   document.querySelectorAll('.order-prod').forEach(x=>x.classList.remove('selected'));
-  ['oSenderName','oRecipAlias','oRecipPhone'].forEach(id => {}); // alanlar demo değerleriyle kalır
+  $('oSenderName').value=''; $('oSenderPhone').value=''; $('oSenderEmail').value='';
+  $('oRecipAlias').value=''; $('oRecipPhone').value='';
   $('oRecipName').value=''; $('oRecipAddress').value='';
-  $('oShipTracking').value='';
+  $('oShipTracking').value=''; $('oShipCarrier').value='';
   $('oKvkkCheck').checked=false;
   validateOrderStep1();
   $('oEventLog').innerHTML='';
   goOrderStep(1);
 });
+
+/* ---------- Alıcı girişi: ?onay=<token> bağlantısıyla gelen ayrı cihaz/oturum ---------- */
+(async function cgBootstrapFromApprovalLink(){
+  const token = new URLSearchParams(location.search).get('onay');
+  if (!token) return;
+  const { data, error } = await cg.rpc('cg_get_order_by_token', { p_token: token });
+  const row = data && data[0];
+  if (error || !row){ fireToast(t('Bağlantı geçersiz veya süresi dolmuş.','This link is invalid or has expired.')); return; }
+  oOrder = { token, product: { tr:row.product_name_tr, en:row.product_name_en, price:Number(row.price) }, recipAlias: row.recipient_alias };
+  $('oWaBody').innerHTML = `<div class="wa-msg">${t('Merhaba! '+row.recipient_alias+' için sana özel bir hediye gönderildi 🎁<br><br><b>'+t(row.product_name_tr,row.product_name_en)+'</b><br>Kabul edersen adresini gir, gerisini concierge halleder.','Hi! A gift was sent for you, '+row.recipient_alias+' 🎁<br><br><b>'+t(row.product_name_tr,row.product_name_en)+'</b><br>Accept it and enter your address — the concierge takes it from there.')}</div>`;
+  if (row.status !== 'awaiting_recipient_approval'){
+    fireToast(t('Bu sipariş zaten işlendi.','This order has already been processed.'));
+  }
+  goOrderStep(2);
+})();
 
 /* ---------- Geri sayım yardımcı fonksiyonu ---------- */
 function startCountdown(elId, totalSeconds, onExpire){
