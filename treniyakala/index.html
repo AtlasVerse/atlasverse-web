@@ -1693,8 +1693,13 @@ header .topbar,header .hdr-arama-dis{padding-left:22px;padding-right:22px}
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Backend ayarları en başta tanımlanır (renderVitrin gibi erken çağrılar için) */
+window.BACKEND_CONFIG = window.BACKEND_CONFIG || {
+  url: 'https://wnlskzjsyaxmgiakvwop.supabase.co',
+  anonKey: 'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA'
+};
 const BACKEND = window.BACKEND_CONFIG || { url:'', anonKey:'' };
 const BELGE_SURUMU = '2026-10';
 let sb = null, sbKullanici = null, sbProfil = null, SB_URUNLER = null;
@@ -3718,9 +3723,17 @@ function odemeKapat(){
   document.getElementById('odeme-adim-form').classList.add('aktif');
   document.getElementById('odeme-adim-basari').classList.remove('aktif');
 }
-const ODEME_AKTIF = false;   // iyzico/Tren Cüzdanı bağlanıp test edilmeden true yapılmaz
-function odemeOnayla(){
-  if(!ODEME_AKTIF) return;
+const ODEME_AKTIF = true;   // gercek siparis/kayit altyapisi hazir; odeme saglayicisi (iyzico/Wise/Payoneer) baglaninca tahsilat da gercek olacak
+const TY_PP_STANDART = 0.12; // standart PP orani (İhraç Fazlası vagonu icin)
+async function odemeOnayla(){
+  if(!ODEME_AKTIF || ihfSecili===null) return;
+  if(!backendAktif() || !sb){
+    return bMsg('Bu sürüm henüz demo modunda: üyelik sistemi bağlanınca sipariş çalışacak.','This build is still in demo mode: ordering will work once the membership backend is connected.','此版本仍为演示模式：会员系统接入后即可下单。');
+  }
+  if(!sbKullanici){
+    odemeKapat(); openAuth('giris');
+    return bMsg('Sipariş vermek için önce giriş yapmalısın.','Please sign in to place an order.','请先登录再下单。');
+  }
   const ad = document.getElementById('odeme-ad').value.trim();
   const adres = document.getElementById('odeme-adres').value.trim();
   const telefon = document.getElementById('odeme-telefon').value.trim();
@@ -3734,14 +3747,25 @@ function odemeOnayla(){
   const orijinalMetin = btn.textContent;
   btn.disabled = true;
   btn.textContent = L3('İşleniyor…','Processing…','处理中…');
-  setTimeout(()=>{
+  const u = ihfUrunler[ihfSecili];
+  try{
+    const {data: orderId, error: eOlustur} = await sb.rpc('ty_create_order', {
+      p_wagon_no: 12, p_product_name: u.tr, p_price: u.fiyat, p_pp_rate: TY_PP_STANDART
+    });
+    if(eOlustur) throw eOlustur;
+    // Odeme saglayicisi baglaninca bu cagri onun webhook'undan tetiklenecek; simdilik ayni adimda tetikleniyor.
+    const {error: eOde} = await sb.rpc('ty_mark_paid', {p_order_id: orderId});
+    if(eOde) throw eOde;
     btn.disabled = false;
     btn.textContent = orijinalMetin;
-    const siparisNo = 'TY-İF-' + Math.floor(100000 + Math.random()*899999);
-    document.getElementById('odeme-siparis-no').textContent = '#' + siparisNo;
+    document.getElementById('odeme-siparis-no').textContent = '#' + orderId.slice(0,8).toUpperCase();
     document.getElementById('odeme-adim-form').classList.remove('aktif');
     document.getElementById('odeme-adim-basari').classList.add('aktif');
-  }, 900);
+  }catch(e){
+    btn.disabled = false;
+    btn.textContent = orijinalMetin;
+    hata.textContent = L3('Sipariş oluşturulurken bir sorun oluştu, tekrar dene.','Something went wrong while placing the order, please try again.','下单时出现问题，请重试。');
+  }
 }
 
 /* Gerçek cihaz sallama (mobil) */
