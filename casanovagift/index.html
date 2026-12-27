@@ -128,19 +128,26 @@
   .theme-toggle span.label{ font-size:11px; color:var(--ink-soft); letter-spacing:.04em;}
   @media (max-width:560px){ .theme-toggle span.label{display:none;} }
 
-  .lang-toggle{
-    display:flex; align-items:center; gap:2px;
-    border:1px solid var(--hairline); border-radius:999px;
-    padding:3px; background:var(--surface-2);
+  .lang-picker{ position:relative; }
+  .lang-picker-btn{
+    display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; letter-spacing:.03em;
+    border:1px solid var(--hairline); border-radius:999px; padding:6px 12px; background:var(--surface-2);
+    color:var(--ink); cursor:pointer; font-family:'Jost',sans-serif;
   }
-  .flag-opt{
-    font-size:11.5px; padding:5px 11px; border-radius:999px; cursor:pointer;
-    color:var(--ink-soft); transition:all .25s ease; letter-spacing:.03em;
+  .lang-picker-menu{
+    position:absolute; top:calc(100% + 8px); right:0; min-width:150px; z-index:60;
+    background:var(--surface); border:1px solid var(--hairline); border-radius:14px;
+    box-shadow:0 16px 36px var(--shadow); padding:6px; display:flex; flex-direction:column; gap:2px;
   }
-  .flag-opt.active{
-    background:linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
-    color:#fff; font-weight:500;
+  .lang-opt{
+    display:flex; align-items:center; gap:8px; font-size:12.5px; padding:8px 10px; border-radius:10px;
+    cursor:pointer; background:none; border:none; width:100%; text-align:left; color:var(--ink); font-family:'Jost',sans-serif;
   }
+  .lang-opt:hover{ background:var(--surface-2); }
+  .lang-opt.active{ color:var(--gold-deep); font-weight:600; }
+  .lang-opt .f{ font-size:15px; }
+  html[dir="rtl"] .lang-picker-menu{ right:auto; left:0; }
+  html[dir="rtl"] .lang-opt{ text-align:right; }
 
   /* ===== VIP STATUS CHIP (floating) ===== */
   .vip-chip{
@@ -664,29 +671,29 @@
     <div class="ig-seal cg-emblem"></div>
 
     <div id="igFormWrap">
-      <h2 class="i18n" data-en="Currently, CasanovaGift is invite-only.">CasanovaGift şu anda yalnızca davetiyeyle.</h2>
-      <p class="ig-desc i18n" data-en="We're keeping the first circle small and curated. Request an invitation, or enter your code if you already have one.">İlk çevreyi küçük ve seçkin tutuyoruz. Bir davetiye talep edin — ya da kodunuz varsa hemen girin.</p>
+      <h2 class="i18n" data-en="Currently, CasanovaGift is invite-only." data-ar="حاليًا، CasanovaGift بالدعوة فقط.">CasanovaGift şu anda yalnızca davetiyeyle.</h2>
+      <p class="ig-desc i18n" data-en="We're keeping the first circle small and curated. Request an invitation, or enter your code if you already have one." data-ar="نحافظ على الدائرة الأولى صغيرة ومنتقاة بعناية. اطلب دعوة، أو أدخل الرمز إذا كان لديك واحد بالفعل.">İlk çevreyi küçük ve seçkin tutuyoruz. Bir davetiye talep edin — ya da kodunuz varsa hemen girin.</p>
 
       <div class="ig-code-row">
         <input type="text" id="igCodeInput" placeholder="Davetiye kodu" maxlength="12">
         <button class="btn-gold" id="igCodeBtn" style="white-space:nowrap;">Gir</button>
       </div>
 
-      <div class="ig-divider i18n" data-en="or request an invite">ya da davetiye talep edin</div>
+      <div class="ig-divider i18n" data-en="or request an invite" data-ar="أو اطلب دعوة">ya da davetiye talep edin</div>
 
       <form class="ig-form" id="igWaitlistForm">
         <input type="text" id="igName" placeholder="Adınız Soyadınız" required>
         <input type="tel" id="igPhone" placeholder="WhatsApp Numaranız" required>
         <input type="email" id="igEmail" placeholder="E-posta (opsiyonel)">
         <div class="ig-actions">
-          <button type="submit" class="btn-gold i18n" data-en="Request an Invitation">Davetiye İste</button>
+          <button type="submit" class="btn-gold i18n" data-en="Request an Invitation" data-ar="اطلب دعوة">Davetiye İste</button>
         </div>
       </form>
     </div>
 
     <div class="ig-success" id="igSuccess">
-      <h2 class="i18n" data-en="Your request has been received.">Talebiniz alındı.</h2>
-      <p class="ig-desc i18n" data-en="You're on the list — we personally review every request. We'll reach you via WhatsApp.">Sıradasınız — her talebi kişisel olarak inceliyoruz. Size WhatsApp üzerinden ulaşacağız.</p>
+      <h2 class="i18n" data-en="Your request has been received." data-ar="تم استلام طلبك.">Talebiniz alındı.</h2>
+      <p class="ig-desc i18n" data-en="You're on the list — we personally review every request. We'll reach you via WhatsApp." data-ar="أنت على القائمة — نراجع كل طلب شخصيًا. سنتواصل معك عبر واتساب.">Sıradasınız — her talebi kişisel olarak inceliyoruz. Size WhatsApp üzerinden ulaşacağız.</p>
     </div>
   </div>
 </div>
@@ -698,16 +705,22 @@
       <div class="brand-text">CasanovaGift</div>
     </a>
     <nav class="nav">
-      <a href="#gates" class="i18n" data-en="The Gates">Odalar</a>
-      <a href="#ritual" class="i18n" data-en="7-Chain Ritual">7-Chain Ritüeli</a>
+      <a href="#gates" class="i18n" data-en="The Gates" data-ar="الأبواب">Odalar</a>
+      <a href="#ritual" class="i18n" data-en="7-Chain Ritual" data-ar="طقس السلسلة السباعية">7-Chain Ritüeli</a>
       <a href="#craft">Craft</a>
-      <a href="#trust" class="i18n" data-en="Trust">Güven</a>
-      <a href="#order" class="i18n" data-en="Send a Gift">Hediye Gönder</a>
+      <a href="#trust" class="i18n" data-en="Trust" data-ar="الثقة">Güven</a>
+      <a href="#order" class="i18n" data-en="Send a Gift" data-ar="أرسل هدية">Hediye Gönder</a>
     </nav>
     <div class="controls">
-      <div class="lang-toggle" id="langToggle">
-        <span class="flag-opt active" data-lang="tr">🇹🇷 TR</span>
-        <span class="flag-opt" data-lang="en">🇬🇧 EN</span>
+      <div class="lang-picker" id="langPicker">
+        <button type="button" class="lang-picker-btn" id="langPickerBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langPickerFlag">🇹🇷</span><span id="langPickerCode">TR</span>
+        </button>
+        <div class="lang-picker-menu" id="langPickerMenu" hidden>
+          <button type="button" class="lang-opt active" data-lang="tr"><span class="f">🇹🇷</span><span>Türkçe</span></button>
+          <button type="button" class="lang-opt" data-lang="en"><span class="f">🇬🇧</span><span>English</span></button>
+          <button type="button" class="lang-opt" data-lang="ar"><span class="f">🇸🇦</span><span>العربية</span></button>
+        </div>
       </div>
       <div class="theme-toggle" id="themeToggle" role="button" tabindex="0" aria-label="Tema değiştir">
         <div class="coin" id="coin">☀</div>
@@ -730,30 +743,30 @@
 <div class="wrap">
   <div class="hero">
     <div class="silk in">
-      <div class="eyebrow i18n" data-en="Elite Gift Concierge — Türkiye &amp; Worldwide">Elit Hediye Concierge — Türkiye &amp; Dünya</div>
-      <h1 class="i18n" data-en="Every gift begins with a <em>sealed gold box.</em>">Her hediye, bir <em>mühürlü altın kutuyla</em> başlar.</h1>
-      <p class="lead i18n" data-en="CasanovaGift curates signature pieces for couples who decide fast and gift generously. Play the 7-Chain Ritual, raise your VIP privilege, and let the concierge seal it — elegantly and discreetly.">CasanovaGift; kararını hızlı veren ve cömertçe hediye eden çiftler için imza parçalar seçer. 7-Chain Ritüelini oynayın, VIP ayrıcalığınızı yükseltin — concierge oranınızı zarafetle mühürlesin.</p>
+      <div class="eyebrow i18n" data-en="Elite Gift Concierge — Türkiye &amp; Worldwide" data-ar="خدمة الهدايا الفاخرة — تركيا والعالم">Elit Hediye Concierge — Türkiye &amp; Dünya</div>
+      <h1 class="i18n" data-en="Every gift begins with a <em>sealed gold box.</em>" data-ar="كل هدية تبدأ بـ<em>صندوق ذهبي مختوم.</em>">Her hediye, bir <em>mühürlü altın kutuyla</em> başlar.</h1>
+      <p class="lead i18n" data-en="CasanovaGift curates signature pieces for couples who decide fast and gift generously. Play the 7-Chain Ritual, raise your VIP privilege, and let the concierge seal it — elegantly and discreetly." data-ar="تنتقي CasanovaGift قطعًا مميزة للأزواج الذين يقررون بسرعة ويهدون بسخاء. العب طقس السلسلة السباعية، ارفع امتيازك كعضو VIP، ودع خدمة الكونسيرج تختم الأمر — بأناقة وسرية.">CasanovaGift; kararını hızlı veren ve cömertçe hediye eden çiftler için imza parçalar seçer. 7-Chain Ritüelini oynayın, VIP ayrıcalığınızı yükseltin — concierge oranınızı zarafetle mühürlesin.</p>
       <div class="cta-row">
-        <a class="btn-gold i18n" href="#ritual" data-en="Begin the 7-Chain Ritual">7-Chain Ritüelini Başlat</a>
-        <a class="btn-ghost i18n" href="#gates" data-en="Enter the Gates">Odalara Gir</a>
+        <a class="btn-gold i18n" href="#ritual" data-en="Begin the 7-Chain Ritual" data-ar="ابدأ طقس السلسلة السباعية">7-Chain Ritüelini Başlat</a>
+        <a class="btn-ghost i18n" href="#gates" data-en="Enter the Gates" data-ar="ادخل الأبواب">Odalara Gir</a>
       </div>
       <div class="hero-note">
         <span class="dot"></span>
-        <span class="i18n" data-en="Apple Pay &amp; WhatsApp Concierge — your card number stays with you, always.">Apple Pay &amp; WhatsApp Concierge — kart numaranız her zaman sizde kalır.</span>
+        <span class="i18n" data-en="Apple Pay &amp; WhatsApp Concierge — your card number stays with you, always." data-ar="Apple Pay وخدمة واتساب كونسيرج — رقم بطاقتك يبقى معك دائمًا.">Apple Pay &amp; WhatsApp Concierge — kart numaranız her zaman sizde kalır.</span>
       </div>
     </div>
     <div class="hero-box-stage silk in">
       <div class="sealed-box" id="heroBox" role="button" tabindex="0" aria-label="Mühürlü kutuyu aç">
         <div class="seal cg-emblem"></div>
         <div class="box-reveal">
-          <div class="eyebrow i18n" data-en="Your surprise">Sürpriziniz</div>
+          <div class="eyebrow i18n" data-en="Your surprise" data-ar="مفاجأتك">Sürpriziniz</div>
           <div class="gift-name" id="giftName">Pırlanta Tektaş Yüzük</div>
           <div class="gift-price" id="giftPrice">$8,400</div>
-          <div class="gift-sub i18n" data-en="Concierge delivery — sealed &amp; discreet">Concierge teslimat — mühürlü &amp; gizli</div>
+          <div class="gift-sub i18n" data-en="Concierge delivery — sealed &amp; discreet" data-ar="توصيل عبر الكونسيرج — مختوم وسري">Concierge teslimat — mühürlü &amp; gizli</div>
           <button class="again" id="againBtn">Yeni Kutu ↻</button>
         </div>
       </div>
-      <div class="hero-box-caption i18n" data-en="Sealed until tapped. Tap the box, unveil the gift.">Dokunulana kadar mühürlü. Kutuya dokunun, hediyeyi ortaya çıkarın.</div>
+      <div class="hero-box-caption i18n" data-en="Sealed until tapped. Tap the box, unveil the gift." data-ar="مختوم حتى يتم النقر عليه. انقر على الصندوق، واكشف عن الهدية.">Dokunulana kadar mühürlü. Kutuya dokunun, hediyeyi ortaya çıkarın.</div>
     </div>
   </div>
 </div>
@@ -762,49 +775,49 @@
 <section id="gates">
   <div class="wrap">
     <div class="sec-head silk">
-      <div class="eyebrow i18n" data-en="The Gates — Press to Enter">Basmalı Odalar — Girmek için Dokunun</div>
-      <h2 class="i18n" data-en="Two doors. Two worlds of gifting.">İki kapı. İki hediye dünyası.</h2>
-      <p class="i18n" data-en="Press a door to enter its room. Each room holds a curated selection, sealed behind gold.">Kapıya basın, odaya girin. Her oda altının ardında mühürlü, küratörlü bir seçki saklar.</p>
+      <div class="eyebrow i18n" data-en="The Gates — Press to Enter" data-ar="الأبواب — اضغط للدخول">Basmalı Odalar — Girmek için Dokunun</div>
+      <h2 class="i18n" data-en="Two doors. Two worlds of gifting." data-ar="بابان. عالمان من الإهداء.">İki kapı. İki hediye dünyası.</h2>
+      <p class="i18n" data-en="Press a door to enter its room. Each room holds a curated selection, sealed behind gold." data-ar="اضغط على باب للدخول إلى غرفته. كل غرفة تحمل تشكيلة منتقاة، مختومة خلف الذهب.">Kapıya basın, odaya girin. Her oda altının ardında mühürlü, küratörlü bir seçki saklar.</p>
     </div>
     <div class="gates">
       <!-- FOR HIM DOOR -->
       <div class="gate-door silk" id="gateHim" role="button" tabindex="0" aria-expanded="false">
         <div class="gate-face">
           <div class="gate-title">
-            <h3 class="i18n" data-en="For Him Gate">For Him Kapısı</h3>
-            <p class="i18n" data-en="Signature pieces gifted by elite women to elite men.">Elit kadınların, elit erkeklere hediye ettiği imza parçalar.</p>
+            <h3 class="i18n" data-en="For Him Gate" data-ar="باب له">For Him Kapısı</h3>
+            <p class="i18n" data-en="Signature pieces gifted by elite women to elite men." data-ar="قطع مميزة تهديها النساء النخبة إلى الرجال النخبة.">Elit kadınların, elit erkeklere hediye ettiği imza parçalar.</p>
           </div>
           <div class="gate-knob">⚜</div>
         </div>
         <div class="gate-body">
           <ul class="gate-list">
-            <li><span class="i18n" data-en="Swiss Chronograph — Steel &amp; Sapphire">İsviçre Kronograf — Çelik &amp; Safir</span><span class="price">$6,200</span></li>
-            <li><span class="i18n" data-en="Cufflinks — 18K Vermeil">Şık Kol Düğmesi — 18K Vermeil</span><span class="price">$580</span></li>
-            <li><span class="i18n" data-en="Woven Silk Tie — Noir Heritage">Dokuma İpek Kravat — Noir Heritage</span><span class="price">$240</span></li>
-            <li><span class="i18n" data-en="Niche Perfume — Private Label">Niş Parfüm — Private Label</span><span class="price">$390</span></li>
-            <li><span class="i18n" data-en="Minimalist Ring — Brushed Gold">Minimalist Yüzük — Brushed Gold</span><span class="price">$390</span></li>
+            <li><span class="i18n" data-en="Swiss Chronograph — Steel &amp; Sapphire" data-ar="ساعة كرونوغراف سويسرية — فولاذ وياقوت">İsviçre Kronograf — Çelik &amp; Safir</span><span class="price">$6,200</span></li>
+            <li><span class="i18n" data-en="Cufflinks — 18K Vermeil" data-ar="أزرار أكمام — فيرميل عيار 18 قيراط">Şık Kol Düğmesi — 18K Vermeil</span><span class="price">$580</span></li>
+            <li><span class="i18n" data-en="Woven Silk Tie — Noir Heritage" data-ar="ربطة عنق حريرية منسوجة — نوار هيريتاج">Dokuma İpek Kravat — Noir Heritage</span><span class="price">$240</span></li>
+            <li><span class="i18n" data-en="Niche Perfume — Private Label" data-ar="عطر نادر — علامة خاصة">Niş Parfüm — Private Label</span><span class="price">$390</span></li>
+            <li><span class="i18n" data-en="Minimalist Ring — Brushed Gold" data-ar="خاتم بسيط — ذهب مصقول">Minimalist Yüzük — Brushed Gold</span><span class="price">$390</span></li>
           </ul>
-          <a class="btn-ghost i18n" href="#order" data-en="Gift for Him">Ona Hediye Et</a>
+          <a class="btn-ghost i18n" href="#order" data-en="Gift for Him" data-ar="أهدِ له">Ona Hediye Et</a>
         </div>
       </div>
       <!-- FOR HER DOOR -->
       <div class="gate-door silk" id="gateHer" role="button" tabindex="0" aria-expanded="false">
         <div class="gate-face">
           <div class="gate-title">
-            <h3 class="i18n" data-en="For Her Gate">For Her Kapısı</h3>
-            <p class="i18n" data-en="Dazzling pieces gifted by elite men to elite women.">Elit erkeklerin, elit kadınlara hediye ettiği göz alıcı parçalar.</p>
+            <h3 class="i18n" data-en="For Her Gate" data-ar="باب لها">For Her Kapısı</h3>
+            <p class="i18n" data-en="Dazzling pieces gifted by elite men to elite women." data-ar="قطع مبهرة يهديها الرجال النخبة إلى النساء النخبة.">Elit erkeklerin, elit kadınlara hediye ettiği göz alıcı parçalar.</p>
           </div>
           <div class="gate-knob">✦</div>
         </div>
         <div class="gate-body">
           <ul class="gate-list">
-            <li><span class="i18n" data-en="Diamond Necklace — Rivière 3.4ct">Pırlanta Kolye — Rivière 3.4ct</span><span class="price">$11,800</span></li>
-            <li><span class="i18n" data-en="Solitaire Ring — 1.2ct">Pırlanta Tektaş Yüzük — 1.2ct</span><span class="price">$8,400</span></li>
-            <li><span class="i18n" data-en="Emerald Jewelry Set">Zümrüt Detaylı Takı Seti</span><span class="price">$5,900</span></li>
-            <li><span class="i18n" data-en="Pure Silk Foulard — Ivory Weave">Saf İpek Fular — Ivory Weave</span><span class="price">$310</span></li>
-            <li><span class="i18n" data-en="Niche Perfume — Jardin Privé">Niş Parfüm — Jardin Privé</span><span class="price">$420</span></li>
+            <li><span class="i18n" data-en="Diamond Necklace — Rivière 3.4ct" data-ar="عقد ألماس — ريفيير 3.4 قيراط">Pırlanta Kolye — Rivière 3.4ct</span><span class="price">$11,800</span></li>
+            <li><span class="i18n" data-en="Solitaire Ring — 1.2ct" data-ar="خاتم سوليتير — 1.2 قيراط">Pırlanta Tektaş Yüzük — 1.2ct</span><span class="price">$8,400</span></li>
+            <li><span class="i18n" data-en="Emerald Jewelry Set" data-ar="طقم مجوهرات بالزمرد">Zümrüt Detaylı Takı Seti</span><span class="price">$5,900</span></li>
+            <li><span class="i18n" data-en="Pure Silk Foulard — Ivory Weave" data-ar="فولار حريري خالص — نسيج عاجي">Saf İpek Fular — Ivory Weave</span><span class="price">$310</span></li>
+            <li><span class="i18n" data-en="Niche Perfume — Jardin Privé" data-ar="عطر نادر — جاردان بريفيه">Niş Parfüm — Jardin Privé</span><span class="price">$420</span></li>
           </ul>
-          <a class="btn-ghost i18n" href="#order" data-en="Gift for Her">Ona Hediye Et</a>
+          <a class="btn-ghost i18n" href="#order" data-en="Gift for Her" data-ar="أهدِ لها">Ona Hediye Et</a>
         </div>
       </div>
     </div>
@@ -816,12 +829,12 @@
   <div class="wrap">
     <div class="ritual-intro">
       <div class="silk">
-        <div class="eyebrow i18n" data-en="The Casanova 7-Chain Effect">Casanova 7-Chain Effect</div>
-        <h2 class="serif i18n" style="font-size:clamp(26px,3vw,34px); margin:12px 0 10px; font-weight:600;" data-en="21 sealed boxes. A 3×7 matrix of privilege.">21 mühürlü kutu. 3×7'lik bir ayrıcalık matrisi.</h2>
+        <div class="eyebrow i18n" data-en="The Casanova 7-Chain Effect" data-ar="تأثير كازانوفا السلسلة السباعية">Casanova 7-Chain Effect</div>
+        <h2 class="serif i18n" style="font-size:clamp(26px,3vw,34px); margin:12px 0 10px; font-weight:600;" data-en="21 sealed boxes. A 3×7 matrix of privilege." data-ar="21 صندوقًا مختومًا. مصفوفة امتياز 3×7.">21 mühürlü kutu. 3×7'lik bir ayrıcalık matrisi.</h2>
         <p style="font-size:14.5px; line-height:1.7; color:var(--ink-soft); font-weight:300;" id="chainIntro"></p>
         <div class="chain-meter">
           <div class="cm-row">
-            <span class="cm-label i18n" data-en="Your VIP Privilege">VIP Ayrıcalığınız</span>
+            <span class="cm-label i18n" data-en="Your VIP Privilege" data-ar="امتيازك كعضو VIP">VIP Ayrıcalığınız</span>
             <span class="cm-value" id="chainRate">%0</span>
           </div>
           <div class="cm-track"><div class="cm-fill" id="chainFill"></div></div>
@@ -840,30 +853,30 @@
   <div class="wrap">
     <div class="sec-head silk">
       <div class="eyebrow">Craft with Casanova</div>
-      <h2 class="i18n" data-en="Artisans create. You pre-order. Zero inventory, pure craft.">Zanaatkarlar üretir. Siz ön sipariş verirsiniz. Sıfır stok, saf zanaat.</h2>
-      <p class="i18n" data-en="Niche designs by independent artisans — each piece made to order, each order sealed with the ritual.">Bağımsız zanaatkarlardan niş tasarımlar — her parça sipariş üzerine üretilir, her sipariş ritüelle mühürlenir.</p>
+      <h2 class="i18n" data-en="Artisans create. You pre-order. Zero inventory, pure craft." data-ar="الحرفيون يبدعون. أنت تطلب مسبقًا. بلا مخزون، حرفية خالصة.">Zanaatkarlar üretir. Siz ön sipariş verirsiniz. Sıfır stok, saf zanaat.</h2>
+      <p class="i18n" data-en="Niche designs by independent artisans — each piece made to order, each order sealed with the ritual." data-ar="تصاميم نادرة من حرفيين مستقلين — كل قطعة تُصنع حسب الطلب، وكل طلب يُختم بالطقس.">Bağımsız zanaatkarlardan niş tasarımlar — her parça sipariş üzerine üretilir, her sipariş ritüelle mühürlenir.</p>
     </div>
     <div class="craft-grid">
       <div class="craft-card silk">
         <div class="artisan">Aurelio Ferretti</div>
-        <h3 class="i18n" data-en="Queen Bee Brooch — Solid Gold &amp; Moissanite">Kraliçe Arı Broşu — Masif Altın &amp; Moissanite</h3>
+        <h3 class="i18n" data-en="Queen Bee Brooch — Solid Gold &amp; Moissanite" data-ar="بروش ملكة النحل — ذهب خالص وموزانيت">Kraliçe Arı Broşu — Masif Altın &amp; Moissanite</h3>
         <div class="price">$12,600</div>
-        <p class="i18n" data-en="A crown piece worthy of the highest rank — hand-set, numbered, sealed.">En üst rütbeye yakışır bir taç eser — elde mıhlanır, numaralanır, mühürlenir.</p>
-        <span class="pill i18n" data-en="Pre-Order">Ön Sipariş</span>
+        <p class="i18n" data-en="A crown piece worthy of the highest rank — hand-set, numbered, sealed." data-ar="قطعة تاجية تليق بأعلى مرتبة — مرصعة يدويًا، مرقمة، مختومة.">En üst rütbeye yakışır bir taç eser — elde mıhlanır, numaralanır, mühürlenir.</p>
+        <span class="pill i18n" data-en="Pre-Order" data-ar="طلب مسبق">Ön Sipariş</span>
       </div>
       <div class="craft-card silk">
         <div class="artisan">Meltem Han Atölyesi</div>
-        <h3 class="i18n" data-en="Handcrafted Damask Ring Box">El İşi Damask Yüzük Kutusu</h3>
+        <h3 class="i18n" data-en="Handcrafted Damask Ring Box" data-ar="علبة خاتم دمشقية يدوية الصنع">El İşi Damask Yüzük Kutusu</h3>
         <div class="price">$740</div>
-        <p class="i18n" data-en="Woven by hand in Türkiye — the box becomes part of the gift.">Türkiye'de elde dokunur — kutunun kendisi hediyenin parçası olur.</p>
-        <span class="pill i18n" data-en="Pre-Order">Ön Sipariş</span>
+        <p class="i18n" data-en="Woven by hand in Türkiye — the box becomes part of the gift." data-ar="منسوجة يدويًا في تركيا — العلبة تصبح جزءًا من الهدية.">Türkiye'de elde dokunur — kutunun kendisi hediyenin parçası olur.</p>
+        <span class="pill i18n" data-en="Pre-Order" data-ar="طلب مسبق">Ön Sipariş</span>
       </div>
       <div class="craft-card silk">
         <div class="artisan">Studio Verrier</div>
-        <h3 class="i18n" data-en="Hand-Blown Glass Perfume Bottle">Üflemeli Cam Parfüm Şişesi</h3>
+        <h3 class="i18n" data-en="Hand-Blown Glass Perfume Bottle" data-ar="زجاجة عطر مصنوعة يدويًا بالنفخ">Üflemeli Cam Parfüm Şişesi</h3>
         <div class="price">$980</div>
-        <p class="i18n" data-en="Each bottle unique — light passes through it differently every time.">Her şişe benzersiz — ışık her seferinde içinden farklı geçer.</p>
-        <span class="pill i18n" data-en="Pre-Order">Ön Sipariş</span>
+        <p class="i18n" data-en="Each bottle unique — light passes through it differently every time." data-ar="كل زجاجة فريدة — يمر الضوء عبرها بشكل مختلف في كل مرة.">Her şişe benzersiz — ışık her seferinde içinden farklı geçer.</p>
+        <span class="pill i18n" data-en="Pre-Order" data-ar="طلب مسبق">Ön Sipariş</span>
       </div>
     </div>
   </div>
@@ -873,25 +886,25 @@
 <section id="trust">
   <div class="wrap">
     <div class="sec-head silk">
-      <div class="eyebrow i18n" data-en="Trust &amp; Gateway">Güven &amp; Geçit</div>
-      <h2 class="i18n" data-en="Your card number stays with you. Always.">Kart numaranız sizde kalır. Her zaman.</h2>
-      <p class="i18n" data-en="CasanovaGift welcomes you through trusted gateways — biometric, live, and human.">CasanovaGift sizi güvenilir geçitlerden karşılar — biyometrik, canlı ve insani.</p>
+      <div class="eyebrow i18n" data-en="Trust &amp; Gateway" data-ar="الثقة والبوابة">Güven &amp; Geçit</div>
+      <h2 class="i18n" data-en="Your card number stays with you. Always." data-ar="رقم بطاقتك يبقى معك. دائمًا.">Kart numaranız sizde kalır. Her zaman.</h2>
+      <p class="i18n" data-en="CasanovaGift welcomes you through trusted gateways — biometric, live, and human." data-ar="ترحب بك CasanovaGift عبر بوابات موثوقة — بيومترية، مباشرة، وإنسانية.">CasanovaGift sizi güvenilir geçitlerden karşılar — biyometrik, canlı ve insani.</p>
     </div>
     <div class="trust-grid">
       <div class="trust-card silk">
         <div class="icon"></div>
         <h3>Apple Pay</h3>
-        <p class="i18n" data-en="Biometric gate validation — verified in seconds, sealed in gold.">Biyometrik kapı doğrulaması — saniyeler içinde doğrulanır, altınla mühürlenir.</p>
+        <p class="i18n" data-en="Biometric gate validation — verified in seconds, sealed in gold." data-ar="تحقق بيومتري عند البوابة — يتم التحقق في ثوانٍ، ويُختم بالذهب.">Biyometrik kapı doğrulaması — saniyeler içinde doğrulanır, altınla mühürlenir.</p>
       </div>
       <div class="trust-card silk">
         <div class="icon">✆</div>
-        <h3 class="i18n" data-en="WhatsApp Concierge">WhatsApp Concierge</h3>
-        <p class="i18n" data-en="A live human welcomes you, curates with you, and confirms your gift personally.">Canlı bir insan sizi karşılar, sizinle birlikte seçer ve hediyenizi bizzat onaylar.</p>
+        <h3 class="i18n" data-en="WhatsApp Concierge" data-ar="كونسيرج واتساب">WhatsApp Concierge</h3>
+        <p class="i18n" data-en="A live human welcomes you, curates with you, and confirms your gift personally." data-ar="شخص حقيقي يرحب بك، يختار معك، ويؤكد هديتك شخصيًا.">Canlı bir insan sizi karşılar, sizinle birlikte seçer ve hediyenizi bizzat onaylar.</p>
       </div>
       <div class="trust-card silk">
         <div class="icon">✦</div>
-        <h3 class="i18n" data-en="Verified VIP Rooms">Doğrulanmış VIP Odaları</h3>
-        <p class="i18n" data-en="Zürich to Monaco — private rooms for members who value discretion.">Zürih'ten Monaco'ya — gizliliğe değer veren üyeler için özel odalar.</p>
+        <h3 class="i18n" data-en="Verified VIP Rooms" data-ar="غرف VIP موثقة">Doğrulanmış VIP Odaları</h3>
+        <p class="i18n" data-en="Zürich to Monaco — private rooms for members who value discretion." data-ar="من زيورخ إلى موناكو — غرف خاصة للأعضاء الذين يقدّرون السرية.">Zürih'ten Monaco'ya — gizliliğe değer veren üyeler için özel odalar.</p>
       </div>
     </div>
   </div>
@@ -901,17 +914,17 @@
 <section id="order">
   <div class="wrap">
     <div class="sec-head silk">
-      <div class="eyebrow i18n" data-en="Send Your Gift — No Membership Required">Hediyeni Gönder — Üyelik Gerekmez</div>
-      <h2 class="i18n" data-en="Choose a piece. The concierge takes it from here.">Bir parça seçin. Gerisini concierge üstlenir.</h2>
-      <p class="i18n" data-en="Your recipient approves and enters their own address — you'll never see it. Nothing is charged until they say yes.">Alıcınız onaylar ve adresini kendisi girer — siz asla görmezsiniz. O evet demeden hiçbir ücret tahsil edilmez.</p>
+      <div class="eyebrow i18n" data-en="Send Your Gift — No Membership Required" data-ar="أرسل هديتك — بدون الحاجة لعضوية">Hediyeni Gönder — Üyelik Gerekmez</div>
+      <h2 class="i18n" data-en="Choose a piece. The concierge takes it from here." data-ar="اختر قطعة. يتولى الكونسيرج الباقي من هنا.">Bir parça seçin. Gerisini concierge üstlenir.</h2>
+      <p class="i18n" data-en="Your recipient approves and enters their own address — you'll never see it. Nothing is charged until they say yes." data-ar="يوافق المستلم ويُدخل عنوانه الخاص — لن تراه أبدًا. لا يتم خصم أي رسوم حتى يوافق.">Alıcınız onaylar ve adresini kendisi girer — siz asla görmezsiniz. O evet demeden hiçbir ücret tahsil edilmez.</p>
     </div>
 
     <div class="order-stepper silk" id="orderStepper">
-      <div class="order-step active" data-ostep="1">I · <span class="i18n" data-en="Choose &amp; Send">Seç &amp; Gönder</span></div>
-      <div class="order-step" data-ostep="2">II · <span class="i18n" data-en="Recipient Approval">Alıcı Onayı</span></div>
-      <div class="order-step" data-ostep="3">III · <span class="i18n" data-en="Payment">Ödeme</span></div>
-      <div class="order-step" data-ostep="4">IV · <span class="i18n" data-en="Supplier">Tedarikçi</span></div>
-      <div class="order-step" data-ostep="5">V · <span class="i18n" data-en="Settlement">Hakediş</span></div>
+      <div class="order-step active" data-ostep="1">I · <span class="i18n" data-en="Choose &amp; Send" data-ar="اختر وأرسل">Seç &amp; Gönder</span></div>
+      <div class="order-step" data-ostep="2">II · <span class="i18n" data-en="Recipient Approval" data-ar="موافقة المستلم">Alıcı Onayı</span></div>
+      <div class="order-step" data-ostep="3">III · <span class="i18n" data-en="Payment" data-ar="الدفع">Ödeme</span></div>
+      <div class="order-step" data-ostep="4">IV · <span class="i18n" data-en="Supplier" data-ar="المورّد">Tedarikçi</span></div>
+      <div class="order-step" data-ostep="5">V · <span class="i18n" data-en="Settlement" data-ar="التسوية">Hakediş</span></div>
     </div>
 
     <!-- ADIM 1 -->
@@ -919,22 +932,22 @@
       <div class="order-prod-grid" id="orderProdGrid"></div>
 
       <div class="field-grid">
-        <div class="field"><label class="i18n" data-en="Your name">Adınız</label><input id="oSenderName" placeholder="Adınız Soyadınız"></div>
-        <div class="field"><label class="i18n" data-en="Your WhatsApp">WhatsApp Numaranız</label><input id="oSenderPhone" placeholder="+90 5xx xxx xx xx"></div>
-        <div class="field"><label class="i18n" data-en="Your e-mail">E-postanız</label><input id="oSenderEmail" type="email" placeholder="ornek@mail.com"></div>
-        <div class="field"><label class="i18n" data-en="Recipient alias">Alıcı Rumuzu</label><input id="oRecipAlias" placeholder="Örn. D0713"></div>
-        <div class="field full"><label class="i18n" data-en="Recipient WhatsApp">Alıcı WhatsApp Numarası</label><input id="oRecipPhone" placeholder="+90 5xx xxx xx xx"></div>
+        <div class="field"><label class="i18n" data-en="Your name" data-ar="اسمك">Adınız</label><input id="oSenderName" placeholder="Adınız Soyadınız"></div>
+        <div class="field"><label class="i18n" data-en="Your WhatsApp" data-ar="رقم واتساب الخاص بك">WhatsApp Numaranız</label><input id="oSenderPhone" placeholder="+90 5xx xxx xx xx"></div>
+        <div class="field"><label class="i18n" data-en="Your e-mail" data-ar="بريدك الإلكتروني">E-postanız</label><input id="oSenderEmail" type="email" placeholder="ornek@mail.com"></div>
+        <div class="field"><label class="i18n" data-en="Recipient alias" data-ar="اسم مستعار للمستلم">Alıcı Rumuzu</label><input id="oRecipAlias" placeholder="Örn. D0713"></div>
+        <div class="field full"><label class="i18n" data-en="Recipient WhatsApp" data-ar="رقم واتساب المستلم">Alıcı WhatsApp Numarası</label><input id="oRecipPhone" placeholder="+90 5xx xxx xx xx"></div>
       </div>
       <div id="cgAuthBox">
-        <label class="i18n" data-en="E-mail verification (required to send a gift)">E-posta doğrulaması (hediye göndermek için gerekli)</label>
+        <label class="i18n" data-en="E-mail verification (required to send a gift)" data-ar="تحقق من البريد الإلكتروني (مطلوب لإرسال هدية)">E-posta doğrulaması (hediye göndermek için gerekli)</label>
         <div class="row">
-          <button type="button" class="btn-ghost" id="cgSendCodeBtn"><span class="i18n" data-en="Send code">Kod Gönder</span></button>
+          <button type="button" class="btn-ghost" id="cgSendCodeBtn"><span class="i18n" data-en="Send code" data-ar="أرسل الرمز">Kod Gönder</span></button>
           <input id="cgOtpCode" placeholder="6 haneli kod" style="max-width:140px;" disabled>
-          <button type="button" class="btn-gold" id="cgVerifyBtn" disabled><span class="i18n" data-en="Verify">Doğrula</span></button>
+          <button type="button" class="btn-gold" id="cgVerifyBtn" disabled><span class="i18n" data-en="Verify" data-ar="تحقق">Doğrula</span></button>
         </div>
-        <div id="cgAuthStatus" class="i18n" data-en="Verify your e-mail to create an order.">Sipariş oluşturmak için e-postanızı doğrulayın.</div>
+        <div id="cgAuthStatus" class="i18n" data-en="Verify your e-mail to create an order." data-ar="تحقق من بريدك الإلكتروني لإنشاء طلب.">Sipariş oluşturmak için e-postanızı doğrulayın.</div>
       </div>
-      <label class="checkline"><input type="checkbox" id="oKvkkCheck"><span class="i18n" data-en="I have read the KVKK notice and the Distance Sales Agreement; I approve.">KVKK aydınlatma metnini ve Mesafeli Satış Sözleşmesi'ni okudum; onaylıyorum.</span></label>
+      <label class="checkline"><input type="checkbox" id="oKvkkCheck"><span class="i18n" data-en="I have read the KVKK notice and the Distance Sales Agreement; I approve." data-ar="لقد قرأت إشعار حماية البيانات واتفاقية البيع عن بُعد؛ وأوافق عليهما.">KVKK aydınlatma metnini ve Mesafeli Satış Sözleşmesi'ni okudum; onaylıyorum.</span></label>
       <div class="order-actions">
         <button class="btn-gold" id="oCreateBtn" disabled>Onaya Gönder → WhatsApp</button>
       </div>
@@ -943,18 +956,18 @@
     <!-- ADIM 2 -->
     <div class="order-panel" id="order-panel-2">
       <div class="wa-phone">
-        <div class="wa-head"><div class="wa-avatar cg-emblem"></div><div><div class="wa-name">CasanovaGift Concierge</div><div class="wa-status i18n" data-en="online">çevrimiçi</div></div></div>
+        <div class="wa-head"><div class="wa-avatar cg-emblem"></div><div><div class="wa-name">CasanovaGift Concierge</div><div class="wa-status i18n" data-en="online" data-ar="متصل الآن">çevrimiçi</div></div></div>
         <div class="wa-body" id="oWaBody"></div>
         <div class="wa-form">
           <div class="field-grid">
-            <div class="field"><label class="i18n" data-en="Your name">Adınız</label><input id="oRecipName" placeholder="Deniz"></div>
-            <div class="field"><label class="i18n" data-en="Delivery address">Teslimat Adresi</label><input id="oRecipAddress" placeholder="…"></div>
+            <div class="field"><label class="i18n" data-en="Your name" data-ar="اسمك">Adınız</label><input id="oRecipName" placeholder="Deniz"></div>
+            <div class="field"><label class="i18n" data-en="Delivery address" data-ar="عنوان التوصيل">Teslimat Adresi</label><input id="oRecipAddress" placeholder="…"></div>
           </div>
           <div class="order-actions">
             <button class="btn-gold" id="oApproveBtn">Hediyeyi Kabul Et ✦</button>
             <button class="btn-ghost" id="oDeclineBtn" style="border-color:var(--danger); color:var(--danger);">Nazikçe Reddet</button>
           </div>
-          <div class="countdown"><span class="i18n" data-en="Approval window:">Onay penceresi:</span> <b id="oCd2">24:00:00</b></div>
+          <div class="countdown"><span class="i18n" data-en="Approval window:" data-ar="مهلة الموافقة:">Onay penceresi:</span> <b id="oCd2">24:00:00</b></div>
         </div>
       </div>
     </div>
@@ -966,8 +979,8 @@
         <div class="amount" id="oPayAmount">$0</div>
         <div class="sub" id="oPaySub">—</div>
         <button class="btn-gold" id="oPayBtn" style="width:100%;">Güvenli Öde (Temsili)</button>
-        <div class="pay-note i18n" data-en="Card entry happens on the payment provider's own secure page.">Kart girişi ödeme sağlayıcısının kendi güvenli sayfasında gerçekleşir.</div>
-        <div class="countdown"><span class="i18n" data-en="Payment window:">Ödeme penceresi:</span> <b id="oCd3">24:00:00</b></div>
+        <div class="pay-note i18n" data-en="Card entry happens on the payment provider's own secure page." data-ar="يتم إدخال بيانات البطاقة على الصفحة الآمنة الخاصة بمزود الدفع.">Kart girişi ödeme sağlayıcısının kendi güvenli sayfasında gerçekleşir.</div>
+        <div class="countdown"><span class="i18n" data-en="Payment window:" data-ar="مهلة الدفع:">Ödeme penceresi:</span> <b id="oCd3">24:00:00</b></div>
       </div>
     </div>
 
@@ -975,8 +988,8 @@
     <div class="order-panel" id="order-panel-4">
       <div class="order-card" id="oSupplierCard"></div>
       <div class="field-grid" style="margin-top:20px;">
-        <div class="field"><label class="i18n" data-en="Carrier">Kargo Firması</label><input id="oShipCarrier" placeholder="UPS" value="UPS"></div>
-        <div class="field"><label class="i18n" data-en="Tracking no">Takip No</label><input id="oShipTracking" placeholder="1Z…"></div>
+        <div class="field"><label class="i18n" data-en="Carrier" data-ar="شركة الشحن">Kargo Firması</label><input id="oShipCarrier" placeholder="UPS" value="UPS"></div>
+        <div class="field"><label class="i18n" data-en="Tracking no" data-ar="رقم التتبع">Takip No</label><input id="oShipTracking" placeholder="1Z…"></div>
       </div>
       <div class="order-actions">
         <button class="btn-gold" id="oShipBtn">Kargoya Verildi ✦</button>
@@ -986,7 +999,7 @@
     <!-- ADIM 5 -->
     <div class="order-panel" id="order-panel-5">
       <div class="payout-split" style="grid-template-columns:1fr;">
-        <div class="payout-box platform"><div class="lbl i18n" data-en="Settlement Released">Hakediş Serbest Bırakıldı</div><div class="amt" id="oPayoutTotal">$0</div></div>
+        <div class="payout-box platform"><div class="lbl i18n" data-en="Settlement Released" data-ar="تم تحرير التسوية">Hakediş Serbest Bırakıldı</div><div class="amt" id="oPayoutTotal">$0</div></div>
       </div>
       <div style="text-align:center;"><span class="pill" style="background:rgba(92,122,92,.14); color:var(--ok); display:inline-block; padding:4px 12px; border-radius:999px; font-size:11px;">shipped → payout released</span></div>
       <div class="order-actions" style="justify-content:center;">
@@ -1004,11 +1017,11 @@
 <!-- ===== FINAL CTA — CONCIERGE ===== -->
 <div class="wrap" id="concierge">
   <div class="final-cta silk">
-    <div class="eyebrow i18n" data-en="Seal your privilege">Ayrıcalığını mühürle</div>
-    <h2 class="i18n" data-en="Your rate, your ritual, <em>your call.</em>">Oranın, ritüelin, <em>kararın senin.</em></h2>
-    <p class="i18n" data-en="The system keeps your highest privilege in memory. When you are ready, one tap seals it and hands it to your concierge.">Sistem en yüksek ayrıcalığınızı hafızada tutar. Hazır olduğunuzda tek dokunuş oranı mühürler ve concierge'inize teslim eder.</p>
+    <div class="eyebrow i18n" data-en="Seal your privilege" data-ar="اختم امتيازك">Ayrıcalığını mühürle</div>
+    <h2 class="i18n" data-en="Your rate, your ritual, <em>your call.</em>" data-ar="معدلك، طقسك، <em>قرارك.</em>">Oranın, ritüelin, <em>kararın senin.</em></h2>
+    <p class="i18n" data-en="The system keeps your highest privilege in memory. When you are ready, one tap seals it and hands it to your concierge." data-ar="يحتفظ النظام بأعلى امتياز وصلت إليه. وعندما تكون جاهزًا، تختمه لمسة واحدة وتسلمه إلى الكونسيرج الخاص بك.">Sistem en yüksek ayrıcalığınızı hafızada tutar. Hazır olduğunuzda tek dokunuş oranı mühürler ve concierge'inize teslim eder.</p>
     <div class="vip-summary">
-      <span class="i18n" data-en="Highest privilege earned:">Kazanılan en yüksek ayrıcalık:</span>
+      <span class="i18n" data-en="Highest privilege earned:" data-ar="أعلى امتياز مكتسب:">Kazanılan en yüksek ayrıcalık:</span>
       <b id="ctaRate">%0</b>
     </div>
     <br>
@@ -1018,22 +1031,22 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <div>© 2026 CasanovaGift.com — <span class="i18n" data-en="An elite gift experience.">Elit bir hediye deneyimi.</span></div>
+    <div>© 2026 CasanovaGift.com — <span class="i18n" data-en="An elite gift experience." data-ar="تجربة هدايا راقية.">Elit bir hediye deneyimi.</span></div>
     <div class="footer-links">
-      <a href="casanovagift-legal.html#gizlilik" class="i18n" data-en="Privacy Policy">Gizlilik Politikası</a>
-      <a href="casanovagift-legal.html#kosullar" class="i18n" data-en="Terms of Use">Kullanım Koşulları</a>
-      <a href="casanovagift-legal.html#mesafeli-satis" class="i18n" data-en="Distance Sales Agreement">Mesafeli Satış Sözleşmesi</a>
+      <a href="casanovagift-legal.html#gizlilik" class="i18n" data-en="Privacy Policy" data-ar="سياسة الخصوصية">Gizlilik Politikası</a>
+      <a href="casanovagift-legal.html#kosullar" class="i18n" data-en="Terms of Use" data-ar="شروط الاستخدام">Kullanım Koşulları</a>
+      <a href="casanovagift-legal.html#mesafeli-satis" class="i18n" data-en="Distance Sales Agreement" data-ar="اتفاقية البيع عن بُعد">Mesafeli Satış Sözleşmesi</a>
     </div>
   </div>
   <div class="wrap">
     <div class="footer-company">
       <b>AtlasVerse Digitalia Group Ltd</b>
-      <div class="i18n" data-en="CasanovaGift.com is operated by AtlasVerse Digitalia Group Ltd, a company registered in England and Wales.">CasanovaGift.com, İngiltere ve Galler'de kayıtlı AtlasVerse Digitalia Group Ltd tarafından işletilir.</div>
+      <div class="i18n" data-en="CasanovaGift.com is operated by AtlasVerse Digitalia Group Ltd, a company registered in England and Wales." data-ar="يُدار موقع CasanovaGift.com من قبل شركة AtlasVerse Digitalia Group Ltd، وهي شركة مسجلة في إنجلترا وويلز.">CasanovaGift.com, İngiltere ve Galler'de kayıtlı AtlasVerse Digitalia Group Ltd tarafından işletilir.</div>
       <div>
-        <span class="i18n" data-en="Company no.">Şirket no.</span>
+        <span class="i18n" data-en="Company no." data-ar="رقم الشركة">Şirket no.</span>
         <a href="https://find-and-update.company-information.service.gov.uk/company/17450225" target="_blank" rel="noopener">17450225</a>
         <span class="sep">·</span>
-        <span class="i18n" data-en="Registered office: 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom">Kayıtlı ofis: 71–75 Shelton Street, Covent Garden, Londra WC2H 9JQ, Birleşik Krallık</span>
+        <span class="i18n" data-en="Registered office: 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom" data-ar="المكتب المسجل: 71–75 Shelton Street، Covent Garden، لندن WC2H 9JQ، المملكة المتحدة">Kayıtlı ofis: 71–75 Shelton Street, Covent Garden, Londra WC2H 9JQ, Birleşik Krallık</span>
       </div>
       <div>
         <a href="https://atlasverse.co.uk" target="_blank" rel="noopener">atlasverse.co.uk</a>
@@ -1076,7 +1089,7 @@
   };
 
   const $ = (id) => document.getElementById(id);
-  const t = (tr, en) => Casanova.lang === 'tr' ? tr : en;
+  const t = (tr, en, ar) => Casanova.lang === 'tr' ? tr : (Casanova.lang === 'ar' ? (ar || en) : en);
 
   /* =========================================================
      7-CHAIN ALGORITHM
@@ -1333,29 +1346,53 @@
   /* =========================================================
      i18n
      ========================================================= */
-  $('langToggle').addEventListener('click', (e) => {
-    const opt = e.target.closest('.flag-opt');
-    if (!opt) return;
-    const lang = opt.dataset.lang;
-    if (lang === Casanova.lang) return;
+  const LANG_FLAGS = { tr:'🇹🇷', en:'🇬🇧', ar:'🇸🇦' };
+  const LANG_CODES = { tr:'TR', en:'EN', ar:'AR' };
+  function applyLang(lang){
     Casanova.lang = lang;
-    document.querySelectorAll('.flag-opt').forEach(f => f.classList.toggle('active', f.dataset.lang === lang));
+    document.querySelectorAll('.lang-opt').forEach(f => f.classList.toggle('active', f.dataset.lang === lang));
+    $('langPickerFlag').textContent = LANG_FLAGS[lang];
+    $('langPickerCode').textContent = LANG_CODES[lang];
     document.querySelectorAll('.i18n').forEach(el => {
       if (!el.dataset.trOriginal) el.dataset.trOriginal = el.innerHTML;
-      el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.trOriginal;
+      el.innerHTML = lang === 'tr' ? el.dataset.trOriginal : (lang === 'ar' ? (el.dataset.ar || el.dataset.en) : el.dataset.en);
     });
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     renderRitualCopy();
-    $('againBtn').textContent = t('Yeni Kutu ↻', 'New Box ↻');
-    $('conciergeBtn').textContent = t('Concierge ile Konuş', 'Talk to the Concierge');
-    $('vipLabel').textContent = Casanova.chain.locked ? t('Mühürlendi','Sealed') : t('VIP Ayrıcalık','VIP Privilege');
+    $('againBtn').textContent = t('Yeni Kutu ↻', 'New Box ↻', 'صندوق جديد ↻');
+    $('conciergeBtn').textContent = t('Concierge ile Konuş', 'Talk to the Concierge', 'تحدث مع الكونسيرج');
+    $('vipLabel').textContent = Casanova.chain.locked ? t('Mühürlendi','Sealed','مختوم') : t('VIP Ayrıcalık','VIP Privilege','امتياز VIP');
     document.querySelectorAll('.ritual-box.opened').forEach(box => {
       const i = box.dataset.boxIndex;
       const tag = box.querySelector('.bonus-tag');
       const tagHTML = tag ? tag.outerHTML : '';
-      box.innerHTML = t('Kutu #' + i + '<br>Açıldı ✦', 'Box #' + i + '<br>Opened ✦') + tagHTML;
+      box.innerHTML = t('Kutu #' + i + '<br>Açıldı ✦', 'Box #' + i + '<br>Opened ✦', 'صندوق #' + i + '<br>مفتوح ✦') + tagHTML;
     });
+  }
+  $('langPickerBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const menu = $('langPickerMenu');
+    const open = menu.hasAttribute('hidden');
+    if (open){ menu.removeAttribute('hidden'); } else { menu.setAttribute('hidden',''); }
+    $('langPickerBtn').setAttribute('aria-expanded', String(open));
   });
+  $('langPickerMenu').addEventListener('click', (e) => {
+    const opt = e.target.closest('.lang-opt');
+    if (!opt) return;
+    $('langPickerMenu').setAttribute('hidden','');
+    $('langPickerBtn').setAttribute('aria-expanded','false');
+    if (opt.dataset.lang !== Casanova.lang) applyLang(opt.dataset.lang);
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#langPicker')) $('langPickerMenu').setAttribute('hidden','');
+  });
+  /* Otomatik dil algılama (tarayıcı diline göre; varsayılan Türkçe) */
+  (function cgAutoDetectLang(){
+    const nav = (navigator.language || 'tr').toLowerCase();
+    const detected = nav.startsWith('ar') ? 'ar' : (nav.startsWith('tr') ? 'tr' : (nav.startsWith('en') ? 'en' : 'tr'));
+    if (detected !== 'tr') applyLang(detected);
+  })();
 
   /* =========================================================
      THEME
@@ -1559,7 +1596,7 @@ async function cgLoadProducts(){
 cgLoadProducts();
 const renkmontBanner = document.createElement('div');
 renkmontBanner.className = 'order-renkmont-banner';
-renkmontBanner.innerHTML = `<div><div class="gate-tag i18n" data-en="✦ DORYDAT ECOSYSTEM">✦ DORYDAT EKOSİSTEMİ</div><h4 style="margin:4px 0;font-size:14px;">🧥 7RENKMONT — <span class="i18n" data-en="Gift a Look">Kombin Hediye Et</span></h4></div><div class="cta i18n" data-en="Visit 7RENKMONT →">7RENKMONT'a Git →</div>`;
+renkmontBanner.innerHTML = `<div><div class="gate-tag i18n" data-en="✦ DORYDAT ECOSYSTEM" data-ar="✦ منظومة DORYDAT">✦ DORYDAT EKOSİSTEMİ</div><h4 style="margin:4px 0;font-size:14px;">🧥 7RENKMONT — <span class="i18n" data-en="Gift a Look" data-ar="أهدِ إطلالة">Kombin Hediye Et</span></h4></div><div class="cta i18n" data-en="Visit 7RENKMONT →" data-ar="زر 7RENKMONT ←">7RENKMONT'a Git →</div>`;
 renkmontBanner.addEventListener('click', () => {
   fireToast(t('7RENKMONT bağımsız bir Dorydat platformu — yeni sekmede açılıyor.','7RENKMONT is an independent Dorydat platform — opening in a new tab.'));
   window.open('https://7renkmont.com', '_blank', 'noopener');
