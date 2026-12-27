@@ -93,22 +93,6 @@
   }
  },
  {
-  "id": "x-kaynanator",
-  "name": "Kaynanator",
-  "cat": "",
-  "domain": "atlasverse.co.uk/kaynanator",
-  "status": "planned",
-  "desc": {
-   "tr": "Aile diplomasisi uygulaması.",
-   "en": "A family-diplomacy app."
-  },
-  "details": {
-   "tr": "Aile diplomasisi uygulaması.",
-   "en": "A family-diplomacy app."
-  },
-  "sub": "kaynanator.atlasverse.co.uk"
- },
- {
   "id": "x-volumevid",
   "name": "Volumevid",
   "cat": "",
