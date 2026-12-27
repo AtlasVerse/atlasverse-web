@@ -75,7 +75,7 @@ function addForm(){
     if(n.length<2){toast('Ürün adını yaz.');return}if(!(p>0)){toast('Fiyatı yaz.');return}if(isNaN(s)||s<0){toast('Stok sayısını yaz.');return}
     if(unit!=='kg')p5=null;if(p5!==null&&!(p5>0&&p5<=p)){toast('5 kg fiyatı normal fiyattan yüksek olamaz.');return}
     $('go').disabled=true;
-    rpc('kuruyemish_sup_add',{p_code:code,p_name:n,p_category:cat,p_unit:unit,p_price:p,p_price5:p5,p_stock:s}).then(function(){toast('Ürün eklendi, sitede görünür.');tab='prods';draw()}).catch(function(){$('go').disabled=false;toast('Eklenemedi. Bilgileri kontrol et.')});
+    rpc('kuruyemish_sup_add',{p_code:code,p_name:n,p_category:cat,p_unit:unit,p_price:p,p_price5:p5,p_stock:s}).then(function(){try{fetch(SB.url+'/functions/v1/ky-api/supplier/product-added',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':code},body:JSON.stringify({name:n,price:p,stock:s})})}catch(e){}toast('Ürün eklendi, sitede görünür.');tab='prods';draw()}).catch(function(){$('go').disabled=false;toast('Eklenemedi. Bilgileri kontrol et.')});
   };
 }
 function orders(){rpc('kuruyemish_sup_orders',{p_code:code}).then(function(r){
