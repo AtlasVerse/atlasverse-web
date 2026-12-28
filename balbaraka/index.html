@@ -49,20 +49,28 @@
       --brand-accent-light: #fbbf24;
     }
 
-    /* Gündüz Modu: İçi Boş Eşkenar Altıgen Petek Dokusu (Bal Altın Çizgili) */
-    html.light body, body {
-      font-family: 'Inter', sans-serif;
-      background-color: #fffdf7;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 0 L56 16.16 L56 48.5 L28 64.66 L0 48.5 L0 16.16 Z M28 32.33 L56 48.5 L56 80.83 L28 97 L0 80.83 L0 48.5 Z' fill='none' stroke='%23d97706' stroke-opacity='0.24' stroke-width='1.25'/%3E%3C/svg%3E");
-      background-size: 56px 98px;
+    /* Standart AtlasVerse peteği (av-petek-std): eşit altıgenler, sabit (ekranla kaymaz), sade.
+       Balbaraka yalnızca rengi değiştirir: bal altını. */
+    :root {
+      --petek-size: clamp(26px, 2.5vw, 36px);
+      --petek-height: calc(var(--petek-size) * 97 / 56);
+      --petek-bg: #fffdf7; --petek-color: #d97706; --petek-opacity: 0.26;
     }
-
-    /* Gece Modu: İçi Boş Eşkenar Altıgen Petek Dokusu (Koyu Kehribar Parıltılı) */
-    html.dark body {
-      background-color: #0b0907;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 0 L56 16.16 L56 48.5 L28 64.66 L0 48.5 L0 16.16 Z M28 32.33 L56 48.5 L56 80.83 L28 97 L0 80.83 L0 48.5 Z' fill='none' stroke='%23fbbf24' stroke-opacity='0.14' stroke-width='1.2'/%3E%3C/svg%3E");
-      background-size: 56px 98px;
+    html.dark { --petek-bg: #0b0907; --petek-color: #fbbf24; --petek-opacity: 0.16; }
+    html { background-color: var(--petek-bg); }
+    body { font-family: 'Inter', sans-serif; position: relative; isolation: isolate; background: var(--petek-bg); }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: var(--petek-color); opacity: var(--petek-opacity);
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/></svg>");
+      mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/></svg>");
+      -webkit-mask-repeat: repeat; mask-repeat: repeat;
+      -webkit-mask-size: var(--petek-size) var(--petek-height); mask-size: var(--petek-size) var(--petek-height);
     }
+    @media (max-width: 360px) { :root { --petek-size: 26px; } }
+    @media (min-width: 361px) and (max-width: 600px) { :root { --petek-size: 28px; } }
+    @media (min-width: 601px) and (max-width: 1024px) { :root { --petek-size: 32px; } }
+    @media (min-width: 1025px) { :root { --petek-size: 36px; } }
 
     .brand-bg { background-color: var(--brand-primary); }
     .brand-gradient { background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-deep) 100%); }
