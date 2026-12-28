@@ -1466,6 +1466,7 @@
 
     function openWwuModal(e) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
+      var ds = document.getElementById("atlasDavetSheet"); if (ds) ds.classList.remove("open");
       overlay.style.display = "flex";
       try { window.history.pushState({ avWwuOpen: true }, "", "#birlikte-calisalim"); } catch (err) {}
     }
@@ -1582,7 +1583,7 @@ body:has(#atlasDavetSheet.open) #atlasDavetBtn,body:has(#atlasDavetSheet.open) #
   };
   var sheet=document.getElementById('atlasDavetSheet');
   var body=document.getElementById('atlasDavetBody');
-  function openSheet(html){ body.innerHTML = html; sheet.classList.add('open'); }
+  function openSheet(html){ var wo=document.getElementById('av-wwu-overlay'); if(wo) wo.style.display='none'; body.innerHTML = html; sheet.classList.add('open'); }
   function closeSheet(){ sheet.classList.remove('open'); }
   document.getElementById('atlasDavetClose').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function(e){ if(e.target===sheet) closeSheet(); });
