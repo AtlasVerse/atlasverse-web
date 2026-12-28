@@ -62,6 +62,7 @@ html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:
 <div class="s" id="durum"><span class="tr">%(durum_tr)s</span><span class="en">%(durum_en)s</span></div>
 %(dugmeler)s
 <small id="gec"></small></div>
+%(erken)s
 <script>
 (function(){
  var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
@@ -71,7 +72,7 @@ html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:
  var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
  if(site&&%(canli_js)s){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
 })();
-</script></body></html>
+</script>%(davet_js)s</body></html>
 '''
 
 def gerçek_mi(yol):
@@ -79,6 +80,7 @@ def gerçek_mi(yol):
     t = open(yol, encoding='utf-8', errors='ignore').read(4000)
     return not ('atlas-placeholder' in t or 'av-kisa-adres' in t)
 
+ICERIDEN = {'mostorbit'}  # iç yönetim paneli: erken erişim/davet konmaz
 uretilen, atlanan = [], []
 for k in kartlar:
     ad = slug(k)
@@ -99,7 +101,9 @@ for k in kartlar:
         url='%s/%s/' % (BASE, ad), base=BASE, domain=E(k['domain']), slug=ad,
         detay_tr=E(det.get('tr') or tr), detay_en=E(det.get('en') or en),
         durum_tr='Yayında' if canli else 'Çok yakında hizmetinizde', durum_en='Live' if canli else 'Coming very soon',
-        dugmeler=dugme, site_js=json.dumps((k.get('site') or '') if canli else ''), canli_js='true' if canli else 'false'))
+        dugmeler=dugme, site_js=json.dumps((k.get('site') or '') if canli else ''), canli_js='true' if canli else 'false',
+        erken='' if (canli or ad in ICERIDEN) else '<div id="avErken"></div>',
+        davet_js='' if (canli or ad in ICERIDEN) else '<script src="/atlas-davet.js" data-platform="%s" defer></script>' % ad))
     uretilen.append(ad)
 print('üretilen (%d): %s' % (len(uretilen), ', '.join(uretilen)))
 print('atlanan: %s' % ', '.join('%s (%s)' % a for a in atlanan))

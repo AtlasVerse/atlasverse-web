@@ -382,5 +382,20 @@
    "en": "Which way to flowers: a world of flowers platform."
   },
   "demo": "demo/huaway/"
+ },
+ {
+  "id": "x-thefilmislam",
+  "name": "TheFilmİslam",
+  "cat": "",
+  "domain": "thefilmislam.com",
+  "status": "planned",
+  "desc": {
+   "tr": "Sinema akademisi plâtformu.",
+   "en": "A cinema academy platform."
+  },
+  "details": {
+   "tr": "Sinema akademisi plâtformu; yayınları Talentube üzerinden.",
+   "en": "A cinema academy platform, broadcast via Talentube."
+  }
  }
 ]

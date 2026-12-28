@@ -25,6 +25,7 @@ html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:
 <div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
 <a class="b b2" href="https://atlasverse.co.uk/demo/gemininsesi/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
 <small id="gec"></small></div>
+<div id="avErken"></div>
 <script>
 (function(){
  var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
@@ -34,4 +35,4 @@ html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:
  var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
  if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
 })();
-</script></body></html>
+</script><script src="/atlas-davet.js" data-platform="gemininsesi" defer></script></body></html>
