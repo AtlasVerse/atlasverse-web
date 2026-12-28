@@ -295,4 +295,36 @@ document.getElementById('nav').addEventListener('click',e=>{let b=e.target.close
  if(mob&&!snooze)setTimeout(function(){paint();box.hidden=false},4000);
 })();
 </script>
+<style>#avPromo{margin-top:14px;display:flex;align-items:center;gap:10px;border:1px solid #3b3566;border-radius:16px;padding:11px 12px;background:rgba(23,19,46,.7)}#avPromo a{flex:1;min-width:0;text-decoration:none;color:#e8edf7;font-size:13px;line-height:1.45}#avPromo small{display:block;font-size:10px;letter-spacing:.14em;font-weight:800;color:#f0c75e}#avPromo b{display:block;font-size:14px}#avPromo button{background:transparent;border:0;color:#99a;font-size:20px;cursor:pointer;padding:4px 6px}</style>
+<script>
+(function(){
+ var list=null,loading=false,pick=null,blocked=false,OFF='kaynanator-promo-off';
+ var L={tr:['ATLASVERSE\u2019DEN','Kapat'],en:['FROM ATLASVERSE','Close'],ar:['من ATLASVERSE','إغلاق'],ku:['JI ATLASVERSE','Bigire']};
+ function off(){try{return sessionStorage.getItem(OFF)==='1'}catch(e){return false}}
+ function arr(src,re){var m=src.match(re);return m?JSON.parse(m[1]):[]}
+ function load(){if(loading)return;loading=true;
+  Promise.all([fetch('/index.html').then(function(r){return r.text()}),fetch('/av-config.js').then(function(r){return r.text()}).catch(function(){return ''})]).then(function(x){
+   var hidden=arr(x[1],/^window\.AV_HIDDEN\s*=\s*(\[[\d,\s]*\])/m).map(Number);
+   list=arr(x[0],/const flagshipsAll = (\[.*?\]);\s*\n/).filter(function(k){return k.status==='live'&&k.cat!=='core'&&k.id!==91&&hidden.indexOf(k.id)<0&&(k.href||/^https:/.test(k.site||''))});
+   if(!list.length)return;var n=0;try{n=Number(localStorage.getItem('kaynanator-promo-n')||0);localStorage.setItem('kaynanator-promo-n',String(n+1))}catch(e){}
+   pick=list[n%list.length];show()}).catch(function(){})}
+ function show(){
+  var area=document.getElementById('resultArea'),old=document.getElementById('avPromo');
+  var r=(typeof state!=='undefined')&&state.lastResult;
+  if(r&&(r.vent||hasSafetyRisk(r.text))){blocked=true}
+  if(!area||!r||!area.childElementCount||blocked||off()){if(old)old.remove();return}
+  if(!pick){load();return}
+  var lang=document.documentElement.lang,t=L[lang]||L.tr;
+  if(old&&old.parentNode===area&&old.dataset.lang===lang)return;if(old)old.remove();
+  var box=document.createElement('div');box.id='avPromo';box.dataset.lang=lang;
+  var a=document.createElement('a');a.href=new URL(pick.href||pick.site,location.origin+'/').href;a.target='_blank';a.rel='noopener';
+  var sm=document.createElement('small');sm.textContent=t[0];var b=document.createElement('b');b.textContent=pick.name;
+  var p=document.createElement('span');var ds=pick.desc||{};p.textContent=lang==='tr'?ds.tr:(ds.en||ds.tr);a.append(sm,b,p);
+  var c=document.createElement('button');c.type='button';c.textContent='\u00d7';c.setAttribute('aria-label',t[1]);c.onclick=function(){try{sessionStorage.setItem(OFF,'1')}catch(e){}box.remove()};
+  box.append(a,c);area.appendChild(box)}
+ new MutationObserver(show).observe(document.body,{childList:true,subtree:true});
+ new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ show();
+})();
+</script>
 </body></html>
