@@ -1220,7 +1220,15 @@
         headers: { "Content-Type": "application/json", apikey: "sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA" },
         body: JSON.stringify({ p_platform: "balbaraka", p_email: email, p_source: role, p_lang: currentLang })
       }).then(r => r.ok ? r.json() : Promise.reject()).then(ok => {
-        if (ok === true) { closeModal("auth-modal"); showToast("Teşekkürler! Erken üyelik listesine eklendin."); }
+        if (ok === true) {
+          closeModal("auth-modal");
+          showToast("Teşekkürler! Erken üyelik listesine eklendin.");
+          try {
+            Promise.resolve(window.atlasDavetConfirm && window.atlasDavetConfirm(email)).then(res => {
+              if (res && res.ok) showToast("Teşekkürler! Listeye eklendin. Davet sayesinde " + res.points + " " + (res.unit || "puan") + " kazandın.");
+            }).catch(() => {});
+          } catch (err) {}
+        }
         else showToast("Lütfen geçerli bir e-posta adresi girin.");
       }).catch(() => showToast("Şu an kaydedilemedi. Biraz sonra tekrar dene."));
     }
@@ -1574,6 +1582,28 @@ html.davet-acik #atlasDavetBtn,html.davet-acik #av-wwu-btn{display:none!importan
       return await r.json();
     }catch(e){ return null; }
   }
+  async function emailRef(email){
+    try{
+      if(!(window.crypto && crypto.subtle)) return null;
+      var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('atlas-davet|'+SOURCE_PLATFORM+'|'+email));
+      return 'e_'+Array.prototype.map.call(new Uint8Array(buf), function(x){ return ('0'+x.toString(16)).slice(-2); }).join('').slice(0,24);
+    }catch(e){ return null; }
+  }
+  window.atlasDavetConfirm = async function(email){
+    var code=null; try{ code = localStorage.getItem('atlas_invite_code_'+SOURCE_PLATFORM); }catch(e){}
+    if(!code) return null;
+    var ref = await emailRef(String(email||'').trim().toLowerCase());
+    if(!ref) return null;
+    var res = await atlasRpc('atlas_confirm_invite_signup', {p_invite_code:code, p_joined_platform:SOURCE_PLATFORM, p_joined_ref:ref});
+    if(res && res.ok){ try{ localStorage.removeItem('atlas_invite_code_'+SOURCE_PLATFORM); }catch(e){} }
+    return res;
+  };
+  async function loadSummary(){
+    var r = await atlasRpc('atlas_my_invite_summary', {p_platform:SOURCE_PLATFORM, p_ref:getRef()});
+    var el = document.getElementById('aSum');
+    if(!el || !r) return;
+    el.innerHTML = '<b>Gönderdiğin:</b> '+(r.sent||0)+' &nbsp;•&nbsp; <b>Katılan:</b> '+(r.joined||0)+' &nbsp;•&nbsp; <b>Kazandığın:</b> '+(r.points||0)+' '+(r.unit||'puan');
+  }
   var RELATIONS=[["es","Eş / Partner"],["dost","Dost / Arkadaş"],["aile","Aile / Akraba"],["komsu","Komşu / Tanıdık"]];
   var MSG={
     es:"Birlikte keyifle kullanalım diye seni davet ediyorum:",
@@ -1588,12 +1618,15 @@ html.davet-acik #atlasDavetBtn,html.davet-acik #av-wwu-btn{display:none!importan
   document.getElementById('atlasDavetClose').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function(e){ if(e.target===sheet) closeSheet(); });
   document.getElementById('atlasDavetBtn').addEventListener('click', function(){
-    openSheet('<h3>Kimi davet ediyorsun?</h3><div class="row">'+
+    openSheet('<h3>Kimi davet ediyorsun?</h3>'+
+      '<div id="aSum" style="font-size:13px;background:#fff7e6;border:1px solid #f1d9a8;border-radius:10px;padding:8px 10px;margin-bottom:10px;color:#5a3b00">Davet ettiğin kişi erken üyelik listesine katılınca ikiniz de <b>50 Balpara</b> kazanırsınız. Puanlar hesaplar açılınca kullanıma geçer.</div>'+
+      '<div class="row">'+
       RELATIONS.map(function(r){ return '<button class="opt" data-rt="'+r[0]+'">'+r[1]+'</button>'; }).join('')+
       '</div>');
     Array.prototype.forEach.call(body.querySelectorAll('.opt'), function(b){
       b.addEventListener('click', function(){ pick(b.dataset.rt); });
     });
+    loadSummary();
   });
   async function pick(rt){
     var ref = getRef();
@@ -1618,6 +1651,7 @@ html.davet-acik #atlasDavetBtn,html.davet-acik #av-wwu-btn{display:none!importan
   (function(){
     var davet = new URLSearchParams(location.search).get('davet');
     if(/^[A-Z2-9]{8}$/.test(davet||'')){
+      try{ localStorage.setItem('atlas_invite_code_'+SOURCE_PLATFORM, davet); }catch(e){}
       var sentKey = 'atlas_invite_join_sent_'+SOURCE_PLATFORM;
       try{
         if(!localStorage.getItem(sentKey)){
