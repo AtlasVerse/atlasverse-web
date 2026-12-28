@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MostOrbit · Olaylar</title>
+<meta name="theme-color" content="#020617">
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;background:#f8fafc;color:#0f172a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#020617;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;border-bottom:1px solid #1e293b}
+.hd{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#34d399,#059669);color:#020617;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+.hd b{font-size:16px}.hd small{display:block;color:#94a3b8;font-size:11px}
+.sp{flex:1}
+button{font:inherit;cursor:pointer}
+.btn{border:none;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;background:#10b981;color:#020617}
+.btn.g{background:#1e293b;color:#e2e8f0}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
+#login{max-width:380px;margin:40px auto}
+#login h2{margin:0 0 4px;font-size:18px}#login p{margin:0 0 14px;font-size:13px;color:#64748b}
+input{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:15px;margin-bottom:10px;background:#f8fafc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;color:#334155}
+.chip.on{background:#020617;color:#34d399;border-color:#020617}
+.chip i{font-style:normal;opacity:.7;margin-left:5px;font-weight:600}
+.ev{display:flex;gap:12px;padding:13px 4px;border-bottom:1px solid #f1f5f9}
+.ev:last-child{border:none}
+.pl{flex:none;min-width:84px;max-width:110px;font-size:11px;font-weight:800;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:4px 8px;align-self:flex-start;overflow-wrap:anywhere;text-align:center}
+.tx{flex:1;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.tm{flex:none;font-size:11px;color:#64748b;text-align:right;min-width:62px}
+.err{color:#be123c;font-size:13px;font-weight:700;min-height:18px}
+.mt{color:#64748b;font-size:12px;margin:0 0 10px}
+.empty{padding:30px 10px;text-align:center;color:#64748b;font-size:14px}
+</style></head><body>
+<header><div class="hd"><div class="logo">M</div><div><b>MostOrbit · Olaylar</b><small>Tüm platformlardan gelen bildirimler</small></div><div class="sp"></div><button class="btn g" id="out" style="display:none">Çıkış</button></div></header>
+<main>
+ <div id="login" class="card">
+  <h2>Yönetici girişi</h2><p>Yalnızca MostOrbit sahibi görebilir.</p>
+  <input id="em" type="email" autocomplete="username" inputmode="email" placeholder="E-posta">
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Şifre">
+  <button class="btn" id="go" style="width:100%;padding:12px">Giriş yap</button>
+  <div class="err" id="err" style="margin-top:10px"></div>
+ </div>
+ <div id="app" style="display:none">
+  <div class="chips" id="chips"></div>
+  <p class="mt" id="meta"></p>
+  <div class="card" id="list"></div>
+  <div style="text-align:center;margin-top:14px"><button class="btn g" id="rf" style="background:#e2e8f0;color:#0f172a">Yenile</button></div>
+ </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ var sb=supabase.createClient('https://wnlskzjsyaxmgiakvwop.supabase.co','sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA');
+ var $=function(i){return document.getElementById(i)};
+ var all=[],filtro=null,timer=null;
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+ function ago(t){var s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);
+  if(s<60)return 'şimdi';if(s<3600)return Math.floor(s/60)+' dk önce';if(s<86400)return Math.floor(s/3600)+' sa önce';
+  return new Date(t).toLocaleDateString('tr-TR',{day:'2-digit',month:'short'})+' '+new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
+ function draw(){
+  var cnt={};all.forEach(function(e){cnt[e.platform]=(cnt[e.platform]||0)+1});
+  var names=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]});
+  $('chips').innerHTML='<button class="chip'+(filtro?'':' on')+'" data-p="">Hepsi<i>'+all.length+'</i></button>'+
+   names.map(function(n){return '<button class="chip'+(filtro===n?' on':'')+'" data-p="'+esc(n)+'">'+esc(n)+'<i>'+cnt[n]+'</i></button>'}).join('');
+  Array.prototype.forEach.call($('chips').children,function(b){b.onclick=function(){filtro=b.getAttribute('data-p')||null;draw()}});
+  var rows=filtro?all.filter(function(e){return e.platform===filtro}):all;
+  $('meta').textContent='Son '+all.length+' olay • otomatik yenilenir (30 sn)';
+  $('list').innerHTML=rows.length?rows.map(function(e){return '<div class="ev"><div class="pl">'+esc(e.platform)+'</div><div class="tx">'+esc(e.message)+'</div><div class="tm">'+ago(e.created_at)+'</div></div>'}).join(''):'<div class="empty">Henüz olay yok. Bir platformda kayıt, sipariş ya da davet olunca burada görünür.</div>';
+ }
+ async function load(){
+  var r=await sb.rpc('atlas_events_list',{p_limit:200});
+  if(r.error){ if(/yetkisiz|42501/.test(r.error.message+r.error.code)){await sb.auth.signOut();show(false);$('err').textContent='Bu hesapla görüntüleme yetkisi yok.';return}
+   $('meta').textContent='Yüklenemedi, biraz sonra yenile.';return}
+  all=r.data||[];draw();
+ }
+ function show(on){$('login').style.display=on?'none':'block';$('app').style.display=on?'block':'none';$('out').style.display=on?'inline-block':'none';
+  clearInterval(timer);if(on){load();timer=setInterval(load,30000)}}
+ $('go').onclick=async function(){
+  $('err').textContent='';var e=$('em').value.trim(),p=$('pw').value;
+  if(!e||!p){$('err').textContent='E-posta ve şifreyi yaz.';return}
+  $('go').disabled=true;var r=await sb.auth.signInWithPassword({email:e,password:p});$('go').disabled=false;
+  if(r.error){$('err').textContent='Giriş yapılamadı. Bilgileri kontrol et.';return}
+  $('pw').value='';show(true);
+ };
+ $('pw').addEventListener('keydown',function(ev){if(ev.key==='Enter')$('go').click()});
+ $('rf').onclick=load;
+ $('out').onclick=async function(){await sb.auth.signOut();all=[];show(false)};
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&$('app').style.display==='block')load()});
+ sb.auth.getSession().then(function(r){show(!!(r.data&&r.data.session))});
+})();
+</script></body></html>
