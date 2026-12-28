@@ -78,6 +78,8 @@
     }
     .beacon-dot { animation: pulseBeacon 1.8s infinite ease-in-out; }
   </style>
+<style>.ssi-gizli{display:none!important}html.ssi-acik .ssi-gizli{display:inline-flex!important}</style>
+<script>if(/[?&]ssicore=1/.test(location.search))document.documentElement.classList.add("ssi-acik");</script>
 </head>
 <body class="text-slate-900 dark:text-amber-50 transition-colors duration-200 min-h-screen flex flex-col">
   <div style="background:#d97706;color:#2a1d00;text-align:center;font-size:12px;font-weight:700;padding:7px 12px">Örnek gösterim — ürünler, puanlar ve rakamlar temsilîdir; sipariş yerine ön talep alınır, ödeme alınmaz.</div>
@@ -316,7 +318,7 @@
 
       <!-- Sağ: Kompakt SSICORE Telemetri Durum Rozeti -->
       <div class="flex items-center shrink-0">
-        <button type="button" onclick="openTelemetryConsole('HEADER_SSICORE_BADGE')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-stone-900 text-amber-300 hover:bg-stone-800 border border-amber-400/70 shadow-sm active:scale-95 transition whitespace-nowrap">
+        <button type="button" onclick="openTelemetryConsole('HEADER_SSICORE_BADGE')" class="ssi-gizli inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-stone-900 text-amber-300 hover:bg-stone-800 border border-amber-400/70 shadow-sm active:scale-95 transition whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-amber-400 beacon-dot"></span>
           <span>SSICORE</span>
           <span id="telemetry-counter" class="px-1.5 py-0.2 rounded-full bg-amber-600 text-white text-[10px]">0</span>
@@ -454,7 +456,7 @@
           <strong>NovaBank.ing (Nova Kasa) Bağımsız İtibar İlkesi:</strong> NovaBank.ing bir banka değildir; mevduat toplamaz, para saklamaz, kredi vermez veya ödeme hizmeti sunmaz. Balbaraka.com arıcılarının tam ve zamanında teslimat, yıldız, yorum ve Teslimdex puanlarını Tamteslim.com ve Donedex.ing ile birlikte SSICORE üzerinden tutan bağımsız dijital güven havuzudur.
         </p>
       </div>
-      <button type="button" onclick="openTelemetryConsole('CARD_LIVE_API_BTN')" class="shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-stone-900 text-amber-300 border border-amber-400/70 hover:bg-stone-800 active:scale-95 transition">
+      <button type="button" onclick="openTelemetryConsole('CARD_LIVE_API_BTN')" class="ssi-gizli shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-stone-900 text-amber-300 border border-amber-400/70 hover:bg-stone-800 active:scale-95 transition">
         📡 <span data-tr="Canlı API Akışını İzle" data-en="Inspect Live API Stream">Canlı API Akışını İzle</span>
       </button>
     </section>
