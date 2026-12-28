@@ -6,8 +6,8 @@
  "scope": "/kaynanator/",
  "display": "standalone",
  "lang": "tr",
- "background_color": "#0b0a1a",
- "theme_color": "#0b0a1a",
+ "background_color": "#fdeef3",
+ "theme_color": "#fdeef3",
  "icons": [
   {
    "src": "icon-192.png",
