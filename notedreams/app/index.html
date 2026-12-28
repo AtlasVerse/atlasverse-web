@@ -18214,24 +18214,24 @@ function NoteDream() {
                 !user ? React.createElement("button", { style: S.btn(), onClick: () => setShowAuth(true) }, L("🚀 Üye Ol / Giriş", "🚀 Sign up / Sign in")) : React.createElement("button", { style: S.btn(), onClick: () => setView("profile") },
                     "\uD83D\uDC64 ",
                     user.name))),
-        React.createElement("div", { style: { ...S.glow, textAlign: "center", marginBottom: 15, cursor: "pointer" }, onClick: () => { setFilmOk(false); setShowFilmWarn(true); } },
+        React.createElement("div", { className: "nd-lite", style: { ...S.glow, textAlign: "center", marginBottom: 15, cursor: "pointer" }, onClick: () => { setFilmOk(false); setShowFilmWarn(true); } },
             React.createElement("div", { style: { fontSize: 20, marginBottom: 3 } }, "\uD83C\uDFAC"),
             React.createElement("div", { style: { fontSize: 12, color: "#E8E0FF", lineHeight: 1.6 } }, L("Rüyalarını not et filmleştir, Thefilmistan.com'da güzelleştir.", "Note your dreams, turn them into film, beautify them on Thefilmistan.com.")),
             React.createElement("div", { style: { fontSize: 10, color: "#E8C97A", marginTop: 4 } }, L("Detaylar için dokun", "Tap for details"))),
-        React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 9, marginBottom: 15 } }, [{ icon: "📖", count: dreams.length, label: "Rüya" }, { icon: "🔥", count: weekStreak(), label: "Gün Serisi" }, { icon: "👥", count: MOCK_USERS.length, label: "Rüyadash" }, { icon: "🏷️", count: Object.keys(tagCounts).length, label: "Tema" }].map((s, i) => (React.createElement("div", { key: i, style: { ...S.card, textAlign: "center", padding: 12 } },
+        React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 9, marginBottom: 15 } }, [{ icon: "📖", count: dreams.length, label: "Rüya" }, { icon: "🔥", count: weekStreak(), label: "Gün Serisi" }, { icon: "👥", count: MOCK_USERS.length, label: "Rüyadash" }, { icon: "🏷️", count: Object.keys(tagCounts).length, label: "Tema" }].map((s, i) => (React.createElement("div", { key: i, className: "nd-lite", style: { ...S.card, textAlign: "center", padding: 12 } },
             React.createElement("div", { style: { fontSize: 19 } }, s.icon),
             React.createElement("div", { style: { fontSize: 18, fontWeight: 700, color: "#F5F3FF", fontFamily: "Georgia,serif" } }, s.count),
             React.createElement("div", { style: { fontSize: 10, color: "#9B8EC4" } }, s.label))))),
         React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9, marginBottom: 15 } },
-            React.createElement("button", { onClick: () => setShowMap(true), style: { ...S.card, cursor: "pointer", textAlign: "center", padding: 14, border: "1px solid rgba(124,111,224,0.2)" } },
+            React.createElement("button", { className: "nd-lite", onClick: () => setShowMap(true), style: { ...S.card, cursor: "pointer", textAlign: "center", padding: 14, border: "1px solid rgba(124,111,224,0.2)" } },
                 React.createElement("div", { style: { fontSize: 22, marginBottom: 4 } }, "\uD83D\uDDFA\uFE0F"),
                 React.createElement("div", { style: { fontSize: 12, color: "#C8C0E8", fontWeight: 600 } }, "R\u00FCya Haritas\u0131"),
                 React.createElement("div", { style: { fontSize: 10, color: "#9B8EC4", marginTop: 2 } }, "T\u00FCrkiye \u00B7 \u0130ngiltere")),
-            React.createElement("button", { onClick: () => setShowDisc(true), style: { ...S.card, cursor: "pointer", textAlign: "center", padding: 14, border: "1px solid rgba(124,111,224,0.2)" } },
+            React.createElement("button", { className: "nd-lite", onClick: () => setShowDisc(true), style: { ...S.card, cursor: "pointer", textAlign: "center", padding: 14, border: "1px solid rgba(124,111,224,0.2)" } },
                 React.createElement("div", { style: { fontSize: 22, marginBottom: 4 } }, "\u2728"),
                 React.createElement("div", { style: { fontSize: 12, color: "#C8C0E8", fontWeight: 600 } }, "Ke\u015Ffet"),
                 React.createElement("div", { style: { fontSize: 10, color: "#9B8EC4", marginTop: 2 } }, "\u00D6r\u00FCnt\u00FC \u00B7 Geceler \u00B7 S\u00F6zl\u00FCk")),
-            React.createElement("button", { onClick: () => setView("lucid"), style: { ...S.card, cursor: "pointer", textAlign: "center", padding: 14, border: "1px solid rgba(124,111,224,0.2)" } },
+            React.createElement("button", { className: "nd-lite", onClick: () => setView("lucid"), style: { ...S.card, cursor: "pointer", textAlign: "center", padding: 14, border: "1px solid rgba(124,111,224,0.2)" } },
                 React.createElement("div", { style: { fontSize: 22, marginBottom: 4 } }, "\uD83D\uDCA1"),
                 React.createElement("div", { style: { fontSize: 12, color: "#C8C0E8", fontWeight: 600 } }, "Lucid Dreaming"),
                 React.createElement("div", { style: { fontSize: 10, color: "#9B8EC4", marginTop: 2 } }, "8 teknik"))),
@@ -18780,6 +18780,10 @@ function NoteDream() {
         @keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
         @keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
         *{-webkit-tap-highlight-color:transparent;}
+        html:not(.nd-day) .nd-lite{background:linear-gradient(160deg,#F3F0FF,#E3DBFB)!important;border:1px solid #B7AAEA!important;box-shadow:0 2px 10px rgba(124,111,224,0.25)!important;backdrop-filter:none!important;}
+        html:not(.nd-day) .nd-lite div{color:#2B2466!important;}
+        html:not(.nd-day) .nd-lite div[style*="rgb(155, 142, 196)"]{color:#5B4FA0!important;}
+        html:not(.nd-day) .nd-lite div[style*="rgb(232, 201, 122)"]{color:#8A6508!important;}
         html.nd-day{background:#0A0B1A;}
         html.nd-day :is([style*="rgba(18, 21, 58"],[style*="rgb(18, 21, 58)"],[style*="rgba(124, 111, 224, 0.07)"]){filter:invert(1) hue-rotate(180deg);background:rgba(74,55,150,0.96)!important;border-color:rgba(180,164,255,0.55)!important;box-shadow:0 4px 18px rgba(60,40,130,0.25);}
         html.nd-day :is([style*="rgba(18, 21, 58"],[style*="rgb(18, 21, 58)"],[style*="rgba(124, 111, 224, 0.07)"]) :is([style*="rgba(18, 21, 58"],[style*="rgb(18, 21, 58)"],[style*="rgba(124, 111, 224, 0.07)"]){filter:none;box-shadow:none;background:rgba(44,30,108,0.85)!important;}
