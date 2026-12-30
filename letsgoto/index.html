@@ -1425,36 +1425,79 @@ Melbourne|Melbourne|Avustralya|MEL||a
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
   document.querySelectorAll('[data-lg]').forEach(b => b.addEventListener('click', () => openLegal(b.dataset.lg)));
 
-  /* ---------- Üye ol / Giriş (üyelik henüz açık değil: e-posta bekleme listesine yazılır) ---------- */
+  /* ---------- Üye ol / Giriş (şifresiz: e-postaya gelen tek kullanımlık kod) ---------- */
+  const AUTH_BASE = 'https://wnlskzjsyaxmgiakvwop.supabase.co/auth/v1/';
+  const SES_KEY = 'lg_session';
+  function getSes(){ try{ const o = JSON.parse(localStorage.getItem(SES_KEY) || 'null'); return (o && o.access_token && o.exp > Date.now()/1000) ? o : null; }catch(e){ return null; } }
+  function setSes(o){ try{ if (o) localStorage.setItem(SES_KEY, JSON.stringify(o)); else localStorage.removeItem(SES_KEY); }catch(e){} paintAuth(); }
+  async function authPost(path, body){
+    try{
+      const r = await fetch(AUTH_BASE + path, { method:'POST', headers:{'Content-Type':'application/json', apikey:ATLAS_KEY}, body: JSON.stringify(body) });
+      let j = null; try{ j = await r.json(); }catch(e){}
+      return { ok:r.ok, status:r.status, data:j };
+    }catch(e){ return { ok:false, status:0, data:null }; }
+  }
+  async function memberRpc(fn, tok){
+    try{ const r = await fetch(ATLAS_RPC + fn, { method:'POST', headers:{'Content-Type':'application/json', apikey:ATLAS_KEY, Authorization:'Bearer ' + tok}, body:'{}' }); return r.ok; }catch(e){ return false; }
+  }
+  function paintAuth(){
+    const ses = getSes();
+    document.querySelectorAll('.nav-auth,.auth-btn').forEach(b => { b.style.display = ses ? 'none' : ''; });
+    let w = document.getElementById('authWho');
+    if (ses && !w){
+      w = document.createElement('div'); w.id = 'authWho'; w.className = 'auth-row';
+      w.innerHTML = '<span style="font-size:14px;font-weight:700"></span><button type="button" class="auth-btn">Çıkış</button>';
+      const row = document.querySelector('.auth-row'); if (row) row.parentNode.insertBefore(w, row);
+      w.querySelector('button').addEventListener('click', () => setSes(null));
+    }
+    if (ses && w){ w.style.display = ''; w.querySelector('span').textContent = 'Üyesin ✓ ' + (ses.email || ''); }
+    if (!ses && w){ w.style.display = 'none'; }
+    if (!ses) document.querySelectorAll('.auth-row:not(#authWho) .auth-btn').forEach(b => b.style.display = '');
+  }
   function openAuth(tab){
     const signup = tab !== 'login';
     lgSheet.innerHTML = '<button type="button" class="lg-x" aria-label="Kapat">✕</button><h3>' + (signup ? 'Üye ol' : 'Giriş yap') + '</h3>' +
       '<div class="au-tabs"><button type="button" data-t="signup" class="' + (signup ? 'on' : '') + '">Üye ol</button><button type="button" data-t="login" class="' + (signup ? '' : 'on') + '">Giriş</button></div>' +
       '<button type="button" class="au-prov" data-p="google"><span class="ic">G</span><span>Google ile ' + (signup ? 'devam et' : 'giriş yap') + '</span><small>Yakında</small></button>' +
       '<button type="button" class="au-prov" data-p="atlasmail"><span class="ic">✉</span><span>AtlasMail ile ' + (signup ? 'devam et' : 'giriş yap') + '</span><small>Yakında</small></button>' +
-      '<div class="au-or">' + (signup ? 'ya da e-postanı bırak' : 'üyelik açılınca burada giriş yapabileceksin') + '</div>' +
-      (signup ? '<input class="au-in" id="auMail" type="email" inputmode="email" autocomplete="email" placeholder="E-posta adresin" /><button type="button" class="au-go" id="auGo">Üyelik açılınca haber ver</button>' : '') +
-      '<div class="au-msg" id="auMsg"></div><p style="font-size:12px;margin-top:8px">Üyelik henüz açık değil. E-postan yalnızca açılış haberi için saklanır; şifre istemiyoruz.</p>';
+      '<div class="au-or">ya da e-postanla, şifresiz</div>' +
+      '<input class="au-in" id="auMail" type="email" inputmode="email" autocomplete="email" placeholder="E-posta adresin" />' +
+      '<button type="button" class="au-go" id="auGo">Kod gönder</button>' +
+      '<div id="auCodeBox" style="display:none"><input class="au-in" id="auCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="E-postana gelen kod" /><button type="button" class="au-go" id="auVer">' + (signup ? 'Üyeliği tamamla' : 'Giriş yap') + '</button></div>' +
+      '<div class="au-msg" id="auMsg"></div><p style="font-size:12px;margin-top:8px">Şifre yok: e-postana tek kullanımlık, kısa süreli bir kod göndeririz.</p>';
     lgOv.classList.add('open'); lgOv.setAttribute('aria-hidden','false');
     document.documentElement.classList.add('davet-acik');
+    const msg = (t, c) => { const m = document.getElementById('auMsg'); m.className = 'au-msg' + (c ? ' ' + c : ''); m.textContent = t; };
     lgSheet.querySelector('.lg-x').addEventListener('click', closeLegal);
     lgSheet.querySelectorAll('.au-tabs button').forEach(b => b.addEventListener('click', () => openAuth(b.dataset.t)));
-    lgSheet.querySelectorAll('.au-prov').forEach(b => b.addEventListener('click', () => {
-      document.getElementById('auMsg').className = 'au-msg';
-      document.getElementById('auMsg').textContent = (b.dataset.p === 'google' ? 'Google ile giriş' : 'AtlasMail ile giriş') + ' çok yakında.';
-    }));
-    const go = document.getElementById('auGo');
-    if (go) go.addEventListener('click', async () => {
-      const m = document.getElementById('auMail'), msg = document.getElementById('auMsg'), v = m.value.trim().toLowerCase();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { msg.className = 'au-msg err'; msg.textContent = 'Geçerli bir e-posta yaz.'; return; }
-      go.disabled = true; msg.className = 'au-msg'; msg.textContent = '…';
-      const r = await atlasRpc('join_waitlist', { p_platform: PLATFORM, p_email: v, p_source: 'uyelik', p_lang: 'tr' });
+    lgSheet.querySelectorAll('.au-prov').forEach(b => b.addEventListener('click', () => msg((b.dataset.p === 'google' ? 'Google ile giriş' : 'AtlasMail ile giriş') + ' çok yakında.')));
+    const go = document.getElementById('auGo'), ver = document.getElementById('auVer');
+    go.addEventListener('click', async () => {
+      const m = document.getElementById('auMail'), v = m.value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { msg('Geçerli bir e-posta yaz.', 'err'); return; }
+      go.disabled = true; msg('…');
+      const r = await authPost('otp', { email: v, create_user: signup });
       go.disabled = false;
-      if (r === null) { msg.className = 'au-msg err'; msg.textContent = 'Şu an kaydedemedik, biraz sonra tekrar dene.'; return; }
-      msg.className = 'au-msg ok'; msg.textContent = 'Kaydedildi ✓ Üyelik açılınca sana yazacağız.'; m.value = '';
+      if (r.ok) { document.getElementById('auCodeBox').style.display = 'block'; msg('Kod e-postana gönderildi. Gelen kutunu (ve spam klasörünü) kontrol et.', 'ok'); document.getElementById('auCode').focus(); return; }
+      if (!signup && (r.status === 400 || r.status === 422)) { msg('Bu e-postayla üyelik bulunamadı. "Üye ol" sekmesini dene.', 'err'); return; }
+      if (signup) { await atlasRpc('join_waitlist', { p_platform: PLATFORM, p_email: v, p_source: 'uyelik', p_lang: 'tr' }); msg('Kodu şu an gönderemedik. E-postanı kaydettik, üyelik açılınca sana yazacağız.', 'err'); return; }
+      msg('Kodu şu an gönderemedik, biraz sonra tekrar dene.', 'err');
+    });
+    ver.addEventListener('click', async () => {
+      const v = document.getElementById('auMail').value.trim().toLowerCase(), t = document.getElementById('auCode').value.trim();
+      if (t.length < 6) { msg('Kodu yaz.', 'err'); return; }
+      ver.disabled = true; msg('…');
+      const r = await authPost('verify', { type:'email', email:v, token:t });
+      ver.disabled = false;
+      if (!r.ok || !r.data || !r.data.access_token) { msg('Kod yanlış ya da süresi dolmuş. Yeni kod isteyebilirsin.', 'err'); return; }
+      const d = r.data;
+      await memberRpc('letsgoto_join_member', d.access_token);
+      setSes({ access_token:d.access_token, refresh_token:d.refresh_token, exp: Math.floor(Date.now()/1000) + (d.expires_in || 3600), email:v });
+      msg('Hoş geldin ✓', 'ok'); setTimeout(closeLegal, 900);
     });
   }
   document.querySelectorAll('[data-auth]').forEach(b => b.addEventListener('click', () => openAuth(b.dataset.auth)));
+  paintAuth();
 
   /* ---------- Adresten rota (letsgoto.travel/london-to-istanbul) ---------- */
   (function routeFromUrl(){
