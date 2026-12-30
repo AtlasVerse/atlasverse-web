@@ -684,7 +684,8 @@
   .apps h2 { font-size: 1rem; text-align: center; margin: 0 0 12px; }
   .apps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (min-width: 720px) { .apps-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .app-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 148px; padding: 16px 10px; text-align: center; text-decoration: none; color: inherit; border: 2px solid #d4af37; border-radius: 20px; background: rgba(127, 127, 127, .06); font-weight: 800; }
+  .app-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 148px; padding: 16px 10px; text-align: center; text-decoration: none; color: inherit; border: 1px solid var(--tab-bd); border-radius: 16px; background: var(--tab-bg); color: var(--tab-fg); font-weight: 800; transition: all .15s; }
+  .app-tile:hover { background: var(--tab-hover); }
   .app-tile small { font-weight: 500; font-size: .75rem; line-height: 1.35; opacity: .8; }
   .app-tile svg { width: 56px; height: 56px; }
   .cta-row { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
