@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
+<!--av-elle: bu sayfa elle yönetilir; kisa_adres.py dokunmaz-->
 <title>TALENTUBE.APP · AtlasVerse</title>
 <meta name="description" content="Talentology yayın merkezi.">
 <meta name="robots" content="noindex,follow">
@@ -24,7 +24,8 @@ html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:
 <p><span class="tr">Talentology yayın merkezi.</span><span class="en">The broadcast hub of Talentology.</span></p>
 <div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
 <a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
+<small id="gec"></small>
+<div id="av-like"></div></div>
 <div id="avErken"></div>
 <script>
 (function(){
@@ -35,4 +36,5 @@ html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:
  var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
  if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
 })();
-</script><script src="/atlas-davet.js" data-platform="talentube" defer></script></body></html>
+</script><script src="https://atlasverse.co.uk/atlas-davet.js" data-platform="talentube" defer></script>
+<script src="https://atlasverse.co.uk/atlas-like.js" data-platform="talentube" data-stream="kanal" data-label="Kanalı beğen" data-accent="#f0c75e" defer></script></body></html>
