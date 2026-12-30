@@ -1,38 +1,1813 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>OturBetül · AtlasVerse</title>
-<meta name="description" content="Çeyiz ve tül üreticileri için pazar yeri.">
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://atlasverse.co.uk/oturbetul/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="OturBetül · AtlasVerse"><meta property="og:description" content="Çeyiz ve tül üreticileri için pazar yeri.">
-<meta property="og:url" content="https://atlasverse.co.uk/oturbetul/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="OturBetül · AtlasVerse"><meta name="twitter:description" content="Çeyiz ve tül üreticileri için pazar yeri."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
-<style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
-</style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>OturBetül</h1><div class="d">atlasverse.co.uk/oturbetul</div>
-<p><span class="tr">Çeyiz ve tül üreticileri için pazar yeri.</span><span class="en">A marketplace for dowry and tulle makers.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
-<div id="avErken"></div>
+<!DOCTYPE html>
+<html lang="tr" data-theme="cagla" data-mode="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oturbetul.com — O’Türbe &amp; OturBe | 4 Modüllü Emek Ekosistemi</title>
+  <meta name="description" content="OturBetül: dinlenirken üret. Betül’lerin ürettiği tüller ve çeyizler için pazar yeri; ödeme alıcıdan doğrudan satıcıya gider. Be-tulle Market for handmade tulle &amp; dowry.">
+  <meta name="theme-color" content="#7fa98a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OturBetül">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="canonical" href="https://atlasverse.co.uk/oturbetul/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OturBetül">
+  <meta property="og:title" content="OturBetül, dinlen. Dinlenirken üret.">
+  <meta property="og:description" content="Tüm Betül’lerin ürettiği tüller. Pazar yeri. / Tulles made by all the Be-tulles. A marketplace.">
+  <meta property="og:image" content="https://atlasverse.co.uk/og.png">
+  <meta property="og:url" content="https://atlasverse.co.uk/oturbetul/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"OturBetül","url":"https://atlasverse.co.uk/oturbetul/","logo":"https://atlasverse.co.uk/oturbetul/icon-512.png","parentOrganization":{"@type":"Organization","name":"AtlasVerse Digitalia Grup LTD","url":"https://atlasverse.co.uk"}}</script>
+  <link rel="alternate" hreflang="tr" href="https://oturbetul.com/">
+  <link rel="alternate" hreflang="en" href="https://oturbetulle.rest/">
+  <link rel="alternate" hreflang="x-default" href="https://oturbetul.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #f4f7f2;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --text-main: #1b2a1e;
+      --text-muted: #526656;
+      --accent: #4c8c5c;
+      --accent-soft: rgba(76, 140, 92, 0.14);
+      --accent-glow: rgba(76, 140, 92, 0.35);
+      --border-color: rgba(76, 140, 92, 0.25);
+    }
+    [data-theme="cagla"][data-mode="night"] {
+      --bg-base: #0f1712; --bg-card: rgba(22, 34, 26, 0.92); --text-main: #e8f3eb;
+      --text-muted: #9eb8a5; --accent: #6ec483; --accent-soft: rgba(110, 196, 131, 0.16);
+      --accent-glow: rgba(110, 196, 131, 0.35); --border-color: rgba(110, 196, 131, 0.28);
+    }
+    [data-theme="lady"][data-mode="day"] {
+      --bg-base: #f7f3fa; --bg-card: rgba(255, 255, 255, 0.94); --text-main: #251633;
+      --text-muted: #654e7a; --accent: #8b3dff; --accent-soft: rgba(139, 61, 255, 0.12);
+      --accent-glow: rgba(139, 61, 255, 0.38); --border-color: rgba(139, 61, 255, 0.25);
+    }
+    [data-theme="lady"][data-mode="night"] {
+      --bg-base: #130b1c; --bg-card: rgba(28, 17, 41, 0.92); --text-main: #f3e8ff;
+      --text-muted: #b79fd1; --accent: #b37aff; --accent-soft: rgba(179, 122, 255, 0.18);
+      --accent-glow: rgba(179, 122, 255, 0.45); --border-color: rgba(179, 122, 255, 0.3);
+    }
+    [data-theme="boy"][data-mode="day"] {
+      --bg-base: #f2f5fa; --bg-card: rgba(255, 255, 255, 0.94); --text-main: #101e36;
+      --text-muted: #4b6082; --accent: #1d4ed8; --accent-soft: rgba(29, 78, 216, 0.12);
+      --accent-glow: rgba(29, 78, 216, 0.35); --border-color: rgba(29, 78, 216, 0.25);
+    }
+    [data-theme="boy"][data-mode="night"] {
+      --bg-base: #091122; --bg-card: rgba(15, 26, 48, 0.92); --text-main: #e6eefc;
+      --text-muted: #93abd4; --accent: #4f86ff; --accent-soft: rgba(79, 134, 255, 0.18);
+      --accent-glow: rgba(79, 134, 255, 0.45); --border-color: rgba(79, 134, 255, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: transparent; color: var(--text-main);
+      min-height: 100vh; transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* ===== Standart Petek Background v1.1 (ANAYASA) — sabit, hareketsiz; yalnızca renkler değişir ===== */
+    :root{--petek-size:24px;--petek-bg:#f6faf1;--petek-color:#b5d99c;--petek-opacity:.60}
+    [data-theme="cagla"][data-mode="night"]{--petek-bg:#0b1426;--petek-color:#2a4a8a;--petek-opacity:.60}
+    [data-theme="lady"][data-mode="day"]{--petek-bg:#fff6fa;--petek-color:#f5aecb;--petek-opacity:.75}
+    [data-theme="lady"][data-mode="night"]{--petek-bg:#1d0f1c;--petek-color:#5c2b57;--petek-opacity:.75}
+    [data-theme="boy"][data-mode="day"]{--petek-bg:#eefaff;--petek-color:#9fd8ee;--petek-opacity:.75}
+    [data-theme="boy"][data-mode="night"]{--petek-bg:#07101f;--petek-color:#17407e;--petek-opacity:.75}
+    @media(max-width:1024px){:root{--petek-size:22px}}
+    @media(max-width:600px){:root{--petek-size:20px}}
+    @media(max-width:360px){:root{--petek-size:18px}}
+    @media(min-width:1920px){:root{--petek-size:28px}}
+    @media(min-width:2560px){:root{--petek-size:36px}}
+    html{background:var(--petek-bg)}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--petek-color);opacity:var(--petek-opacity);
+      -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97'%3E%3Cpath d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97'%3E%3Cpath d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E");
+      -webkit-mask-size:var(--petek-size) calc(var(--petek-size)*97/56);mask-size:var(--petek-size) calc(var(--petek-size)*97/56);
+      -webkit-mask-repeat:repeat;mask-repeat:repeat}
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Üst Çatı Navigasyon */
+    header {
+      padding: 14px 0; border-bottom: 1px solid var(--border-color);
+      background: var(--bg-card); backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-main); cursor: pointer;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 11px; background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-weight: 700; box-shadow: 0 4px 12px var(--accent-glow);
+    }
+    .brand-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+    .brand-name span { color: var(--accent); }
+
+    .controls-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill-bar {
+      display: inline-flex; flex-wrap: wrap; background: var(--accent-soft);
+      padding: 4px; border-radius: 999px; border: 1px solid var(--border-color); gap: 4px;
+    }
+    .pill-btn {
+      border: none; background: transparent; color: var(--text-muted); padding: 6px 12px;
+      border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .pill-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 8px var(--accent-glow); }
+
+    .circle-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-color);
+      background: var(--bg-card); color: var(--text-main); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .circle-btn.active { background: var(--accent); color: #fff; }
+
+    /* Bohçam Butonu */
+    .bohca-trigger {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; border: none;
+      padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; box-shadow: 0 4px 14px var(--accent-glow); transition: transform 0.2s;
+    }
+    .bohca-trigger:hover { transform: translateY(-1px); }
+    .bohca-count {
+      background: #fff; color: var(--accent); border-radius: 999px;
+      padding: 1px 8px; font-size: 0.78rem; font-weight: 800;
+    }
+
+    /* 4 Modül Sekme Çubuğu */
+    .module-nav {
+      display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+    }
+    .mod-tab {
+      border: 1px solid var(--border-color); background: var(--bg-base); color: var(--text-main);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; transition: 0.2s;
+    }
+    .mod-tab.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+
+    /* ===== Tül Market • Tül Hub ===== */
+    .market { margin-bottom: 38px; }
+    .hub-banner { display: flex; align-items: center; gap: 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 18px 20px; margin-bottom: 18px; backdrop-filter: blur(10px); }
+    .hub-hex { flex: none; width: 62px; height: 72px; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background: var(--accent); color: #fff; display: grid; place-items: center; font: 800 1.05rem 'Plus Jakarta Sans', sans-serif; letter-spacing: .02em; }
+    .hub-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.35rem, 3.4vw, 1.9rem); line-height: 1.15; margin-bottom: 4px; }
+    .hub-banner p { color: var(--text-muted); font-size: .9rem; line-height: 1.5; }
+    .hub-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .hub-step { background: var(--accent-soft); border: 1px solid var(--border-color); border-radius: 16px; padding: 8px 6px; font-size: .74rem; font-weight: 600; text-align: center; line-height: 1.3; }
+    .hub-step b { display: block; font-size: 1.1rem; }
+    .market-filters { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px; scrollbar-width: none; }
+    .market-filters::-webkit-scrollbar { display: none; }
+    .market-filters .choice-pill { flex: none; }
+    .market-note { margin-top: 16px; font-size: .78rem; color: var(--text-muted); text-align: center; line-height: 1.5; }
+    .market-cta { display: flex; justify-content: center; margin-top: 14px; }
+    .market-card.hide { display: none; }
+    #vitrinSim { position: fixed; left: 10px; bottom: 10px; z-index: 120; gap: 4px; align-items: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 999px; padding: 4px 6px; font-size: .68rem; backdrop-filter: blur(10px); }
+    #vitrinSim span { color: var(--text-muted); padding: 0 4px; font-weight: 700; }
+    #vitrinSim button { border: 0; background: transparent; color: var(--text-main); font: 600 .68rem 'Plus Jakarta Sans', sans-serif; padding: 4px 8px; border-radius: 999px; cursor: pointer; }
+    #vitrinSim button.on { background: var(--accent); color: #fff; }
+    .market-card.scope-hide { display: none; }
+
+
+    /* ===== Evde Üretenin Hakları ===== */
+    .rights { margin-bottom: 38px; }
+    .rights-head { text-align: center; margin-bottom: 16px; }
+    .rights-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 3.2vw, 1.8rem); margin-bottom: 6px; }
+    .rights-head p { color: var(--text-muted); font-size: .9rem; line-height: 1.55; max-width: 640px; margin: 0 auto; }
+    .rights details { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; margin-bottom: 10px; backdrop-filter: blur(10px); overflow: hidden; }
+    .rights summary { cursor: pointer; list-style: none; padding: 14px 18px; font-weight: 700; font-size: .95rem; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rights summary::-webkit-details-marker { display: none; }
+    .rights summary::after { content: "+"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 800; }
+    .rights details[open] summary::after { content: "–"; }
+    .rights .r-body { padding: 0 18px 16px; font-size: .86rem; line-height: 1.6; color: var(--text-main); }
+    .rights .r-body ul, .rights .r-body ol { padding-left: 20px; margin: 8px 0; }
+    .rights .r-body li { margin-bottom: 4px; }
+    .rights .r-body h4 { font-size: .86rem; margin: 12px 0 4px; color: var(--accent); }
+    .rights .r-warn { background: var(--accent-soft); border: 1px solid var(--border-color); border-radius: 12px; padding: 8px 12px; margin-top: 10px; }
+    .rights .r-foot { font-size: .76rem; color: var(--text-muted); line-height: 1.55; margin-top: 12px; text-align: center; }
+    .rights .r-foot a { color: var(--accent); font-weight: 600; }
+
+    /* Modül Bölümleri */
+    .module-view { display: none; padding: 34px 0 54px; animation: fadeIn 0.28s ease; }
+    .module-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-box { text-align: center; margin-bottom: 34px; }
+    .motto-chip {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--border-color);
+      color: var(--accent); font-size: 0.8rem; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.85rem, 4vw, 2.8rem); margin-bottom: 12px; }
+    .lead { max-width: 680px; margin: 0 auto 22px; color: var(--text-muted); font-size: 0.98rem; line-height: 1.6; }
+
+    /* Kartlar ve Izgaralar */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 22px; padding: 22px; backdrop-filter: blur(10px);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tag {
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); width: fit-content; margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 16px; }
+    .card-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 0.85rem;
+    }
+    .add-bohca-btn {
+      background: var(--accent); color: #fff; border: none; padding: 7px 14px;
+      border-radius: 999px; font-weight: 600; font-size: 0.8rem; cursor: pointer;
+    }
+
+    /* Form ve Rota Panelleri */
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 24px; padding: 28px; margin-bottom: 24px;
+    }
+    .panel h2 { font-family: 'Playfair Display', serif; font-size: 1.45rem; margin-bottom: 10px; }
+    .input-box, .textarea-box {
+      width: 100%; padding: 12px 15px; border-radius: 14px;
+      border: 1px solid var(--border-color); background: var(--bg-base);
+      color: var(--text-main); font-family: inherit; font-size: 0.9rem; margin-bottom: 14px;
+    }
+    .choice-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+    .choice-pill {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-color);
+      background: var(--bg-base); color: var(--text-main); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .choice-pill.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-full {
+      width: 100%; padding: 14px; border-radius: 999px; border: none;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    /* Bohçam Çekmecesi (Drawer) */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      display: none; z-index: 90; backdrop-filter: blur(4px);
+    }
+    .drawer-overlay.open { display: block; }
+    .bohca-drawer {
+      position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100vh;
+      background: var(--bg-card); border-left: 1px solid var(--border-color);
+      z-index: 100; padding: 24px; display: flex; flex-direction: column;
+      justify-content: space-between; transition: right 0.3s ease; backdrop-filter: blur(18px);
+    }
+    .bohca-drawer.open { right: 0; }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border-color);
+    }
+    .drawer-head h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; }
+    .close-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-color);
+      background: var(--bg-base); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .bohca-items { flex: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+    .bohca-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px; border-radius: 14px; background: var(--bg-base); border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+    }
+    .remove-item {
+      background: transparent; border: none; color: #d9534f; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    }
+    .drawer-foot { border-top: 1px solid var(--border-color); padding-top: 14px; }
+    .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .split-note { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; }
+
+    /* Bildirim Hapı */
+    .floating-toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; padding: 10px 22px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; box-shadow: 0 8px 24px var(--accent-glow);
+      display: none; z-index: 120;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color); padding: 24px 0; text-align: center;
+      font-size: 0.82rem; color: var(--text-muted); background: var(--bg-card);
+    }
+
+    /* Footer */
+    footer { text-align: left; padding: 32px 0 24px; }
+    html[lang="tr"] [data-l="en"], html:not([lang="tr"]) [data-l="tr"] { display: none; }
+    .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+    .foot-info { flex: 1 1 300px; line-height: 1.7; overflow-wrap: anywhere; }
+    .foot-brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
+    .foot-info address { font-style: normal; margin: 10px 0; }
+    .foot-info a { color: var(--accent); }
+    /* 7'li bitişik eşit altıgen petek — sağa yaslı */
+    .honey { position: relative; width: calc(var(--w) * 3); height: calc(var(--h) * 2.5); flex: none; }
+    .honey-pair { --w: clamp(40px, 13.4vw, 58px); --h: calc(var(--w) * 1.1547); --g: 12px; --lw: calc(var(--w) + var(--g)); position: relative; display: flex; gap: var(--g); margin: 12px 0 12px auto; flex: none; }
+    /* iki petek arasındaki üst ve alt girintiye oturan, biraz büyük altıgenler (petek arası mesafe değişmez) */
+    .hex.hexL { width: var(--lw); height: calc(var(--lw) * 1.1547); left: calc(var(--w) * 3 + var(--g) / 2 - var(--lw) / 2); }
+    .hex.hexL.t { top: calc(var(--h) + var(--g) * .2887 - var(--lw) * 1.1547); } .hex.hexL.b { top: calc(var(--h) * 1.5 - var(--g) * .2887); }
+    .hex { position: absolute; width: var(--w); height: var(--h); border: 0; padding: 1.5px; cursor: pointer; background: var(--bg-base);
+      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+    .hex svg { width: 46%; height: 46%; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .hex span { display: grid; place-items: center; width: 100%; height: 100%; background: var(--accent); color: #fff; font: 800 0.95rem 'Plus Jakarta Sans', sans-serif;
+      clip-path: inherit; transition: filter 0.2s; }
+    .hex:hover span, .hex:focus-visible span { filter: brightness(1.2); }
+    .h1 { left: calc(var(--w) * .5); top: 0; } .h2 { left: calc(var(--w) * 1.5); top: 0; }
+    .h3 { left: 0; top: calc(var(--h) * .75); } .h4 { left: var(--w); top: calc(var(--h) * .75); } .h5 { left: calc(var(--w) * 2); top: calc(var(--h) * .75); }
+    .h6 { left: calc(var(--w) * .5); top: calc(var(--h) * 1.5); } .h7 { left: calc(var(--w) * 1.5); top: calc(var(--h) * 1.5); }
+    .h4 span { background: var(--text-main); color: var(--bg-base); }
+    .legal-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 14px; padding-top: 18px; border-top: 1px solid var(--border-color); }
+    .legal-link { border: 1px solid var(--border-color); background: var(--bg-base); color: var(--text-main); border-radius: 999px; padding: 7px 12px; font: 600 0.75rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+    .foot-seal { font-size: 0.74rem; opacity: 0.85; }
+    .legal-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 110; display: none; align-items: flex-end; justify-content: center; }
+    .legal-modal.open { display: flex; }
+    .legal-box { position: relative; background: var(--bg-base); border: 1px solid var(--border-color); border-radius: 24px 24px 0 0; width: 100%; max-width: 720px; max-height: 85vh; overflow-y: auto; padding: 24px 22px 32px; line-height: 1.6; font-size: 0.88rem; }
+    .legal-box h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; padding-right: 40px; }
+    .legal-box h4 { margin-top: 14px; color: var(--accent); }
+    .legal-close { position: absolute; top: 16px; right: 16px; }
+
+
+    /* Giriş / Kayıt */
+    .auth-trigger { width: auto !important; min-width: 30px; padding: 0 9px !important; border-radius: 999px !important; background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; font-size: .68rem !important; white-space: nowrap; gap: 4px; display: inline-flex !important; align-items: center; }
+    .auth-trigger .ic { font-size: .8rem; }
+    .auth-box { max-width: 640px; max-height: 92vh; }
+    .auth-box fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .auth-box fieldset[hidden] { display: none; }
+    .auth-box .input-box, .auth-box .textarea-box { margin-bottom: 10px; }
+    .auth-box .choice-grid { margin: 6px 0 14px; }
+    .auth-box label.lbl { display: block; font-size: .82rem; font-weight: 700; margin-top: 6px; }
+    .auth-box .sec { margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--border-color); }
+    .auth-box .sec:first-child { border-top: 0; margin-top: 4px; }
+    .auth-box .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .auth-box .two { grid-template-columns: 1fr; gap: 0; } }
+    .auth-box .chk { display: flex; gap: 10px; align-items: flex-start; font-size: .8rem; line-height: 1.5; margin: 8px 0; cursor: pointer; }
+    .auth-box .chk input { margin-top: 3px; flex: none; width: 17px; height: 17px; accent-color: var(--accent); }
+    .auth-box .chk a { color: var(--accent); text-decoration: underline; cursor: pointer; }
+    .auth-box .note { background: var(--accent-soft); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px 14px; font-size: .8rem; line-height: 1.6; margin: 10px 0; }
+    .auth-box input[type=file] { font-size: .8rem; margin-bottom: 10px; width: 100%; }
+    .auth-link { background: none; border: 0; color: var(--accent); font: 600 .8rem 'Plus Jakarta Sans', sans-serif; text-decoration: underline; cursor: pointer; padding: 6px 0; }
+    .floating-toast { z-index: 300 !important; }
+
+
+    /* Dükkânım: tül görünümü */
+    #shopModal::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--accent); opacity: .16;
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/></svg>");
+              mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/></svg>");
+      -webkit-mask-size: 24px 41.5px; mask-size: 24px 41.5px; }
+    #shopModal .legal-box { position: relative; background-color: color-mix(in srgb, var(--bg-base) 84%, transparent);
+      background-image: linear-gradient(180deg, rgba(255,255,255,.5), transparent 140px), repeating-linear-gradient(90deg, transparent 0 11px, rgba(255,255,255,.12) 11px 13px);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .member-card { position: relative; overflow: hidden;
+      background-image: linear-gradient(180deg, rgba(255,255,255,.38), transparent 55%), repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,255,255,.14) 9px 11px); }
+    .shop-stat { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+    .shop-stat span { border: 1px solid var(--border-color); background: var(--accent-soft); border-radius: 999px; padding: 5px 12px; font-size: .78rem; font-weight: 700; }
+    .shop-prod { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--border-color); border-radius: 14px; padding: 9px 12px; margin-bottom: 8px; font-size: .85rem; }
+    .shop-prod b { display: block; }
+    .shop-prod small { color: var(--text-muted); }
+    .shop-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+
+    /* Açılış sahnesi: tül ortadan kenarlara açılır, bir kez oynar */
+    .tul-stage { display: none; position: fixed; inset: 0; z-index: 500; pointer-events: none; overflow: hidden; }
+    html.tul-on .tul-stage { display: flex; }
+    .tul-stage .p { flex: 1; position: relative; will-change: transform;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,.38) 22px 28px, transparent 28px 40px),
+        linear-gradient(90deg, color-mix(in srgb, var(--petek-bg, #f6faf1) 82%, transparent), color-mix(in srgb, var(--petek-bg, #f6faf1) 38%, transparent));
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+      transition: transform 2.4s cubic-bezier(.65,.02,.25,1); }
+    .tul-stage .p::after { content: ""; position: absolute; inset: 0; background: var(--petek-color, #b5d99c); opacity: .5;
+      -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/></svg>"); mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97'><path d='M28 16.17L56 32.33V64.67L28 80.83L0 64.67V32.33Z M28 0V16.17 M28 80.83V97' fill='none' stroke='black' stroke-width='2.6'/></svg>"); -webkit-mask-size: 24px 41.5px; mask-size: 24px 41.5px; }
+    .tul-stage.go .p.l { transform: translateX(-102%) skewX(-4deg); }
+    .tul-stage.go .p.r { transform: translateX(102%) skewX(4deg); }
+    .tul-stage .seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(255,255,255,.75); box-shadow: 0 0 18px 6px rgba(255,255,255,.55); transition: opacity 1.2s ease; }
+    .tul-stage.go .seam { opacity: 0; }
+
+    /* Tek satır üst menü */
+    header { padding: 10px 0; }
+    header .container { padding: 0 12px; }
+    .top-bar { flex-wrap: nowrap; margin: 0 auto; gap: 6px; }
+    .brand { gap: 6px; min-width: 0; }
+    .brand-icon { width: 30px; height: 30px; border-radius: 10px; font-size: .75rem; flex: none; }
+    .brand-name { font-size: clamp(.9rem, 4vw, 1.4rem); white-space: nowrap; }
+    .controls-right { flex-wrap: nowrap; gap: 4px; flex: none; }
+    .mini-btn { position: relative; flex: none; width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); display: grid; place-items: center; font: 700 .72rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; box-shadow: none; }
+    .mini-btn.active { background: var(--accent); color: #fff; }
+    .swatch { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .bohca-trigger { background: var(--accent-soft); gap: 0; }
+    .bohca-trigger:hover { transform: none; }
+    .bohca-count { position: absolute; top: -5px; right: -4px; min-width: 15px; padding: 0 3px; line-height: 15px; font-size: .62rem; background: var(--accent); color: #fff; }
+    .burger, .burger::before, .burger::after { display: block; width: 13px; height: 2px; border-radius: 2px; background: var(--text-main); }
+    .burger { position: relative; } .burger::before, .burger::after { content: ''; position: absolute; left: 0; } .burger::before { top: -4px; } .burger::after { top: 4px; }
+    @media (max-width: 359px) { .brand-name { display: none; } }
+    @media (max-width: 430px) { .brand { overflow: hidden; flex: 1 1 auto; } .brand-sub { display: none; } .auth-trigger { padding: 0 7px !important; font-size: .56rem !important; } .brand-name { overflow: hidden; text-overflow: clip; } }
+    @media (max-width: 400px) { .auth-trigger { width: 30px !important; padding: 0 !important; } .auth-trigger [data-l] { display: none !important; } }
+    .sheet-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); backdrop-filter: blur(4px); z-index: 90; opacity: 0; visibility: hidden; transition: .25s; }
+    .sheet-overlay.open { opacity: 1; visibility: visible; }
+    .menu-sheet { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 520px; max-height: 85vh; overflow-y: auto; z-index: 100; background: var(--bg-base); border: 1px solid var(--border-color); border-radius: 24px 24px 0 0; padding: 10px 16px 24px; transform: translateY(105%); visibility: hidden; transition: transform .3s ease, visibility .3s; }
+    html[dir="rtl"] .honey-pair, html[dir="rtl"] .tul-stage { direction: ltr; }
+    .mod-tab.active { outline: 2px solid var(--accent); }
+    .card { position: relative; }
+    .like-btn { position: absolute; top: 10px; right: 10px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--accent); border-radius: 999px; padding: 3px 9px; font-size: .78rem; font-weight: 700; cursor: pointer; line-height: 1.3; }
+    .like-btn.on { background: var(--accent); color: #fff; }
+    html[dir="rtl"] .like-btn { right: auto; left: 10px; }
+    .ceyiz-cols { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 980px; margin: 0 auto; }
+    @media (min-width: 760px) { .ceyiz-cols { grid-template-columns: 1fr 1fr; } }
+    .ceyiz-steps { margin: 0 0 14px 18px; padding: 0; line-height: 1.45; } .ceyiz-steps li { margin-bottom: 10px; } .ceyiz-steps small { color: var(--text-muted); }
+    html[dir="rtl"] .ceyiz-steps { margin: 0 18px 14px 0; }
+    .ceyiz-btns { display: flex; flex-wrap: wrap; gap: 8px; } .ceyiz-list { margin: 14px 18px 0; color: var(--text-muted); font-size: .88rem; line-height: 1.5; }
+    .menu-sheet.open { transform: translateY(0); visibility: visible; }
+    .sheet-grip { width: 40px; height: 4px; border-radius: 4px; background: var(--border-color); margin: 0 auto 12px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sheet-head h2 { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+    .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sheet-grid .mod-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 92px; padding: 14px 10px; border-radius: 18px; background: var(--bg-card); text-align: center; font-family: inherit; }
+    .sheet-grid .mod-tab.active { background: var(--accent); color: #fff; }
+    .mod-ico { font-size: 1.5rem; line-height: 1; }
+    /* Yasal düğmeler: 3 sıra (2 + 3 + 2) */
+    footer .legal-links { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-width: 720px; }
+    footer .legal-links .legal-link { grid-column: span 2; padding: 7px 4px; font-size: clamp(.64rem, 2.9vw, .75rem); line-height: 1.3; text-align: center; }
+    footer .legal-links .legal-link:nth-child(n+7) { grid-column: span 3; }
+    #doc-hikaye p { margin-bottom: 12px; }
+    footer .legal-links .story-link { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+    .brand-name { line-height: 1.05; }
+    .brand-sub { display: block; font: italic 600 .66rem 'Playfair Display', serif; color: var(--text-muted); }
+  </style>
 <script>
-(function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','oturbetul');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
-})();
-</script><script src="/atlas-davet.js" data-platform="oturbetul" defer></script></body></html>
+  /* Tül açılış sahnesi: her ziyaretçi için yalnızca ilk açılışta. ?tul=1 ile yeniden oynatılır. */
+  (function () {
+    try {
+      var seen = localStorage.getItem('ob-tul-seen') === '1';
+      var force = /[?&]tul=1\b/.test(location.search);
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm) document.documentElement.classList.add('tul-on');
+    } catch (e) { /* depolama kapalıysa sahne oynatılmaz */ }
+  })();
+</script>
+</head>
+<body>
+<div class="tul-stage" id="tulStage" aria-hidden="true"><div class="p l"></div><div class="p r"></div><div class="seam"></div></div>
+
+  <!-- Çatı Üst Menü -->
+  <header>
+    <div class="container top-bar">
+      <div class="brand" onclick="switchModule('vitrin', document.querySelector('.mod-tab'))">
+        <div class="brand-icon">OB</div>
+        <div class="brand-name">Otur<span>Betül</span><small class="brand-sub" data-i18n="brandSub">dinlen.</small></div>
+      </div>
+      <div class="controls-right">
+        <button type="button" class="mini-btn" id="themeBtn" onclick="cycleTheme()" aria-label="Renk: Çağla" title="Renk: Çağla"><span class="swatch"></span></button>
+        <button type="button" class="mini-btn" id="modeBtn" onclick="toggleMode()" aria-label="Gece / Gündüz" title="Gece / Gündüz">☀️</button>
+        <button type="button" class="mini-btn circle-btn" id="langBtn" onclick="toggleLang(true)" aria-haspopup="dialog" aria-controls="langSheet" aria-label="Dil / Language" title="Dil / Language">TR</button>
+        <button type="button" class="mini-btn auth-trigger" id="authBtn" onclick="onHeaderAuth()" aria-label="Giriş / Kayıt" title="Giriş / Kayıt"><span class="ic">👤</span><span data-l="tr">Giriş</span><span data-l="en">Sign in</span></button>
+        <button type="button" class="mini-btn bohca-trigger" onclick="toggleBohca(true)" aria-label="Bohçam" title="Bohçam">🎁<span class="bohca-count" id="bohcaCount">0</span></button>
+        <button type="button" class="mini-btn" onclick="toggleMenu(true)" aria-label="Menü" title="Menü" aria-controls="menuSheet"><span class="burger"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Alt kategori penceresi -->
+  <div class="sheet-overlay" id="menuOverlay" onclick="toggleMenu(false)"></div>
+  <nav class="menu-sheet" id="menuSheet" aria-label="Menü">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head"><h2 data-i18n="menuTitle">Kategoriler</h2><button type="button" class="mini-btn" onclick="toggleMenu(false)" aria-label="Kapat">✕</button></div>
+    <div class="sheet-grid">
+      <button type="button" class="mod-tab active" onclick="switchModule('vitrin', this); toggleMenu(false)"><span class="mod-ico">🏺</span><span data-i18n="tab1">Ana Vitrin</span></button>
+      <button type="button" class="mod-tab" onclick="switchModule('tul', this); toggleMenu(false)"><span class="mod-ico">🧵</span><span data-i18n="tab2">Otur • Be • Tül</span></button>
+      <button type="button" class="mod-tab" onclick="switchModule('rotalar', this); toggleMenu(false)"><span class="mod-ico">🫖</span><span data-i18n="tab3">O’Türbe &amp; Askıda Çay</span></button>
+      <button type="button" class="mod-tab" onclick="switchModule('ceyiz', this); toggleMenu(false)"><span class="mod-ico">🎀</span><span><span data-l="tr">Çeyizlik Üret • Sat</span><span data-l="en">Make • Sell Dowry</span></span></button>
+      <button type="button" class="mod-tab" onclick="switchModule('basvuru', this); toggleMenu(false)"><span class="mod-ico">✨</span><span data-i18n="tab4">Betül &amp; Tedarikçi Kaydı</span></button>
+    </div>
+  </nav>
+
+  <div class="sheet-overlay" id="langOverlay" onclick="toggleLang(false)"></div>
+  <nav class="menu-sheet" id="langSheet" role="dialog" aria-label="Dil / Language">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head"><h2>🌍 Dil / Language</h2><button type="button" class="mini-btn" onclick="toggleLang(false)" aria-label="Kapat">✕</button></div>
+    <div class="sheet-grid" id="langGrid">
+      <button type="button" class="mod-tab" data-lg="tr" onclick="pickLang('tr')"><span class="mod-ico">🇹🇷</span><span>Türkçe</span></button>
+      <button type="button" class="mod-tab" data-lg="en" onclick="pickLang('en')"><span class="mod-ico">🇬🇧</span><span>English</span></button>
+      <button type="button" class="mod-tab" data-lg="ar" onclick="pickLang('ar')"><span class="mod-ico">🇸🇦</span><span>العربية</span></button>
+      <button type="button" class="mod-tab" data-lg="ku" onclick="pickLang('ku')"><span class="mod-ico">☀️</span><span>Kurdî</span></button>
+      <button type="button" class="mod-tab" data-lg="es" onclick="pickLang('es')"><span class="mod-ico">🇪🇸</span><span>Español</span></button>
+      <button type="button" class="mod-tab" data-lg="ka" onclick="pickLang('ka')"><span class="mod-ico">🇬🇪</span><span>ქართული</span></button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- MODÜL 1: ANA VİTRİN -->
+    <section id="mod-vitrin" class="module-view active">
+      <div class="hero-box">
+        <span class="motto-chip" data-i18n="motto">İhtiyacıma evet, yetere evet, israfa hayır • Stoğa hayır</span>
+        <h1 data-i18n="heroTitle">Koşturma! OturBetül, dinlen.<br>Dinlenirken üret.</h1>
+        <p class="lead" data-i18n="heroDesc">
+          Tüm Betül’lerin ürettiği tüller. Pazar yeri.
+        </p>
+      </div>
+
+      <!-- TÜL MARKET • TÜL HUB -->
+      <div class="market" id="tulMarket">
+        <div class="hub-banner">
+          <div class="hub-hex" aria-hidden="true">TH</div>
+          <div>
+            <h2><span data-l="tr">Çeyiz Market • Betül/Market</span><span data-l="en">Be-tulle Market • Dowry Market</span></h2>
+            <p><strong><span data-l="tr">Dünyanın tül market merkezi: Tül Hub.</span><span data-l="en">The world’s tulle market centre: Tulle Hub.</span></strong> <span data-l="tr">Bütün Be-Tüller: genç kızların çeyiz ürettiği ve sattığı, bütün dünyaya açık market. Kumaş, tül kumaş, iplik, tül ve perdeye dair ne varsa tedarikçiler de burada.</span><span data-l="en">All the Be-tulles: a market open to the whole world, where young women make and sell their dowry (çeyiz). Suppliers of fabric, tulle fabric, thread, tulle and curtains are here too.</span></p>
+          </div>
+        </div>
+        <div class="hub-steps">
+          <div class="hub-step"><b>🧵</b><span data-l="tr">Be-Tül üretir</span><span data-l="en">Be-tulle makes</span></div>
+          <div class="hub-step"><b>🔆</b><span data-l="tr">Tül Hub’da yayınlanır</span><span data-l="en">Listed on Tulle Hub</span></div>
+          <div class="hub-step"><b>📦</b><span data-l="tr">Satıcı gönderir, ödeme satıcıyla</span><span data-l="en">Seller ships, payment with seller</span></div>
+        </div>
+        <div class="market-filters" id="marketFilters"><button type="button" class="choice-pill selected" onclick="filterMarket('all', this)"><span data-l="tr">Tümü</span><span data-l="en">All</span></button><button type="button" class="choice-pill" onclick="filterMarket('set', this)"><span data-l="tr">Çeyiz Setleri</span><span data-l="en">Dowry Sets</span></button><button type="button" class="choice-pill" onclick="filterMarket('pencere', this)"><span data-l="tr">Pencere Tülü</span><span data-l="en">Window Tulle</span></button><button type="button" class="choice-pill" onclick="filterMarket('basortu', this)"><span data-l="tr">Başörtü &amp; Şal</span><span data-l="en">Scarves &amp; Shawls</span></button><button type="button" class="choice-pill" onclick="filterMarket('kese', this)"><span data-l="tr">Kese &amp; Hediye</span><span data-l="en">Sachets &amp; Gifts</span></button><button type="button" class="choice-pill" onclick="filterMarket('dantel', this)"><span data-l="tr">Dantel &amp; Örtü</span><span data-l="en">Lace &amp; Runners</span></button><button type="button" class="choice-pill" onclick="filterMarket('tedarik', this)"><span data-l="tr">🏭 Tedarikçi Vitrini</span><span data-l="en">🏭 Supplier Showcase</span></button><button type="button" class="choice-pill" onclick="filterMarket('uye', this)">🏪 <span data-l="tr">Üye Dükkânları</span><span data-l="en">Member Shops</span></button></div>
+        <div class="grid-3" id="marketGrid">
+        <article class="card market-card" data-cat="set">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #09</span>
+            <h3><span data-l="tr">Yatak Odası Çeyiz Takımı • Dantelli</span><span data-l="en">Bedroom dowry set • lace-trimmed</span></h3>
+            <p><span data-l="tr">Nevresim, yastık kılıfı ve dantel kenarlı yatak örtüsünden oluşan işlemeli takım.</span><span data-l="en">Embroidered set of duvet cover, pillowcases and a lace-trimmed bedspread.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>1850 TL • Kurucu Betül #09</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Dantelli Yatak Odası Çeyiz Takımı', 'Tül Market', 1850)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="set">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #10</span>
+            <h3><span data-l="tr">Nakışlı Nevresim Takımı</span><span data-l="en">Embroidered duvet cover set</span></h3>
+            <p><span data-l="tr">Pamuklu kumaşa elde işlenen çiçek nakışlı çift kişilik nevresim takımı.</span><span data-l="en">Double duvet cover set in cotton with hand-embroidered flowers.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>1250 TL • Kurucu Betül #10</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Nakışlı Nevresim Takımı', 'Tül Market', 1250)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="set">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #11</span>
+            <h3><span data-l="tr">Oyalı Havlu & Bohça Seti</span><span data-l="en">Needle-lace towel & bundle set</span></h3>
+            <p><span data-l="tr">İğne oyalı havlular ve ürünleri saran bohça kumaşıyla çeyiz sandığı seti.</span><span data-l="en">Needle-lace towels with a wrapping cloth for the dowry chest.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>680 TL • Kurucu Betül #11</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Oyalı Havlu & Bohça Seti', 'Tül Market', 680)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="pencere">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #02</span>
+            <h3><span data-l="tr">İğne Oyalı Huzur Köşesi Pencere Tülü</span><span data-l="en">Hand-needle-lace window tulle for your peace corner</span></h3>
+            <p><span data-l="tr">İnce beyaz tül, elde işlenen bahar dalı motifleri.</span><span data-l="en">Fine white tulle with hand-worked spring-branch motifs.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>420 TL • Kurucu Betül #02</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('İğne Oyalı Pencere Tülü', 'Tül Market', 420)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="pencere">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #04</span>
+            <h3><span data-l="tr">Organze Pencere Tülü • Kurdele Nakışlı</span><span data-l="en">Organza window tulle • ribbon embroidery</span></h3>
+            <p><span data-l="tr">Işığı yumuşatan, ölçüye göre işlenen organze.</span><span data-l="en">Light-softening organza, made to your measure.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>360 TL • Kurucu Betül #04</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Organze Pencere Tülü', 'Tül Market', 360)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="basortu">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #05</span>
+            <h3><span data-l="tr">Kenarı İğne Oyalı İpeksi Tül Başörtüsü</span><span data-l="en">Silky tulle headscarf with needle-lace edge</span></h3>
+            <p><span data-l="tr">Pastel iplikli, tüy gibi hafif hatıra örtüsü.</span><span data-l="en">A feather-light keepsake scarf in pastel threads.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>290 TL • Kurucu Betül #05</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('İğne Oyalı Tül Başörtüsü', 'Tül Market', 290)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="basortu">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #09</span>
+            <h3><span data-l="tr">Dantel Kenarlı Tül Şal</span><span data-l="en">Lace-edged tulle shawl</span></h3>
+            <p><span data-l="tr">Omuza hafifçe oturan, dantel kenarlı şal.</span><span data-l="en">A lace-edged shawl that rests lightly on the shoulders.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>380 TL • Kurucu Betül #09</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Dantel Kenarlı Tül Şal', 'Tül Market', 380)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="kese">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #10</span>
+            <h3><span data-l="tr">Kurdele Nakışlı Tül Lavanta Kesesi (5’li)</span><span data-l="en">Ribbon-embroidered tulle lavender sachets (5)</span></h3>
+            <p><span data-l="tr">Artan organze parçalarından, çeyiz ve dolap kokusu.</span><span data-l="en">Made from leftover organza, for dowry chests and wardrobes.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>180 TL • Kurucu Betül #10</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('5’li Tül Lavanta Kesesi', 'Tül Market', 180)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="kese">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #12</span>
+            <h3><span data-l="tr">Tül Hediye Kesesi (3’lü)</span><span data-l="en">Tulle gift pouches (3)</span></h3>
+            <p><span data-l="tr">Küçük hatıralar için dantel ağızlı tül keseler.</span><span data-l="en">Lace-trimmed tulle pouches for small keepsakes.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>150 TL • Kurucu Betül #12</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('3’lü Tül Hediye Kesesi', 'Tül Market', 150)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="dantel">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #08</span>
+            <h3><span data-l="tr">Dantel Kenarlı Sedir & Masa Runner Örtüsü</span><span data-l="en">Lace-edged table runner</span></h3>
+            <p><span data-l="tr">Temiz keten ve pamuklu kumaşlardan doğal örtü.</span><span data-l="en">A natural runner sewn from clean linen and cotton.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>340 TL • Kurucu Betül #08</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Dantelli Keten Runner Örtüsü', 'Tül Market', 340)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card" data-cat="dantel">
+          <div>
+            <span class="tag">Tül Market • Be-Tül #11</span>
+            <h3><span data-l="tr">İsme Özel Kanaviçe & Dantel Kitap Ayracı</span><span data-l="en">Named canvas-work & lace bookmark</span></h3>
+            <p><span data-l="tr">Artan ipliklerle ilmek ilmek işlenen hatıra.</span><span data-l="en">A keepsake worked stitch by stitch from leftover thread.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>110 TL • Kurucu Betül #11</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Kanaviçe Kitap Ayracı', 'Tül Market', 110)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card supplier-card" data-cat="tedarik">
+          <div>
+            <span class="tag">Tül Market • Tedarikçi #T01</span>
+            <h3><span data-l="tr">Organze Tül Kumaş (metre)</span><span data-l="en">Organza tulle fabric (per metre)</span></h3>
+            <p><span data-l="tr">Işıklı, dökümlü organze; metre ile satılır.</span><span data-l="en">Light, flowing organza sold by the metre.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>180 TL • Tedarikçi #T01</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Organze Tül Kumaş (1 m)', 'Tedarikçi', 180)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card supplier-card" data-cat="tedarik">
+          <div>
+            <span class="tag">Tül Market • Tedarikçi #T02</span>
+            <h3><span data-l="tr">Pamuklu Keten Kumaş (metre)</span><span data-l="en">Cotton-linen fabric (per metre)</span></h3>
+            <p><span data-l="tr">Çeyiz ve örtü işleri için doğal dokulu kumaş.</span><span data-l="en">Naturally textured fabric for dowry and runner work.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>140 TL • Tedarikçi #T02</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Pamuklu Keten Kumaş (1 m)', 'Tedarikçi', 140)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card supplier-card" data-cat="tedarik">
+          <div>
+            <span class="tag">Tül Market • Tedarikçi #T03</span>
+            <h3><span data-l="tr">Nakış İpliği Seti (24 renk)</span><span data-l="en">Embroidery thread set (24 colours)</span></h3>
+            <p><span data-l="tr">Pastel tonlu, iğne oyası ve kanaviçe için iplik.</span><span data-l="en">Pastel threads for needle lace and canvas work.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>210 TL • Tedarikçi #T03</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Nakış İpliği Seti (24 renk)', 'Tedarikçi', 210)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card supplier-card" data-cat="tedarik">
+          <div>
+            <span class="tag">Tül Market • Tedarikçi #T04</span>
+            <h3><span data-l="tr">Hazır Pile Perde Tülü (metre)</span><span data-l="en">Ready-pleated curtain tulle (per metre)</span></h3>
+            <p><span data-l="tr">Pencere tülü için hazır pile bantlı tül.</span><span data-l="en">Pleat-taped tulle ready for window curtains.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>220 TL • Tedarikçi #T04</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Hazır Pile Perde Tülü (1 m)', 'Tedarikçi', 220)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card supplier-card" data-cat="tedarik">
+          <div>
+            <span class="tag">Tül Market • Tedarikçi #T05</span>
+            <h3><span data-l="tr">Dantel &amp; Kurdele Seti</span><span data-l="en">Lace &amp; ribbon set</span></h3>
+            <p><span data-l="tr">Kenar süsleme için karışık dantel ve saten kurdele.</span><span data-l="en">Mixed lace and satin ribbon for edging.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>120 TL • Tedarikçi #T05</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Dantel & Kurdele Seti', 'Tedarikçi', 120)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        <article class="card market-card supplier-card" data-cat="tedarik">
+          <div>
+            <span class="tag">Tül Market • Tedarikçi #T06</span>
+            <h3><span data-l="tr">Perde Askı Halkası (20’li)</span><span data-l="en">Curtain rings (20)</span></h3>
+            <p><span data-l="tr">Metal perde halkası, pencere tülüne uygun.</span><span data-l="en">Metal curtain rings suited to window tulle.</span></p>
+          </div>
+          <div class="card-bottom">
+            <strong>95 TL • Tedarikçi #T06</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Perde Askı Halkası (20’li)', 'Tedarikçi', 95)"><span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span></button>
+          </div>
+        </article>
+        </div>
+        <p class="market-note"><span data-l="tr">Çeyiz Market bir yayın ve aracılık plâtformudur; ödeme aracılığı yapmaz. Ürünü üreten Be-Tül satıcıdır (18 yaşını doldurmuş olmalıdır): satış, ödemenin alınması, kargo, nakliye, teslimat, iade ve bütün masraflar satıcıdadır. Plâtform payı sözleşmede yazılır.</span><span data-l="en">Be-tulle Market is a listing and intermediary platform and does not intermediate payments. The Be-tulle who makes the item is the seller (must be 18 or over): sales, collecting payment, shipping, freight, delivery, returns and all costs are the seller’s. The platform share is set out in the agreement.</span></p>
+        <div class="market-cta" style="gap:10px;flex-wrap:wrap"><button type="button" class="add-bohca-btn" style="background:var(--accent-soft);color:var(--accent);border:1px solid var(--border-color)" onclick="document.getElementById('haklar').scrollIntoView({behavior:'smooth'})">📘 <span data-l="tr">Evde üretenin hakları</span><span data-l="en">Rights of home makers</span></button><button type="button" class="add-bohca-btn" onclick="switchModule('basvuru', document.querySelectorAll('.mod-tab')[3]); setAppType(document.querySelectorAll('#appTypePills .choice-pill')[0], 'betul')">✨ <span data-l="tr">Sen de Be-Tül ol, Tül Hub’a katıl</span><span data-l="en">Become a Be-tulle, join Tulle Hub</span></button><button type="button" class="add-bohca-btn" onclick="openShop()">🏪 <span data-l="tr">Dükkânını aç</span><span data-l="en">Open your shop</span></button><button type="button" class="add-bohca-btn" onclick="openSupplierSignup()">🏭 <span data-l="tr">Tedarikçi olarak katıl</span><span data-l="en">Join as a supplier</span></button></div>
+      </div>
+
+      <!-- EVDE ÜRETENİN HAKLARI -->
+      <div class="rights" id="haklar">
+        <div class="rights-head">
+          <h2><span data-l="tr">Evde Üretenin Hakları</span><span data-l="en">Rights of Home Makers</span></h2>
+          <p><span data-l="tr">Emeğin kayıt altında, vergiyle barışık olsun; aile bütçene katkı sağlasın. Evde üretenlerin yasal ve mali haklarını kullanabilmesi için bu alanı hazırladık.</span><span data-l="en">Let your craft be on the record, in good standing with tax, and a real contribution to the household budget. This space explains the legal and financial rights available to people who make at home.</span></p>
+        </div>
+
+        <details open>
+          <summary>🇹🇷 <span data-l="tr">Türkiye: Esnaf muaflığı (GVK madde 9)</span><span data-l="en">Türkiye: Small-tradesman exemption (Income Tax Law art. 9)</span></summary>
+          <div class="r-body">
+            <p><span data-l="tr">Evinde kendi el emeğiyle ürettiğin ürünü internet üzerinden satıyorsan gelir vergisinden muaf olabilirsin (GVK 9/1-10). 2026 yılı şartları:</span><span data-l="en">If you sell products you make by hand at home through online channels, you may be exempt from income tax (art. 9/1-10). Conditions for 2026:</span></p>
+            <ul>
+              <li><span data-l="tr">Ayrı işyeri yok; üretim oturduğun evde.</span><span data-l="en">No separate workplace; you produce in the home you live in.</span></li>
+              <li><span data-l="tr">Sanayi tipi veya seri üretim yapan makine yok; ürün senin el emeğin.</span><span data-l="en">No industrial or mass-production machinery; the product is your own handwork.</span></li>
+              <li><span data-l="tr">Satış yalnızca internet ve benzeri elektronik ortamlarda.</span><span data-l="en">Sales only through the internet and similar electronic channels.</span></li>
+              <li><span data-l="tr">Esnaf Vergi Muafiyeti Belgesi: ücretsiz, Gelir İdaresi (GİB) Dijitâl Vergi Dairesi’nden alınır, üç yılda bir yenilenir.</span><span data-l="en">Small-Tradesman Tax Exemption Certificate: free, obtained through the Revenue Administration (GİB) Digital Tax Office, renewed every three years.</span></li>
+              <li><span data-l="tr">Türkiye’de kurulu bankada ticari hesap; bütün satış hasılatı bu hesapla tahsil edilir.</span><span data-l="en">A commercial account at a bank in Türkiye; all sales revenue is collected through that account.</span></li>
+              <li><span data-l="tr">Yıllık hasılat sınırı (2026): 1.900.000 TL, bütün ürünlerin toplamı.</span><span data-l="en">Annual revenue limit (2026): TRY 1,900,000, all products combined.</span></li>
+              <li><span data-l="tr">Banka, hesaba aktarılan tutardan %4 gelir vergisi stopajı keser; ilgili ayda en az bir işçi on gün çalışırsa %2.</span><span data-l="en">The bank withholds 4% income tax on amounts transferred to the account; 2% if at least one employee works ten days in that month.</span></li>
+              <li><span data-l="tr">Ürün ve gider belgelerini beş yıl sakla.</span><span data-l="en">Keep purchase and expense documents for five years.</span></li>
+            </ul>
+            <h4><span data-l="tr">Alternatif: GVK 9/1-6</span><span data-l="en">Alternative: art. 9/1-6</span></h4>
+            <p><span data-l="tr">İnternet satışlarında 2026 sınırı 396.360 TL. Belge isteğe bağlı, ticari hesap bu bent için zorunlu değil, işçi çalıştırılamaz.</span><span data-l="en">Online-sales limit for 2026 is TRY 396,360. The certificate is optional, a commercial account is not required under this clause, and no employees may be hired.</span></p>
+            <div class="r-warn"><span data-l="tr">Dikkat: hazır ürün al-sat ve dropshipping bu muafiyete girmez; ürünü kendin üretmelisin. Hasılat sınırını aşarsan gelir vergisi mükellefiyeti izleyen yılın başında başlar, bunu önceden mali müşavirinle planla.</span><span data-l="en">Note: reselling bought goods and dropshipping are not covered; you must make the product yourself. If you pass the revenue limit, income-tax liability starts at the beginning of the following year, so plan ahead with your accountant.</span></div>
+            <h4><span data-l="tr">Tül Market’de nasıl başlarım?</span><span data-l="en">How do I start on Tulle Market?</span></h4>
+            <ol>
+              <li><span data-l="tr">Ürünü evinde kendi emeğinle üret.</span><span data-l="en">Make the product at home with your own hands.</span></li>
+              <li><span data-l="tr">Esnaf Vergi Muafiyeti Belgeni al.</span><span data-l="en">Get your Small-Tradesman Tax Exemption Certificate.</span></li>
+              <li><span data-l="tr">Türkiye’de bir bankada ticari hesap aç.</span><span data-l="en">Open a commercial account at a bank in Türkiye.</span></li>
+              <li><span data-l="tr">Tül Market’de yayınla. Ödeme alıcıdan doğrudan senin hesabına gider; plâtform ödemeyi toplamaz.</span><span data-l="en">List on Tulle Market. Payment goes from the buyer straight to your account; the platform does not collect payments.</span></li>
+              <li><span data-l="tr">Belgelerini sakla, yıllık hasılatını takip et.</span><span data-l="en">Keep your documents and track your annual revenue.</span></li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>🇬🇧 <span data-l="tr">Birleşik Krallık: £1.000 ticaret muafiyeti</span><span data-l="en">United Kingdom: £1,000 trading allowance</span></summary>
+          <div class="r-body">
+            <p><span data-l="tr">Bu kural Birleşik Krallık’ta vergi mükellefi olanlar için geçerlidir.</span><span data-l="en">This rule applies to people who are liable to UK tax.</span></p>
+            <ul>
+              <li><span data-l="tr">Vergi yılında (6 Nisan – 5 Nisan) brüt ticaret gelirin £1.000 ya da altındaysa çoğu durumda vergi ödemez ve HMRC’ye kayıt olmazsın.</span><span data-l="en">If your gross trading income in a tax year (6 April – 5 April) is £1,000 or less, you usually pay no tax and do not need to register with HMRC.</span></li>
+              <li><span data-l="tr">Sınırı aşarsan kayıt olursun; son tarih, gelirin elde edildiği vergi yılını izleyen 5 Ekim’dir (2026/27 geliri için 5 Ekim 2027).</span><span data-l="en">If you go over, you register; the deadline is 5 October after the tax year in which the income was earned (5 October 2027 for 2026/27 income).</span></li>
+              <li><span data-l="tr">Başka geliriniz £2.500’ü aşıyorsa ya da zarar için indirim isteyecekseniz, ticaret geliri £1.000’in altında olsa bile kayıt gerekebilir.</span><span data-l="en">If you have other income over £2,500, or want to claim relief for a loss, you may need to register even when trading income is under £1,000.</span></li>
+              <li><span data-l="tr">Sınır brüt gelire uygulanır, kâra değil; birden fazla küçük işten gelen gelirler toplanır.</span><span data-l="en">The limit applies to gross income, not profit, and income from several small activities is added together.</span></li>
+              <li><span data-l="tr">Ortaklıktan gelen ticaret gelirinde, sana ya da yakınına ait şirketten gelen gelirde ve işverenin için yaptığın işlerde bu muafiyet kullanılamaz.</span><span data-l="en">The allowance cannot be used for trading income from a partnership, from a company you or a connected person controls, or from your employer.</span></li>
+              <li><span data-l="tr">6 Nisan 2027’den itibaren (2027/28 vergi yılı) muafiyet ve bildirim sınırı £3.000’a çıkıyor. Bu, Ekim 2026 bütçesinde açıklandı ve yasalaşması bekleniyor.</span><span data-l="en">From 6 April 2027 (tax year 2027/28) the allowance and the reporting threshold rise to £3,000. This was announced in the October 2026 Budget and is awaiting legislation.</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>🌍 <span data-l="tr">Diğer ülkeler</span><span data-l="en">Other countries</span></summary>
+          <div class="r-body">
+            <p><span data-l="tr">Her ülkenin küçük satıcılar için kendi vergi muafiyeti, KDV eşiği ve kayıt kuralı vardır. Ülken için rehber ekleyeceğiz; o zamana kadar yerel vergi idarene danış.</span><span data-l="en">Every country has its own small-seller tax relief, VAT threshold and registration rules. We will add a guide for your country; until then, check with your local tax authority.</span></p>
+          </div>
+        </details>
+
+        <p class="r-foot"><span data-l="tr">Bu alan genel bilgi içindir; vergi, hukuk veya muhasebe danışmanlığı değildir. Tutarlar her yıl güncellenir; kararını vermeden önce mali müşavirine danış. Kaynaklar:</span><span data-l="en">This space is general information, not tax, legal or accounting advice. Amounts are updated every year; check with your accountant before deciding. Sources:</span> <a href="https://gib.gov.tr/node/85737" target="_blank" rel="noopener">GİB</a> · <a href="https://taxhelpforhustles.campaign.gov.uk/im-buying-or-making-things-to-sell/" target="_blank" rel="noopener">GOV.UK</a></p>
+      </div>
+
+      <h2 class="vitrin-title" style="font-family:'Playfair Display',serif;font-size:1.3rem;margin:0 0 14px"><span data-l="tr">Vitrin • Öne Çıkanlar</span><span data-l="en">Showcase • Featured</span></h2>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <span class="tag">01 • Otur • Be • Tül</span>
+            <h3>İğne Oyalı Huzur Köşesi Pencere Tülü</h3>
+            <p>İnce beyaz tül kenarlarına elde işlenen bahar dalı motifleri. Zarf boyutunda katlanır, sıfır kargo riski.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>420 TL • Kurucu Betül #02</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('İğne Oyalı Pencere Tülü', 'Otur • Be • Tül', 420)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">02 • O’Türbe Sesli Rehber</span>
+            <h3>Eyüpsultan &amp; Üsküdar Manevi Kıssalar Paketi</h3>
+            <p>Ev ortamında kaydedilen dingin sesli anlatımlarla tarihi makamların hikayesini anında dinleyin.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>90 TL • Kurucu Betül #01</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Eyüpsultan & Üsküdar Sesli Paket', 'Dijitâl Ses', 90)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">03 • Dijitâl Hat &amp; Poster</span>
+            <h3>Kişiye Özel İsimli Tefekkür Duvar Panosu</h3>
+            <p>Huzur köşeniz için hazırlanan yüksek çözünürlüklü dijitâl tasarım; kargo beklemeden anında indirin.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>120 TL • Kurucu Betül #03</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('İsimli Tefekkür Duvar Panosu', 'Dijitâl Tasarım', 120)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">04 • İleri Dönüşüm Tekstil</span>
+            <h3>Kırkyama (Patchwork) Sedir Minder Kılıfı</h3>
+            <p>Atıl pamuklu ve keten kumaşlardan sipariş üzerine dikilen, içi boş gönderilen hafif minder kılıfı.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>310 TL • Kurucu Betül #07</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Kırkyama Sedir Minder Kılıfı', 'İleri Dönüşüm', 310)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">05 • Zarf Boyutu El İşi</span>
+            <h3>İsme Özel Kanaviçe &amp; Dantel Kitap Ayracı</h3>
+            <p>Artan ipliklerin değerlendirilmesiyle ilmek ilmek işlenen, mektup zarfı hafifliğinde kalıcı hatıra.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>110 TL • Kurucu Betül #11</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Kanaviçe Kitap Ayracı', 'El Emeği', 110)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">06 • Doğal Kurutma</span>
+            <h3>Adaçayı, Lavanta &amp; Defne Tütsü Demeti</h3>
+            <p>Doğadan toplanıp gölgede kurutulan, akşam dinlenme ritüellerinize dinginlik katan bitki demeti.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>140 TL • Kurucu Betül #13</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Doğal Adaçayı & Lavanta Tütsü', 'Doğal Kurutma', 140)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODÜL 2: OTUR • BE • TÜL -->
+    <section id="mod-tul" class="module-view">
+      <div class="hero-box">
+        <span class="motto-chip">Otur • Be • Tül Atölyesi</span>
+        <h1>El İşlemesi Tül, Dantel &amp; İleri Dönüşüm Kumaş</h1>
+        <p class="lead">Hazır stok yok; pencerenize, çeyiz bohçanıza veya tefekkür köşenize özel ölçüyle işlenen hafif tekstil eserleri.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 28px;">
+        <article class="card">
+          <div>
+            <span class="tag">Zarif Tül • Dua Başörtüsü</span>
+            <h3>Kenarı İğne Oyalı İpeksi Tül Başörtüsü</h3>
+            <p>Göz yormayan pastel ipliklerle işlenmiş, tüy gibi hafif hatıra örtüsü.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>290 TL • Kurucu Betül #05</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('İğne Oyalı Tül Başörtüsü', 'Otur • Be • Tül', 290)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Ham Keten • Runner</span>
+            <h3>Dantel Kenarlı Sedir &amp; Masa Runner Örtüsü</h3>
+            <p>Evdeki temiz keten ve pamuklu kumaşların birleştirilmesiyle dikilen doğal örtü.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>340 TL • Kurucu Betül #08</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Dantelli Keten Runner Örtüsü', 'Kumaş Atölyesi', 340)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Organze Tül • Kese Seti</span>
+            <h3>Kurdele Nakışlı Tül Lavanta Kesesi (5’li)</h3>
+            <p>Artan organze ve tül parçalarından dikilen çeyiz ve dolap kokusu keseleri.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>180 TL • Kurucu Betül #10</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('5’li Tül Lavanta Kesesi', 'Otur • Be • Tül', 180)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel">
+        <h2>Özel Ölçü Tül &amp; Kumaş İşleme Talebini Bohçaya Ekle</h2>
+        <div class="choice-grid" id="tulTypePills">
+          <button type="button" class="choice-pill selected" data-tl="450" onclick="selectSinglePill(this, 'tulTypePills')">İnce Tül + İğne Oyası (450 TL)</button>
+          <button type="button" class="choice-pill" data-tl="380" onclick="selectSinglePill(this, 'tulTypePills')">Ham Keten + Kanaviçe (380 TL)</button>
+          <button type="button" class="choice-pill" data-tl="320" onclick="selectSinglePill(this, 'tulTypePills')">Organze Tül + Kurdele Nakışı (320 TL)</button>
+        </div>
+        <input type="text" id="customMeasure" class="input-box" placeholder="Ölçü ve İşlenecek İsim Notu (Örn: 120x180 cm pencere tülü, köşesinde Z. harfi)" />
+        <button class="btn-full" onclick="addCustomTulToBohca()">Özel Ölçü Tül Siparişini Bohçama Ekle</button>
+      </div>
+    </section>
+
+    <!-- MODÜL 3: O'TÜRBE & ASKIDA ÇAY -->
+    <section id="mod-rotalar" class="module-view">
+      <div class="hero-box">
+        <span class="motto-chip">O’Türbe Manevi Duraklar</span>
+        <h1>Sesli Kıssalar &amp; OturBe Noktası Askıda Çay</h1>
+        <p class="lead">Türbe ziyaretlerinin ruhunu dinle, hemen yanındaki anlaşmalı kıraathanede soluklanan misafirlere Bohçan üzerinden askıda çay ısmarla.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <span class="tag">Durak #01 • Eyüpsultan</span>
+            <h3>Çınaraltı Kıraathanesi — Askıda Çay &amp; Simit</h3>
+            <p>Eyüp Sultan ziyareti sonrası ulu çınarların altında dinlenen ziyaretçilere ikram gönderin.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>50 TL • Çay &amp; Simit</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Eyüpsultan Askıda Çay & Simit', 'Askıda İkram', 50)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Durak #02 • Üsküdar</span>
+            <h3>Aziz Mahmud Hüdayi Yokuşu — Askıda Dost Çayı</h3>
+            <p>Üsküdar sırtlarında tefekkür yürüyüşü yapan öğrencilere ve misafirlere sıcak çay ikramı.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>25 TL • 1 Askıda Çay</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Üsküdar Askıda Çay', 'Askıda İkram', 25)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Durak #03 • Fatih</span>
+            <h3>Merkez Efendi Şifa Konağı — Askıda Bitki Çayı</h3>
+            <p>Tarihi şifa geleneği durağında dinlenen gönül dostlarına ıhlamur ve adaçayı ikramı.</p>
+          </div>
+          <div class="card-bottom">
+            <strong>45 TL • Şifa Bitki Çayı</strong>
+            <button class="add-bohca-btn" onclick="addToBohca('Merkez Efendi Askıda Bitki Çayı', 'Askıda İkram', 45)">+ Bohçaya Ekle</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODÜL 4: KURUCU BETÜL BAŞVURUSU -->
+    <section id="mod-ceyiz" class="module-view">
+      <div class="hero-box">
+        <span class="motto-chip"><span data-l="tr">Çeyizlik Üret • Çeyizlik Sat</span><span data-l="en">Make Dowry • Sell Dowry</span></span>
+        <h1><span data-l="tr">Çeyizini sen üret, dünyaya sen sat.</span><span data-l="en">Make your dowry, sell it to the world.</span></h1>
+        <p class="lead"><span data-l="tr">Genç kızların elinden çıkan çeyizlik ürünler tek yerde: üret, dükkânını aç, sat; ya da çeyizliğini hazır al.</span><span data-l="en">Dowry pieces made by young women, all in one place: make, open your shop and sell, or buy your dowry ready-made.</span></p>
+      </div>
+      <div class="ceyiz-cols">
+        <div class="panel">
+          <h2>🧵 <span data-l="tr">Üret</span><span data-l="en">Make</span></h2>
+          <ol class="ceyiz-steps"><li><strong><span data-l="tr">Üye ol</span><span data-l="en">Sign up</span></strong><br><small><span data-l="tr">Bireysel üyelik ücretsizdir.</span><span data-l="en">Individual membership is free.</span></small></li><li><strong><span data-l="tr">Dükkânını aç</span><span data-l="en">Open your shop</span></strong><br><small><span data-l="tr">Dükkân adını ve kısa tanıtımını yaz.</span><span data-l="en">Write your shop name and a short intro.</span></small></li><li><strong><span data-l="tr">Çeyizliğini ekle</span><span data-l="en">Add your dowry pieces</span></strong><br><small><span data-l="tr">Ürünün adını, fiyatını ve açıklamasını sen belirlersin.</span><span data-l="en">You set the name, price and description of each product.</span></small></li><li><strong><span data-l="tr">Doğrudan sat</span><span data-l="en">Sell directly</span></strong><br><small><span data-l="tr">Alıcı ödemeyi doğrudan sana yapar; kargo ve iade sendedir.</span><span data-l="en">The buyer pays you directly; shipping and returns are yours.</span></small></li></ol>
+          <div class="ceyiz-btns">
+            <button type="button" class="add-bohca-btn" onclick="openShop()">🏪 <span data-l="tr">Dükkânını Aç</span><span data-l="en">Open Your Shop</span></button>
+            <button type="button" class="choice-pill" onclick="switchModule('basvuru', document.querySelectorAll('#menuSheet .mod-tab')[3])">✨ <span data-l="tr">Betül olarak başvur</span><span data-l="en">Apply as a Be-tulle</span></button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>🎀 <span data-l="tr">Sat &amp; Al</span><span data-l="en">Sell &amp; Buy</span></h2>
+          <p class="lead" style="font-size:.9rem"><span data-l="tr">Çeyizlik vitrinine kategoriden git:</span><span data-l="en">Go to the dowry showcase by category:</span></p>
+          <div class="choice-grid" style="margin-top:8px"><button type="button" class="choice-pill" onclick="goMarket('set')">🛏️ <span data-l="tr">Çeyiz Setleri</span><span data-l="en">Dowry Sets</span></button><button type="button" class="choice-pill" onclick="goMarket('dantel')">🎀 <span data-l="tr">Dantel &amp; Çeyiz</span><span data-l="en">Lace &amp; Dowry</span></button><button type="button" class="choice-pill" onclick="goMarket('pencere')">🪟 <span data-l="tr">Pencere Tülü</span><span data-l="en">Window Tulle</span></button><button type="button" class="choice-pill" onclick="goMarket('basortu')">🧣 <span data-l="tr">Baş Örtüsü &amp; Şal</span><span data-l="en">Scarves &amp; Shawls</span></button><button type="button" class="choice-pill" onclick="goMarket('kese')">🛍️ <span data-l="tr">Tül Keseler</span><span data-l="en">Tulle Pouches</span></button><button type="button" class="choice-pill" onclick="goMarket('uye')">🏪 <span data-l="tr">Üye Dükkânları</span><span data-l="en">Member Shops</span></button></div>
+          <ul class="ceyiz-list">
+            <li><span data-l="tr">Çeyiz setleri, dantel, oya, tül ve örtü işleri</span><span data-l="en">Dowry sets, lace, needle-lace, tulle and cover work</span></li>
+            <li><span data-l="tr">Tedarikçiler: kumaş, tül kumaş, iplik ve kurdele</span><span data-l="en">Suppliers: fabric, tulle fabric, thread and ribbon</span></li>
+            <li><span data-l="tr">Bir hesapla hem satar hem alırsın</span><span data-l="en">One account to both sell and buy</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="market-note" style="max-width:780px;margin:18px auto 0"><span data-l="tr">Bu bölüm bir yayın ve aracılık plâtformudur; ödeme aracılığı yapmaz. Ürünü üreten satıcıdır; satış, teslimat, kargo, iade ve bütün masraflar satıcıya aittir. Satış yapan üretici, vergi ve ticari faaliyet yükümlülüklerinden kendisi sorumludur.</span><span data-l="en">This section is a listing and intermediary platform and does not intermediate payments. The maker is the seller; sales, delivery, shipping, returns and all costs are the seller’s. Sellers are responsible for their own tax and trading obligations.</span></p>
+    </section>
+
+    <section id="mod-basvuru" class="module-view">
+      <div class="panel" style="max-width: 780px; margin: 0 auto;">
+        <div class="choice-grid" id="appTypePills" style="margin-top:0">
+          <button type="button" class="choice-pill selected" onclick="setAppType(this,'betul')"><span data-l="tr">🧵 Kurucu Betül (Üretici)</span><span data-l="en">🧵 Founding Be-tulle (Maker)</span></button>
+          <button type="button" class="choice-pill" onclick="setAppType(this,'tedarik')"><span data-l="tr">🏭 Tedarikçi</span><span data-l="en">🏭 Supplier</span></button>
+        </div>
+        <div id="appBetul">
+        <span class="motto-chip">İlk 21 Kurucu Betül Kontenjanı • Sıfır Sermaye</span>
+        <h2>Evinden Üretici Olarak Katıl</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
+          <span data-l="tr">Üyelik ücreti ve stok zorunluluğu yoktur. Satıcı/tedarikçi sizsiniz: sipariş size iletilir, ürünü siz hazırlayıp gönderirsiniz; iade ve cayma sorumluluğu size aittir. Ödeme doğrudan size gelir; plâtform ödeme aracılığı yapmaz. Plâtform payı (PIP) tedarikçi sözleşmesinde yazılır. İsterseniz aşağıdan <strong>Özel Paylaşımlı İş Modeli</strong>ni seçebilirsiniz.</span><span data-l="en">There is no membership fee or stock requirement. You are the seller/supplier: the order is passed to you, you prepare and ship the product; returns and withdrawal are your responsibility. Payment comes straight to you; the platform does not intermediate payments. The platform share (PIP) is set out in the supplier agreement. If you wish, you can choose the <strong>Private Shared Business Model</strong> below.</span>
+        </p>
+
+        <form onsubmit="submitFounder(event)">
+          <input type="text" class="input-box" placeholder="Adın Soyadın veya Vitrin Adın (Örn: Betül'ün Tül Atölyesi)" required />
+          <input type="text" class="input-box" placeholder="Şehir / İlçe (Örn: İstanbul / Başakşehir)" required />
+
+          <label style="font-size: 0.85rem; font-weight: 700;">Üretim Alanını Seç:</label>
+          <div class="choice-grid" id="founderCatPills">
+            <button type="button" class="choice-pill selected" onclick="selectSinglePill(this, 'founderCatPills')">✨ Tül İşleme &amp; Kumaş</button>
+            <button type="button" class="choice-pill" onclick="selectSinglePill(this, 'founderCatPills')">🎙️ Türbe Sesli Hikaye</button>
+            <button type="button" class="choice-pill" onclick="selectSinglePill(this, 'founderCatPills')">🖼️ Dijitâl Hat &amp; Poster</button>
+            <button type="button" class="choice-pill" onclick="selectSinglePill(this, 'founderCatPills')">🛋️ İleri Dönüşüm Minder</button>
+            <button type="button" class="choice-pill" onclick="selectSinglePill(this, 'founderCatPills')">🔖 Kanaviçe Ayraç</button>
+            <button type="button" class="choice-pill" onclick="selectSinglePill(this, 'founderCatPills')">🌿 Doğal Tütsü &amp; Çay</button>
+          </div>
+
+          <label style="font-size: 0.85rem; font-weight: 700;"><span data-l="tr">İş Modelini Seç:</span><span data-l="en">Choose Your Business Model:</span></label>
+          <div class="choice-grid" id="founderModelPills">
+            <button type="button" class="choice-pill selected" onclick="selectSinglePill(this, 'founderModelPills')"><span data-l="tr">🤝 Standart</span><span data-l="en">🤝 Standard</span></button>
+            <button type="button" class="choice-pill" onclick="selectSinglePill(this, 'founderModelPills')"><span data-l="tr">🏡 Özel Paylaşımlı İş Modeli</span><span data-l="en">🏡 Private Shared Business Model</span></button>
+          </div>
+          <div class="r-warn" style="background:var(--accent-soft);border:1px solid var(--border-color);border-radius:14px;padding:10px 14px;margin:6px 0 14px;font-size:.82rem;line-height:1.6">
+            <p><strong><span data-l="tr">Standart Model</span><span data-l="en">Standard Model</span></strong><br><span data-l="tr">Satıcı sensin: üretim, kargo, nakliye, teslimat, iade ve bütün masraflar sende. Ödeme alıcıdan doğrudan senin hesabına gelir; Plâtform payı (PIP) senden ayrıca, sözleşmeye göre alınır.</span><span data-l="en">You are the seller: production, shipping, freight, delivery, returns and all costs are yours. Payment goes from the buyer straight to your account; the platform share (PIP) is collected from you separately, as set out in the agreement.</span></p>
+            <p style="margin-top:8px"><strong><span data-l="tr">Özel Paylaşımlı İş Modeli</span><span data-l="en">Private Shared Business Model</span></strong><br><span data-l="tr">Sistemi, altyapıyı ve işletme masraflarını AtlasVerse üstlenir; mağazayı Betül kullanır ve işletir. Ortak kazancın paylaşımı ve tanımı, ödeme akışı, kargo, teslimat ve iade sorumlulukları özel sözleşmede açıkça yazılır.</span><span data-l="en">AtlasVerse bears the system, infrastructure and operating costs; the Betül uses and runs the shop. The split and definition of shared earnings, the payment flow, and shipping, delivery and return responsibilities are set out clearly in a private agreement.</span></p>
+          </div>
+
+          <textarea class="textarea-box" rows="3" placeholder="Evinde üreteceğin ilk eseri kısaca anlat..." required></textarea>
+          <button type="submit" class="btn-full">Kurucu Betül Başvurumu Gönder</button>
+        </form>
+        </div>
+        <div id="appTedarik" hidden>
+          <span class="motto-chip"><span data-l="tr">Tül Hub Tedarikçi Vitrini</span><span data-l="en">Tulle Hub Supplier Showcase</span></span>
+          <h2><span data-l="tr">Tedarikçi Olarak Katıl</span><span data-l="en">Join as a Supplier</span></h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px;"><span data-l="tr">Kumaş, tül kumaş, iplik, tül ve perdeye dair ne varsa Tül Market’de buluşuyor. Kayıt olursun, ürünlerini Tül Hub vitrininde sergilersin; Be-Tüller ve alıcılar sana doğrudan ulaşır.</span><span data-l="en">Fabric, tulle fabric, thread, tulle and curtains: everything meets on Tulle Market. You register, display your products on the Tulle Hub showcase, and Be-tulles and buyers reach you directly.</span></p>
+          <div class="r-warn" style="background:var(--accent-soft);border:1px solid var(--border-color);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:.82rem;line-height:1.6">
+            <span data-l="tr">Satış, teslimat, kargo, iade ve bütün masraflar tedarikçidedir. Ödeme alıcıdan doğrudan sana gelir; plâtform ödeme aracılığı yapmaz. Plâtform payı (PIP) oranı tedarikçi sözleşmesinde yazılır. Hazır ürün satan tedarikçiler ticari satıcıdır; vergi kaydı için mali müşavirine danış.</span><span data-l="en">Sales, delivery, shipping, returns and all costs are the supplier’s. Payment goes from the buyer straight to you; the platform does not intermediate payments. The platform share (PIP) rate is set out in the supplier agreement. Suppliers selling ready-made goods are commercial sellers; check your tax registration with your accountant.</span>
+          </div>
+          <form onsubmit="submitSupplier(event)">
+            <input type="text" class="input-box" placeholder="Firma veya Vitrin Adın" required />
+            <input type="text" class="input-box" placeholder="Şehir / Ülke (Örn: Bursa / Türkiye)" required />
+            <input type="email" class="input-box" placeholder="E-posta" required />
+            <label style="font-size: 0.85rem; font-weight: 700;"><span data-l="tr">Ne Tedarik Ediyorsun? (birden fazla seçebilirsin)</span><span data-l="en">What Do You Supply? (choose several)</span></label>
+            <div class="choice-grid" id="supplierCatPills">
+              <button type="button" class="choice-pill selected" onclick="this.classList.toggle('selected')"><span data-l="tr">🧶 Kumaş</span><span data-l="en">🧶 Fabric</span></button>
+              <button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">✨ Tül Kumaş</span><span data-l="en">✨ Tulle Fabric</span></button>
+              <button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">🪡 İplik &amp; İp</span><span data-l="en">🪡 Thread &amp; Yarn</span></button>
+              <button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">🪟 Tül &amp; Perde</span><span data-l="en">🪟 Tulle &amp; Curtains</span></button>
+              <button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">🎀 Dantel &amp; Kurdele</span><span data-l="en">🎀 Lace &amp; Ribbon</span></button>
+              <button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">🧷 Aksesuar &amp; Malzeme</span><span data-l="en">🧷 Accessories &amp; Supplies</span></button>
+            </div>
+            <textarea class="textarea-box" rows="3" placeholder="Ne satıyorsun? Asgari sipariş, teslimat bölgeleri ve birim fiyatlarını kısaca yaz..." required></textarea>
+            <button type="submit" class="btn-full"><span data-l="tr">Tedarikçi Kaydımı Gönder</span><span data-l="en">Send My Supplier Registration</span></button>
+            <button type="button" class="btn-full" style="margin-top:8px;background:transparent;color:var(--accent);border:1px solid var(--border-color)" onclick="openAuth('sup','in')"><span data-l="tr">Zaten Kayıtlıyım: Giriş Yap</span><span data-l="en">Already Registered: Sign In</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOHÇAM (SEPET YERİNE ÇEYİZ & EMEK BOHÇASI ÇEKMECESİ) -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleBohca(false)"></div>
+  <aside class="bohca-drawer" id="bohcaDrawer" aria-label="Bohçam">
+    <div class="drawer-head">
+      <h2>🎁 Emek &amp; Huzur Bohçam</h2>
+      <button class="close-btn" onclick="toggleBohca(false)">✕</button>
+    </div>
+
+    <div class="bohca-items" id="bohcaItemsList">
+      <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin-top: 40px;">
+        Bohçan henüz boş. Vitrin, Tül Atölyesi veya O’Türbe duraklarından el emeği eserler ve askıda çay ekleyebilirsin.
+      </p>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>Toplam Bohça Bedeli:</span>
+        <span id="bohcaTotal">0 TL</span>
+      </div>
+      <p class="split-note">
+        İhtiyacıma evet, yetere evet, israfa hayır. Biz dropshipping aracı plâtformuyuz; siparişi satıcı hazırlar ve gönderir. İade ve cayma muhatabı satıcıdır (Plâtform payı sözleşmede yazılır).
+      </p>
+      <button class="btn-full" onclick="checkoutBohca()">Bohçamı Onayla</button>
+    </div>
+  </aside>
+
+  <div class="floating-toast" id="toastMsg"></div>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-info">
+          <p class="foot-brand" id="footBrand">Oturbetul.com</p>
+          <p><em><span data-l="tr"><span class="bn">OturBetül</span>, dinlen.</span><span data-l="en"><span class="bn">OturBetül</span>, take a rest.</span></em></p>
+          <p id="vitrinLine" style="display:none;font-size:.82rem;color:var(--text-muted)">Oturbetulle.rest · by AtlasVerse Digitalia Group Ltd (London)</p>
+          <p><span data-l="tr">İhtiyacıma evet, yetere evet, israfa hayır.</span><span data-l="en">Yes to my need, yes to enough, no to waste.</span></p>
+          <address>
+            <strong>AtlasVerse Digitalia Group Ltd</strong><br>
+            <span data-l="tr">İngiltere ve Galler · Şirket No:</span><span data-l="en">England and Wales · Company No.</span> <a href="https://find-and-update.company-information.service.gov.uk/company/17450225" target="_blank" rel="noopener">17450225</a><br>
+            71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom<br>
+            <a href="mailto:atlas@atlasverse.co.uk">atlas@atlasverse.co.uk</a> · <a href="tel:+447882749099">+44 7882 749099</a><br>
+            <a href="https://atlasverse.co.uk" target="_blank" rel="noopener">atlasverse.co.uk</a>
+          </address>
+          <p><span data-l="tr">Dropshipping aracı plâtformu · Satış, teslimat ve iade muhatabı satıcıdır · Plâtform payı: sözleşmede yazılır · Ödeme aracılığı yapılmaz</span><span data-l="en">Dropshipping intermediary platform · The seller handles sales, delivery and returns · Platform share: set out in the agreement · No payment intermediation</span></p>
+        </div>
+        <div class="honey-pair"><nav class="honey" aria-label="Ecosystem"><button type="button" class="hex h1" data-eco="e1" onclick="openEco('e1')" aria-label="DoryDat" title="DoryDat"><span>DD</span></button><button type="button" class="hex h2" data-eco="e2" onclick="openEco('e2')" aria-label="SSICORE" title="SSICORE"><span>SSi</span></button><button type="button" class="hex h3" data-eco="e3" onclick="openEco('e3')" aria-label="TheFilmİstan" title="TheFilmİstan"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4"/></svg></span></button><button type="button" class="hex h4" data-eco="atlas" onclick="openEco('atlas')" aria-label="AtlasVerse" title="AtlasVerse"><span>AV</span></button><button type="button" class="hex h5" data-eco="e4" onclick="openEco('e4')" aria-label="TALENTUBE.TV" title="TALENTUBE.TV"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="11.5" rx="2"/><path d="M9 3.5l3 3 3-3M9.5 21h5"/></svg></span></button><button type="button" class="hex h6" data-eco="e5" onclick="openEco('e5')" aria-label="Talentology" title="Talentology"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.4 5 5.4.7-4 3.8 1 5.4L12 16l-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/></svg></span></button><button type="button" class="hex h7" data-eco="e6" onclick="openEco('e6')" aria-label="Applikestore" title="Applikestore"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4 14.7 4 9.3A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 8 1.7c0 5.4-8 10.2-8 10.2z"/></svg></span></button></nav><nav class="honey" aria-label="Social media"><button type="button" class="hex h1" onclick="openSocial('instagram')" aria-label="Instagram" title="Instagram"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg></span></button><button type="button" class="hex h2" onclick="openSocial('facebook')" aria-label="Facebook" title="Facebook"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="9.5" r="2.3"/><path d="M16 14c3 0 4.8 1.8 4.8 4.6"/></svg></span></button><button type="button" class="hex h3" onclick="openSocial('x')" aria-label="X" title="X"><span>X</span></button><button type="button" class="hex h4" onclick="openSocial('whatsapp')" aria-label="WhatsApp" title="WhatsApp"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span></button><button type="button" class="hex h5" onclick="openSocial('linkedin')" aria-label="LinkedIn" title="LinkedIn"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M3.5 13h17"/></svg></span></button><button type="button" class="hex h6" onclick="openSocial('youtube')" aria-label="YouTube" title="YouTube"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><button type="button" class="hex h7" onclick="openSocial('tiktok')" aria-label="TikTok" title="TikTok"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17.5V5.5l8-1.5v11.5"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="15.5" cy="15.5" r="2.5"/></svg></span></button></nav><button type="button" class="hex hexL t" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Başa dön / Top" title="Başa dön / Top"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5M6 9.5V19h12V9.5M10 19v-5h4v5"/></svg></span></button><button type="button" class="hex hexL b" onclick="openShop()" aria-label="Dükkânım / My Shop" title="Dükkânım / My Shop"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-4.5h13L20 9M4 9v10h16V9M4 9c0 1.7 1.3 2.5 2.7 2.5S9.3 10.7 9.3 9c0 1.7 1.3 2.5 2.7 2.5s2.7-.8 2.7-2.5c0 1.7 1.3 2.5 2.7 2.5S20 10.7 20 9M10 19v-5h4v5"/></svg></span></button></div>
+      </div>
+      <div class="legal-links"><button type="button" class="legal-link" onclick="openLegal('kvkk')"><span data-l="tr">KVKK Aydınlatma</span><span data-l="en">KVKK Notice</span></button><button type="button" class="legal-link" onclick="openLegal('kosullar')"><span data-l="tr">Kullanım Koşulları</span><span data-l="en">Terms of Use</span></button><button type="button" class="legal-link story-link" onclick="openLegal('hikaye')"><span data-l="tr">Hikâyemiz</span><span data-l="en">Our Story</span></button><button type="button" class="legal-link" onclick="openLegal('gizlilik')"><span data-l="tr">Gizlilik (GDPR)</span><span data-l="en">Privacy (GDPR)</span></button><button type="button" class="legal-link" onclick="openLegal('mesafeli')"><span data-l="tr">Mesafeli Satış</span><span data-l="en">Distance Sales</span></button><button type="button" class="legal-link" onclick="openLegal('cerez')"><span data-l="tr">Çerezler</span><span data-l="en">Cookies</span></button><button type="button" class="legal-link" onclick="openLegal('onbilgi')"><span data-l="tr">Ön Bilgilendirme</span><span data-l="en">Pre-contract Info</span></button><button type="button" class="legal-link" onclick="openLegal('iade')"><span data-l="tr">İade ve Cayma</span><span data-l="en">Returns</span></button></div>
+      <p class="foot-seal">© 2026 AtlasVerse Digitalia Group Ltd • Backbone: DoryDat • Core: SSICORE • Seal: REF-13</p>
+    </div>
+  </footer>
+
+
+  <!-- GİRİŞ / KAYIT -->
+  <div class="legal-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" onclick="if(event.target===this)closeAuth()">
+    <div class="legal-box auth-box">
+      <button type="button" class="close-btn legal-close" onclick="closeAuth()" aria-label="Close">✕</button>
+      <h3 id="authTitle"><span data-l="tr">Giriş / Kayıt</span><span data-l="en">Sign in / Register</span></h3>
+      <label class="lbl"><span data-l="tr">Kim olarak devam ediyorsun?</span><span data-l="en">Continue as</span></label>
+      <div class="choice-grid" id="authWho">
+        <button type="button" class="choice-pill selected" onclick="setAuth('ind',null)"><span data-l="tr">👤 Bireysel Giriş</span><span data-l="en">👤 Individual</span></button>
+        <button type="button" class="choice-pill" onclick="setAuth('sup',null)"><span data-l="tr">🏭 Tedarikçi Girişi</span><span data-l="en">🏭 Supplier</span></button>
+      </div>
+      <div class="choice-grid" id="authAct">
+        <button type="button" class="choice-pill selected" onclick="setAuth(null,'in')"><span data-l="tr">Giriş Yap</span><span data-l="en">Sign In</span></button>
+        <button type="button" class="choice-pill" onclick="setAuth(null,'up')"><span data-l="tr">Kayıt Ol</span><span data-l="en">Register</span></button>
+      </div>
+      <p class="note" id="authHint"></p>
+      <form id="authForm" onsubmit="submitAuth(event)" autocomplete="on">
+        <fieldset id="fInd" hidden>
+          <div id="fIndReg"><input type="text" class="input-box" data-pt="Ad Soyad" data-pe="Full name" placeholder="Ad Soyad" required autocomplete="name"/></div>
+        </fieldset>
+
+        <fieldset id="fSupReg" hidden>
+          <div class="sec"><h4><span data-l="tr">1) Firma bilgileri</span><span data-l="en">1) Company details</span></h4>
+            <input type="text" class="input-box" data-pt="Firma veya vitrin unvanı" data-pe="Company or shop name" placeholder="Firma veya vitrin unvanı" required />
+            <label class="lbl"><span data-l="tr">Firma türü</span><span data-l="en">Business type</span></label>
+            <div class="choice-grid" id="supType"><button type="button" class="choice-pill selected" onclick="selectOne(this)"><span data-l="tr">Şahıs</span><span data-l="en">Sole trader</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">Ltd. / A.Ş.</span><span data-l="en">Ltd / Inc.</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">Kooperatif</span><span data-l="en">Co-operative</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">Üretici Birliği</span><span data-l="en">Producers’ group</span></button></div>
+            <div class="two"><input type="text" class="input-box" data-pt="Vergi / VAT numarası" data-pe="Tax / VAT number" placeholder="Vergi / VAT numarası" required /><input type="text" class="input-box" data-pt="Vergi dairesi / sicil (varsa)" data-pe="Tax office / registry (if any)" placeholder="Vergi dairesi / sicil (varsa)" /></div>
+            <div class="two"><input type="text" class="input-box" data-pt="Ülke" data-pe="Country" placeholder="Ülke" required autocomplete="country-name"/><input type="text" class="input-box" data-pt="Şehir" data-pe="City" placeholder="Şehir" required autocomplete="address-level2"/></div>
+            <textarea class="textarea-box" rows="2" data-pt="Açık adres (depo / atölye)" data-pe="Full address (warehouse / workshop)" placeholder="Açık adres (depo / atölye)" required></textarea>
+          </div>
+          <div class="sec"><h4><span data-l="tr">2) Yetkili kişi</span><span data-l="en">2) Contact person</span></h4>
+            <div class="two"><input type="text" class="input-box" data-pt="Yetkili ad soyad" data-pe="Contact name" placeholder="Yetkili ad soyad" required autocomplete="name"/><input type="tel" class="input-box" data-pt="Telefon (ülke koduyla)" data-pe="Phone (with country code)" placeholder="Telefon (ülke koduyla)" required autocomplete="tel"/></div>
+            <input type="text" class="input-box" data-pt="Web sitesi veya sosyal hesap (varsa)" data-pe="Website or social account (if any)" placeholder="Web sitesi veya sosyal hesap (varsa)" />
+          </div>
+          <div class="sec"><h4><span data-l="tr">3) Ne tedarik ediyorsun?</span><span data-l="en">3) What do you supply?</span></h4>
+            <label class="lbl"><span data-l="tr">Kategoriler (birden fazla seçebilirsin)</span><span data-l="en">Categories (choose several)</span></label>
+            <div class="choice-grid" id="supCats"><button type="button" class="choice-pill selected" onclick="this.classList.toggle('selected')"><span data-l="tr">🧶 Kumaş</span><span data-l="en">🧶 Fabric</span></button><button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">✨ Tül Kumaş</span><span data-l="en">✨ Tulle Fabric</span></button><button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">🪡 İplik &amp; İp</span><span data-l="en">🪡 Thread &amp; Yarn</span></button><button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">🪟 Tül &amp; Perde</span><span data-l="en">🪟 Tulle &amp; Curtains</span></button><button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">🎀 Dantel &amp; Kurdele</span><span data-l="en">🎀 Lace &amp; Ribbon</span></button><button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">🧷 Aksesuar &amp; Malzeme</span><span data-l="en">🧷 Accessories &amp; Supplies</span></button></div>
+            <textarea class="textarea-box" rows="3" data-pt="Ürünlerini anlat: cins, en, gramaj, renk, içerik..." data-pe="Describe your products: type, width, weight, colours, composition..." placeholder="Ürünlerini anlat: cins, en, gramaj, renk, içerik..." required></textarea>
+            <div class="two"><input type="text" class="input-box" data-pt="Asgari sipariş (örn. 5 metre)" data-pe="Minimum order (e.g. 5 metres)" placeholder="Asgari sipariş (örn. 5 metre)" required /><input type="text" class="input-box" data-pt="Birim fiyat aralığı (örn. 80–250)" data-pe="Unit price range (e.g. 80–250)" placeholder="Birim fiyat aralığı (örn. 80–250)" required /></div>
+            <label class="lbl"><span data-l="tr">Fiyat para birimi</span><span data-l="en">Price currency</span></label>
+            <div class="choice-grid" id="supCur"><button type="button" class="choice-pill selected" onclick="selectOne(this)"><span data-l="tr">₺ TRY</span><span data-l="en">₺ TRY</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">£ GBP</span><span data-l="en">£ GBP</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">€ EUR</span><span data-l="en">€ EUR</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">$ USD</span><span data-l="en">$ USD</span></button></div>
+            <label class="lbl"><span data-l="tr">Teslimat bölgeleri</span><span data-l="en">Delivery regions</span></label>
+            <div class="choice-grid" id="supReg"><button type="button" class="choice-pill selected" onclick="this.classList.toggle('selected')"><span data-l="tr">Türkiye</span><span data-l="en">Türkiye</span></button><button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">Avrupa</span><span data-l="en">Europe</span></button><button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">Birleşik Krallık</span><span data-l="en">United Kingdom</span></button><button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">Orta Doğu</span><span data-l="en">Middle East</span></button><button type="button" class="choice-pill" onclick="this.classList.toggle('selected')"><span data-l="tr">Dünya geneli</span><span data-l="en">Worldwide</span></button></div>
+            <label class="lbl"><span data-l="tr">Hazırlık ve teslim süresi</span><span data-l="en">Lead time</span></label>
+            <div class="choice-grid" id="supLead"><button type="button" class="choice-pill selected" onclick="selectOne(this)"><span data-l="tr">1–3 gün</span><span data-l="en">1–3 days</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">4–7 gün</span><span data-l="en">4–7 days</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">8–14 gün</span><span data-l="en">8–14 days</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">15+ gün</span><span data-l="en">15+ days</span></button></div>
+            <label class="lbl"><span data-l="tr">Numune gönderir misin?</span><span data-l="en">Do you send samples?</span></label>
+            <div class="choice-grid" id="supSample"><button type="button" class="choice-pill selected" onclick="selectOne(this)"><span data-l="tr">Evet</span><span data-l="en">Yes</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">Ücretli</span><span data-l="en">Paid</span></button><button type="button" class="choice-pill" onclick="selectOne(this)"><span data-l="tr">Hayır</span><span data-l="en">No</span></button></div>
+            <input type="text" class="input-box" data-pt="Aylık stok / üretim kapasitesi (örn. 2.000 metre)" data-pe="Monthly stock / capacity (e.g. 2,000 metres)" placeholder="Aylık stok / üretim kapasitesi (örn. 2.000 metre)" />
+          </div>
+          <div class="sec"><h4><span data-l="tr">4) Kargo ve iade</span><span data-l="en">4) Shipping and returns</span></h4>
+            <textarea class="textarea-box" rows="2" data-pt="Kargo firmaların ve iade adresin" data-pe="Your carriers and return address" placeholder="Kargo firmaların ve iade adresin" required></textarea>
+            <p class="note"><span data-l="tr">Satış, kargo, teslimat, iade ve bütün masraflar tedarikçidedir. Ödeme alıcıdan doğrudan sana gelir; plâtform ödeme aracılığı yapmaz.</span><span data-l="en">Sales, shipping, delivery, returns and all costs are the supplier’s. Payment goes from the buyer straight to you; the platform does not intermediate payments.</span></p>
+          </div>
+          <div class="sec"><h4><span data-l="tr">5) Belgeler ve görseller (ön izleme)</span><span data-l="en">5) Documents and images (preview)</span></h4>
+            <label class="lbl"><span data-l="tr">Vergi levhası veya firma belgesi</span><span data-l="en">Tax certificate or company document</span></label>
+            <input type="file" accept=".pdf,image/*" />
+            <label class="lbl"><span data-l="tr">Ürün görselleri</span><span data-l="en">Product images</span></label>
+            <input type="file" accept="image/*" multiple />
+          </div>
+        </fieldset>
+
+        <fieldset id="fCreds">
+          <input type="email" class="input-box" data-pt="E-posta" data-pe="E-mail" placeholder="E-posta" required autocomplete="email" id="authEmail"/>
+          <input type="password" class="input-box" data-pt="Şifre" data-pe="Password" placeholder="Şifre" required autocomplete="current-password" minlength="6" id="authPass"/>
+        </fieldset>
+
+        <fieldset id="fConsent" hidden>
+          <div class="sec">
+            <label class="chk"><input type="checkbox" required /><span data-l="tr"><a onclick="closeAuth();openLegal('kvkk')">KVKK Aydınlatma</a> ve <a onclick="closeAuth();openLegal('gizlilik')">Gizlilik</a> metnini okudum.</span><span data-l="en">I have read the <a onclick="closeAuth();openLegal('kvkk')">KVKK notice</a> and <a onclick="closeAuth();openLegal('gizlilik')">Privacy notice</a>.</span></label>
+            <label class="chk"><input type="checkbox" required /><span data-l="tr"><a onclick="closeAuth();openLegal('kosullar')">Kullanım Koşullarını</a> kabul ediyorum.</span><span data-l="en">I accept the <a onclick="closeAuth();openLegal('kosullar')">Terms of Use</a>.</span></label>
+            <label class="chk sup-only"><input type="checkbox" required /><span data-l="tr">Plâtformun dropshipping aracısı olduğunu; satış, kargo, iade ve masrafların bende olduğunu, ödemenin bana doğrudan geldiğini kabul ediyorum.</span><span data-l="en">I understand the platform is a dropshipping intermediary; sales, shipping, returns and costs are mine, and payment comes to me directly.</span></label>
+            <label class="chk sup-only"><input type="checkbox" required /><span data-l="tr">Plâtform payı (PIP) oranının tedarikçi sözleşmesinde yazılacağını ve vergi yükümlülüklerimin bana ait olduğunu biliyorum.</span><span data-l="en">I know the platform share (PIP) rate will be set in the supplier agreement and that my tax duties are my own.</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn-full" id="authSubmit"></button>
+        <div style="text-align:center"><button type="button" class="auth-link" id="authForgot" onclick="showToast(document.documentElement.lang==='tr'?'Ön izleme: şifre yenileme henüz bağlı değil.':'Preview: password reset is not connected yet.')"><span data-l="tr">Şifremi unuttum</span><span data-l="en">Forgot password</span></button></div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- DÜKKÂNIM -->
+  <div class="legal-modal" id="shopModal" role="dialog" aria-modal="true" aria-labelledby="shopTitle" onclick="if(event.target===this)closeShop()">
+    <div class="legal-box auth-box">
+      <button type="button" class="close-btn legal-close" onclick="closeShop()" aria-label="Close">✕</button>
+      <h3 id="shopTitle">🏪 <span data-l="tr">Dükkânım</span><span data-l="en">My Shop</span></h3>
+      <div class="shop-row"><small id="memLine" style="color:var(--text-muted)"></small><button type="button" class="auth-link" onclick="memberLogout()"><span data-l="tr">Çıkış yap</span><span data-l="en">Sign out</span></button></div>
+      <p class="note"><span data-l="tr">Aynı hesapla hem satarsın hem alırsın: Bohçan açık, başkalarının dükkânlarından ürün ekleyebilirsin.</span><span data-l="en">With the same account you both sell and buy: your Bundle is open, so you can add products from other shops.</span></p>
+
+      <div id="shopNo">
+        <p style="font-size:.9rem;margin:8px 0 14px"><span data-l="tr">Kendi ürünlerini sergileyip satmak için dükkânını aç. Dükkânın Tül Market’in “Üye Dükkânları” bölümünde görünür.</span><span data-l="en">Open your shop to display and sell your own products. It appears in Tulle Market’s “Member Shops” section.</span></p>
+        <button type="button" class="btn-full" onclick="document.getElementById('shopOpenForm').hidden=false;this.hidden=true">🪟 <span data-l="tr">Dükkânını Aç</span><span data-l="en">Open Your Shop</span></button>
+        <form id="shopOpenForm" hidden onsubmit="submitShopOpen(event)">
+          <input type="text" class="input-box" id="shName" data-pt="Dükkân adın" data-pe="Your shop name" placeholder="Dükkân adın" required maxlength="60" />
+          <input type="text" class="input-box" id="shSlogan" data-pt="Kısa slogan (isteğe bağlı)" data-pe="Short slogan (optional)" placeholder="Kısa slogan (isteğe bağlı)" maxlength="90" />
+          <input type="text" class="input-box" id="shLoc" data-pt="Şehir / Ülke" data-pe="City / Country" placeholder="Şehir / Ülke" required maxlength="60" />
+          <textarea class="textarea-box" id="shAddr" rows="2" data-pt="Kargo ve iade adresin" data-pe="Your shipping and return address" placeholder="Kargo ve iade adresin" required maxlength="240"></textarea>
+          <div class="sec">
+            <label class="chk"><input type="checkbox" required /><span data-l="tr">Satış, kargo, teslimat, iade ve bütün masraflar bende; ürün sorumluluğu benim.</span><span data-l="en">Sales, shipping, delivery, returns and all costs are mine, as is product responsibility.</span></label>
+            <label class="chk"><input type="checkbox" required /><span data-l="tr">Ödeme alıcıdan doğrudan bana gelir; plâtform ödeme aracılığı yapmaz.</span><span data-l="en">Payment comes from the buyer straight to me; the platform does not intermediate payments.</span></label>
+            <label class="chk"><input type="checkbox" required /><span data-l="tr">Plâtform payı (PIP) sözleşmede yazılır; vergi yükümlülükleri bana aittir. <a onclick="closeShop();document.getElementById('haklar').scrollIntoView({behavior:'smooth'})">Evde üretenin haklarını</a> okudum.</span><span data-l="en">The platform share (PIP) is set out in the agreement; tax duties are my own. I have read <a onclick="closeShop();document.getElementById('haklar').scrollIntoView({behavior:'smooth'})">the rights of home makers</a>.</span></label>
+          </div>
+          <button type="submit" class="btn-full"><span data-l="tr">Dükkânımı Aç</span><span data-l="en">Open My Shop</span></button>
+        </form>
+      </div>
+
+      <div id="shopYes" hidden>
+        <h4 id="shHead" style="margin-top:12px"></h4>
+        <p id="shSub" style="font-size:.85rem;color:var(--text-muted)"></p>
+        <div class="shop-stat"><span id="shCount"></span></div>
+        <form id="prodForm" onsubmit="submitProduct(event)">
+          <div class="sec"><h4><span data-l="tr">Ürün ekle</span><span data-l="en">Add a product</span></h4>
+            <input type="text" class="input-box" id="pdTitle" data-pt="Ürün adı" data-pe="Product name" placeholder="Ürün adı" required maxlength="70" />
+            <textarea class="textarea-box" id="pdDesc" rows="2" data-pt="Kısa tanıtım (ölçü, malzeme, renk)" data-pe="Short description (size, material, colour)" placeholder="Kısa tanıtım (ölçü, malzeme, renk)" maxlength="200"></textarea>
+            <div class="two">
+              <input type="number" class="input-box" id="pdPrice" min="1" max="1000000" step="1" data-pt="Fiyat (TL)" data-pe="Price (TL)" placeholder="Fiyat (TL)" required />
+              <input type="number" class="input-box" id="pdStock" min="0" max="100000" step="1" data-pt="Stok (isteğe bağlı)" data-pe="Stock (optional)" placeholder="Stok (isteğe bağlı)" />
+            </div>
+            <label class="lbl"><span data-l="tr">Kategori</span><span data-l="en">Category</span></label>
+            <div class="choice-grid" id="pdCats">
+              <button type="button" class="choice-pill selected" data-cat="pencere" onclick="selectOne(this)"><span data-l="tr">🪟 Pencere Tülü</span><span data-l="en">🪟 Window Tulle</span></button>
+              <button type="button" class="choice-pill" data-cat="basortu" onclick="selectOne(this)"><span data-l="tr">🧣 Başörtü &amp; Şal</span><span data-l="en">🧣 Scarves &amp; Shawls</span></button>
+              <button type="button" class="choice-pill" data-cat="kese" onclick="selectOne(this)"><span data-l="tr">🎁 Kese &amp; Hediye</span><span data-l="en">🎁 Pouch &amp; Gift</span></button>
+              <button type="button" class="choice-pill" data-cat="dantel" onclick="selectOne(this)"><span data-l="tr">🎀 Dantel &amp; Çeyiz</span><span data-l="en">🎀 Lace &amp; Dowry</span></button>
+              <button type="button" class="choice-pill" data-cat="diger" onclick="selectOne(this)"><span data-l="tr">Diğer</span><span data-l="en">Other</span></button>
+            </div>
+            <label class="lbl"><span data-l="tr">Ürün görseli (ön izleme)</span><span data-l="en">Product image (preview)</span></label>
+            <input type="file" accept="image/*" />
+            <button type="submit" class="btn-full">🪟 <span data-l="tr">Vitrine Koy</span><span data-l="en">Put on Display</span></button>
+          </div>
+        </form>
+        <div class="sec"><h4><span data-l="tr">Vitrindeki ürünlerin</span><span data-l="en">Your displayed products</span></h4><div id="prodList"></div></div>
+        <div class="shop-row" style="margin-top:12px">
+          <button type="button" class="add-bohca-btn" onclick="closeShop();document.getElementById('tulMarket').scrollIntoView({behavior:'smooth'})">🛍️ <span data-l="tr">Pazara git, alışveriş yap</span><span data-l="en">Go shopping in the market</span></button>
+          <button type="button" class="auth-link" onclick="closeShopData()"><span data-l="tr">Dükkânı kapat</span><span data-l="en">Close shop</span></button>
+        </div>
+        <p class="note" style="margin-top:12px"><span data-l="tr">Düzenli ve sürekli satış ticari faaliyettir; vergi kaydı için mali müşavirine danış. Ön izleme: dükkân ve ürünler yalnızca bu tarayıcıda tutulur.</span><span data-l="en">Regular, continuing sales are a commercial activity; check tax registration with your accountant. Preview: shop and products are kept in this browser only.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="legal-modal" id="legalModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeLegal()">
+    <div class="legal-box">
+      <button type="button" class="close-btn legal-close" onclick="closeLegal()" aria-label="Close">✕</button>
+      <article class="legal-doc" id="doc-kvkk" hidden><div data-l="tr"><h3>KVKK Aydınlatma Metni</h3><small>Sürüm 1.1 · 5 Aralık 2026</small><h4>Plâtform veri sorumlusu</h4><p>AtlasVerse Digitalia Group Ltd (Şirket No: 17450225, İngiltere ve Galler; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099). Dropshipping aracı plâtformudur.</p><h4>İşlenen veriler</h4><p>Ad soyad veya vitrin adı, iletişim ve teslimat bilgileri, sipariş, başvuru ve talep kayıtları.</p><h4>Amaç ve hukuki sebep</h4><p>Aracılık hizmetinin sunulması, siparişin satıcıya iletilmesi, hukuki yükümlülükler ve meşru menfaat (KVKK m.5/2). Gerektiğinde açık rıza ayrıca istenir.</p><h4>Aktarım</h4><p>Siparişin yerine getirilmesi için gerekli veriler satıcı/tedarikçi, kargo ve ödeme kuruluşuyla paylaşılır. Bunlar kendi işlemeleri bakımından ayrıca sorumludur. Yurt dışına aktarım KVKK m.9 koşullarına göre yapılır.</p><h4>Toplama yöntemi</h4><p>Site formları ve e-posta yoluyla elektronik ortamda.</p><h4>Haklarınız</h4><p>KVKK m.11 kapsamındaki haklarınız için atlas@atlasverse.co.uk adresine yazabilirsiniz.</p></div><div data-l="en"><h3>Turkish KVKK Privacy Notice</h3><small>Version 1.1 · 5 December 2026</small><h4>Platform data controller</h4><p>AtlasVerse Digitalia Group Ltd (Company No. 17450225, England and Wales; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099). A dropshipping intermediary platform.</p><h4>Data processed</h4><p>Name or shop name, contact and delivery details, order, application and request records.</p><h4>Purpose and legal basis</h4><p>Providing the intermediary service, passing orders to the seller, legal obligations and legitimate interest (KVKK art. 5/2). Explicit consent is requested where required.</p><h4>Transfers</h4><p>Data needed to fulfil an order is shared with the seller/supplier, carrier and payment provider, who are separately responsible for their own processing. Transfers abroad follow KVKK art. 9.</p><h4>Collection</h4><p>Electronically through site forms and e-mail.</p><h4>Your rights</h4><p>To use your rights under KVKK art. 11, write to atlas@atlasverse.co.uk.</p></div></article>
+<article class="legal-doc" id="doc-gizlilik" hidden><div data-l="tr"><h3>Gizlilik Bildirimi (UK GDPR / GDPR)</h3><small>Sürüm 1.1 · 5 Aralık 2026</small><h4>Sorumlu</h4><p>AtlasVerse Digitalia Group Ltd (Şirket No: 17450225, İngiltere ve Galler; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099)</p><h4>Hukuki dayanaklar</h4><p>Sözleşme, yasal yükümlülük, meşru menfaat ve gerektiğinde rıza.</p><h4>Paylaşım</h4><p>Sipariş verileri satıcı/tedarikçi, kargo ve ödeme kuruluşuyla paylaşılır; bunlar başka ülkelerde bulunabilir. Aktarımlarda gerekli yasal güvenceler uygulanır.</p><h4>Diğer hizmetler</h4><p>Barındırma, yazı tipi ve benzeri sağlayıcılar IP adresi gibi verileri işleyebilir.</p><h4>Saklama</h4><p>Amaç için gereken süre ve yasal saklama süreleri boyunca.</p><h4>Haklar</h4><p>Erişim, düzeltme, silme, kısıtlama, taşınabilirlik ve itiraz. Birleşik Krallık'da ICO'ya, AB'de yerel denetim makamına şikâyet edebilirsiniz.</p></div><div data-l="en"><h3>Privacy Notice (UK GDPR / GDPR)</h3><small>Version 1.1 · 5 December 2026</small><h4>Controller</h4><p>AtlasVerse Digitalia Group Ltd (Company No. 17450225, England and Wales; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099)</p><h4>Lawful bases</h4><p>Contract, legal obligation, legitimate interest and, where needed, consent.</p><h4>Sharing</h4><p>Order data is shared with the seller/supplier, carrier and payment provider, who may be in other countries. Required transfer safeguards apply.</p><h4>Other services</h4><p>Hosting, font and similar providers may process data such as your IP address.</p><h4>Retention</h4><p>As long as the purpose and statutory periods require.</p><h4>Rights</h4><p>Access, correction, erasure, restriction, portability and objection. You may complain to the ICO in the UK or your local authority in the EU.</p></div></article>
+<article class="legal-doc" id="doc-mesafeli" hidden><div data-l="tr"><h3>Mesafeli Satış Sözleşmesi</h3><small>Sürüm 1.1 · 5 Aralık 2026</small><h4>Taraflar</h4><p>Sözleşme, alıcı ile sipariş özetinde unvanı, adresi ve iletişim bilgileri gösterilen satıcı/tedarikçi arasında kurulur.</p><h4>Aracı</h4><p>AtlasVerse Digitalia Group Ltd (Şirket No: 17450225, İngiltere ve Galler; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099). Dropshipping aracı plâtformudur; satış sözleşmesinin satıcısı değildir, ürünü stoklamaz ve göndermez.</p><h4>Satıcının sorumluluğu</h4><p>Ürünün uygunluğu, güvenliği, faturası, teslimatı, ayıplı ürün, garanti, cayma ve iade yükümlülükleri satıcıya aittir.</p><h4>Aracının yasal yükümlülükleri</h4><p>Yürürlükdeki mevzuatın aracı hizmet sağlayıcıya yüklediği, müteselsil sorumluluk halleri dahil yükümlülükler saklıdır.</p><h4>Bedel ve teslimat</h4><p>Toplam fiyat, para birimi, vergi, gümrük ve teslimat masrafı, teslim süresi ve ödemeyi tahsil eden taraf onaydan önce gösterilir. Teslimat yasal azami süreyi aşamaz.</p><h4>Uyuşmazlık</h4><p>Tüketici, yetkili Tüketici Hakem Heyeti veya Tüketici Mahkemesine başvurabilir. Emredici tüketici hakları saklıdır.</p></div><div data-l="en"><h3>Distance Sales Agreement</h3><small>Version 1.1 · 5 December 2026</small><h4>Parties</h4><p>The contract is between the buyer and the seller/supplier whose name, address and contact details appear in the order summary.</p><h4>Intermediary</h4><p>AtlasVerse Digitalia Group Ltd (Company No. 17450225, England and Wales; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099). A dropshipping intermediary platform; it is not the seller under the sales contract and does not stock or ship goods.</p><h4>Seller's responsibility</h4><p>Conformity, safety, invoicing, delivery, faulty goods, warranty, withdrawal and returns are the seller's obligations.</p><h4>Intermediary's legal duties</h4><p>Duties that applicable law places on an intermediary, including any joint liability, are unaffected.</p><h4>Price and delivery</h4><p>Total price, currency, taxes, customs and delivery cost, delivery time and who collects payment are shown before confirmation. Delivery may not exceed the legal maximum.</p><h4>Disputes</h4><p>Consumers may apply to the competent consumer body or court. Mandatory consumer rights are unaffected.</p></div></article>
+<article class="legal-doc" id="doc-onbilgi" hidden><div data-l="tr"><h3>Ön Bilgilendirme Formu</h3><small>Sürüm 1.1 · 5 Aralık 2026</small><h4>Satıcı</h4><p>Unvanı, açık adresi, iletişim ve iade adresi sipariş onayından önce gösterilir.</p><h4>Aracı</h4><p>AtlasVerse Digitalia Group Ltd (Şirket No: 17450225, İngiltere ve Galler; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099)</p><h4>Ürün ve bedel</h4><p>Temel nitelikler, toplam fiyat, vergi, teslimat masrafı ve süresi onaydan önce gösterilir. Yurt dışından gönderimde gümrük ve ithalat masrafları ayrıca belirtilir.</p><h4>Cayma hakkı</h4><p>Kural olarak 14 gündür; satıcıya karşı kullanılır. Ayrıntılar İade, İptal ve Cayma metnindedir.</p><h4>Talep ve şikâyet</h4><p>Satıcıya doğrudan başvurabilirsiniz. Plâtform üzerinden iletmek için atlas@atlasverse.co.uk. Yetkili tüketici mercilerine başvuru hakkınız saklıdır.</p></div><div data-l="en"><h3>Pre-contract Information</h3><small>Version 1.1 · 5 December 2026</small><h4>Seller</h4><p>Name, full address, contact and return address are shown before order confirmation.</p><h4>Intermediary</h4><p>AtlasVerse Digitalia Group Ltd (Company No. 17450225, England and Wales; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099)</p><h4>Product and price</h4><p>Main features, total price, taxes, delivery cost and time are shown before confirmation. For shipments from abroad, customs and import charges are stated.</p><h4>Withdrawal</h4><p>14 days as a rule, exercised against the seller. See the Returns notice.</p><h4>Requests and complaints</h4><p>Contact the seller directly, or send your request through the platform at atlas@atlasverse.co.uk. Your right to approach consumer authorities is unaffected.</p></div></article>
+<article class="legal-doc" id="doc-iade" hidden><div data-l="tr"><h3>İade, İptal ve Cayma</h3><small>Sürüm 1.1 · 5 Aralık 2026</small><h4>Muhatap</h4><p>İade, iptal, cayma, değişim ve para iadesinde muhatap, sipariş özetinde gösterilen satıcıdır.</p><h4>Süre</h4><p>Ürünlerde teslimden itibaren 14 gün içinde gerekçe göstermeden cayabilirsiniz.</p><h4>Bildirim</h4><p>Bildiriminizi satıcıya yazılı olarak veya kalıcı veri saklayıcısıyla gönderin. atlas@atlasverse.co.uk yalnızca talep iletim kanalıdır; gelen bildirim satıcıya iletilir.</p><h4>İade adresi</h4><p>Ürünü satıcının bildirdiği iade adresine gönderin. AtlasVerse'in şirket adresi iade deposu değildir; oraya ürün göndermeyin.</p><h4>Süreler ve masraf</h4><p>Ürün, bildirimden itibaren 14 gün içinde geri gönderilir. Bedel iadesi ve iade kargo masrafı yürürlükdeki mevzuata göre satıcı tarafından yerine getirilir ve karşılanır.</p><h4>İstisnalar</h4><p>Kişiye özel hazırlanan ürünler, çabuk bozulan ürünler, onayınızla anında ifa edilen dijitâl içerik ve mevzuatdaki diğer istisnalar.</p><h4>Saklı haklar</h4><p>Ayıplı ürüne ilişkin haklarınız ve aracının yasadan doğan yükümlülükleri saklıdır.</p></div><div data-l="en"><h3>Returns, Cancellation and Withdrawal</h3><small>Version 1.1 · 5 December 2026</small><h4>Who to contact</h4><p>For returns, cancellation, withdrawal, exchange and refunds, your counterparty is the seller shown in the order summary.</p><h4>Period</h4><p>For goods you may withdraw without giving a reason within 14 days of delivery.</p><h4>Notice</h4><p>Send your notice to the seller in writing or on a durable medium. atlas@atlasverse.co.uk is only a forwarding channel; notices received are passed to the seller.</p><h4>Return address</h4><p>Send goods to the return address given by the seller. AtlasVerse's company address is not a returns depot; do not send goods there.</p><h4>Time and cost</h4><p>Send goods back within 14 days of your notice. The seller makes the refund and bears return shipping as applicable law requires.</p><h4>Exceptions</h4><p>Personalised goods, perishables, digital content supplied immediately with your consent and other statutory exceptions.</p><h4>Rights unaffected</h4><p>Your rights for faulty goods and the intermediary's statutory duties are unaffected.</p></div></article>
+<article class="legal-doc" id="doc-kosullar" hidden><div data-l="tr"><h3>Kullanım Koşulları</h3><small>Sürüm 1.1 · 5 Aralık 2026</small><h4>İşletmeci</h4><p>AtlasVerse Digitalia Group Ltd (Şirket No: 17450225, İngiltere ve Galler; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099)</p><h4>Rolümüz</h4><p>Dropshipping aracı plâtformuyuz: alıcı ile satıcıyı buluşturur, siparişi ve talepleri iletiriz. Ürünün satıcısı, üreticisi, deposu veya taşıyıcısı değiliz.</p><h4>Satıcı yükümlülükleri</h4><p>Satıcı; ürün bilgisi, ürün güvenliği, yasal izinler, vergi ve fatura, stok, teslimat, iade, ayıp ve garantiden sorumludur.</p><h4>Fikri haklar</h4><p>Başkasının eseri, markası veya kaydı izinsiz yüklenemez. İhlal bildirimleri atlas@atlasverse.co.uk adresine yapılır; ilgili içerik kaldırılabilir.</p><h4>Sorumluluk sınırı</h4><p>Yasanın izin verdiği ölçüde satıcının edimlerinden plâtform sorumlu değildir. Yasanın sınırlandırmaya izin vermediği sorumluluklar ve tüketici hakları saklıdır.</p></div><div data-l="en"><h3>Terms of Use</h3><small>Version 1.1 · 5 December 2026</small><h4>Operator</h4><p>AtlasVerse Digitalia Group Ltd (Company No. 17450225, England and Wales; 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom; atlas@atlasverse.co.uk; +44 7882 749099)</p><h4>Our role</h4><p>We are a dropshipping intermediary platform: we connect buyer and seller and pass on orders and requests. We are not the seller, maker, warehouse or carrier.</p><h4>Seller duties</h4><p>The seller is responsible for listings, product safety, permits, tax and invoices, stock, delivery, returns, defects and warranty.</p><h4>Intellectual property</h4><p>Others' work, marks or recordings may not be uploaded without permission. Report infringements to atlas@atlasverse.co.uk; content may be removed.</p><h4>Limit of liability</h4><p>To the extent the law allows, the platform is not liable for the seller's performance. Liability that cannot be limited by law and consumer rights are unaffected.</p></div></article>
+<article class="legal-doc" id="doc-hikaye" hidden><div data-l="tr"><h3>Hikâyemiz</h3>
+<p>Her gün işe gidip gelmekten, trafikten ve gürültüden bunalmış genç bir kızımız vardı.</p>
+<p>Bir sohbet sırasında şirketin kurucusu ona sordu: “Sana da bir uygulama yapalım. En çok neyi yaparken huzurlu ve mutlu oluyorsun?”</p>
+<p>Çalıştığı yerin işletme sahibi tam o anda gülerek, “Otur, Betül!” dedi.</p>
+<p>Kurucu bir iki saniye kilitlendi. Sonra gözleri parladı: “Tamam, buldum: Otur, Betül!”</p>
+<p><strong>Koşturma. Otur. Üret. Tül üret, çeyiz üret ve sat.</strong></p>
+<p>Bu proje işte böyle hayata geçirilmeye başlandı.</p>
+<p>Burada yalnızca bir Betül yok: binlerce Betül kızımız, binlerce ev hanımı var. Hedefimiz, dünya çapında belki milyonlarca insanın evinden üretime katılabildiği ve emeğinin karşılığını alabildiği bir pazar yeri olmak.</p>
+<p><em>OturBetül, dinlen. Dinlenirken üret.</em></p></div><div data-l="en"><h3>Our Story</h3>
+<p>There was a young woman worn out by the daily commute, the traffic and the noise.</p>
+<p>During a chat, the company’s founder asked her: “Let’s build an app for you too. What makes you feel most at peace and most happy?”</p>
+<p>At that very moment the owner of the place where she worked said with a smile, “Otur, Betül!” (“Sit down, Betül!”)</p>
+<p>The founder froze for a second or two. Then his eyes lit up: “That’s it, I’ve got it: Otur, Betül!”</p>
+<p><strong>Don’t rush. Sit down. Create. Make tulle, make dowry (çeyiz) and sell it.</strong></p>
+<p>That is how this project began.</p>
+<p>There is not just one Betül here: there are thousands of Betül girls and thousands of homemakers. Our aim is to be a marketplace where perhaps millions of people around the world can take part in production from home and be rewarded for their work.</p>
+<p><em>OturBetül, take a rest. Create while you rest.</em></p></div></article>
+<article class="legal-doc" id="doc-cerez" hidden><div data-l="tr"><h3>Çerez ve Yerel Depolama</h3><small>Sürüm 1.1 · 5 Aralık 2026</small><h4>Bu sürüm</h4><p>Site kendi çerezini veya yerel depolama kaydını oluşturmaz. Bohça sayfa yenilenince boşalır.</p><h4>Google Fonts</h4><p>Yazı tipleri Google sunucularından yüklenir.</p><h4>Değişiklik</h4><p>Analiz veya pazarlama çerezi eklenirse önce onayınız istenir.</p></div><div data-l="en"><h3>Cookies and Local Storage</h3><small>Version 1.1 · 5 December 2026</small><h4>This version</h4><p>The site sets no cookies or local storage of its own. The Bundle empties on reload.</p><h4>Google Fonts</h4><p>Fonts load from Google servers.</p><h4>Changes</h4><p>Your consent will be asked before any analytics or marketing cookie is added.</p></div></article>
+
+    </div>
+  </div>
+
+  <script>
+    let bohca = [];
+
+    function switchModule(modId, btn) {
+      document.querySelectorAll('.module-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('mod-' + modId).classList.add('active');
+      document.querySelectorAll('.mod-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterMarket(cat, btn) {
+      document.querySelectorAll('#marketFilters .choice-pill').forEach(p => p.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.querySelectorAll('#marketGrid .market-card').forEach(c => c.classList.toggle('hide', cat !== 'all' && c.dataset.cat !== cat && !(cat === 'uye' && c.dataset.uye === '1')));
+    }
+
+    function selectSinglePill(btn, groupId) {
+      document.getElementById(groupId).querySelectorAll('.choice-pill').forEach(p => p.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function addToBohca(title, category, price) {
+      bohca.push({ id: Date.now() + Math.random(), title, category, price });
+      renderBohca();
+      showToast(document.documentElement.lang !== 'tr' ? `"${enName(title)}" added to your Bundle!` : `"${title}" Bohçana eklendi!`);
+    }
+
+    function addCustomTulToBohca() {
+      const selectedPill = document.querySelector('#tulTypePills .choice-pill.selected').textContent;
+      const measure = document.getElementById('customMeasure').value.trim() || (document.documentElement.lang !== 'tr' ? 'Standard peace-corner size' : 'Standart Huzur Köşesi Ölçüsü');
+      const price = Number(document.querySelector('#tulTypePills .choice-pill.selected').dataset.tl) || 320;
+      addToBohca(`Özel Tül (${measure})`, 'Otur • Be • Tül', price);
+      document.getElementById('customMeasure').value = '';
+    }
+
+    function removeFromBohca(id) {
+      bohca = bohca.filter(item => item.id !== id);
+      renderBohca();
+    }
+
+    function renderBohca() {
+      const listEl = document.getElementById('bohcaItemsList');
+      const countEl = document.getElementById('bohcaCount');
+      const totalEl = document.getElementById('bohcaTotal');
+
+      countEl.textContent = bohca.length;
+      const total = bohca.reduce((acc, item) => acc + item.price, 0);
+      totalEl.textContent = money(total);
+
+      const tr = document.documentElement.lang === 'tr';
+      if (bohca.length === 0) {
+        listEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin-top: 40px;">${tr ? 'Bohçan henüz boş. Vitrin, Tül Atölyesi veya O’Türbe duraklarından el emeği eserler ve askıda çay ekleyebilirsin.' : EN_MAP['Bohçan henüz boş. Vitrin, Tül Atölyesi veya O’Türbe duraklarından el emeği eserler ve askıda çay ekleyebilirsin.']}</p>`;
+        return;
+      }
+
+      listEl.innerHTML = bohca.map(item => `
+        <div class="bohca-item">
+          <div>
+            <strong>${enName(item.title)}</strong><br>
+            <span style="font-size: 0.76rem; color: var(--text-muted);">${enName(item.category)} • ${money(item.price)}</span>
+          </div>
+          <button class="remove-item" onclick="removeFromBohca(${item.id})" title="${tr ? 'Bohçadan Çıkar' : 'Remove from Bundle'}">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleBohca(open) {
+      document.getElementById('drawerOverlay').classList.toggle('open', open);
+      document.getElementById('bohcaDrawer').classList.toggle('open', open);
+    }
+
+    function checkoutBohca() {
+      if (bohca.length === 0) {
+        showToast(document.documentElement.lang !== 'tr' ? "Your Bundle is empty; choose a piece or a treat first." : "Bohçan şu an boş, önce bir eser veya ikram seç.");
+        return;
+      }
+      toggleBohca(false);
+      showToast(document.documentElement.lang !== 'tr' ? "Preview: the order system is not connected yet; your Bundle was not sent to the seller." : "Ön izleme: sipariş sistemi henüz bağlı değil, bohçan satıcıya iletilmedi.");
+    }
+
+    function setAppType(btn, type) {
+      selectSinglePill(btn, 'appTypePills');
+      document.getElementById('appBetul').hidden = type !== 'betul';
+      document.getElementById('appTedarik').hidden = type !== 'tedarik';
+    }
+    function openSupplierSignup() {
+      switchModule('basvuru', document.querySelectorAll('.mod-tab')[3]);
+      setAppType(document.querySelectorAll('#appTypePills .choice-pill')[1], 'tedarik');
+    }
+    function submitSupplier(e) {
+      e.preventDefault();
+      showToast(document.documentElement.lang !== 'tr' ? "Preview: registration is not connected yet; nothing was sent." : "Ön izleme: kayıt sistemi henüz bağlı değil, bilgiler gönderilmedi.");
+    }
+
+    function submitFounder(e) {
+      e.preventDefault();
+      showToast(document.documentElement.lang !== 'tr' ? "Preview: the application system is not connected yet; nothing was sent." : "Ön izleme: başvuru sistemi henüz bağlı değil, bilgiler gönderilmedi.");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    const THEMES = [['cagla','Çağla'], ['lady','Lady'], ['boy','Boy']];
+    function cycleTheme() {
+      const i = (THEMES.findIndex(t => t[0] === document.documentElement.dataset.theme) + 1) % THEMES.length;
+      document.documentElement.dataset.theme = THEMES[i][0];
+      const b = document.getElementById('themeBtn');
+      const label = (document.documentElement.lang !== 'tr' ? 'Colour: ' : 'Renk: ') + THEMES[i][1];
+      b.title = label; b.setAttribute('aria-label', label);
+      showToast(label);
+    }
+    function toggleMode() {
+      const night = document.documentElement.dataset.mode !== 'night';
+      document.documentElement.dataset.mode = night ? 'night' : 'day';
+      document.getElementById('modeBtn').textContent = night ? '🌙' : '☀️';
+    }
+
+    /* Giriş / Kayıt */
+    const AUTH = { who: 'ind', act: 'in' };
+    function selectOne(btn) { btn.parentElement.querySelectorAll('.choice-pill').forEach(p => p.classList.remove('selected')); btn.classList.add('selected'); }
+    function openAuth(who, act) {
+      if (who) AUTH.who = who; if (act) AUTH.act = act;
+      toggleMenu(false);
+      document.getElementById('authModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      renderAuth();
+      document.querySelector('#authModal .legal-box').scrollTop = 0;
+    }
+    function closeAuth() {
+      document.getElementById('authModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function setAuth(who, act) { if (who) AUTH.who = who; if (act) AUTH.act = act; renderAuth(); }
+    function renderAuth() {
+      const tr = document.documentElement.lang === 'tr';
+      const ind = AUTH.who === 'ind', up = AUTH.act === 'up';
+      const mark = (id, idx) => document.querySelectorAll('#' + id + ' .choice-pill').forEach((p, i) => p.classList.toggle('selected', i === idx));
+      mark('authWho', ind ? 0 : 1); mark('authAct', up ? 1 : 0);
+      const set = (id, show) => { const f = document.getElementById(id); f.hidden = !show; f.disabled = !show; };
+      set('fInd', ind && up);
+      set('fSupReg', !ind && up);
+      set('fConsent', up);
+      document.querySelectorAll('#fConsent .sup-only').forEach(l => { l.hidden = ind; l.querySelector('input').disabled = ind; });
+      document.getElementById('authPass').autocomplete = up ? 'new-password' : 'current-password';
+      document.getElementById('authForgot').hidden = up;
+      document.getElementById('authSubmit').textContent = up
+        ? (ind ? (tr ? 'Bireysel Kaydımı Oluştur' : 'Create My Account') : (tr ? 'Tedarikçi Kaydımı Gönder' : 'Send My Supplier Registration'))
+        : (ind ? (tr ? 'Bireysel Giriş Yap' : 'Sign In') : (tr ? 'Tedarikçi Girişi Yap' : 'Supplier Sign In'));
+      document.getElementById('authHint').innerHTML = ind
+        ? (tr ? 'Alıcı veya Be-Tül olarak Bohçanı, siparişlerini ve başvurularını takip edersin.' : 'As a buyer or Be-tulle you follow your Bohça, orders and applications.')
+        : (tr ? 'Tedarikçi hesabıyla ürünlerini Tül Market’in Tedarikçi Vitrini’nde sergilersin.' : 'With a supplier account you display your products in Tulle Market’s Supplier Showcase.');
+      applyPh();
+    }
+    function submitAuth(e) {
+      e.preventDefault();
+      const tr = document.documentElement.lang === 'tr';
+      if (AUTH.who === 'ind') {
+        const nm = AUTH.act === 'up' ? document.querySelector('#fIndReg input').value.trim() : '';
+        MEMBER = { email: document.getElementById('authEmail').value.trim(), name: nm || (MEMBER && MEMBER.name) || '' };
+        lsSet('ob-member', MEMBER); refreshMember(); closeAuth(); openShop();
+        showToast(tr ? 'Ön izleme: gerçek hesap yok, oturum yalnızca bu tarayıcıda tutulur.' : 'Preview: no real account yet; the session is kept in this browser only.');
+        return;
+      }
+      showToast(tr ? 'Ön izleme: giriş ve kayıt sistemi henüz bağlı değil, bilgiler gönderilmedi.' : 'Preview: sign-in and registration are not connected yet; nothing was sent.');
+    }
+    function applyPh() {
+      const tr = document.documentElement.lang === 'tr';
+      document.querySelectorAll('[data-pt]').forEach(el => { el.placeholder = tr ? el.dataset.pt : el.dataset.pe; });
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+
+
+    /* Dükkânım (üye modülü, ön izleme: veriler yalnızca bu tarayıcıda) */
+    function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    let MEMBER = lsGet('ob-member'), SHOP = lsGet('ob-shop'), PRODS = lsGet('ob-products') || [];
+    const isTr = () => document.documentElement.lang === 'tr';
+    function refreshMember() {
+      const sp = document.querySelectorAll('#authBtn [data-l]');
+      sp.forEach(e => { const t = e.dataset.l === 'tr'; e.textContent = MEMBER ? (t ? 'Dükkânım' : 'My Shop') : (t ? 'Giriş' : 'Sign in'); });
+      document.getElementById('authBtn').setAttribute('aria-label', MEMBER ? 'Dükkânım' : 'Giriş / Kayıt');
+    }
+    function onHeaderAuth() { MEMBER ? openShop() : openAuth(); }
+    function openShop() {
+      if (!MEMBER) { openAuth('ind', 'up'); return; }
+      toggleMenu(false);
+      document.getElementById('shopModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      renderShop();
+      document.querySelector('#shopModal .legal-box').scrollTop = 0;
+    }
+    function closeShop() { document.getElementById('shopModal').classList.remove('open'); document.body.style.overflow = ''; }
+    function memberLogout() {
+      MEMBER = null; try { localStorage.removeItem('ob-member'); } catch (e) {}
+      refreshMember(); closeShop();
+      showToast(isTr() ? 'Çıkış yapıldı.' : 'Signed out.');
+    }
+    function renderShop() {
+      const tr = isTr();
+      document.getElementById('memLine').textContent = MEMBER ? (MEMBER.name || MEMBER.email) : '';
+      document.getElementById('shopNo').hidden = !!SHOP;
+      document.getElementById('shopYes').hidden = !SHOP;
+      if (!SHOP) return;
+      document.getElementById('shHead').textContent = SHOP.name;
+      document.getElementById('shSub').textContent = [SHOP.slogan, SHOP.loc].filter(Boolean).join(' • ');
+      document.getElementById('shCount').textContent = tr ? PRODS.length + ' ürün vitrinde' : PRODS.length + ' products on display';
+      const list = document.getElementById('prodList'); list.textContent = '';
+      if (!PRODS.length) { const e = document.createElement('small'); e.textContent = tr ? 'Henüz ürün yok. Yukarıdan ilk ürününü ekle.' : 'No products yet. Add your first one above.'; list.appendChild(e); }
+      PRODS.forEach(pr => {
+        const row = document.createElement('div'); row.className = 'shop-prod';
+        const left = document.createElement('div'); const b = document.createElement('b'); b.textContent = pr.title;
+        const sm = document.createElement('small'); sm.textContent = money(pr.price);
+        left.append(b, sm);
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'auth-link'; del.textContent = tr ? 'Kaldır' : 'Remove';
+        del.onclick = () => removeProduct(pr.id);
+        row.append(left, del); list.appendChild(row);
+      });
+    }
+    function submitShopOpen(e) {
+      e.preventDefault();
+      SHOP = { name: shName.value.trim(), slogan: shSlogan.value.trim(), loc: shLoc.value.trim(), addr: shAddr.value.trim() };
+      lsSet('ob-shop', SHOP); renderShop();
+      showToast(isTr() ? 'Dükkânın açıldı. İlk ürününü ekleyebilirsin.' : 'Your shop is open. Add your first product.');
+    }
+    function memberCard(pr) {
+      const a = document.createElement('article');
+      a.className = 'card market-card member-card'; a.dataset.cat = pr.cat; a.dataset.uye = '1'; a.dataset.pid = pr.id;
+      const top = document.createElement('div');
+      const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = 'Tül Market • Üye Dükkânı';
+      const h = document.createElement('h3'); h.textContent = pr.title;
+      const pp = document.createElement('p'); pp.textContent = pr.desc || pr.shop;
+      top.append(tag, h, pp);
+      const bot = document.createElement('div'); bot.className = 'card-bottom';
+      const st = document.createElement('strong'); st.dataset.orig = pr.price + ' TL • ' + pr.shop; st.textContent = money(pr.price) + ' • ' + pr.shop;
+      const bt = document.createElement('button'); bt.className = 'add-bohca-btn';
+      bt.innerHTML = '<span data-l="tr">+ Bohçaya Ekle</span><span data-l="en">+ Add to Bundle</span>';
+      bt.onclick = () => addToBohca(pr.title, pr.shop, pr.price);
+      bot.append(st, bt); a.append(top, bot); return a;
+    }
+    function mountProducts() {
+      const g = document.getElementById('marketGrid');
+      g.querySelectorAll('.member-card').forEach(c => c.remove());
+      for (let i = PRODS.length - 1; i >= 0; i--) g.prepend(memberCard(PRODS[i]));
+    }
+    function submitProduct(e) {
+      e.preventDefault();
+      const cat = document.querySelector('#pdCats .choice-pill.selected').dataset.cat;
+      const pr = { id: Date.now(), title: pdTitle.value.trim(), desc: pdDesc.value.trim(), price: Math.max(1, Math.round(Number(pdPrice.value))), cat, shop: SHOP.name };
+      PRODS.unshift(pr); lsSet('ob-products', PRODS); mountProducts(); translateAll(); renderShop();
+      e.target.reset(); document.querySelectorAll('#pdCats .choice-pill').forEach((p, i) => p.classList.toggle('selected', i === 0));
+      showToast(isTr() ? 'Ürün vitrine kondu: Tül Market > Üye Dükkânları' : 'Product is on display: Tulle Market > Member Shops');
+    }
+    function removeProduct(id) {
+      PRODS = PRODS.filter(p => p.id !== id); lsSet('ob-products', PRODS); mountProducts(); renderShop();
+    }
+    function closeShopData() {
+      if (!confirm(isTr() ? 'Dükkânı ve ürünleri bu tarayıcıdan silmek istiyor musun?' : 'Delete the shop and its products from this browser?')) return;
+      SHOP = null; PRODS = []; try { localStorage.removeItem('ob-shop'); localStorage.removeItem('ob-products'); } catch (e) {}
+      mountProducts(); renderShop();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShop(); });
+    document.addEventListener('DOMContentLoaded', () => { mountProducts(); refreshMember(); if (typeof translateAll === 'function') translateAll(); });
+
+
+    /* Tül sahnesi: ortadan açılır, biter, katman silinir ve bir daha oynamaz */
+    window.addEventListener('load', () => {
+      const st = document.getElementById('tulStage');
+      if (!st) return;
+      if (!document.documentElement.classList.contains('tul-on')) { st.remove(); return; }
+      try { localStorage.setItem('ob-tul-seen', '1'); } catch (e) {}
+      setTimeout(() => st.classList.add('go'), 1100);
+      setTimeout(() => { st.remove(); document.documentElement.classList.remove('tul-on'); }, 3700);
+    });
+
+
+    /* ===== Dil katmanı: Türkçe kalan bütün metinleri İngilizceye çevirir (TR<->EN, kaynak metin korunur) ===== */
+    const EN_MAP = {"İğne Oyalı Huzur Köşesi Pencere Tülü": "Needle-Lace Window Tulle for Your Peace Corner", "İnce beyaz tül kenarlarına elde işlenen bahar dalı motifleri. Zarf boyutunda katlanır, sıfır kargo riski.": "Spring-branch motifs worked by hand on the edges of fine white tulle. Folds to envelope size, zero shipping risk.", "01 • Otur • Be • Tül": "01 • Otur • Be • Tulle", "02 • O’Türbe Sesli Rehber": "02 • O’Türbe Audio Guide", "03 • Dijitâl Hat & Poster": "03 • Digital Calligraphy & Poster", "04 • İleri Dönüşüm Tekstil": "04 • Upcycled Textile", "05 • Zarf Boyutu El İşi": "05 • Envelope-Size Handwork", "06 • Doğal Kurutma": "06 • Naturally Dried", "Eyüpsultan & Üsküdar Manevi Kıssalar Paketi": "Eyüpsultan & Üsküdar Spiritual Tales Pack", "Ev ortamında kaydedilen dingin sesli anlatımlarla tarihi makamların hikayesini anında dinleyin.": "Listen instantly to the stories of historic shrines, told in calm narrations recorded at home.", "Kişiye Özel İsimli Tefekkür Duvar Panosu": "Personalised Name Reflection Wall Panel", "Huzur köşeniz için hazırlanan yüksek çözünürlüklü dijitâl tasarım; kargo beklemeden anında indirin.": "A high-resolution digital design made for your peace corner; download it instantly, no waiting for shipping.", "Kırkyama (Patchwork) Sedir Minder Kılıfı": "Patchwork Sofa Cushion Cover", "Atıl pamuklu ve keten kumaşlardan sipariş üzerine dikilen, içi boş gönderilen hafif minder kılıfı.": "A light cushion cover sewn to order from idle cotton and linen fabrics and shipped without filling.", "İsme Özel Kanaviçe & Dantel Kitap Ayracı": "Named Canvas-Work & Lace Bookmark", "Artan ipliklerin değerlendirilmesiyle ilmek ilmek işlenen, mektup zarfı hafifliğinde kalıcı hatıra.": "A lasting keepsake worked stitch by stitch from leftover thread, as light as a letter envelope.", "Adaçayı, Lavanta & Defne Tütsü Demeti": "Sage, Lavender & Bay Incense Bundle", "Doğadan toplanıp gölgede kurutulan, akşam dinlenme ritüellerinize dinginlik katan bitki demeti.": "A herb bundle gathered from nature and dried in the shade, bringing calm to your evening rest rituals.", "+ Bohçaya Ekle": "+ Add to Bundle", "Otur • Be • Tül Atölyesi": "Otur • Be • Tulle Workshop", "El İşlemesi Tül, Dantel & İleri Dönüşüm Kumaş": "Hand-Worked Tulle, Lace & Upcycled Fabric", "Hazır stok yok; pencerenize, çeyiz bohçanıza veya tefekkür köşenize özel ölçüyle işlenen hafif tekstil eserleri.": "No ready stock: light textile pieces worked to your own measure for your window, dowry bundle or reflection corner.", "Zarif Tül • Dua Başörtüsü": "Elegant Tulle • Prayer Headscarf", "Kenarı İğne Oyalı İpeksi Tül Başörtüsü": "Silky Tulle Headscarf with Needle-Lace Edge", "Göz yormayan pastel ipliklerle işlenmiş, tüy gibi hafif hatıra örtüsü.": "A feather-light keepsake scarf worked in soft pastel threads.", "Ham Keten • Runner": "Raw Linen • Runner", "Dantel Kenarlı Sedir & Masa Runner Örtüsü": "Lace-Edged Sofa & Table Runner Cover", "Evdeki temiz keten ve pamuklu kumaşların birleştirilmesiyle dikilen doğal örtü.": "A natural cover sewn by joining clean linen and cotton fabrics from home.", "Organze Tül • Kese Seti": "Organza Tulle • Sachet Set", "Kurdele Nakışlı Tül Lavanta Kesesi (5’li)": "Ribbon-Embroidered Tulle Lavender Sachets (set of 5)", "Artan organze ve tül parçalarından dikilen çeyiz ve dolap kokusu keseleri.": "Dowry and wardrobe scent sachets sewn from leftover organza and tulle pieces.", "Özel Ölçü Tül & Kumaş İşleme Talebini Bohçaya Ekle": "Add a Made-to-Measure Tulle & Fabric Request to Your Bundle", "İnce Tül + İğne Oyası (450 TL)": "Fine Tulle + Needle Lace (450 TL)", "Ham Keten + Kanaviçe (380 TL)": "Raw Linen + Canvas Work (380 TL)", "Organze Tül + Kurdele Nakışı (320 TL)": "Organza Tulle + Ribbon Embroidery (320 TL)", "Özel Ölçü Tül Siparişini Bohçama Ekle": "Add My Made-to-Measure Tulle Order to My Bundle", "O’Türbe Manevi Duraklar": "O’Türbe Spiritual Stops", "Sesli Kıssalar & OturBe Noktası Askıda Çay": "Audio Tales & OturBe Point Suspended Tea", "Türbe ziyaretlerinin ruhunu dinle, hemen yanındaki anlaşmalı kıraathanede soluklanan misafirlere Bohçan üzerinden askıda çay ısmarla.": "Listen to the spirit of shrine visits, and pay for a suspended tea through your Bundle for guests resting at the partner tea house right next door.", "Durak #01 • Eyüpsultan": "Stop #01 • Eyüpsultan", "Durak #02 • Üsküdar": "Stop #02 • Üsküdar", "Durak #03 • Fatih": "Stop #03 • Fatih", "Çınaraltı Kıraathanesi — Askıda Çay & Simit": "Çınaraltı Tea House — Suspended Tea & Simit", "Eyüp Sultan ziyareti sonrası ulu çınarların altında dinlenen ziyaretçilere ikram gönderin.": "Send a treat to visitors resting under the great plane trees after a visit to Eyüp Sultan.", "Çay & Simit": "Tea & Simit", "Aziz Mahmud Hüdayi Yokuşu — Askıda Dost Çayı": "Aziz Mahmud Hüdayi Hill — Suspended Friendship Tea", "Üsküdar sırtlarında tefekkür yürüyüşü yapan öğrencilere ve misafirlere sıcak çay ikramı.": "A hot tea treat for students and guests on a reflective walk along the Üsküdar hills.", "1 Askıda Çay": "1 Suspended Tea", "Merkez Efendi Şifa Konağı — Askıda Bitki Çayı": "Merkez Efendi Healing Mansion — Suspended Herbal Tea", "Tarihi şifa geleneği durağında dinlenen gönül dostlarına ıhlamur ve adaçayı ikramı.": "A treat of linden and sage tea for friends resting at the stop of the historic healing tradition.", "Şifa Bitki Çayı": "Healing Herbal Tea", "İlk 21 Kurucu Betül Kontenjanı • Sıfır Sermaye": "First 21 Founding Be-tulles • Zero Capital", "Evinden Üretici Olarak Katıl": "Join as a Home Maker", "Üretim Alanını Seç:": "Choose Your Production Area:", "✨ Tül İşleme & Kumaş": "✨ Tulle Work & Fabric", "🎙️ Türbe Sesli Hikaye": "🎙️ Shrine Audio Story", "🖼️ Dijitâl Hat & Poster": "🖼️ Digital Calligraphy & Poster", "🛋️ İleri Dönüşüm Minder": "🛋️ Upcycled Cushion", "🔖 Kanaviçe Ayraç": "🔖 Canvas-Work Bookmark", "🌿 Doğal Tütsü & Çay": "🌿 Natural Incense & Tea", "Kurucu Betül Başvurumu Gönder": "Send My Founding Be-tulle Application", "🎁 Emek & Huzur Bohçam": "🎁 My Labour & Peace Bundle", "Bohçan henüz boş. Vitrin, Tül Atölyesi veya O’Türbe duraklarından el emeği eserler ve askıda çay ekleyebilirsin.": "Your Bundle is still empty. Add handmade pieces and suspended tea from the Showcase, the Tulle Workshop or the O’Türbe stops.", "Toplam Bohça Bedeli:": "Bundle Total:", "İhtiyacıma evet, yetere evet, israfa hayır. Biz dropshipping aracı plâtformuyuz; siparişi satıcı hazırlar ve gönderir. İade ve cayma muhatabı satıcıdır (Plâtform payı sözleşmede yazılır).": "Yes to my need, yes to enough, no to waste. We are a dropshipping intermediary platform; the seller prepares and ships the order. Returns and withdrawal are dealt with by the seller (the platform share is set out in the agreement).", "Bohçamı Onayla": "Confirm My Bundle"};
+    const PH_EN = {"Ölçü ve İşlenecek İsim Notu (Örn: 120x180 cm pencere tülü, köşesinde Z. harfi)": "Size and name to embroider (e.g. 120x180 cm window tulle, letter Z in the corner)", "Adın Soyadın veya Vitrin Adın (Örn: Betül'ün Tül Atölyesi)": "Your name or shop name (e.g. Betül’s Tulle Workshop)", "Şehir / İlçe (Örn: İstanbul / Başakşehir)": "City / District (e.g. İstanbul / Başakşehir)", "Evinde üreteceğin ilk eseri kısaca anlat...": "Briefly describe the first piece you will make at home...", "Firma veya Vitrin Adın": "Company or shop name", "Şehir / Ülke (Örn: Bursa / Türkiye)": "City / Country (e.g. Bursa / Türkiye)", "E-posta": "E-mail", "Ne satıyorsun? Asgari sipariş, teslimat bölgeleri ve birim fiyatlarını kısaca yaz...": "What do you sell? Briefly write minimum order, delivery regions and unit prices..."};
+    const NAME_EN = {"Dantelli Yatak Odası Çeyiz Takımı": "Lace Bedroom Dowry Set", "Nakışlı Nevresim Takımı": "Embroidered Duvet Cover Set", "Oyalı Havlu & Bohça Seti": "Needle-Lace Towel & Bundle Set", "3’lü Tül Hediye Kesesi": "Set of 3 Tulle Gift Pouches", "5’li Tül Lavanta Kesesi": "Set of 5 Tulle Lavender Sachets", "Dantel & Kurdele Seti": "Lace & Ribbon Set", "Dantel Kenarlı Tül Şal": "Lace-Edged Tulle Shawl", "Dantelli Keten Runner Örtüsü": "Lace Linen Runner Cover", "Doğal Adaçayı & Lavanta Tütsü": "Natural Sage & Lavender Incense", "Eyüpsultan & Üsküdar Sesli Paket": "Eyüpsultan & Üsküdar Audio Pack", "Eyüpsultan Askıda Çay & Simit": "Eyüpsultan Suspended Tea & Simit", "Kanaviçe Kitap Ayracı": "Canvas-Work Bookmark", "Kırkyama Sedir Minder Kılıfı": "Patchwork Cushion Cover", "Merkez Efendi Askıda Bitki Çayı": "Merkez Efendi Suspended Herbal Tea", "Organze Pencere Tülü": "Organza Window Tulle", "Üsküdar Askıda Çay": "Üsküdar Suspended Tea", "İsimli Tefekkür Duvar Panosu": "Named Reflection Wall Panel", "İğne Oyalı Pencere Tülü": "Needle-Lace Window Tulle", "İğne Oyalı Tül Başörtüsü": "Needle-Lace Tulle Headscarf", "Hazır Pile Perde Tülü (1 m)": "Ready-Pleated Curtain Tulle (1 m)", "Nakış İpliği Seti (24 renk)": "Embroidery Thread Set (24 colours)", "Organze Tül Kumaş (1 m)": "Organza Tulle Fabric (1 m)", "Pamuklu Keten Kumaş (1 m)": "Cotton-Linen Fabric (1 m)", "Perde Askı Halkası (20’li)": "Curtain Rings (20)", "Tül Market": "Tulle Market", "Otur • Be • Tül": "Otur • Be • Tulle", "Dijitâl Tasarım": "Digital Design", "Dijitâl Ses": "Digital Audio", "İleri Dönüşüm": "Upcycled", "El Emeği": "Handwork", "Doğal Kurutma": "Naturally Dried", "Kumaş Atölyesi": "Fabric Workshop", "Askıda İkram": "Suspended Treat", "Tedarikçi": "Supplier"};
+    const WORDS_EN = [['Kurucu Betül', 'Founding Be-tulle'], ['Be-Tül', 'Be-tulle'], ['Tül Market', 'Tulle Market'], ['Tedarikçi', 'Supplier'], ['Üye Dükkânı', 'Member Shop']];
+    const TXT_ORIG = new WeakMap();
+    function enName(s) {
+      if (document.documentElement.lang === 'tr') return s;
+      if (NAME_EN[s]) return NAME_EN[s];
+      const m = /^Özel Tül \((.*)\)$/.exec(s); if (m) return 'Made-to-Measure Tulle (' + m[1] + ')';
+      return s;
+    }
+    function enCard(s) {
+      if (EN_MAP[s]) return EN_MAP[s];
+      return s.split(' • ').map(part => {
+        if (EN_MAP[part]) return EN_MAP[part];
+        let t = part; WORDS_EN.forEach(w => { t = t.split(w[0]).join(w[1]); }); return t;
+      }).join(' • ');
+    }
+    function localizeCards() {
+      const en = document.documentElement.lang !== 'tr';
+      document.querySelectorAll('.card-bottom strong, #tulTypePills .choice-pill').forEach(el => {
+        if (!el.dataset.orig) el.dataset.orig = el.textContent;
+        let t = en ? enCard(el.dataset.orig) : el.dataset.orig;
+        el.textContent = t.replace(/(\d+) TL/g, (m, n) => money(Number(n)));
+      });
+      document.querySelectorAll('.tag').forEach(el => {
+        if (!el.dataset.orig) el.dataset.orig = el.textContent;
+        el.textContent = en ? enCard(el.dataset.orig) : el.dataset.orig;
+      });
+    }
+    function translateTexts() {
+      const en = document.documentElement.lang !== 'tr';
+      ['main', '#bohcaDrawer'].forEach(sel => {
+        const root = document.querySelector(sel); if (!root) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
+        nodes.forEach(node => {
+          const el = node.parentElement;
+          if (!el || el.closest('[data-l], script, style, .tag, .card-bottom strong, #tulTypePills, #shopModal, #authModal, .legal-modal')) return;
+          const orig = TXT_ORIG.has(node) ? TXT_ORIG.get(node) : node.nodeValue;
+          const key = orig.replace(/\s+/g, ' ').trim();
+          if (!Object.prototype.hasOwnProperty.call(EN_MAP, key)) return;
+          if (!TXT_ORIG.has(node)) TXT_ORIG.set(node, orig);
+          const lead = orig.match(/^\s*/)[0], trail = orig.match(/\s*$/)[0];
+          node.nodeValue = en ? lead + EN_MAP[key] + trail : orig;
+        });
+      });
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+        if (el.hasAttribute('data-pe')) return;
+        if (!el.dataset.pt) el.dataset.pt = el.placeholder;
+        if (PH_EN[el.dataset.pt]) el.dataset.pe = PH_EN[el.dataset.pt];
+      });
+      applyPh();
+    }
+    function translateAll() {
+      if (typeof money !== 'function') return;
+      translateTexts(); localizeCards();
+      if (typeof renderBohca === 'function') renderBohca();
+    }
+
+    function toggleMenu(open) {
+      document.getElementById('menuOverlay').classList.toggle('open', open);
+      document.getElementById('menuSheet').classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+    const EXTRA_UI = {
+      ar: { bohcaLabel: "صرّتي", menuTitle: "الفئات", brandSub: "استرح.", tab1: "الواجهة الرئيسية", tab2: "اجلس • كن • تول", tab3: "أُو-تُربه والشاي المعلَّق", tab4: "بتول وتسجيل الموردين", motto: "نعم لحاجتي، نعم للكفاية، لا للإسراف • لا للتخزين", heroTitle: "لا تركض! أوتور بتول، استرح.<br>أنتج وأنت ترتاح.", heroDesc: "التول الذي تصنعه كل البتولات. سوق." },
+      ku: { bohcaLabel: "Bohçeya min", menuTitle: "Kategorî", brandSub: "bêhna xwe vede.", tab1: "Wîtrîna Sereke", tab2: "Rûne • Be • Tul", tab3: "O’Türbe û Çaya Daleqandî", tab4: "Betül û Qeydkirina Pêşkêşkar", motto: "Erê ji bo pêdiviya min, erê ji bo têrbûnê, na ji bo israfê • Na ji bo stokê", heroTitle: "Neçe! OturBetül, bêhna xwe vede.<br>Di bêhnvedanê de hilberîne.", heroDesc: "Tulên ku hemû Betülan çêdikin. Bazar." },
+      es: { bohcaLabel: "Mi hatillo", menuTitle: "Categorías", brandSub: "descansa.", tab1: "Escaparate", tab2: "Otur • Be • Tul", tab3: "O’Türbe y Té Suspendido", tab4: "Be-tul y Registro de Proveedores", motto: "Sí a lo que necesito, sí a lo suficiente, no al desperdicio • No al stock", heroTitle: "¡No corras! OturBetül, descansa.<br>Crea mientras descansas.", heroDesc: "Los tules creados por todas las Be-tul. Un mercado." },
+      ka: { bohcaLabel: "ჩემი ბოხჩა", menuTitle: "კატეგორიები", brandSub: "დაისვენე.", tab1: "მთავარი ვიტრინა", tab2: "დაჯექი • იყავი • ტული", tab3: "O’Türbe და გადავადებული ჩაი", tab4: "ბეტული და მომწოდებლის რეგისტრაცია", motto: "დიახ ჩემს საჭიროებას, დიახ საკმარისს, არა ფლანგვას • არა მარაგს", heroTitle: "ნუ ჩქარობ! OturBetül, დაისვენე.<br>შექმენი დასვენებისას.", heroDesc: "ტული, რომელსაც ყველა ბეტული ქმნის. ბაზარი." }
+    };
+    const LANGS = ['tr', 'en', 'ar', 'ku', 'es', 'ka'];
+    function toggleLang(open) {
+      document.getElementById('langOverlay').classList.toggle('open', open);
+      document.getElementById('langSheet').classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    function pickLang(l) { setLang(l); toggleLang(false); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleLang(false); });
+    function setLang(l) {
+      if (LANGS.indexOf(l) < 0) l = 'tr';
+      document.documentElement.setAttribute('lang', l);
+      document.getElementById('langBtn').textContent = l.toUpperCase(); if (typeof translateAll === 'function') translateAll(); if (typeof refreshMember === 'function') { refreshMember(); if (document.getElementById('shopModal').classList.contains('open')) renderShop(); } if (typeof applyPh === 'function') { applyPh(); if (typeof renderAuth === 'function' && document.getElementById('authModal').classList.contains('open')) renderAuth(); }
+      try { localStorage.setItem('ob-lang', l); } catch (e) {}
+      const dict = {
+        tr: {
+          bohcaLabel: "Bohçam",
+          menuTitle: "Kategoriler",
+          brandSub: "dinlen.",
+          tab1: "Ana Vitrin",
+          tab2: "Otur • Be • Tül",
+          tab3: "O’Türbe & Askıda Çay",
+          tab4: "Betül & Tedarikçi Kaydı",
+          motto: "İhtiyacıma evet, yetere evet, israfa hayır • Stoğa hayır",
+          heroTitle: "Koşturma! OturBetül, dinlen.<br>Dinlenirken üret.",
+          heroDesc: "Tüm Betül’lerin ürettiği tüller. Pazar yeri."
+        },
+        en: {
+          bohcaLabel: "My Bundle",
+          menuTitle: "Categories",
+          brandSub: "take a rest.",
+          tab1: "Main Showcase",
+          tab2: "Otur • Be • Tulle",
+          tab3: "O’Türbe & Suspended Tea",
+          tab4: "Be-tulle & Supplier Sign-up",
+          motto: "Yes to my need, yes to enough, no to waste • No to stock",
+          heroTitle: "Don’t rush! OturBetül, take a rest.<br>Create while you rest.",
+          heroDesc: "Tulles made by all the Be-tulles. A marketplace."
+        }
+      }[l] || Object.assign({}, EXTRA_UI.en || {}, EXTRA_UI[l]);
+      document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+      document.querySelectorAll('#langGrid [data-lg]').forEach(b => b.classList.toggle('active', b.dataset.lg === l));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.innerHTML = (VITRIN === 'global') ? dict[k].replaceAll('OturBetül', 'OturBetulle') : dict[k];
+      });
+    }
+
+    /* ===== Tek kod, çift vitrin: oturbetul.com (TR, ₺) • oturbetulle.rest (global, £) ===== */
+    const CONFIG = { GBP_PER_TRY: 0.0175 };   /* gösterge kur; bağlayıcı kur ödeme sağlayıcısındadır */
+    const VITRIN_DEF = { tr: { lang: 'tr', brand: 'OturBetül', betul: 'Betül', domain: 'Oturbetul.com' }, global: { lang: 'en', brand: 'OturBetulle', betul: 'Betulle', domain: 'Oturbetulle.rest' } };
+    const LIVE_HOSTS = { 'oturbetul.com': 'tr', 'www.oturbetul.com': 'tr', 'oturbetulle.rest': 'global', 'www.oturbetulle.rest': 'global' };
+    const TITLES = { tr: document.title, global: 'Oturbetulle.rest — Be-tulle Market | OturBetulle' };
+    let VITRIN = 'tr';
+    function detectVitrin() {
+      const h = location.hostname.toLowerCase();
+      if (LIVE_HOSTS[h]) return LIVE_HOSTS[h];
+      const q = new URLSearchParams(location.search).get('vitrin');
+      if (q === 'global' || q === 'tr') return q;
+      try { const v = sessionStorage.getItem('ob-vitrin'); if (v === 'global' || v === 'tr') return v; } catch (e) {}
+      return 'tr';
+    }
+    function money(tl) { return VITRIN === 'global' ? '£' + (tl * CONFIG.GBP_PER_TRY).toFixed(2) : tl + ' TL'; }
+    function applyVitrin(key, forceLang) {
+      VITRIN = key;
+      const D = VITRIN_DEF[key];
+      document.documentElement.dataset.vitrin = key;
+      document.title = TITLES[key];
+      document.querySelector('.brand-name span').textContent = D.betul;
+      document.getElementById('footBrand').textContent = D.domain;
+      document.querySelectorAll('.bn').forEach(e => e.textContent = D.brand);
+      document.getElementById('vitrinLine').style.display = key === 'global' ? 'block' : 'none';
+      document.querySelectorAll('.market-card').forEach(c => {
+        const sc = c.dataset.scope || 'both';
+        c.classList.toggle('scope-hide', sc !== 'both' && sc !== key);
+      });
+      const det = document.querySelectorAll('#haklar details');
+      if (det.length >= 2) { det[0].open = key === 'tr'; det[1].open = key === 'global'; }
+      let saved = null;
+      try { saved = localStorage.getItem('ob-lang'); } catch (e) {}
+      const l = forceLang ? D.lang : (saved || D.lang);
+      setLang(l);
+      renderBohca();
+      document.querySelectorAll('#vitrinSim button').forEach(b => b.classList.toggle('on', b.dataset.v === key));
+    }
+    function switchVitrin(key) {
+      try { sessionStorage.setItem('ob-vitrin', key); } catch (e) {}
+      applyVitrin(key, true);
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      applyVitrin(detectVitrin(), false);
+      if (!LIVE_HOSTS[location.hostname.toLowerCase()]) document.getElementById('vitrinSim').style.display = 'flex';
+    });
+
+    /* Sosyal medya adresleri: hesap linklerini tırnakların içine yapıştır */
+    const ECO_LINKS = { atlas: "https://atlasverse.co.uk", e1: "https://dorydat.com", e2: "", e3: "https://thefilmistan.com", e4: "https://talentube.tv", e5: "https://talentology.app", e6: "https://appliked.com" };
+    const SOCIAL_LINKS = { instagram: "", facebook: "", x: "", whatsapp: "", linkedin: "", youtube: "", tiktok: "" };
+    function openEco(k) {
+  const u = ECO_LINKS[k];
+  if (u) { window.open(u, '_blank', 'noopener'); return; }
+  openSocial('eco');
+}
+function openSocial(k) {
+      if (SOCIAL_LINKS[k]) { window.open(SOCIAL_LINKS[k], '_blank', 'noopener'); return; }
+      showToast(document.documentElement.lang !== 'tr' ? 'Link coming soon.' : 'Bağlantı yakında eklenecek.');
+    }
+    function openLegal(k) {
+      document.querySelectorAll('.legal-doc').forEach(d => d.hidden = d.id !== 'doc-' + k);
+      document.getElementById('legalModal').classList.add('open');
+      document.querySelector('.legal-box').scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLegal() {
+      document.getElementById('legalModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
+  
+    /* ♥ Beğeni: yerel sayaç; Nova Bank bağlantısı için NOVA_HOOK hazır (şimdilik bağlı değil) */
+    const NOVA_HOOK = null;
+    function likeKey(card) { const h = card.querySelector('h3'); return ((h && h.textContent) || '').trim().slice(0, 60); }
+    function mountLikes() {
+      let L = {}; try { L = JSON.parse(localStorage.getItem('ob-likes') || '{}'); } catch (e) {}
+      document.querySelectorAll('.card').forEach(card => {
+        if (card.querySelector('.like-btn') || !card.querySelector('.card-bottom')) return;
+        const k = card.dataset.likeKey || likeKey(card); if (!k) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'like-btn';
+        b.setAttribute('aria-label', '♥');
+        const paint = () => { b.classList.toggle('on', !!L[k]); b.textContent = (L[k] ? '♥ ' : '♡ ') + (L[k] ? 1 : 0); };
+        b.onclick = () => { L[k] = L[k] ? 0 : 1; try { localStorage.setItem('ob-likes', JSON.stringify(L)); } catch (e) {} paint(); if (typeof NOVA_HOOK === 'function') NOVA_HOOK(k, L[k]); };
+        paint(); card.appendChild(b);
+      });
+    }
+    window.addEventListener('load', () => { mountLikes(); if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => {}); });
+
+    function goMarket(cat) {
+      switchModule('vitrin', document.querySelector('#menuSheet .mod-tab'));
+      const b = [...document.querySelectorAll('#marketFilters .choice-pill')].find(x => (x.getAttribute('onclick') || '').indexOf("'" + cat + "'") > -1);
+      if (b) { filterMarket(cat, b); const m = document.getElementById('tulMarket'); if (m) setTimeout(() => m.scrollIntoView({ behavior: 'smooth' }), 120); }
+    }
+
+    /* Filtre şeridi: kendiliğinden kayar; dokununca durur, bırakınca tekrar kayar */
+    (function () {
+      const el = document.getElementById('marketFilters'); if (!el) return;
+      let dir = 1, pos = 0, last = 0, hold = false, timer = null;
+      const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (calm) return;
+      const stop = () => { hold = true; clearTimeout(timer); };
+      const go = (ms) => { clearTimeout(timer); timer = setTimeout(() => { pos = el.scrollLeft; hold = false; }, ms); };
+      ['pointerdown', 'touchstart', 'mousedown'].forEach(e => el.addEventListener(e, stop, { passive: true }));
+      ['pointerup', 'touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach(e => el.addEventListener(e, () => go(2200), { passive: true }));
+      el.addEventListener('wheel', () => { stop(); go(2200); }, { passive: true });
+      el.addEventListener('scroll', () => { if (hold) { clearTimeout(timer); go(2200); } }, { passive: true });
+      function tick(t) {
+        const dt = Math.min(60, t - last) / 1000; last = t;
+        if (!hold && !document.hidden && el.offsetParent !== null && el.scrollWidth > el.clientWidth + 4) {
+          pos += dir * 28 * dt; el.scrollLeft = pos;
+          if (dir > 0 && el.scrollLeft < pos - 1) { dir = -1; pos = el.scrollLeft; }
+          else if (dir < 0 && el.scrollLeft > pos + 1) { dir = 1; pos = el.scrollLeft; }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(t => { last = t; tick(t); });
+    })();
+</script>
+<div id="vitrinSim" style="display:none" aria-label="Test"><span>Test:</span><button type="button" data-v="tr" onclick="switchVitrin('tr')">oturbetul.com</button><button type="button" data-v="global" onclick="switchVitrin('global')">oturbetulle.rest</button></div>
+<script src="/atlas-davet.js" data-platform="oturbetul" defer></script>
+</body>
+</html>
