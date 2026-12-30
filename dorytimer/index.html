@@ -633,6 +633,7 @@
           <div style="font-size:0.85rem;color:var(--text);" id="cValNote"></div>
         </div>
 
+        <div id="avDamgaBox"></div>
         <div class="ots-guide" id="otsGuide"></div>
         <div class="ots-guide" id="certDisclaimer"></div>
 
@@ -668,6 +669,7 @@
         </div>
 
         <div id="verifyResult" class="verify-result"></div>
+        <div id="avDamgaLookup"></div>
       </section>
     </main>
 
@@ -1004,6 +1006,7 @@
         el("cValNote").textContent = cert.note || "—";
         el("certCard").classList.remove("hidden");
         el("certCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        if (window.atlasDamgaCert) window.atlasDamgaCert(cert.cryptography.digest, el("avDamgaBox"));
       }
 
       function triggerDownload(filename, content, mime) {
@@ -1168,5 +1171,6 @@
       applyLanguage();
     })();
   </script>
+<script src="https://atlasverse.co.uk/atlas-damga.js" defer></script>
 </body>
 </html>
