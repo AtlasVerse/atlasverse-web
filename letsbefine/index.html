@@ -22,17 +22,17 @@ html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:
 </style></head><body>
 <div class="c"><div class="t">AtlasVerse</div><h1>letsbefine.com</h1><div class="d">letsbefine.com</div>
 <p><span class="tr">Letsbefine.com: çocuk ve yaşlı bakımı alanında, başka ülkelerden gelen kişilerin herhangi bir ülkede iş başvurusu yapabildiği ve referans modülüyle güven kazandığı plâtform.</span><span class="en">Letsbefine.com: a platform for child and elderly care where people coming from other countries can apply for jobs in any country and build trust through a references module.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/demo/letsbefine/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
+<div class="s" id="durum"><span class="tr">Yayında</span><span class="en">Live</span></div>
+<a class="b" id="git" href="https://letsbefine.com"><span class="tr">Siteyi aç</span><span class="en">Open the site</span></a><a class="b b2" href="https://atlasverse.co.uk/demo/letsbefine/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
 <small id="gec"></small></div>
 <div id="avErken"></div>
 <script>
 (function(){
  var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
  var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
+ var site="https://letsbefine.com";
  function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','letsbefine');return x.toString()}catch(e){return u}}
  var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
+ if(false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
 })();
 </script><script src="/atlas-davet.js" data-platform="letsbefine" defer></script></body></html>
