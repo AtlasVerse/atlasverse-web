@@ -1,38 +1,375 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>talentology.app / TALENTUBE.LIVE · AtlasVerse</title>
-<meta name="description" content="Talentology.app: Next.js 14 üzerinde kurulu yetenek yarışma plâtformu. TALENTUBE.LIVE: Talentology için yayın merkezi. Albatros Engine paylaşımlı final jüri motoru olarak tasarlandı; katılım için mini">
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--av-elle: bu sayfa elle yönetilir; kisa_adres.py dokunmaz-->
+<meta name="theme-color" content="#0b1020">
+<title>Talentology · Global Talent, Craft &amp; Commerce</title>
+<meta name="description" content="Talentology: yeteneğini ekle, yeni yetenek kazan, kanıtla ve dünyaya ulaştır. / Add your talent, gain new ones, prove them and reach the world.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://atlasverse.co.uk/talentology/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="talentology.app / TALENTUBE.LIVE · AtlasVerse"><meta property="og:description" content="Talentology.app: Next.js 14 üzerinde kurulu yetenek yarışma plâtformu. TALENTUBE.LIVE: Talentology için yayın merkezi. Albatros Engine paylaşımlı final jüri motoru olarak tasarlandı; katılım için mini">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Talentology">
+<meta property="og:title" content="Talentology · Global Talent, Craft &amp; Commerce"><meta property="og:description" content="Yeteneğini ekle, yeni yetenek kazan, kanıtla ve dünyaya ulaştır.">
 <meta property="og:url" content="https://atlasverse.co.uk/talentology/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="talentology.app / TALENTUBE.LIVE · AtlasVerse"><meta name="twitter:description" content="Talentology.app: Next.js 14 üzerinde kurulu yetenek yarışma plâtformu. TALENTUBE.LIVE: Talentology için yayın merkezi. Albatros Engine paylaşımlı final jüri motoru olarak tasarlandı; katılım için mini"><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
-</style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>talentology.app / TALENTUBE.LIVE</h1><div class="d">talentology.app</div>
-<p><span class="tr">Talentology.app: Next.js 14 üzerinde kurulu yetenek yarışma plâtformu. TALENTUBE.LIVE: Talentology için yayın merkezi. Albatros Engine paylaşımlı final jüri motoru olarak tasarlandı; katılım için minimum yaş 16. Yayın öncesi UK mevzuatına uyum süreci titizlikle hazırlanıyor.</span><span class="en">Talentology.app: talent competition platform built on Next.js 14. TALENTUBE.LIVE: the broadcast hub for Talentology. The Albatros Engine is designed as the shared final-jury engine; the minimum participation age is 16. UK broadcast regulation compliance is being carefully prepared ahead of launch.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/demo/talentology/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
-<div id="avErken"></div>
+:root{--bg:#0b1020;--panel:#121d34;--panel2:#192844;--line:#2b3b5b;--ink:#f5f7ff;--muted:#aab7d0;--blue:#48bdf5;--violet:#9278ff;--pink:#df69c4;--green:#5bd6a7;--gold:#f3c86c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,#202d55 0,transparent 34%),radial-gradient(ellipse at 100% 22%,#2a1d49 0,transparent 27%),var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+button,input,textarea{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1200px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:30;background:#0b1020ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;letter-spacing:-.6px}
+.brand svg{width:34px;height:37px;flex:none}
+.brandname{background:linear-gradient(90deg,var(--blue),#fff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:18px;color:var(--muted);font-size:13px}nav a:hover{color:#fff}
+.navright{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:#182744;color:#fff;padding:10px 14px;border-radius:12px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:#7894c5}.primary{border:0;background:linear-gradient(110deg,#218fdc,#765eff 62%,#c84eae)}.ghost{background:transparent}.sm{font-size:12px;padding:7px 10px}
+.pill{display:inline-flex;border:1px solid #465a82;background:#1a2948;color:#dce7ff;padding:5px 10px;border-radius:99px;font-size:10px;font-weight:850;letter-spacing:.5px}
+.muted{color:var(--muted);font-size:12px}
+.hero{padding:54px 0 30px;display:grid;grid-template-columns:1.12fr .88fr;gap:42px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,70px);line-height:1;letter-spacing:-3px;margin:18px 0}
+.grad{background:linear-gradient(90deg,var(--blue),#b5a3ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:#c4d0e5;max-width:660px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.passport{border:1px solid #43577f;border-radius:25px;padding:20px;background:linear-gradient(145deg,#1b2e52,#111a30 80%);box-shadow:0 25px 75px #0007}
+.passhead{display:flex;justify-content:space-between;gap:8px;color:#cbd8ef;font-size:10px;font-weight:850;letter-spacing:1px}
+.pbody{display:flex;gap:14px;align-items:center;margin:16px 0}
+.pbody svg{width:74px;height:82px;flex:none}
+.pbody h3{margin:0;font-size:20px;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tag{border:1px solid #50648b;border-radius:99px;padding:3px 9px;color:#dce7ff;font-size:11px}
+.bar{height:8px;border-radius:99px;background:#0d172b;border:1px solid var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;padding:8px 0 22px}
+.stat{background:#121d34c9;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.section{padding:34px 0;scroll-margin-top:80px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+.eyebrow{font-size:10px;color:#9ed0ff;font-weight:850;letter-spacing:1.3px}.head h2{font-size:28px;letter-spacing:-1px;margin:3px 0}.head p{color:var(--muted);font-size:13px;margin:0;max-width:640px}
+.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#0d172b;color:#fff;outline:none}.field:focus{border-color:#7196d3;box-shadow:0 0 0 3px #548bd522}
+.search{display:flex;gap:9px;margin:14px 0}.search .field{flex:1}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.tab{border:1px solid var(--line);background:#121d34;color:#cbd6e8;padding:7px 11px;border-radius:99px;font-size:11px;cursor:pointer}.tab.active{background:#2a3e66;border-color:#7794ce;color:#fff}
+.legend{font-size:12px;color:var(--muted);margin:6px 0 12px}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#1a2948,#111a2e);padding:13px;display:flex;gap:10px;text-align:start;color:#fff;cursor:pointer;min-height:92px}
+.cat:hover{border-color:#7794c5}.ico{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:#657bb02b;border-radius:11px;font-size:20px}
+.cat b{font-size:12px;display:block}.cat small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#192744,#111a2e);overflow:hidden}
+.visual{height:112px;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 30% 20%,#5c79a8,#263a60 52%,#302447)}
+.cb{padding:14px}.meta{font-size:10px;color:#9fc8ff;font-weight:850;letter-spacing:.7px}.card h3{margin:5px 0;font-size:16px}.card p{font-size:12px;color:var(--muted);margin:0}.price{font-size:18px;font-weight:900;margin:10px 0}
+.panel{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#192744,#111a2e);padding:18px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.feature{border:1px solid var(--line);border-radius:15px;padding:17px;background:#14213a}.feature h3{margin:6px 0}.feature p{color:var(--muted);font-size:12px;margin:0}.iconbig{font-size:24px}
+.path{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#192744,#111a2e);padding:14px}
+.path h3{margin:6px 0 2px;font-size:16px}.lvl{margin-top:12px}.lvl b{font-size:11px;color:#9ed0ff;letter-spacing:.8px;text-transform:uppercase}
+.step{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #22314f;font-size:12.5px;color:#dce5f5;cursor:pointer}
+.step input{margin-top:3px;accent-color:#9278ff;width:16px;height:16px;flex:none}
+.notice{background:#173a34;border:1px solid #347b69;color:#c8f7e5;border-radius:10px;padding:10px;font-size:12px;margin-top:12px}
+.warning{background:#3a2e18;border:1px solid #8b6b31;color:#f9e4b4;border-radius:10px;padding:10px;font-size:12px;margin-top:12px}
+body{padding-bottom:64px}footer{border-top:1px solid var(--line);padding:25px 0 30px;color:#94a2bd;font-size:12px;margin-top:25px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}.foot strong{color:#fff}.foot a{color:#9ed0ff}
+/* alt çekmece */
+.ov{position:fixed;inset:0;background:#030713d9;z-index:200;display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.sh{background:#15223d;border:1px solid #50658e;border-bottom:0;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 28px}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.shh h2{margin:0;font-size:19px}
+.x{background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:#0d172b;color:#e5ecfa;padding:9px 13px;border-radius:99px;font-size:12.5px;cursor:pointer}
+.chip.on{background:#2a3e66;border-color:#8aa6dc}.chip.have{border-color:var(--green);background:#143a31}.chip.learn{border-color:var(--gold);background:#3a3115}
+.langgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+.lg{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#0d172b;color:#fff;border-radius:14px;padding:12px;cursor:pointer;font-weight:700}
+.lg.on{border-color:#8aa6dc;background:#2a3e66}.lg .f{font-size:22px;min-width:32px;text-align:center}
+.lb{display:block;font-size:12px;color:#cbd6e9;margin:12px 0 5px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1c3152;border:1px solid #6883b3;border-radius:11px;padding:11px 15px;z-index:300;transition:.2s;font-size:12px;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;text-align:center;padding:22px;color:var(--muted)}
+@media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr}.passport{max-width:540px;width:100%;margin:auto}.catgrid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr}}
+@media(max-width:570px){.wrap{width:calc(100% - 22px)}.nav{height:60px}.brand{font-size:18px}.hero{padding-top:34px;gap:24px}.hero h1{letter-spacing:-2px}.lead{font-size:15px}.stats{grid-template-columns:repeat(2,1fr)}.head{display:block}.catgrid,.grid3,.four{grid-template-columns:1fr}.search{flex-wrap:wrap}.search .btn{width:100%}.navright .ghost span.lt{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top" aria-label="Talentology"><svg viewBox="0 0 100 110" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48bdf5"/><stop offset=".55" stop-color="#765eff"/><stop offset="1" stop-color="#df69c4"/></linearGradient></defs><polygon points="50,2 95.4,28.5 95.4,81.5 50,108 4.6,81.5 4.6,28.5" fill="url(#hg)"/><polygon points="50,14 85,34.5 85,75.5 50,96 15,75.5 15,34.5" fill="#121d34"/><path d="M33 40h34v9H55v28H45V49H33z" fill="#fff"/></svg><span class="brandname">Talentology</span></a>
+<nav><a href="#atlas" data-i="nav_atlas"></a><a href="#paths" data-i="nav_paths"></a><a href="#market" data-i="nav_market"></a><a href="#business" data-i="nav_business"></a><a href="#contest" data-i="nav_contest"></a></nav>
+<div class="navright"><button class="btn ghost sm" id="langBtn" type="button" aria-label="Language"><span id="langFlag">🇹🇷</span> <span class="lt" id="langCode">TR</span></button><button class="btn primary sm" id="profileOpen" type="button" data-i="btn_profile"></button></div>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero">
+<div><span class="pill" data-i="hero_pill"></span><h1><span data-i="hero_a"></span><br><span class="grad" data-i="hero_b"></span></h1><p class="lead" data-i="hero_lead"></p><div class="actions"><button class="btn primary" id="heroProfile" type="button" data-i="hero_cta1"></button><a class="btn" href="#atlas" data-i="hero_cta2"></a></div><div class="muted" data-i="hero_line"></div></div>
+<div class="passport" aria-live="polite"><div class="passhead"><span data-i="pass_label"></span><span style="color:var(--green)" data-i="pass_prev"></span></div>
+<div class="pbody"><svg viewBox="0 0 100 110" aria-hidden="true"><polygon points="50,2 95.4,28.5 95.4,81.5 50,108 4.6,81.5 4.6,28.5" fill="#2a3e66"/><polygon points="50,12 86.6,33.5 86.6,76.5 50,98 13.4,76.5 13.4,33.5" fill="#0d172b"/><circle cx="50" cy="44" r="12" fill="#48bdf5"/><path d="M28 78c2-14 12-20 22-20s20 6 22 20z" fill="#9278ff"/></svg>
+<div style="min-width:0"><h3 id="pName"></h3><div class="muted" id="pMeta"></div><div class="tags" id="pTags"></div></div></div>
+<div class="muted" style="display:flex;justify-content:space-between"><span id="pCount"></span><span id="pPct"></span></div><div class="bar"><i id="pBar"></i></div></div>
+</section>
+<div class="stats"><div class="stat"><b data-i="s1b"></b><span data-i="s1s"></span></div><div class="stat"><b>A–Z</b><span data-i="s2s"></span></div><div class="stat"><b>4</b><span data-i="s3s"></span></div><div class="stat"><b data-i="s4b"></b><span>TR · EN · AR · KU · ES · KA</span></div></div>
+
+<section class="section" id="atlas"><div class="head"><div><div class="eyebrow">WORLD TALENT ATLAS</div><h2 data-i="atlas_h"></h2><p data-i="atlas_p"></p></div></div>
+<div class="search"><input class="field" id="talentSearch" data-ip="atlas_search"><button class="btn" id="clearTalent" type="button" data-i="atlas_clear"></button></div>
+<div class="legend" data-i="legend"></div><div class="tabs" id="catTabs"></div><div class="catgrid" id="catGrid"></div></section>
+
+<section class="section" id="paths"><div class="head"><div><div class="eyebrow">LEARN · EARN SKILLS</div><h2 data-i="paths_h"></h2><p data-i="paths_p"></p></div></div>
+<div class="grid3" id="pathGrid"></div><div class="warning" data-i="paths_note"></div></section>
+
+<section class="section" id="market"><div class="head"><div><div class="eyebrow">GLOBAL MARKETPLACE</div><h2 data-i="market_h"></h2><p data-i="market_p"></p></div><button class="btn primary" id="sellBtn" type="button" data-i="sell_btn"></button></div>
+<div class="grid3" id="products"></div><div class="notice" data-i="pay_note"></div></section>
+
+<section class="section" id="business"><div class="head"><div><div class="eyebrow">FOUR BUSINESS ENGINES</div><h2 data-i="biz_h"></h2><p data-i="biz_p"></p></div></div>
+<div class="four" id="bizGrid"></div></section>
+
+<section class="section" id="contest"><div class="panel" style="background:linear-gradient(110deg,#193b58,#2b2450 75%,#482544)"><div class="eyebrow" data-i="contest_e"></div><h2 style="margin:6px 0" data-i="contest_h"></h2><p class="muted" style="font-size:13px;margin:0 0 8px" data-i="contest_p"></p><div class="tags"><span class="tag" data-i="contest_t1"></span><span class="tag" data-i="contest_t2"></span><span class="tag" data-i="contest_t3"></span></div>
+<p class="muted" style="margin:10px 0 0">→ <a href="https://atlasverse.co.uk/talentube/" style="color:#9ed0ff" data-i="contest_link"></a></p></div></section>
+
+<section class="section" id="join"><div class="head"><div><div class="eyebrow">EARLY ACCESS</div><h2 data-i="join_h"></h2><p data-i="join_p"></p></div></div>
+<div id="av-kit"></div><div id="av-like" style="text-align:center"></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><strong>Talentology</strong> · Every Talent Matters<br><span data-i="foot_note"></span></div>
+<div><strong>AtlasVerse Digitalia Group Ltd</strong><br><span data-i="foot_reg"></span> <a href="https://find-and-update.company-information.service.gov.uk/company/17450225" target="_blank" rel="noopener">17450225</a><br>71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom<br><a href="mailto:atlas@atlasverse.co.uk">atlas@atlasverse.co.uk</a> · <a href="tel:+447882749099">+44 7882 749099</a></div>
+<div>Powered by Dorydat Technologies<br><a href="https://atlasverse.co.uk/" target="_blank" rel="noopener">AtlasVerse</a> · <a href="https://atlasverse.co.uk/gizlilik/" target="_blank" rel="noopener" data-i="foot_priv"></a><br>© <span id="year"></span> Talentology</div>
+</div></footer>
+
+<div class="ov" id="ov"><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+
 <script>
-(function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','talentology');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
-})();
-</script><script src="/atlas-davet.js" data-platform="talentology" defer></script></body></html>
+/* ===== Dil sözlüğü (arayüz) ===== */
+var D={
+tr:{nav_atlas:'Yetenek Atlası',nav_paths:'Yetenek Yolları',nav_market:'Pazaryeri',nav_business:'İş kolları',nav_contest:'Yarışma',btn_profile:'Profil oluştur',
+hero_pill:'KÜRESEL YETENEK · ZANAAT · TİCARET',hero_a:'Dünyanın yetenekleri.',hero_b:'Tek bir ekosistemde.',
+hero_lead:'Geleneksel ustalıklardan yazılıma, yerel üreticilerden küresel alıcılara: yeteneğini ekle, yeni yetenek kazan, kanıtla ve dünyaya ulaştır.',
+hero_cta1:'Talent Passport’unu oluştur →',hero_cta2:'Yetenek Atlası’nı keşfet',hero_line:'Keşfet · Öğren · Kanıtla · Üret · Sat',
+pass_label:'TALENT PASSPORT',pass_prev:'● ÖNİZLEME',p_noname:'Adın burada görünecek',p_have:'yetenek',p_learn:'öğreniyor',p_pct:'yol ilerlemesi',p_none:'Atlas’dan yeteneklerini işaretle',
+s1b:'Küresel',s1s:'Ülke ve bölge odaklı keşif',s2s:'Genişleyen yetenek kataloğu',s3s:'Birbirini tamamlayan iş kolu',s4b:'6 dil',
+atlas_h:'Yetenek Atlası',atlas_p:'Bir alan seç, yeteneklerini işaretle: sahibim ya da öğrenmek istiyorum. Katalog yeni uzmanlıklarla genişler.',
+atlas_search:'Mobil uygulama, yapay zekâ, sepetçilik, arıcılık…',atlas_clear:'Temizle',legend:'Bir yeteneğe dokun: ✓ Sahibim → ◎ Öğrenmek istiyorum → boş. İşaretlerin Talent Passport’una yansır.',all:'Tümü',skills_n:'uzmanlık',
+paths_h:'Yetenek Yolları',paths_p:'Yüklediğin yeteneğin yanında yenisini kazan. Çırak, Kalfa, Usta: adım adım ilerle; ilerlemen bu cihazda saklanır.',
+paths_note:'Yetenek Yolları kendi kendine takip içindir; resmî diploma veya sertifika yerine geçmez. Kanıt yükleme ve mentor eşleştirme hazırlanıyor.',
+lv1:'Çırak',lv2:'Kalfa',lv3:'Usta',steps_done:'adım tamam',
+market_h:'Ürünler ve üreticiler',market_p:'Doğrudan satış, tedarik ve hizmet teklifleri tek yerde. Aşağıdaki ürünler örnek içeriktir; canlı satıcı, stok ve teslimat bağlı değildir.',
+sell_btn:'Satıcı olarak ön kayıt',save:'♡ Kaydet',saved:'♥ Kaydedildi',
+pay_note:'Kart bilgisi alınmaz. Talentology alıcı parasını tutmaz; ödeme ve teslim güvencesi ayrı bir altyapıyla kurulacak (hazırlanıyor).',
+biz_h:'Tek plâtform, dört değer alanı',biz_p:'Bilgi, kimlik, ticaret ve kurumsal hizmet katmanları.',
+b1h:'Talent Intelligence',b1p:'Dünya meslekleri, geleneksel zanaatlar, yazılım ve ülke bazlı yetenek envanteri.',b2h:'Talent Identity',b2p:'Talent Fingerprint, beceri kanıtları, referanslar ve Talent Passport.',b3h:'Talent Commerce',b3p:'Pazaryeri, tedarik ve hizmet ticareti.',b4h:'Talent Enterprise',b4p:'Kurumsal yetenek arama, tedarikçi keşfi ve işletme araçları.',
+contest_e:'TALENT CONTEST · ÇOK YAKINDA',contest_h:'Yetenek yarışması',contest_p:'İki kulvar planlanıyor: Yetenek (doğuştan) ve Skill (çalışarak kazanılan). Oylama, yaş ve veli izni kuralları UK mevzuatına uyum sürecinde netleşiyor; şimdilik yarışma açık değildir.',contest_t1:'Yetenek kulvarı',contest_t2:'Skill kulvarı',contest_t3:'Üyelere özel oylama',contest_link:'Yayın merkezi: Talentube',
+join_h:'Erken erişim',join_p:'Hazır olunca ilk sen haberdar ol; görüşünü yaz.',
+foot_note:'Bu sayfada canlı hesap, ödeme veya yarışma yoktur. Ön kayıt ve görüş kutusu dışında veri toplanmaz; profilin ve ilerlemen yalnızca bu cihazda saklanır.',foot_reg:'İngiltere ve Galler · Şirket No:',foot_priv:'Gizlilik',
+pf_h:'Talent Passport oluştur',pf_note:'Bilgiler yalnızca bu cihazda saklanır; hesap ve bulut kaydı henüz yok.',pf_name:'Görünür ad',pf_country:'Ülke',pf_exp:'Deneyim',pf_save:'Kaydet',pf_ok:'Profil bu cihazda kaydedildi.',
+e0:'Yeni başlıyorum',e1:'1–3 yıl',e2:'3–5 yıl',e3:'5–10 yıl',e4:'10+ yıl',e5:'Usta / uzman',
+lang_h:'Dil seç',have:'Sahibim',learn:'Öğreniyorum',close:'Kapat',fav_ok:'Kaydedilenler bu cihazda tutulur.',sell_ok:'Satıcı ön kaydı için aşağıdaki erken erişim kutusuna e-postanı bırak.'},
+en:{nav_atlas:'Talent Atlas',nav_paths:'Skill Paths',nav_market:'Marketplace',nav_business:'Business lines',nav_contest:'Contest',btn_profile:'Create profile',
+hero_pill:'GLOBAL TALENT · CRAFT · COMMERCE',hero_a:'The world’s talents.',hero_b:'In one ecosystem.',
+hero_lead:'From traditional crafts to software, from local makers to global buyers: add your talent, gain new ones, prove them and reach the world.',
+hero_cta1:'Create your Talent Passport →',hero_cta2:'Explore the Talent Atlas',hero_line:'Discover · Learn · Prove · Make · Sell',
+pass_label:'TALENT PASSPORT',pass_prev:'● PREVIEW',p_noname:'Your name will show here',p_have:'skills',p_learn:'learning',p_pct:'path progress',p_none:'Mark your talents in the Atlas',
+s1b:'Global',s1s:'Country and region based discovery',s2s:'A growing talent catalogue',s3s:'Business lines that complete each other',s4b:'6 languages',
+atlas_h:'Talent Atlas',atlas_p:'Pick a field and mark your talents: I have it, or I want to learn it. The catalogue grows with new specialities.',
+atlas_search:'Mobile apps, AI, basketry, beekeeping…',atlas_clear:'Clear',legend:'Tap a skill: ✓ I have it → ◎ I want to learn → empty. Your marks show on your Talent Passport.',all:'All',skills_n:'specialities',
+paths_h:'Skill Paths',paths_p:'Gain a new talent next to the ones you add. Apprentice, Journeyman, Master: go step by step; your progress stays on this device.',
+paths_note:'Skill Paths are for self-tracking and do not replace an official diploma or certificate. Evidence upload and mentor matching are being prepared.',
+lv1:'Apprentice',lv2:'Journeyman',lv3:'Master',steps_done:'steps done',
+market_h:'Products and makers',market_p:'Direct sales, sourcing and service offers in one place. The products below are sample content; no live sellers, stock or delivery are connected.',
+sell_btn:'Pre-register as a seller',save:'♡ Save',saved:'♥ Saved',
+pay_note:'No card details are collected. Talentology does not hold buyers’ money; payment and delivery assurance will be set up on a separate infrastructure (in preparation).',
+biz_h:'One platform, four value areas',biz_p:'Knowledge, identity, commerce and enterprise layers.',
+b1h:'Talent Intelligence',b1p:'World professions, traditional crafts, software and a country-based talent inventory.',b2h:'Talent Identity',b2p:'Talent Fingerprint, proof of skills, references and the Talent Passport.',b3h:'Talent Commerce',b3p:'Marketplace, sourcing and service trade.',b4h:'Talent Enterprise',b4p:'Corporate talent search, supplier discovery and business tools.',
+contest_e:'TALENT CONTEST · COMING SOON',contest_h:'Talent contest',contest_p:'Two tracks are planned: Talent (innate) and Skill (gained through practice). Voting, age and parental-consent rules are being settled as part of UK compliance; the contest is not open yet.',contest_t1:'Talent track',contest_t2:'Skill track',contest_t3:'Members-only voting',contest_link:'Broadcast hub: Talentube',
+join_h:'Early access',join_p:'Be the first to know when it is ready, and share your thoughts.',
+foot_note:'This page has no live accounts, payments or contest. No data is collected beyond the early-access and feedback boxes; your profile and progress stay on this device only.',foot_reg:'England and Wales · Company No.',foot_priv:'Privacy',
+pf_h:'Create your Talent Passport',pf_note:'Details stay on this device only; there is no account or cloud save yet.',pf_name:'Display name',pf_country:'Country',pf_exp:'Experience',pf_save:'Save',pf_ok:'Profile saved on this device.',
+e0:'Just starting',e1:'1–3 years',e2:'3–5 years',e3:'5–10 years',e4:'10+ years',e5:'Master / expert',
+lang_h:'Choose language',have:'I have it',learn:'Learning',close:'Close',fav_ok:'Saved items stay on this device.',sell_ok:'Leave your email in the early-access box below to pre-register as a seller.'},
+ar:{nav_atlas:'أطلس المواهب',nav_paths:'مسارات المهارات',nav_market:'السوق',nav_business:'مجالات العمل',nav_contest:'المسابقة',btn_profile:'أنشئ ملفك',
+hero_pill:'مواهب عالمية · حِرَف · تجارة',hero_a:'مواهب العالم.',hero_b:'في منظومة واحدة.',hero_lead:'من الحِرَف التقليدية إلى البرمجيات، ومن الصنّاع المحليين إلى المشترين حول العالم: أضف موهبتك، واكتسب مواهب جديدة، وأثبتها، وانطلق للعالم.',
+hero_cta1:'أنشئ جواز مواهبك ←',hero_cta2:'استكشف أطلس المواهب',hero_line:'اكتشف · تعلّم · أثبت · أنتج · بِع',pass_prev:'● معاينة',p_noname:'سيظهر اسمك هنا',
+s1b:'عالمي',s1s:'اكتشاف حسب الدولة والمنطقة',s2s:'فهرس مواهب متنامٍ',s3s:'مجالات عمل متكاملة',s4b:'6 لغات',
+atlas_h:'أطلس المواهب',atlas_p:'اختر مجالاً وحدّد مواهبك: أملكها أو أريد تعلّمها.',atlas_clear:'مسح',paths_h:'مسارات المهارات',paths_p:'اكتسب موهبة جديدة بجانب ما تضيفه. متدرّب، حِرفي، خبير: تقدّم خطوة بخطوة.',
+market_h:'المنتجات والصنّاع',sell_btn:'سجّل كبائع مسبقاً',biz_h:'منصة واحدة، أربعة مجالات',join_h:'وصول مبكر',lang_h:'اختر اللغة',contest_h:'مسابقة المواهب',contest_e:'قريباً',close:'إغلاق',foot_priv:'الخصوصية',lv1:'متدرّب',lv2:'حِرفي',lv3:'خبير',have:'أملكها',learn:'أتعلّمها'},
+ku:{nav_atlas:'Atlasa Jêhatîyan',nav_paths:'Rêyên Jêhatîyê',nav_market:'Bazar',nav_business:'Beşên kar',nav_contest:'Pêşbazî',btn_profile:'Profîl çêke',
+hero_pill:'JÊHATÎ · SENET · BAZIRGANÎ YA CÎHANÊ',hero_a:'Jêhatîyên cîhanê.',hero_b:'Di yek ekosîstemê de.',hero_lead:'Ji senetên kevneşopî heta nermalavê, ji hunermendên herêmî heta kirrûbirên cîhanê: jêhatîya xwe zêde bike, jêhatîyên nû bi dest bixe, îspat bike û bigihîje cîhanê.',
+hero_cta1:'Talent Passporta xwe çêke →',hero_cta2:'Atlasa Jêhatîyan keşf bike',hero_line:'Keşf bike · Fêr bibe · Îspat bike · Çêke · Bifiroşe',pass_prev:'● PÊŞDÎTIN',p_noname:'Navê te li vir diyar dibe',
+s1b:'Cîhanî',s1s:'Keşfa li gorî welat û herêmê',s2s:'Katalogeke jêhatîyan a mezin dibe',s3s:'Beşên karê hev temam dikin',s4b:'6 ziman',
+atlas_h:'Atlasa Jêhatîyan',atlas_p:'Qadekê hilbijêre û jêhatîyên xwe nîşan bike: min heye an dixwazim fêr bibim.',atlas_clear:'Paqij bike',paths_h:'Rêyên Jêhatîyê',paths_p:'Li kêleka yên te zêde kirine jêhatîyeke nû bi dest bixe. Şagirt, Kalfa, Mamoste: gav bi gav.',
+market_h:'Berhem û çêkerên wan',sell_btn:'Wekî firoşkar pêşqeyd bibe',biz_h:'Yek platform, çar qada nirxê',join_h:'Gihîştina zû',lang_h:'Ziman hilbijêre',contest_h:'Pêşbaziya jêhatîyan',contest_e:'ZÛ TÊ',close:'Bigire',foot_priv:'Nepenî',lv1:'Şagirt',lv2:'Kalfa',lv3:'Mamoste',have:'Min heye',learn:'Fêr dibim'},
+es:{nav_atlas:'Atlas de Talentos',nav_paths:'Rutas de habilidad',nav_market:'Mercado',nav_business:'Líneas de negocio',nav_contest:'Concurso',btn_profile:'Crear perfil',
+hero_pill:'TALENTO GLOBAL · ARTESANÍA · COMERCIO',hero_a:'Los talentos del mundo.',hero_b:'En un solo ecosistema.',hero_lead:'De la artesanía tradicional al software, de los productores locales a los compradores globales: añade tu talento, gana nuevos, demuéstralos y llega al mundo.',
+hero_cta1:'Crea tu Talent Passport →',hero_cta2:'Explora el Atlas de Talentos',hero_line:'Descubre · Aprende · Demuestra · Crea · Vende',pass_prev:'● VISTA PREVIA',p_noname:'Tu nombre aparecerá aquí',
+s1b:'Global',s1s:'Descubrimiento por país y región',s2s:'Un catálogo de talentos en crecimiento',s3s:'Líneas de negocio que se complementan',s4b:'6 idiomas',
+atlas_h:'Atlas de Talentos',atlas_p:'Elige un campo y marca tus talentos: lo tengo o quiero aprenderlo.',atlas_clear:'Borrar',paths_h:'Rutas de habilidad',paths_p:'Gana un talento nuevo junto a los que añades. Aprendiz, Oficial, Maestro: paso a paso.',
+market_h:'Productos y creadores',sell_btn:'Preinscribirme como vendedor',biz_h:'Una plataforma, cuatro áreas de valor',join_h:'Acceso anticipado',lang_h:'Elegir idioma',contest_h:'Concurso de talentos',contest_e:'PRÓXIMAMENTE',close:'Cerrar',foot_priv:'Privacidad',lv1:'Aprendiz',lv2:'Oficial',lv3:'Maestro',have:'Lo tengo',learn:'Aprendiendo'},
+ka:{nav_atlas:'ტალანტების ატლასი',nav_paths:'უნარების გზები',nav_market:'ბაზარი',nav_business:'მიმართულებები',nav_contest:'კონკურსი',btn_profile:'პროფილის შექმნა',
+hero_pill:'გლობალური ტალანტი · ხელობა · კომერცია',hero_a:'მსოფლიოს ტალანტები.',hero_b:'ერთ ეკოსისტემაში.',hero_lead:'ტრადიციული ხელობებიდან პროგრამულ უზრუნველყოფამდე, ადგილობრივი მწარმოებლებიდან გლობალურ მყიდველებამდე: დაამატე შენი ტალანტი, შეიძინე ახალი, დაადასტურე და მიაღწიე მსოფლიოს.',
+hero_cta1:'შექმენი Talent Passport →',hero_cta2:'გაეცანი ტალანტების ატლასს',hero_line:'აღმოაჩინე · ისწავლე · დაამტკიცე · შექმენი · გაყიდე',pass_prev:'● გადახედვა',p_noname:'აქ გამოჩნდება შენი სახელი',
+s1b:'გლობალური',s1s:'აღმოჩენა ქვეყნისა და რეგიონის მიხედვით',s2s:'მზარდი ტალანტების კატალოგი',s3s:'ერთმანეთის შემავსებელი მიმართულებები',s4b:'6 ენა',
+atlas_h:'ტალანტების ატლასი',atlas_p:'აირჩიე სფერო და მონიშნე ტალანტები: მაქვს ან მინდა ვისწავლო.',atlas_clear:'გასუფთავება',paths_h:'უნარების გზები',paths_p:'შეიძინე ახალი ტალანტი იმის გვერდით, რასაც ამატებ. შეგირდი, კალფა, ოსტატი: ნაბიჯ-ნაბიჯ.',
+market_h:'პროდუქტები და შემქმნელები',sell_btn:'წინასწარი რეგისტრაცია გამყიდველად',biz_h:'ერთი პლატფორმა, ოთხი მიმართულება',join_h:'ადრეული წვდომა',lang_h:'აირჩიე ენა',contest_h:'ტალანტების კონკურსი',contest_e:'მალე',close:'დახურვა',foot_priv:'კონფიდენციალურობა',lv1:'შეგირდი',lv2:'კალფა',lv3:'ოსტატი',have:'მაქვს',learn:'ვსწავლობ'}
+};
+var LANGS=[['tr','🇹🇷','Türkçe'],['en','🇬🇧','English'],['ar','🇸🇦','العربية'],['ku','KU','Kurdî'],['es','🇪🇸','Español'],['ka','🇬🇪','ქართული']];
+var lang='tr';
+function t(k){var x=D[lang]&&D[lang][k];if(x==null)x=D.en[k];if(x==null)x=D.tr[k];return x==null?k:x}
+function L(s){var p=String(s).split('|');return lang==='tr'?p[0]:(p[1]||p[0])}
+
+/* ===== Katalog ===== */
+var CATS=[
+['soft','💻','Yazılım ve uygulama|Software & apps','Mobil uygulama, web, oyun, yapay zekâ, siber güvenlik|Mobile, web, games, AI, cybersecurity',['Mobil uygulama (iOS/Android)|Mobile apps (iOS/Android)','Web geliştirme|Web development','Oyun geliştirme|Game development','Yapay zekâ ve makine öğrenmesi|AI & machine learning','Veri bilimi ve analiz|Data science & analytics','Siber güvenlik|Cybersecurity','Bulut ve DevOps|Cloud & DevOps','UI/UX tasarım|UI/UX design','Kodsuz (no-code) uygulama|No-code apps','Blokzincir ve akıllı sözleşme|Blockchain & smart contracts','Gömülü sistemler ve IoT|Embedded systems & IoT','Test ve kalite güvencesi|Testing & QA']],
+['craft','🧺','Geleneksel zanaatlar|Traditional crafts','Sepetçilik, dokuma, bakırcılık, çinicilik|Basketry, weaving, coppersmithing, tile-making',['Sepetçilik|Basketry','Küfecilik|Wicker work','Bambu örücülüğü|Bamboo weaving','Yorgancılık|Quilt making','Yemenicilik|Traditional shoemaking','Bakırcılık|Coppersmithing','Çinicilik|Tile-making','Dokumacılık|Weaving']],
+['agri','🌱','Tarım ve doğal üretim|Farming & natural produce','Arıcılık, tohum, fidan, kompost|Beekeeping, seeds, saplings, compost',['Arıcılık|Beekeeping','Ana arı yetiştiriciliği|Queen-bee rearing','Tohumculuk|Seed production','Fidan yetiştiriciliği|Sapling nursery','Kompost üretimi|Composting','Bambu yetiştiriciliği|Bamboo growing','Organik tarım|Organic farming','Hayvancılık|Animal husbandry']],
+['textile','🧵','Giyim ve tekstil|Clothing & textile','Terzilik, nakış, halı, ipek|Tailoring, embroidery, carpets, silk',['Terzilik|Tailoring','Nakış|Embroidery','Halıcılık|Carpet making','Kilimcilik|Kilim weaving','İpekçilik|Silk production','Kumaş boyama|Fabric dyeing','Örgü|Knitting']],
+['wood','🪵','Ahşap ve mobilya|Wood & furniture','Marangozluk, oyma, restorasyon|Carpentry, carving, restoration',['Marangozluk|Carpentry','Ahşap oyma|Wood carving','Mobilya üretimi|Furniture making','Tekne marangozluğu|Boat carpentry','Ahşap restorasyonu|Wood restoration']],
+['metal','⚒️','Metal ve kuyumculuk|Metal & jewellery','Demircilik, döküm, takı|Blacksmithing, casting, jewellery',['Demircilik|Blacksmithing','Kalaycılık|Tinning','Dökümcülük|Casting','Kuyumculuk|Jewellery making','Kaynakçılık|Welding','CNC işleme|CNC machining']],
+['ceramic','🏺','Seramik ve toprak|Ceramics & clay','Çömlek, seramik, tuğla|Pottery, ceramics, brick',['Çömlekçilik|Pottery','Seramik|Ceramics','Çini|Tile art','Tuğla yapımı|Brick making','Cam üflemeciliği|Glassblowing']],
+['food','🥖','Gıda ve gastronomi|Food & gastronomy','Fırın, peynir, fermantasyon, kahve|Baking, cheese, fermentation, coffee',['Fırıncılık|Baking','Peynircilik|Cheese making','Fermantasyon ve turşu|Fermentation & pickling','Kahve kavurma|Coffee roasting','Pastacılık|Pastry','Geleneksel mutfak|Traditional cuisine','Gıda güvenliği|Food safety']],
+['repair','🛠️','Tamir ve restorasyon|Repair & restoration','Onarım, bakım, yeniden kullanım|Repair, upkeep, reuse',['Ayakkabı tamiri|Shoe repair','Saatçilik|Watchmaking','Elektronik tamir|Electronics repair','Antika restorasyonu|Antique restoration','Telefon ve bilgisayar tamiri|Phone & computer repair','Bisiklet tamiri|Bicycle repair']],
+['marine','⛵','Denizcilik|Maritime','Tekne, ağ, yelken, balıkçılık|Boats, nets, sails, fishing',['Kayık yapımı|Boat building','Ağ örücülüğü|Net making','Yelken dikimi|Sail making','Balıkçılık|Fishing','Gemi bakım ve onarımı|Ship maintenance','Denizde güvenlik|Maritime safety']],
+['art','🎭','Sanat ve sahne|Arts & stage','Resim, heykel, fotoğraf, dans|Painting, sculpture, photography, dance',['Resim|Painting','Heykel|Sculpture','Fotoğrafçılık|Photography','Dans|Dance','Tiyatro|Theatre','Hat ve ebru|Calligraphy & marbling','İllüstrasyon|Illustration']],
+['media','🎬','Medya ve içerik|Media & content','Video, podcast, yazarlık, çeviri|Video, podcast, writing, translation',['Video çekim ve kurgu|Video shooting & editing','Podcast|Podcasting','Yazarlık|Writing','Sosyal medya yönetimi|Social media management','Seslendirme|Voice-over','Grafik tasarım|Graphic design','Animasyon|Animation']],
+['music','🎵','Müzik ve ses|Music & sound','Çalgı, beste, kayıt, şan|Instruments, composing, recording, singing',['Çalgı icrası|Playing an instrument','Beste ve aranjman|Composing & arranging','Ses kaydı ve miks|Recording & mixing','Şan|Singing','Müzik öğretmenliği|Music teaching','Enstrüman yapımı|Instrument making']],
+['build','🏗️','Yapı ve inşaat|Building & construction','Taş, duvar, elektrik, kerpiç|Stone, masonry, electrics, adobe',['Taş ustalığı|Stonework','Duvar ustalığı|Masonry','Elektrik tesisatı|Electrical installation','Tesisat|Plumbing','Kerpiç yapı|Adobe building','Boya ve badana|Painting & decorating']],
+['edu','🎓','Eğitim ve rehberlik|Education & mentoring','Öğretme, mentorluk, liderlik|Teaching, mentoring, leadership',['Ustalık-çıraklık eğitimi|Master–apprentice training','Mentorluk|Mentoring','Dil öğretimi|Language teaching','Liderlik|Leadership','Çocuk eğitimi|Early-years education','Yetişkin eğitimi|Adult education']],
+['care','🤲','Bakım ve yaşam desteği|Care & life support','Çocuk ve yaşlı bakımı, ilk yardım|Child and elderly care, first aid',['Çocuk bakımı|Childcare','Yaşlı bakımı|Elderly care','İlk yardım|First aid','Evde bakım desteği|Home-care support','Beslenme danışmanlığı|Nutrition coaching','Masaj ve rahatlama|Massage & relaxation']],
+['sport','⚽','Spor ve hareket|Sport & movement','Antrenörlük, yüzme, yoga|Coaching, swimming, yoga',['Antrenörlük|Coaching','Yüzme|Swimming','Yoga|Yoga','Dövüş sanatları|Martial arts','Dağcılık ve doğa sporları|Mountaineering & outdoor sports','Hakemlik|Refereeing']],
+['science','🔬','Bilim ve araştırma|Science & research','Deney, analiz, laboratuvar|Experiments, analysis, laboratory',['Bilimsel araştırma|Scientific research','Deney tasarımı|Experiment design','Veri analizi|Data analysis','Laboratuvar tekniği|Laboratory technique','Tarımsal araştırma|Agricultural research']],
+['energy','🔋','Enerji ve çevre|Energy & environment','Güneş enerjisi, geri dönüşüm, su|Solar power, recycling, water',['Güneş enerjisi kurulumu|Solar installation','Geri dönüşüm|Recycling','Atık yönetimi|Waste management','Su arıtma|Water treatment','Enerji verimliliği|Energy efficiency']],
+['move','🚚','Ulaşım ve lojistik|Transport & logistics','Sürücülük, lojistik, drone|Driving, logistics, drones',['Profesyonel sürücülük|Professional driving','Lojistik planlama|Logistics planning','Drone pilotluğu|Drone piloting','Depo yönetimi|Warehouse management','Araç bakımı|Vehicle maintenance']],
+['tour','🧭','Turizm ve konukseverlik|Tourism & hospitality','Rehberlik, otelcilik, etkinlik|Guiding, hotels, events',['Turist rehberliği|Tour guiding','Otelcilik|Hotel operations','Etkinlik organizasyonu|Event organising','Servis ve karşılama|Service & welcome','Yöresel deneyim tasarımı|Local experience design']],
+['lang','🌐','Dil ve iletişim|Language & communication','Tercümanlık, işaret dili, sunuculuk|Interpreting, sign language, presenting',['Tercümanlık|Interpreting','Çeviri|Translation','İşaret dili|Sign language','Sunuculuk|Presenting','Konuşma ve diksiyon|Speech & diction']],
+['biz','🚀','İş ve girişimcilik|Business & entrepreneurship','Ticaret, satış, pazarlama, finans|Trade, sales, marketing, finance',['Girişimcilik|Entrepreneurship','İş geliştirme|Business development','Satış|Sales','E-ticaret|E-commerce','Dijital pazarlama|Digital marketing','Muhasebe desteği|Bookkeeping support','Müşteri hizmetleri|Customer service']]
+];
+var PATHS=[
+['app','📱','Mobil uygulama geliştirici|Mobile app developer',[
+['Çırak|Apprentice',['Programlama mantığını öğren|Learn programming basics','Ekran ve arayüz çiz|Sketch screens and UI','İlk basit uygulamanı yap|Build a first simple app']],
+['Kalfa|Journeyman',['Veri saklama ve hesap girişi ekle|Add data storage and sign-in','Bildirim ve harita gibi özellik kat|Add features like notifications and maps','Mağaza yayını için hazırlan|Prepare for a store release']],
+['Usta|Master',['Gerçek kullanıcıyla sına|Test with real users','Hız ve güvenliği iyileştir|Improve speed and security','Başka birine öğret|Teach someone else']]]],
+['web','🌐','Web geliştirici|Web developer',[
+['Çırak|Apprentice',['HTML ve CSS ile sayfa yap|Build a page with HTML and CSS','JavaScript ile etkileşim ekle|Add interaction with JavaScript','Sayfayı telefonda uyumlu yap|Make the page mobile-friendly']],
+['Kalfa|Journeyman',['Veritabanına bağlan|Connect to a database','Giriş ve yetkilendirme kur|Set up sign-in and permissions','Siteni yayına al|Publish your site']],
+['Usta|Master',['Hız ve erişilebilirliği ölç|Measure speed and accessibility','Güvenlik açıklarını tara|Scan for security gaps','Bir projeye mentorluk yap|Mentor a project']]]],
+['ai','🧠','Yapay zekâ ve veri|AI and data',[
+['Çırak|Apprentice',['Veri nedir, nasıl toplanır|What data is and how it is collected','Basit bir tabloyu analiz et|Analyse a simple table','Grafikle sonucu anlat|Explain a result with a chart']],
+['Kalfa|Journeyman',['Basit bir model eğit|Train a simple model','Modeli bir uygulamaya bağla|Connect the model to an app','Hataları ve yanlılığı değerlendir|Assess errors and bias']],
+['Usta|Master',['Gerçek bir problemi çöz|Solve a real problem','Sonuçları belgeleyip paylaş|Document and share results','Başkalarına eğitim ver|Train others']]]],
+['basket','🧺','Sepet ve dokuma ustalığı|Basketry and weaving',[
+['Çırak|Apprentice',['Malzemeyi tanı ve hazırla|Know and prepare the material','Temel örgü tekniğini öğren|Learn the basic weave','İlk küçük sepetini ört|Weave your first small basket']],
+['Kalfa|Journeyman',['Farklı desenleri dene|Try different patterns','Ölçülü ve düzgün ürün çıkar|Make consistent, even pieces','Ürün fotoğrafı çek ve anlat|Photograph and describe your work']],
+['Usta|Master',['Kendi tasarımını geliştir|Develop your own design','Siparişle üretim yap|Produce to order','Çırak yetiştir|Train an apprentice']]]],
+['bee','🐝','Arıcılık|Beekeeping',[
+['Çırak|Apprentice',['Arı biyolojisini ve kovanı tanı|Learn bee biology and the hive','Güvenli çalışma kurallarını öğren|Learn safe working rules','Deneyimli bir arıcıyla kovan gez|Visit hives with an experienced beekeeper']],
+['Kalfa|Journeyman',['Mevsimlik bakım takvimi tut|Keep a seasonal care calendar','Hastalık ve zararlı belirtilerini öğren|Learn signs of disease and pests','Bal hasadını güvenle yap|Harvest honey safely']],
+['Usta|Master',['Koloni çoğaltmayı öğren|Learn colony multiplication','Ürünü etiketle ve kayıt tut|Label and record your product','Başkalarına öğret|Teach others']]]],
+['content','🎬','Dijital içerik üreticisi|Digital content creator',[
+['Çırak|Apprentice',['Konu ve hedef kitle belirle|Choose a topic and audience','Telefonla net görüntü ve ses al|Capture clear video and sound on a phone','İlk kısa içeriğini yayınla|Publish your first short piece']],
+['Kalfa|Journeyman',['Kurgu ve altyazıyı öğren|Learn editing and subtitles','Düzenli yayın takvimi kur|Set a regular publishing schedule','Geri bildirimi oku ve uyarla|Read feedback and adapt']],
+['Usta|Master',['Kendi imzanı oluştur|Build your own signature style','İşbirliği ve sponsorluk ilişkisi kur|Build collaborations and partnerships','Başka üreticilere eğitim ver|Coach other creators']]]]
+];
+var PRODUCTS=[
+['🧺','ENDONEZYA · EL SANATI|INDONESIA · CRAFT','El örgüsü bambu sepet|Hand-woven bamboo basket','Doğal bambudan el işçiliğiyle dekoratif sepet.|A decorative basket hand-made from natural bamboo.',28],
+['🧶','TÜRKİYE · EV VE YAŞAM|TÜRKİYE · HOME & LIVING','Geleneksel dokuma ürün|Traditional woven piece','Yerel tekniğiyle hazırlanan el dokuması ürün.|A hand-woven piece made with a local technique.',42],
+['👞','TÜRKİYE · TEDARİK|TÜRKİYE · SOURCING','El yapımı deri yemeni|Handmade leather yemeni','Usta üreticiden tedarikçi gönderimiyle satışa uygun ürün.|A product ready for sale, shipped by the maker’s supplier.',65],
+['🍯','TÜRKİYE · DOĞAL ÜRÜN|TÜRKİYE · NATURAL','Süzme çiçek balı|Strained blossom honey','Küçük bir arılıktan, etiketli ve kayıtlı üretim.|From a small apiary, labelled and recorded.',18],
+['📱','HİZMET · YAZILIM|SERVICE · SOFTWARE','Uygulama arayüz tasarımı|App interface design','Küçük işletmeler için mobil ekran tasarımı hizmeti.|Mobile screen design service for small businesses.',240],
+['🏺','TÜRKİYE · SERAMİK|TÜRKİYE · CERAMICS','El yapımı seramik kase|Handmade ceramic bowl','Atölyede şekillendirilmiş, el boyaması kase.|A bowl shaped and hand-painted in a workshop.',36]
+];
+
+/* ===== Durum (yalnızca bu cihazda) ===== */
+var S={profile:{},skills:{},steps:{},fav:{}};
+try{var raw=localStorage.getItem('talentology_state');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem('talentology_state',JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(function(){e.classList.remove('show')},2600)}
+function sheet(html){$('sh').innerHTML=html;$('ov').classList.add('open');document.documentElement.classList.add('davet-acik');document.body.style.overflow='hidden'}
+function closeSheet(){$('ov').classList.remove('open');document.documentElement.classList.remove('davet-acik');document.body.style.overflow=''}
+$('ov').addEventListener('click',function(e){if(e.target===$('ov')||e.target.closest('[data-x]'))closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+
+/* ===== Atlas ===== */
+var selCat='all';
+function skillKey(c,i){return c+':'+i}
+function renderAtlas(){
+  var q=$('talentSearch').value.trim().toLocaleLowerCase(lang==='tr'?'tr':'en');
+  var list=CATS.filter(function(c){return(selCat==='all'||selCat===c[0])&&(!q||(L(c[2])+' '+L(c[3])+' '+c[4].map(L).join(' ')).toLocaleLowerCase(lang==='tr'?'tr':'en').indexOf(q)>-1)});
+  $('catTabs').innerHTML=[['all',t('all')]].concat(CATS.map(function(c){return[c[0],L(c[2])]})).map(function(x){return'<button type="button" class="tab '+(selCat===x[0]?'active':'')+'" data-cat="'+x[0]+'">'+esc(x[1])+'</button>'}).join('');
+  $('catGrid').innerHTML=list.length?list.map(function(c){var n=c[4].filter(function(_,i){return S.skills[skillKey(c[0],i)]}).length;return'<button type="button" class="cat" data-open="'+c[0]+'"><span class="ico">'+c[1]+'</span><span><b>'+esc(L(c[2]))+'</b><small>'+esc(L(c[3]))+'</small><small style="color:#94caff">'+c[4].length+' '+esc(t('skills_n'))+(n?' · ✓ '+n:'')+'</small></span></button>'}).join(''):'<div class="empty">—</div>';
+}
+function openCat(id){
+  var c=CATS.filter(function(x){return x[0]===id})[0];if(!c)return;
+  sheet('<div class="shh"><h2>'+c[1]+' '+esc(L(c[2]))+'</h2><button class="x" type="button" data-x aria-label="'+esc(t('close'))+'">×</button></div><div class="muted">'+esc(t('legend'))+'</div><div class="chips">'+c[4].map(function(s,i){var v=S.skills[skillKey(id,i)];return'<button type="button" class="chip '+(v===1?'have':v===2?'learn':'')+'" data-sk="'+skillKey(id,i)+'">'+(v===1?'✓ ':v===2?'◎ ':'')+esc(L(s))+'</button>'}).join('')+'</div>');
+}
+$('sh').addEventListener('click',function(e){
+  var b=e.target.closest('[data-sk]');
+  if(b){var k=b.dataset.sk,v=S.skills[k]||0;v=(v+1)%3;if(v)S.skills[k]=v;else delete S.skills[k];save();b.className='chip '+(v===1?'have':v===2?'learn':'');b.textContent=(v===1?'✓ ':v===2?'◎ ':'')+b.textContent.replace(/^[✓◎] /,'');renderAtlas();renderPassport();return}
+  var ch=e.target.closest('[data-exp]');if(ch){document.querySelectorAll('#sh [data-exp]').forEach(function(x){x.classList.remove('on')});ch.classList.add('on');$('pfExp').value=ch.dataset.exp;return}
+  var lg=e.target.closest('[data-lang]');if(lg){setLang(lg.dataset.lang);closeSheet();return}
+});
+$('catGrid').addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)openCat(b.dataset.open)});
+$('catTabs').addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(b){selCat=b.dataset.cat;renderAtlas()}});
+$('talentSearch').addEventListener('input',renderAtlas);
+$('clearTalent').addEventListener('click',function(){$('talentSearch').value='';selCat='all';renderAtlas()});
+
+/* ===== Yetenek Yolları ===== */
+function pathStats(p){var tot=0,done=0;p[3].forEach(function(lv,li){lv[1].forEach(function(_,si){tot++;if(S.steps[p[0]+':'+li+':'+si])done++})});return[done,tot]}
+function renderPaths(){
+  $('pathGrid').innerHTML=PATHS.map(function(p){var st=pathStats(p),pct=Math.round(st[0]*100/st[1]);
+    return'<article class="path"><div class="meta" style="font-size:22px">'+p[1]+'</div><h3>'+esc(L(p[2]))+'</h3><div class="muted">'+st[0]+'/'+st[1]+' '+esc(t('steps_done'))+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'+
+    p[3].map(function(lv,li){return'<div class="lvl"><b>'+esc(L(lv[0]))+'</b>'+lv[1].map(function(s,si){var k=p[0]+':'+li+':'+si;return'<label class="step"><input type="checkbox" data-step="'+k+'" '+(S.steps[k]?'checked':'')+'><span>'+esc(L(s))+'</span></label>'}).join('')+'</div>'}).join('')+'</article>'}).join('');
+}
+$('pathGrid').addEventListener('change',function(e){var c=e.target.closest('[data-step]');if(!c)return;if(c.checked)S.steps[c.dataset.step]=1;else delete S.steps[c.dataset.step];save();renderPaths();renderPassport()});
+
+/* ===== Pazaryeri ===== */
+function renderProducts(){
+  $('products').innerHTML=PRODUCTS.map(function(p,i){return'<article class="card"><div class="visual">'+p[0]+'</div><div class="cb"><div class="meta">'+esc(L(p[1]))+'</div><h3>'+esc(L(p[2]))+'</h3><p>'+esc(L(p[3]))+'</p><div class="price">£'+p[4].toFixed(2)+'</div><button type="button" class="btn sm" data-fav="'+i+'">'+esc(S.fav[i]?t('saved'):t('save'))+'</button></div></article>'}).join('');
+}
+$('products').addEventListener('click',function(e){var b=e.target.closest('[data-fav]');if(!b)return;var i=b.dataset.fav;if(S.fav[i])delete S.fav[i];else S.fav[i]=1;save();renderProducts();toast(t('fav_ok'))});
+$('sellBtn').addEventListener('click',function(){toast(t('sell_ok'));$('join').scrollIntoView({behavior:'smooth'})});
+function renderBiz(){$('bizGrid').innerHTML=[['🌍','b1'],['🪪','b2'],['🛍️','b3'],['🏢','b4']].map(function(x){return'<div class="feature"><div class="iconbig">'+x[0]+'</div><h3>'+esc(t(x[1]+'h'))+'</h3><p>'+esc(t(x[1]+'p'))+'</p></div>'}).join('')}
+
+/* ===== Talent Passport ===== */
+function renderPassport(){
+  var have=0,learn=0,tags=[];
+  CATS.forEach(function(c){c[4].forEach(function(s,i){var v=S.skills[skillKey(c[0],i)];if(v===1){have++;if(tags.length<4)tags.push(L(s))}else if(v===2)learn++})});
+  var tot=0,done=0;PATHS.forEach(function(p){var s=pathStats(p);tot+=s[1];done+=s[0]});var pct=tot?Math.round(done*100/tot):0;
+  var pr=S.profile||{};
+  $('pName').textContent=pr.name||t('p_noname');
+  $('pMeta').textContent=[pr.country,pr.exp!=null&&pr.exp!==''?t('e'+pr.exp):''].filter(Boolean).join(' · ');
+  $('pTags').innerHTML=tags.length?tags.map(function(x){return'<span class="tag">'+esc(x)+'</span>'}).join(''):'<span class="muted">'+esc(t('p_none'))+'</span>';
+  $('pCount').textContent=have+' '+t('p_have')+' · '+learn+' '+t('p_learn');
+  $('pPct').textContent=pct+'% '+t('p_pct');$('pBar').style.width=pct+'%';
+}
+function openProfile(){
+  var pr=S.profile||{};
+  sheet('<div class="shh"><h2>'+esc(t('pf_h'))+'</h2><button class="x" type="button" data-x aria-label="'+esc(t('close'))+'">×</button></div><div class="muted">'+esc(t('pf_note'))+'</div>'+
+  '<label class="lb" for="pfName">'+esc(t('pf_name'))+'</label><input class="field" id="pfName" maxlength="60" value="'+esc(pr.name||'')+'" autocomplete="off">'+
+  '<label class="lb" for="pfCountry">'+esc(t('pf_country'))+'</label><input class="field" id="pfCountry" maxlength="40" value="'+esc(pr.country||'')+'" autocomplete="off">'+
+  '<label class="lb">'+esc(t('pf_exp'))+'</label><input type="hidden" id="pfExp" value="'+(pr.exp!=null?pr.exp:'')+'"><div class="chips">'+[0,1,2,3,4,5].map(function(i){return'<button type="button" class="chip '+(String(pr.exp)===String(i)?'on':'')+'" data-exp="'+i+'">'+esc(t('e'+i))+'</button>'}).join('')+'</div>'+
+  '<button class="btn primary" type="button" id="pfSave" style="width:100%;margin-top:8px">'+esc(t('pf_save'))+'</button>');
+  $('pfSave').onclick=function(){S.profile={name:$('pfName').value.trim().slice(0,60),country:$('pfCountry').value.trim().slice(0,40),exp:$('pfExp').value};save();renderPassport();closeSheet();toast(t('pf_ok'))};
+}
+['profileOpen','heroProfile'].forEach(function(i){$(i).addEventListener('click',openProfile)});
+
+/* ===== Dil ===== */
+function setLang(l){
+  lang=l;var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  try{localStorage.setItem('av_lang',l)}catch(e){}
+  var m=LANGS.filter(function(x){return x[0]===l})[0];$('langFlag').textContent=m[1].length>2?m[1]:m[1];$('langCode').textContent=l.toUpperCase();
+  document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.dataset.i)});
+  document.querySelectorAll('[data-ip]').forEach(function(e){e.placeholder=t(e.dataset.ip)});
+  document.title='Talentology · '+(l==='tr'?'Küresel Yetenek ve Ticaret':'Global Talent & Commerce');
+  renderAtlas();renderPaths();renderProducts();renderBiz();renderPassport();
+}
+$('langBtn').addEventListener('click',function(){
+  sheet('<div class="shh"><h2>'+esc(t('lang_h'))+'</h2><button class="x" type="button" data-x aria-label="'+esc(t('close'))+'">×</button></div><div class="langgrid">'+LANGS.map(function(x){return'<button type="button" class="lg '+(x[0]===lang?'on':'')+'" data-lang="'+x[0]+'"><span class="f">'+x[1]+'</span><span>'+x[2]+'</span></button>'}).join('')+'</div>');
+});
+(function(){var s=null;try{s=localStorage.getItem('av_lang')}catch(e){}
+  var n=(navigator.language||'tr').slice(0,2).toLowerCase();var c=s||(['tr','en','ar','ku','es','ka'].indexOf(n)>-1?n:'en');
+  if(new URLSearchParams(location.search).get('lang'))c=new URLSearchParams(location.search).get('lang');
+  if(!D[c])c='en';$('year').textContent=new Date().getFullYear();setLang(c)})();
+</script>
+<script src="https://atlasverse.co.uk/atlas-davet.js" data-platform="talentology" data-site="https://talentology.app/" defer></script>
+<script src="https://atlasverse.co.uk/atlas-kit.js" data-platform="talentology" data-name="Talentology" data-parts="waitlist,feedback" data-mode="inline" data-accent="#765eff" defer></script>
+<script src="https://atlasverse.co.uk/atlas-like.js" data-platform="talentology" data-stream="site" data-label="Talentology'yi beğen" data-accent="#9278ff" defer></script>
+<script src="https://atlasverse.co.uk/pwa.js" data-sw="sw.js" data-name="Talentology" data-bg="#0b1020" data-accent="#9278ff" data-accent-text="#ffffff" defer></script>
+</body>
+</html>
