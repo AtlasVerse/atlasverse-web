@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSI Verify · SSICORE · AtlasVerse</title>
+<meta name="description" content="SSICORE ortak mühür ve zaman damgası modülü: kodu ya da parmak izini yaz, damga durumunu gör.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://atlasverse.co.uk/ssicore/">
+<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.c{width:100%;max-width:520px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:24px 20px}
+.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase;text-align:center}
+h1{margin:10px 0 6px;font-size:24px;text-align:center}p{line-height:1.6;color:#cfd7e8;margin:10px 0 0;font-size:14.5px}
+ul{margin:10px 0 0;padding-left:20px;color:#cfd7e8;font-size:14px;line-height:1.7}
+a{color:#f0c75e}.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;border:1px solid #f0c75e;color:#f0c75e;text-decoration:none;font-weight:800;text-align:center}
+html[lang=tr] .en,html[lang=en] .tr{display:none}
+</style></head><body>
+<div class="c"><div class="t">SSICORE</div><h1>SSI Verify</h1>
+<p><span class="tr">Atlasverse platformlarının ortak mühür ve zaman damgası modülü. Dosyanın ya da teklifin kendisi değil, yalnızca parmak izi (SHA-256) kaydedilir ve Bitcoin üzerinde zaman damgası istenir.</span><span class="en">The shared seal and timestamp module of the Atlasverse platforms. Only the fingerprint (SHA-256) is recorded, never the file or bid itself, and a Bitcoin timestamp is requested.</span></p>
+<ul><li><span class="tr">Dorytimer: dosya mühürleme</span><span class="en">Dorytimer: file sealing</span></li><li><span class="tr">Auctora: mühürlü teklif özeti (isteğe bağlı)</span><span class="en">Auctora: sealed-bid digest (optional)</span></li><li><span class="tr">Atlas Davet: günlük özet damgası (otomatik)</span><span class="en">Atlas Davet: daily digest stamp (automatic)</span></li></ul>
+<p><span class="tr">Onay Bitcoin ağından gelir ve genelde birkaç saat sürer. Onaydan önce kayıt "onay bekleniyor" görünür. Bu bir zaman kanıtıdır, hukuki tescil değildir.</span><span class="en">Confirmation comes from the Bitcoin network and usually takes a few hours. Until then a record shows "awaiting confirmation". This is evidence of time, not a legal registration.</span></p></div>
+<div class="c" style="padding:8px 8px 14px"><div id="avDamgaLookup"></div></div>
+<div class="c"><a class="b" href="../dorytimer/"><span class="tr">Dosya mühürle (Dorytimer)</span><span class="en">Seal a file (Dorytimer)</span></a><a class="b" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a></div>
+<script>document.documentElement.lang=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en'</script>
+<script src="https://atlasverse.co.uk/atlas-damga.js" defer></script>
+</body></html>
