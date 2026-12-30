@@ -249,7 +249,7 @@ function sealSheet(){
 
 /* ---- olaylar ---- */
 document.addEventListener('click',function(e){
-  var a=e.target.closest('[data-t],[data-bid],[data-add],[data-mine],#bidGo,#bidX,#goSealed,#openBids,#tamper,#sbGo,#sbAdd,#langBtn');if(!a)return;
+  var a=e.target.closest('[data-t],[data-bid],[data-add],[data-mine],#bidGo,#bidX,#goSealed,#openBids,#tamper,#sbGo,#sbAdd,#sbStamp,#langBtn');if(!a)return;
   var x=t();
   if(a.id==='langBtn'){S.lang=S.lang==='tr'?'en':'tr';shell();view();closeSheet();return}
   if(a.dataset.t){S.tab=a.dataset.t;shell();view();return}
@@ -271,9 +271,10 @@ document.addEventListener('click',function(e){
     var v=parseInt(String($('sbIn').value).replace(/\D/g,''),10);if(!v)return;
     var n=nonce();sha(n+':'+v).then(function(c){
       S.pending={name:'',amount:v,nonce:n,commit:c,mine:true};
-      $('sbOut').innerHTML='<div class="field"><label>'+x.myc+'</label><div class="hash">'+c+'</div></div><div class="field"><label>'+x.mynonce+'</label><div class="hash">'+n+'</div></div><button class="btn" id="sbAdd" type="button">'+x.addb+'</button>';
+      $('sbOut').innerHTML='<div class="field"><label>'+x.myc+'</label><div class="hash">'+c+'</div></div><div class="field"><label>'+x.mynonce+'</label><div class="hash">'+n+'</div></div><button class="btn" id="sbAdd" type="button">'+x.addb+'</button> <button class="btn" id="sbStamp" type="button" style="background:transparent;border:1px solid var(--line)">'+(S.lang==='tr'?'Özeti Bitcoin\u2019e damgala (isteğe bağlı)':'Stamp digest on Bitcoin (optional)')+'</button><div id="sbStampOut"></div>';
     });return
   }
+  if(a.id==='sbStamp'){if(!window.atlasDamga||!S.pending)return;a.disabled=true;window.atlasDamga.request(S.pending.commit,'kapali-teklif',null,'auctora').then(function(r){if(r&&r.ok){window.atlasDamga.mountStatus($('sbStampOut'),r.code,true)}else{$('sbStampOut').textContent=(S.lang==='tr'?'Damga isteği şu an gönderilemedi.':'Stamp request could not be sent right now.');a.disabled=false}});return}
   if(a.id==='sbAdd'){S.pending.name='#4';S.sealed.bids.push(S.pending);S.pending=null;closeSheet();sealedView();return}
   if(a.id==='openBids'){S.sealed.open=true;sealedView();return}
   if(a.id==='tamper'){S.sealed.tamper=!S.sealed.tamper;renderReveal();return}
@@ -283,5 +284,6 @@ initLots();
 initSealed().then(function(){shell();view()});
 })();
 </script>
+<script src="https://atlasverse.co.uk/atlas-damga.js" defer></script>
 </body>
 </html>
