@@ -1,38 +1,1422 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>LetsGoTo.travel · AtlasVerse</title>
-<meta name="description" content="Seyahat talebi pazaryeri: Price Drop ve LetsAI. Prototip ya da açılış sayfası hazır.">
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://atlasverse.co.uk/letsgoto/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="LetsGoTo.travel · AtlasVerse"><meta property="og:description" content="Seyahat talebi pazaryeri: Price Drop ve LetsAI. Prototip ya da açılış sayfası hazır.">
-<meta property="og:url" content="https://atlasverse.co.uk/letsgoto/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LetsGoTo.travel · AtlasVerse"><meta name="twitter:description" content="Seyahat talebi pazaryeri: Price Drop ve LetsAI. Prototip ya da açılış sayfası hazır."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
-<style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
-</style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>LetsGoTo.travel</h1><div class="d">letsgoto.travel</div>
-<p><span class="tr">Seyahat talebi pazaryeri: Price Drop ve LetsAI. Prototip ya da açılış sayfası hazır.</span><span class="en">A travel demand marketplace with Price Drop and LetsAI. A prototype or landing page is ready.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/demo/letsgoto/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
-<div id="avErken"></div>
+<!DOCTYPE html>
+<html lang="tr" data-theme="day">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LetsGoTo.travel — Where do you want to go?</title>
+<meta name="description" content="Find people going there. Grow the demand. Unlock a better price. Travel Demand Marketplace." />
+<meta name="theme-color" content="#8fc063" id="themeColor" />
+<meta property="og:title" content="LetsGoTo.travel" />
+<meta property="og:description" content="Find people going there. Grow the demand. Unlock a better price." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://letsgoto.travel" />
+<meta name="robots" content="noindex,follow" />
+<link rel="canonical" href="https://letsgoto.travel/" />
+<meta property="og:image" content="https://atlasverse.co.uk/og.png" />
+<meta property="og:site_name" content="LetsGoTo.travel" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+
+<!-- Tema ilk boyamadan önce uygulanır (yanıp sönmeyi önler). Varsayılan: gündüz -->
 <script>
-(function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','letsgoto');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
-})();
-</script><script src="/atlas-davet.js" data-platform="letsgoto" defer></script></body></html>
+  (function(){
+    var t = 'day';
+    try { var s = localStorage.getItem('lgt-theme'); if (s === 'day' || s === 'night') t = s; } catch(e){}
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+
+<style>
+  /* ============ TEMALAR ============ */
+  /* GÜNDÜZ: çağla yeşili, sabit altıgen petek */
+  :root, :root[data-theme="day"]{
+    --bg:#8fc063;
+    --bg-grad:linear-gradient(180deg,#a0cd72 0%,#7db04f 100%);
+    --hex-op:.7;
+    --fg:#0f2a16;
+    --muted:rgba(15,42,22,.82);
+    --dim:rgba(15,42,22,.68);
+    --line:rgba(15,42,22,.2);
+    --line-strong:rgba(15,42,22,.38);
+    --accent:#14592a;
+    --card:rgba(255,255,255,.55);
+    --input-bg:rgba(255,255,255,.78);
+    --btn-bg:#1a5e32; --btn-fg:#fff; --btn-hover:#134a27;
+    --nav-bg:rgba(143,192,99,.88);
+    --ticker-bg:rgba(255,255,255,.3);
+    --on-bg:rgba(20,89,42,.14); --on-line:rgba(20,89,42,.55);
+    --overlay:rgba(15,42,22,.55);
+    --modal-bg:#e4f2d0;
+    --err:#c2410c;
+    color-scheme:light;
+  }
+  /* GECE: açık tonlu mavi zemin, mavi tonlu sabit petek */
+  :root[data-theme="night"]{
+    --bg:#1f55e0;
+    --bg-grad:linear-gradient(180deg,#1747c4 0%,#3b78f5 100%);
+    --hex-op:.55;
+    --fg:#ffffff;
+    --muted:rgba(255,255,255,.82);
+    --dim:rgba(255,255,255,.66);
+    --line:rgba(255,255,255,.24);
+    --line-strong:rgba(255,255,255,.45);
+    --accent:#b9f6cb;
+    --card:rgba(6,24,92,.32);
+    --input-bg:rgba(6,24,92,.38);
+    --btn-bg:#ffffff; --btn-fg:#0f2f9e; --btn-hover:#e6eeff;
+    --nav-bg:rgba(23,71,196,.88);
+    --ticker-bg:rgba(6,24,92,.28);
+    --on-bg:rgba(185,246,203,.14); --on-line:rgba(185,246,203,.6);
+    --overlay:rgba(8,24,60,.65);
+    --modal-bg:#1a47b8;
+    --err:#ffd0b5;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;transition:background .3s,color .3s}
+
+  /* Sabit (kaydırmayla hareket etmeyen), hareketsiz altıgen petek.
+     Hücre boyutu: gerçek işçi arı peteği, düz kenardan düz kenara 5,4 mm. */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg-grad)}
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--hex-op);
+    background-size:5.4mm 9.643mm;
+  }
+  :root[data-theme="day"] body::after, :root:not([data-theme]) body::after{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23588f35' stroke-width='4'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23588f35' stroke-width='4'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="night"] body::after{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%238fb4ff' stroke-width='4'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%238fb4ff' stroke-width='4'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;gap:12px}
+  .logo{font-weight:700;letter-spacing:-.02em;font-size:15px}
+  .logo span{color:var(--dim)}
+  .nav-links{display:flex;gap:20px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+  .nav-links a:hover{color:var(--fg)}
+  .nav-cta{border:1px solid var(--line-strong);border-radius:999px;padding:8px 16px;color:var(--fg)!important;font-weight:600}
+  .theme-btn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line-strong);color:var(--fg);border-radius:999px;padding:7px 14px 7px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .15s,border-color .2s}
+  .theme-btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+  .theme-btn .ic{font-size:16px;line-height:1}
+  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}.nav-cta{display:none}}
+
+  /* HERO */
+  .hero{padding:80px 0 60px;text-align:center}
+  .eyebrow{font-size:11px;letter-spacing:.3em;color:var(--dim);margin-bottom:28px;text-transform:uppercase}
+  h1{font-size:clamp(38px,8vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:24px}
+  .sub{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:620px;margin:0 auto 36px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .chip{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);cursor:pointer;background:var(--card);font-family:inherit;transition:all .2s}
+  .chip:hover{color:var(--fg);border-color:var(--accent)}
+  .urlhint{margin-top:16px;font-size:13px;color:var(--dim);font-family:ui-monospace,Menlo,monospace;min-height:20px}
+  .urlhint b{color:var(--accent);font-weight:600}
+  .hero-ctas{margin-top:22px}
+  .btn-ghost{display:inline-block;border:1px solid var(--line-strong);background:var(--card);color:var(--fg);text-decoration:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;transition:border .2s}
+  .btn-ghost:hover{border-color:var(--accent)}
+
+  /* REZERVASYON KARTI */
+  .book{max-width:920px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;text-align:left;backdrop-filter:blur(8px)}
+  .book-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+  .seg{border:1px solid var(--line-strong);background:transparent;color:var(--muted);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+  .seg:hover{border-color:var(--accent);color:var(--fg)}
+  .seg.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+  .book-top .sp{flex:1}
+  .flex-ck{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
+  .flex-ck input{accent-color:var(--accent);width:16px;height:16px}
+  .grid-route{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
+  .fld label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 6px 4px}
+  .inp-wrap{position:relative}
+  .fld input[type=text],.fld input[type=date]{width:100%;background:var(--input-bg);border:1px solid var(--line-strong);border-radius:14px;padding:15px 16px;color:var(--fg);font-size:16px;outline:none;font-family:inherit;transition:border .2s}
+  .fld input:focus{border-color:var(--accent)}
+  .fld input::placeholder{color:var(--dim)}
+  .fld input.bad{border-color:var(--err)}
+  .codes{font-size:12px;color:var(--accent);margin:6px 0 0 6px;min-height:16px;font-weight:700;letter-spacing:.04em}
+  .swap{margin-top:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--input-bg);color:var(--fg);font-size:18px;cursor:pointer;transition:transform .25s,border-color .2s}
+  .swap:hover{border-color:var(--accent);transform:rotate(180deg)}
+  .grid-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+  .fld.off{opacity:.45;pointer-events:none}
+  .stepper{display:flex;align-items:center;justify-content:space-between;background:var(--input-bg);border:1px solid var(--line-strong);border-radius:14px;padding:6px}
+  .stepper button{width:40px;height:40px;border-radius:10px;border:0;background:var(--card);color:var(--fg);font-size:20px;cursor:pointer;font-family:inherit}
+  .stepper button:hover{background:var(--on-bg)}
+  .stepper span{font-size:15px;font-weight:600}
+  .modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .book-go{margin-top:16px;width:100%;background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:14px;padding:17px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;transition:transform .1s,background .2s}
+  .book-go:hover{background:var(--btn-hover)}
+  .book-go:active{transform:scale(.99)}
+  .book-msg{font-size:13px;margin-top:10px;min-height:18px;color:var(--dim)}
+  .book-msg.err{color:var(--err);font-weight:600}
+  @media(max-width:720px){
+    .grid-route{grid-template-columns:1fr}
+    .swap{margin:-2px auto -2px;transform:rotate(90deg)}
+    .swap:hover{transform:rotate(270deg)}
+    .grid-meta{grid-template-columns:1fr 1fr}
+    .grid-meta .fld:last-child{grid-column:1 / -1}
+  }
+
+  /* ÖNERİ LİSTESİ */
+  .dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:70;background:var(--modal-bg);border:1px solid var(--line-strong);border-radius:16px;padding:6px;max-height:340px;overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .dd-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:8px 10px 4px}
+  .opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;border-radius:10px}
+  .opt.act,.opt:hover{background:var(--on-bg)}
+  .opt .nm{font-size:15px;font-weight:600}
+  .opt .nm mark{background:transparent;color:var(--accent);font-weight:800}
+  .opt .sb{display:block;font-size:12px;color:var(--dim);font-weight:400}
+  .opt .cd{font-size:12px;color:var(--accent);font-weight:800;white-space:nowrap;text-align:right}
+  .opt .cd small{display:block;color:var(--dim);font-weight:500;font-size:11px}
+  .opt.man .nm{font-weight:500}
+
+  /* SONUÇLAR / TALEPLER */
+  .res-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;max-width:980px;margin:0 auto}
+  @media(max-width:820px){.res-grid{grid-template-columns:1fr}}
+  .res-h{font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  .res-route{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+  .res-meta{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .res-url{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--accent);font-weight:600;margin-bottom:16px}
+  .tag-demo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--dim);border:1px solid var(--line-strong);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .partners{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .partner{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--input-bg)}
+  .partner b{font-size:15px}
+  .pst{font-size:12px;font-weight:700;color:var(--dim);border:1px dashed var(--line-strong);border-radius:999px;padding:3px 12px;white-space:nowrap}
+  .pst.live{color:var(--accent);border:1px solid var(--on-line);background:var(--on-bg)}
+  .res-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .res-form input{flex:1;min-width:200px;background:var(--input-bg);border:1px solid var(--line-strong);border-radius:12px;padding:14px 16px;color:var(--fg);font-size:15px;outline:none;font-family:inherit}
+  .res-form input:focus{border-color:var(--accent)}
+  .res-form button{background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:12px;padding:14px 22px;font-weight:700;cursor:pointer;font-family:inherit}
+  .trip{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;background:var(--input-bg)}
+  .trip .tr{font-weight:700;font-size:14.5px}
+  .trip .ts{font-size:12.5px;color:var(--dim)}
+  .trip button{background:transparent;border:1px solid var(--line-strong);color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+  .trip button:hover{border-color:var(--err);color:var(--err)}
+
+  /* TICKER */
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ticker-bg);padding:18px 0;overflow:hidden;white-space:nowrap}
+  .ticker-track{display:inline-flex;gap:48px;animation:marquee 40s linear infinite;padding-left:24px}
+  .ticker-track span{font-size:14px;color:var(--muted)}
+  .ticker-track b{color:var(--fg);font-weight:700}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section.block{padding:96px 0}
+  section.tight{padding:64px 0}
+  h2{font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-.02em;text-align:center;margin-bottom:12px}
+  .kicker{font-size:12px;letter-spacing:.3em;color:var(--dim);text-align:center;text-transform:uppercase;margin-bottom:16px}
+  .section-sub{text-align:center;color:var(--muted);font-size:15px;margin:0 auto 56px;max-width:560px}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:26px;transition:border .2s,transform .2s}
+  .step:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .step .n{font-size:12px;color:var(--dim);letter-spacing:.15em;margin-bottom:16px}
+  .step .t{font-size:17px;font-weight:600;margin-bottom:10px}
+  .step .d{font-size:14px;color:var(--muted);line-height:1.55}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:820px;margin:0 auto}
+  @media(max-width:620px){.why-grid{grid-template-columns:1fr}}
+
+  /* PRICE DROP */
+  .pd{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;max-width:960px;margin:0 auto}
+  @media(max-width:820px){.pd{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:28px}
+  .panel .lbl{font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  .route{font-size:22px;font-weight:700;margin:6px 0 14px}
+  .price{display:flex;align-items:baseline;gap:14px}
+  .price .now{font-size:60px;font-weight:800;letter-spacing:-.04em;color:var(--accent)}
+  .price .old{font-size:22px;color:var(--dim);text-decoration:line-through}
+  .badge{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--accent);border:1px solid var(--on-line);background:var(--on-bg);padding:4px 12px;border-radius:999px}
+  .badge.none{color:var(--dim);border-color:var(--line);background:transparent}
+  input[type=range]{width:100%;margin:26px 0 8px;accent-color:var(--accent)}
+  .ppl{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);gap:10px;flex-wrap:wrap}
+  .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:16px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .ladder{display:flex;flex-direction:column;gap:8px}
+  .rung{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:13px 18px;transition:all .2s}
+  .rung .count{color:var(--muted);font-size:14px}
+  .rung .pct{font-weight:700;font-size:14px;color:var(--muted)}
+  .rung.on{border-color:var(--on-line);background:var(--on-bg)}
+  .rung.on .count{color:var(--fg)}
+  .rung.on .pct{color:var(--accent)}
+  .fine{font-size:12.5px;color:var(--dim);margin-top:14px;line-height:1.6}
+
+  /* TRANSPORT */
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:22px}
+  .mode{border:1px solid var(--line-strong);border-radius:999px;padding:12px 22px;font-size:14px;color:var(--muted);background:var(--card);cursor:pointer;font-family:inherit;transition:all .2s}
+  .mode:hover{border-color:var(--accent);color:var(--fg)}
+  .mode.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg);font-weight:600}
+  .tpanel{max-width:620px;margin:0 auto;text-align:center;color:var(--muted);font-size:16px;min-height:52px}
+
+  /* LETSAI */
+  .letsai{max-width:720px;margin:0 auto}
+  .letsai-box{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:32px}
+  .letsai-box h3{font-size:22px;font-weight:700;margin-bottom:20px}
+  .letsai-row{display:flex;gap:10px}
+  .letsai-row input{flex:1;min-width:0;background:var(--input-bg);border:1px solid var(--line-strong);border-radius:12px;padding:14px 18px;color:var(--fg);font-size:15px;outline:none;font-family:inherit}
+  .letsai-row input:focus{border-color:var(--accent)}
+  .letsai-row input::placeholder{color:var(--dim)}
+  .letsai-row button{background:var(--btn-bg);color:var(--btn-fg);border:none;border-radius:12px;padding:14px 22px;font-weight:700;cursor:pointer;font-family:inherit}
+  .qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .letsai-answer{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:14px;color:var(--fg);font-size:15px;line-height:1.6;display:none;background:var(--input-bg)}
+  @media(max-width:520px){.letsai-row{flex-direction:column}}
+
+  /* REVENUE */
+  .rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:900px;margin:0 auto}
+  .rev div{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px;text-align:center;font-weight:600;font-size:15px}
+  .rev small{display:block;color:var(--dim);font-weight:400;font-size:12.5px;margin-top:2px}
+
+  /* CTA */
+  .cta{text-align:center;padding:100px 0}
+  .cta h2{margin-bottom:20px}
+  .cta .btn{display:inline-block;background:var(--btn-bg);color:var(--btn-fg);padding:18px 40px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,background .2s}
+  .cta .btn:hover{background:var(--btn-hover);transform:translateY(-1px)}
+  .cta .after{margin-top:20px;color:var(--dim);font-size:13px;font-style:italic}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);background:var(--ticker-bg);padding:48px 0;text-align:center;color:var(--dim);font-size:13px}
+  .tier1{font-size:17px;font-weight:700;color:var(--fg);letter-spacing:.02em}
+  .tier2{font-size:14px;font-weight:600;color:var(--muted);margin-top:4px}
+  .tier3{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--accent);border:1px solid var(--on-line);background:var(--on-bg);padding:6px 16px;border-radius:999px;letter-spacing:.02em}
+  footer .pay{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 4px}
+  footer .pay span{border:1px solid var(--line-strong);background:var(--card);color:var(--fg);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700}
+  footer .links{display:flex;justify-content:center;gap:22px;margin:22px 0 6px;flex-wrap:wrap}
+  footer .links a{color:var(--muted);text-decoration:none;font-size:12.5px}
+  footer .links a:hover{color:var(--fg)}
+  footer .entity{margin-top:18px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+  footer .legal{max-width:580px;margin:14px auto 0;font-size:12px;line-height:1.6;color:var(--dim)}
+  footer .urls{margin-top:16px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--dim)}
+  footer .copy{margin-top:16px;color:var(--dim);font-size:12px}
+
+  /* MODAL */
+  .m-ov{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+  .m-box{background:var(--modal-bg);color:var(--fg);border:1px solid var(--line-strong);border-radius:20px;padding:36px;max-width:440px;width:100%}
+  .m-kick{font-size:11px;letter-spacing:.3em;color:var(--dim);margin-bottom:14px}
+  .m-box h3{font-size:24px;font-weight:700;margin-bottom:6px}
+  .m-txt{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:22px}
+  .m-primary{width:100%;background:var(--btn-bg);color:var(--btn-fg);border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+  .m-done{text-align:center;padding:20px 0}
+  .m-done .ck{font-size:44px;margin-bottom:16px;color:var(--accent)}
+  .m-done .m-primary{width:auto;padding:12px 24px}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.reveal{opacity:1;transform:none;transition:none}.swap{transition:none}}
+
+  /* ---- LOGO (eşit altıgen) ---- */
+  .logo{display:inline-flex;align-items:center;gap:8px}
+  .logo svg{width:24px;height:26px;flex:none}
+  /* ---- ALT ÇEKMECE (yasal metinler) ---- */
+  .lg-ov{position:fixed;inset:0;background:var(--overlay);z-index:2147483646;display:none;align-items:flex-end;justify-content:center}
+  .lg-ov.open{display:flex}
+  .lg-sheet{background:var(--modal-bg);color:var(--fg);width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 22px 28px;border:1px solid var(--line-strong)}
+  .lg-sheet h3{font-size:19px;margin-bottom:10px}
+  .lg-sheet h4{font-size:14px;margin:14px 0 4px}
+  .lg-sheet p,.lg-sheet li{font-size:14px;line-height:1.65;color:var(--muted)}
+  .lg-sheet ul{padding-left:18px}
+  .lg-x{float:right;background:var(--card);border:1px solid var(--line-strong);color:var(--fg);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+  .lg-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 4px}
+  .lg-chips button{font:inherit;font-size:12.5px;font-weight:600;color:var(--fg);background:var(--card);border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;cursor:pointer}
+  /* ---- GERİ BİLDİRİM ---- */
+  .fb{max-width:640px;margin:0 auto}
+  .fb-top{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .fb-btn{font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:var(--card);border:1px solid var(--line-strong);border-radius:999px;padding:11px 20px;cursor:pointer;transition:all .2s}
+  .fb-btn:hover{border-color:var(--accent)}
+  .fb-btn.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+  .fb-btn small{opacity:.8;font-weight:600;margin-left:4px}
+  .fb textarea{width:100%;margin-top:12px;min-height:84px;resize:vertical;background:var(--input-bg);border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;color:var(--fg);font:inherit;font-size:15px;outline:none}
+  .fb textarea:focus{border-color:var(--accent)}
+  .fb-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .fb-row .cnt{font-size:12px;color:var(--dim)}
+  .fb-send{font:inherit;font-weight:800;font-size:14px;background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
+  .fb-send[disabled]{opacity:.6}
+  .fb-msg{font-size:13px;margin-top:8px;min-height:18px;color:var(--dim)}
+  .fb-msg.err{color:var(--err);font-weight:600}
+  .fb-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .fb-item{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--input-bg);font-size:14px;color:var(--fg)}
+  .fb-item i{font-style:normal;font-size:12px;color:var(--dim);display:block;margin-bottom:2px}
+  .fb-note{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.6;text-align:center}
+  .gift{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:620px){.gift{grid-template-columns:1fr}}
+  .gift .g{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;text-align:center}
+  .gift .g b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--accent)}
+  .gift .g span{font-size:13.5px;color:var(--muted)}
+  .gift-go{display:block;margin:20px auto 0;font:inherit;font-weight:800;font-size:15px;background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:999px;padding:14px 30px;cursor:pointer}
+  .grid-meta .fld,.grid-route .fld{min-width:0}
+  .fld input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
+  .pwa-bar{left:auto!important;right:12px!important;transform:none!important;bottom:72px!important;max-width:calc(100vw - 24px)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><svg viewBox="0 0 52 60" aria-hidden="true"><polygon points="26,1 51,15.5 51,44.5 26,59 1,44.5 1,15.5" fill="#14592a"/><polygon points="26,6 46.5,18 46.5,42 26,54 5.5,42 5.5,18" fill="#8fc063"/><polygon points="26,11 42,20.3 42,39.7 26,49 10,39.7 10,20.3" fill="#1a5e32"/><path d="M37 17.5 25 29.5l-3-1.5-4 1 6 4.5-1.2 5.8 2.2 2.2 3.3-5.5 5.7 3.2 1-4-4.5-3 8.5-8.2z" fill="#fff" transform="translate(-3 -3)"/></svg><span style="color:inherit">LetsGoTo</span><span>.travel</span></div>
+    <div class="nav-links">
+      <a href="#book">Rezervasyon</a>
+      <a href="#how">Nasıl çalışır</a>
+      <a href="#price">Fiyat</a>
+      <a href="#feedback">Yorumlar</a>
+      <a href="#letsai">LetsAI</a>
+      <a href="#join" class="nav-cta" onclick="focusSearch(event)">JOIN A PRICE DROP</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Gündüz / gece modunu değiştir">
+        <span class="ic" id="themeIc">🌙</span><span id="themeTxt">Gece</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Travel Demand Marketplace</p>
+    <h1>Where do you<br/>want to go?</h1>
+    <p class="sub">Find people going there. Grow the demand.<br/>Unlock a better price.</p>
+
+    <!-- REZERVASYON KARTI -->
+    <form class="book" id="book" autocomplete="off" novalidate>
+      <div class="book-top">
+        <button type="button" class="seg on" data-trip="oneway">Tek yön</button>
+        <button type="button" class="seg" data-trip="round">Gidiş - dönüş</button>
+        <span class="sp"></span>
+        <label class="flex-ck"><input type="checkbox" id="flex" /> Tarihim esnek (±3 gün)</label>
+      </div>
+
+      <div class="grid-route">
+        <div class="fld">
+          <label for="fromInput">Nereden gidiyorsun?</label>
+          <div class="inp-wrap">
+            <input type="text" id="fromInput" placeholder="Şehir veya havalimanı" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromDd" />
+            <div class="dd" id="fromDd" role="listbox" hidden></div>
+          </div>
+          <div class="codes" id="fromCodes"></div>
+        </div>
+
+        <button type="button" class="swap" id="swap" aria-label="Çıkış ve varışı değiştir" title="Değiştir">⇄</button>
+
+        <div class="fld">
+          <label for="toInput">Nereye gidiyorsun?</label>
+          <div class="inp-wrap">
+            <input type="text" id="toInput" placeholder="Şehir veya havalimanı" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="toDd" />
+            <div class="dd" id="toDd" role="listbox" hidden></div>
+          </div>
+          <div class="codes" id="toCodes"></div>
+        </div>
+      </div>
+
+      <div class="grid-meta">
+        <div class="fld">
+          <label for="dateGo">Gidiş tarihi</label>
+          <input type="date" id="dateGo" />
+        </div>
+        <div class="fld off" id="retFld">
+          <label for="dateBack">Dönüş tarihi</label>
+          <input type="date" id="dateBack" />
+        </div>
+        <div class="fld">
+          <label>Yolcu</label>
+          <div class="stepper">
+            <button type="button" id="paxMinus" aria-label="Yolcu azalt">−</button>
+            <span id="paxTxt">1 yolcu</span>
+            <button type="button" id="paxPlus" aria-label="Yolcu artır">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modes" id="bookModes" aria-label="Ulaşım türü"></div>
+
+      <button type="submit" class="book-go">FIND YOUR DESTINATION</button>
+      <div class="book-msg" id="bookMsg" role="status"></div>
+    </form>
+
+    <div class="chips" id="chips">
+      <button class="chip" type="button" data-from="London" data-to="Istanbul">London → Istanbul</button>
+      <button class="chip" type="button" data-from="Paris" data-to="Istanbul">Paris → Istanbul</button>
+      <button class="chip" type="button" data-from="Istanbul" data-to="London">İstanbul → Londra</button>
+      <button class="chip" type="button" data-from="Berlin" data-to="Istanbul">Berlin → Istanbul</button>
+      <button class="chip" type="button" data-from="Istanbul" data-to="Dubai">İstanbul → Dubai</button>
+    </div>
+    <div class="urlhint" id="urlhint"></div>
+    <div class="hero-ctas"><a href="#price" class="btn-ghost">Price Drop'u dene</a></div>
+  </div>
+</header>
+
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- SONUÇ + TALEPLERİM -->
+<section class="block" id="results" hidden style="padding-top:64px;padding-bottom:40px">
+  <div class="wrap">
+    <div class="res-grid">
+      <div class="panel" id="resPanel" hidden></div>
+      <div class="panel" id="tripsPanel" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <p class="kicker">Nasıl çalışır</p>
+    <h2>Tek talep, tek fiyat.</h2>
+    <p class="section-sub">Herkes kendi yolculuğunda kalır; biz aynı hedefe giden talebi birleştiririz. On kişilik bir aile de, tek başına giden de aynı havuzda buluşur.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><div class="t">Rotanı seç</div><div class="d">Çıkış ve varış noktasını yaz, listeden seç. Gidiş tarihin yarın da olabilir, aylar sonra da.</div></div>
+      <div class="step reveal"><div class="n">02</div><div class="t">Talebe katıl</div><div class="d">Aynı rotaya aynı dönemde gidenlerle aynı havuzdasın. E-postanı bırakman yeter.</div></div>
+      <div class="step reveal"><div class="n">03</div><div class="t">Havuz büyüsün</div><div class="d">Talep arttıkça havayolu ve partnerlerden daha iyi fiyat açılır.</div></div>
+      <div class="step reveal"><div class="n">04</div><div class="t">Fiyat düşsün</div><div class="d">LetsGo PriceDrop devreye girer. Seviye atlandığında sana haber veririz. Biri son anda vazgeçse bile fiyat korunur.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="price">
+  <div class="wrap">
+    <p class="kicker">Price Drop Engine</p>
+    <h2>Havuzu büyüt, fiyatı düşür.</h2>
+    <p class="section-sub">Çubuğu kaydır, talep büyüdükçe fiyatın nasıl düştüğünü gör. Oranlar örnektir; gerçek avantaj partner teklifleriyle belirlenir.</p>
+
+    <div class="pd">
+      <div class="panel">
+        <div class="lbl">Demand pool</div>
+        <div class="route">London → Istanbul</div>
+        <div class="price"><span class="now" id="now">€200</span><span class="old" id="old">€200</span></div>
+        <span class="badge none" id="badge">Havuz büyüdükçe fiyat düşer</span>
+        <input type="range" id="slider" min="1" max="100" value="1" aria-label="Havuzdaki kişi sayısı" />
+        <div class="ppl"><span><b id="cnt">1</b> kişi havuzda</span><span id="nextinfo"></span></div>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+      <div class="panel">
+        <div class="lbl" style="margin-bottom:14px">Fiyat merdiveni</div>
+        <div class="ladder" id="ladder"></div>
+        <p class="fine">İndirimler havayolu / tedarikçi desteği ve partner katkısıyla finanse edilir. Avantajlar partner tekliflerine bağlıdır ve garanti edilmez.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="transport">
+  <div class="wrap">
+    <p class="kicker">Ulaşım</p>
+    <h2>Her yoldan, tek havuz.</h2>
+    <p class="section-sub" style="margin-bottom:32px">Uçaktan feribota her mod havuzda. Nasıl gitmek istediğini seç, o moddaki havuza katıl.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="tpanel" id="tpanel"></div>
+  </div>
+</section>
+
+<section class="block" id="letsai">
+  <div class="wrap">
+    <p class="kicker">LetsAI</p>
+    <h2>Nereye gitmek istiyorsun?</h2>
+    <p class="section-sub">Seyahat talebini, rotanı, ulaşım modunu ve fiyat fırsatlarını analiz eden zekâ katmanı.</p>
+    <div class="letsai">
+      <div class="letsai-box">
+        <h3>LetsAI'ye sor</h3>
+        <div class="letsai-row">
+          <input id="aiq" type="text" placeholder="Mesela: Temmuzda ucuza kaçabilir miyim?" />
+          <button onclick="askAI()">SOR</button>
+        </div>
+        <div class="qs" id="qs">
+          <button class="chip" type="button">Temmuzda ucuza kaçabilir miyim?</button>
+          <button class="chip" type="button">Trenle gidilir mi?</button>
+          <button class="chip" type="button">Tokyo havuzu nasıl?</button>
+        </div>
+        <div class="letsai-answer" id="aians"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <p class="kicker">Gelir modeli</p>
+    <h2>Katılım ücretsiz.</h2>
+    <p class="section-sub" style="margin-bottom:36px">Gelir partnerlerden gelir. Uçuşla başlıyoruz, sonra her şey eklenir.</p>
+    <div class="rev">
+      <div>Ulaşım<small>havayolu · tren · feribot</small></div>
+      <div>Otel<small>affiliate</small></div>
+      <div>Transfer<small>affiliate</small></div>
+      <div>eSIM<small>affiliate</small></div>
+      <div>Sigorta<small>affiliate</small></div>
+      <div>Aktivite<small>affiliate</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="gift">
+  <div class="wrap">
+    <p class="kicker">Atlas Puan</p>
+    <h2>Davet et, puan kazan.</h2>
+    <p class="section-sub">Davet ettiğin kişi katılınca ikiniz de <b>50 Atlas Puan</b> kazanırsınız. Puanlar Atlasverse ağındaki platformlarda ortak çalışır.</p>
+    <div class="gift">
+      <div class="g reveal"><b>50</b><span>puan, her onaylı davet için (ikinize de)</span></div>
+      <div class="g reveal"><b>350</b><span>puan = 1 ay ücretsiz Atlasverse Pro üyeliği (30 günde 7 davet)</span></div>
+      <div class="g reveal"><b>1000</b><span>puan = 3 ay ücretsiz Atlasverse Pro üyeliği (90 günde 20 davet)</span></div>
+    </div>
+    <button type="button" class="gift-go" id="giftGo">🎁 Davet Et</button>
+    <p class="fb-note">Puanın nakit değeri yoktur, devredilemez ve kazanıldığı tarihten itibaren 12 ay geçerlidir. Puanlar hesaplar açılınca kullanıma geçer. <a href="https://atlasverse.co.uk/puan-sartlari/" target="_blank" rel="noopener" style="color:inherit">Puan şartları</a></p>
+  </div>
+</section>
+
+<section class="block" id="feedback" style="padding-top:32px">
+  <div class="wrap">
+    <p class="kicker">Yolcu yorumları</p>
+    <h2>Fikir nasıl?</h2>
+    <p class="section-sub" style="margin-bottom:28px">LetsGoTo.travel'i nasıl buldun? Tek dokunuşla oy ver, istersen kısa bir yorum bırak.</p>
+    <div class="fb" id="fbSite"></div>
+  </div>
+</section>
+
+<section class="cta" id="join">
+  <div class="wrap">
+    <h2>Let's go.</h2>
+    <p class="section-sub" style="margin-bottom:36px;">Hedefini seç. Talebi büyüt. Fiyatı düşür.</p>
+    <a href="#top" class="btn" onclick="focusSearch(event)">JOIN A PRICE DROP</a>
+    <p class="after">Ücretsiz katılım. Sadece işine yarayan haberler. İstediğin an ayrılabilirsin.</p>
+  </div>
+</section>
+
+<section class="tight" id="why-honeycomb">
+  <div class="wrap">
+    <p class="kicker">Tasarım felsefemiz</p>
+    <h2>Arka planda neden petek var?</h2>
+    <p class="section-sub" style="margin-bottom:36px">Petek tesadüf değil. İki özel nedenle seçtik.</p>
+    <div class="why-grid">
+      <div class="step reveal">
+        <div class="n">01 · EMEK</div>
+        <div class="t">Arının emeğine saygı</div>
+        <div class="d">Arı peteği, doğanın en akıllı ve en düzenli yapılarından biri: az malzemeyle çok iş görür, her hücre bir emeğin ürünüdür. Ekosistemimizin her sayfasında bu emek anlayışını hatırlatıyoruz.</div>
+      </div>
+      <div class="step reveal">
+        <div class="n">02 · GÖZ KONFORU</div>
+        <div class="t">Göze rahat, sabit bir doku</div>
+        <div class="d">Petek sayfayla birlikte kaymaz, hareket etmez; sakin ve düzenli bir zemin sunar. Okurken gözü yormasın diye seçtik. Hücre boyutu gerçek işçi arı peteği ölçüsünde: 5,4 mm.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <!-- Üç kademeli hiyerarşi: Atlasverse → DigitaliaGroup → Powered by Dorydat Technologies -->
+    <div class="tier1">Atlasverse</div>
+    <div class="tier2">DigitaliaGroup</div>
+    <div class="tier3">Powered by Dorydat Technologies</div>
+
+
+    <div class="links">
+      <a href="#book">Rezervasyon</a>
+      <a href="#how">Nasıl çalışır</a>
+      <a href="#price">Fiyat</a>
+      <a href="#transport">Ulaşım</a>
+    </div>
+
+    <p class="entity">
+      AtlasVerse Digitalia Group Ltd · Şirket No: 17450225<br/>
+      Kayıtlı Ofis: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom<br/>
+      İletişim: <a href="mailto:atlas@atlasverse.co.uk" style="color:inherit">atlas@atlasverse.co.uk</a>
+    </p>
+    <div class="lg-chips">
+      <button type="button" data-lg="gizlilik">Gizlilik</button>
+      <button type="button" data-lg="sartlar">Kullanım şartları</button>
+      <button type="button" data-lg="affiliate">Affiliate bilgisi</button>
+      <button type="button" data-lg="puan">Puan şartları</button>
+    </div>
+    <p class="legal">
+      LetsGoTo.travel bir seyahat acentesi ya da tur organizatörü değildir; bilet satmaz ve ödeme almaz. Fiyat avantajları partner tekliflerine bağlıdır ve garanti edilmez.
+    </p>
+    <p class="urls">letsgoto.travel/istanbul · letsgoto.travel/london-to-istanbul</p>
+    <p class="copy">© 2026 LetsGoTo.travel. Tüm hakları saklıdır.</p>
+  </div>
+</footer>
+
+<div class="lg-ov" id="lgOv" aria-hidden="true"><div class="lg-sheet" id="lgSheet" role="dialog" aria-modal="true"></div></div>
+<script>
+  /* =====================================================================
+     CONFIG
+     ===================================================================== */
+  // Boş bırakırsan demo modu çalışır (talepler tarayıcıda saklanır).
+  // Gerçek API için doldur: '/api/reservations', '/api/join', '/api/letsai'
+  const BOOKING_ENDPOINT = '';
+  const JOIN_ENDPOINT = '';
+  const LETSAI_ENDPOINT = '';
+
+  /* ---------- TEMA (GÜNDÜZ / GECE) ---------- */
+  const root = document.documentElement;
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    const night = t === 'night';
+    document.getElementById('themeIc').textContent = night ? '☀️' : '🌙';
+    document.getElementById('themeTxt').textContent = night ? 'Gündüz' : 'Gece';
+    document.getElementById('themeBtn').setAttribute('aria-pressed', night ? 'true' : 'false');
+    document.getElementById('themeColor').setAttribute('content', night ? '#1f55e0' : '#8fc063');
+  }
+  applyTheme(root.getAttribute('data-theme') === 'night' ? 'night' : 'day');
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+    applyTheme(next);
+    try { localStorage.setItem('lgt-theme', next); } catch(e){}
+  });
+
+  /* =====================================================================
+     YER VERİSİ  —  tr | en | ülke | havalimanı kodları | anahtar kelimeler | tür
+     tür: a = havalimanı olan şehir, g = kara / ray noktası (otobüs · tren)
+     Liste büyüdükçe buraya satır eklemek yeterli.
+     ===================================================================== */
+  const PLACES_RAW = `
+İstanbul|Istanbul|Türkiye|IST,SAW|boğaz bosphorus sabiha gökçen|a
+Londra|London|Birleşik Krallık|LHR,LGW,STN,LTN,LCY|heathrow gatwick stansted luton london city|a
+Paris|Paris|Fransa|CDG,ORY,BVA|charles de gaulle orly beauvais|a
+İzmir|Izmir|Türkiye|ADB|adnan menderes|a
+Ankara|Ankara|Türkiye|ESB|esenboğa|a
+Antalya|Antalya|Türkiye|AYT||a
+Berlin|Berlin|Almanya|BER|brandenburg|a
+Dubai|Dubai|BAE|DXB,DWC|al maktoum|a
+Roma|Rome|İtalya|FCO,CIA|fiumicino ciampino|a
+Amsterdam|Amsterdam|Hollanda|AMS|schiphol|a
+Madrid|Madrid|İspanya|MAD|barajas|a
+Barselona|Barcelona|İspanya|BCN|el prat|a
+New York|New York|ABD|JFK,EWR,LGA|newark laguardia|a
+Bodrum|Bodrum|Türkiye|BJV|milas muğla|a
+Dalaman|Dalaman|Türkiye|DLM|muğla fethiye marmaris|a
+Trabzon|Trabzon|Türkiye|TZX||a
+Adana|Adana|Türkiye|ADA||a
+Gaziantep|Gaziantep|Türkiye|GZT||a
+Kayseri|Kayseri|Türkiye|ASR||a
+Nevşehir Kapadokya|Cappadocia|Türkiye|NAV,ASR|kapadokya göreme|a
+Konya|Konya|Türkiye|KYA||a
+Samsun|Samsun|Türkiye|SZF|çarşamba|a
+Van|Van|Türkiye|VAN||a
+Diyarbakır|Diyarbakir|Türkiye|DIY||a
+Erzurum|Erzurum|Türkiye|ERZ||a
+Hatay|Hatay|Türkiye|HTY|antakya|a
+Mardin|Mardin|Türkiye|MQM||a
+Şanlıurfa|Sanliurfa|Türkiye|GNY|urfa gap|a
+Malatya|Malatya|Türkiye|MLX||a
+Elazığ|Elazig|Türkiye|EZS||a
+Sivas|Sivas|Türkiye|VAS||a
+Kars|Kars|Türkiye|KSY||a
+Denizli|Denizli|Türkiye|DNZ|pamukkale çardak|a
+Isparta|Isparta|Türkiye|ISE|süleyman demirel|a
+Rize-Artvin|Rize-Artvin|Türkiye|RZV||a
+Ordu-Giresun|Ordu-Giresun|Türkiye|OGU||a
+Çanakkale|Canakkale|Türkiye|CKZ||a
+Tekirdağ|Tekirdag|Türkiye|TEQ|çorlu|a
+Bursa|Bursa|Türkiye|YEI|yenişehir|a
+Eskişehir|Eskisehir|Türkiye|AOE||a
+Edirne|Edirne|Türkiye||trakya kapıkule|g
+Lüleburgaz|Luleburgaz|Türkiye||kırklareli trakya|g
+İzmit|Izmit|Türkiye||kocaeli gebze|g
+Manchester|Manchester|Birleşik Krallık|MAN||a
+Birmingham|Birmingham|Birleşik Krallık|BHX||a
+Edinburgh|Edinburgh|Birleşik Krallık|EDI|iskoçya scotland|a
+Glasgow|Glasgow|Birleşik Krallık|GLA|iskoçya scotland|a
+Liverpool|Liverpool|Birleşik Krallık|LPL||a
+Bristol|Bristol|Birleşik Krallık|BRS||a
+Newcastle|Newcastle|Birleşik Krallık|NCL||a
+Leeds|Leeds|Birleşik Krallık|LBA|bradford|a
+Belfast|Belfast|Birleşik Krallık|BFS,BHD|kuzey irlanda|a
+Cardiff|Cardiff|Birleşik Krallık|CWL|galler wales|a
+Dublin|Dublin|İrlanda|DUB||a
+Cork|Cork|İrlanda|ORK||a
+Lüksemburg|Luxembourg|Lüksemburg|LUX|findel|a
+Lizbon|Lisbon|Portekiz|LIS|lisboa|a
+Porto|Porto|Portekiz|OPO||a
+Münih|Munich|Almanya|MUC|münchen|a
+Frankfurt|Frankfurt|Almanya|FRA||a
+Hamburg|Hamburg|Almanya|HAM||a
+Düsseldorf|Dusseldorf|Almanya|DUS||a
+Köln|Cologne|Almanya|CGN|köln bonn|a
+Stuttgart|Stuttgart|Almanya|STR||a
+Rotterdam|Rotterdam|Hollanda|RTM||a
+Brüksel|Brussels|Belçika|BRU,CRL|charleroi|a
+Zürih|Zurich|İsviçre|ZRH||a
+Cenevre|Geneva|İsviçre|GVA||a
+Viyana|Vienna|Avusturya|VIE|wien|a
+İnnsbruck|Innsbruck|Avusturya|INN||a
+Milano|Milan|İtalya|MXP,LIN,BGY|malpensa linate bergamo|a
+Venedik|Venice|İtalya|VCE||a
+Napoli|Naples|İtalya|NAP||a
+Floransa|Florence|İtalya|FLR||a
+Bologna|Bologna|İtalya|BLQ||a
+Torino|Turin|İtalya|TRN||a
+Valensiya|Valencia|İspanya|VLC||a
+Sevilla|Seville|İspanya|SVQ||a
+Malaga|Malaga|İspanya|AGP||a
+Palma de Mallorca|Palma de Mallorca|İspanya|PMI|mayorka|a
+İbiza|Ibiza|İspanya|IBZ||a
+Lyon|Lyon|Fransa|LYS||a
+Nice|Nice|Fransa|NCE|côte d'azur|a
+Marsilya|Marseille|Fransa|MRS||a
+Bordo|Bordeaux|Fransa|BOD||a
+Toulouse|Toulouse|Fransa|TLS||a
+Atina|Athens|Yunanistan|ATH||a
+Selanik|Thessaloniki|Yunanistan|SKG||a
+Girit Iraklion|Heraklion|Yunanistan|HER|crete|a
+Prag|Prague|Çekya|PRG||a
+Varşova|Warsaw|Polonya|WAW||a
+Krakov|Krakow|Polonya|KRK||a
+Budapeşte|Budapest|Macaristan|BUD||a
+Bükreş|Bucharest|Romanya|OTP||a
+Sofya|Sofia|Bulgaristan|SOF||a
+Belgrad|Belgrade|Sırbistan|BEG||a
+Zagreb|Zagreb|Hırvatistan|ZAG||a
+Saraybosna|Sarajevo|Bosna-Hersek|SJJ||a
+Üsküp|Skopje|Kuzey Makedonya|SKP||a
+Tiran|Tirana|Arnavutluk|TIA||a
+Podgorica|Podgorica|Karadağ|TGD||a
+Kopenhag|Copenhagen|Danimarka|CPH||a
+Stokholm|Stockholm|İsveç|ARN||a
+Oslo|Oslo|Norveç|OSL||a
+Helsinki|Helsinki|Finlandiya|HEL||a
+Reykjavik|Reykjavik|İzlanda|KEF||a
+Moskova|Moscow|Rusya|SVO,DME,VKO||a
+St. Petersburg|Saint Petersburg|Rusya|LED|leningrad|a
+Kiev|Kyiv|Ukrayna|KBP|kyiv|a
+Tiflis|Tbilisi|Gürcistan|TBS||a
+Bakü|Baku|Azerbaycan|GYD||a
+Erivan|Yerevan|Ermenistan|EVN||a
+Lefkoşa Ercan|Nicosia Ercan|KKTC|ECN|kıbrıs cyprus|a
+Larnaka|Larnaca|Güney Kıbrıs|LCA|kıbrıs cyprus|a
+Valletta Malta|Valletta Malta|Malta|MLA||a
+Doha|Doha|Katar|DOH||a
+Abu Dabi|Abu Dhabi|BAE|AUH||a
+Riyad|Riyadh|Suudi Arabistan|RUH||a
+Cidde|Jeddah|Suudi Arabistan|JED|mekke|a
+Medine|Medina|Suudi Arabistan|MED||a
+Kuveyt|Kuwait City|Kuveyt|KWI||a
+Bahreyn|Bahrain|Bahreyn|BAH|manama|a
+Maskat|Muscat|Umman|MCT|muskat|a
+Amman|Amman|Ürdün|AMM||a
+Beyrut|Beirut|Lübnan|BEY||a
+Tel Aviv|Tel Aviv|İsrail|TLV||a
+Tahran|Tehran|İran|IKA||a
+Kahire|Cairo|Mısır|CAI||a
+Şarm El-Şeyh|Sharm El Sheikh|Mısır|SSH||a
+Hurgada|Hurghada|Mısır|HRG||a
+Kazablanka|Casablanca|Fas|CMN||a
+Marakeş|Marrakech|Fas|RAK||a
+Tunus|Tunis|Tunus|TUN||a
+Cezayir|Algiers|Cezayir|ALG||a
+Lagos|Lagos|Nijerya|LOS||a
+Nairobi|Nairobi|Kenya|NBO||a
+Johannesburg|Johannesburg|Güney Afrika|JNB||a
+Cape Town|Cape Town|Güney Afrika|CPT|kapstadt|a
+Addis Ababa|Addis Ababa|Etiyopya|ADD||a
+Zanzibar|Zanzibar|Tanzanya|ZNZ||a
+Male|Male|Maldivler|MLE|maldives|a
+Tokyo|Tokyo|Japonya|HND,NRT|haneda narita|a
+Osaka|Osaka|Japonya|KIX||a
+Seul|Seoul|Güney Kore|ICN,GMP|incheon gimpo|a
+Pekin|Beijing|Çin|PEK,PKX|beijing|a
+Şanghay|Shanghai|Çin|PVG,SHA|shanghai|a
+Hong Kong|Hong Kong|Hong Kong|HKG||a
+Singapur|Singapore|Singapur|SIN||a
+Bangkok|Bangkok|Tayland|BKK,DMK||a
+Kuala Lumpur|Kuala Lumpur|Malezya|KUL||a
+Cakarta|Jakarta|Endonezya|CGK||a
+Bali Denpasar|Bali Denpasar|Endonezya|DPS||a
+Manila|Manila|Filipinler|MNL||a
+Hanoi|Hanoi|Vietnam|HAN||a
+Ho Chi Minh|Ho Chi Minh City|Vietnam|SGN|saygon|a
+Delhi|Delhi|Hindistan|DEL||a
+Mumbai|Mumbai|Hindistan|BOM|bombay|a
+Karaçi|Karachi|Pakistan|KHI||a
+İslamabad|Islamabad|Pakistan|ISB||a
+Lahor|Lahore|Pakistan|LHE||a
+Dakka|Dhaka|Bangladeş|DAC||a
+Taşkent|Tashkent|Özbekistan|TAS||a
+Almatı|Almaty|Kazakistan|ALA||a
+Astana|Astana|Kazakistan|NQZ||a
+Los Angeles|Los Angeles|ABD|LAX||a
+Chicago|Chicago|ABD|ORD||a
+Miami|Miami|ABD|MIA||a
+San Francisco|San Francisco|ABD|SFO||a
+Washington|Washington|ABD|IAD,DCA||a
+Boston|Boston|ABD|BOS||a
+Toronto|Toronto|Kanada|YYZ||a
+Montreal|Montreal|Kanada|YUL||a
+Vancouver|Vancouver|Kanada|YVR||a
+Mexico City|Mexico City|Meksika|MEX||a
+Sao Paulo|Sao Paulo|Brezilya|GRU||a
+Buenos Aires|Buenos Aires|Arjantin|EZE||a
+Bogota|Bogota|Kolombiya|BOG||a
+Sidney|Sydney|Avustralya|SYD||a
+Melbourne|Melbourne|Avustralya|MEL||a
+`;
+
+  /* Türkçe karakterleri sadeleştir: İ ı ş ğ ü ö ç â → i i s g u o c a  (İ yazınca ı/i/İ hepsi eşleşir) */
+  function norm(s){
+    return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  }
+
+  const PLACES = PLACES_RAW.trim().split('\n').map((ln,idx) => {
+    const p = ln.split('|');
+    const codes = p[3] ? p[3].split(',') : [];
+    return { tr:p[0], en:p[1], country:p[2], codes, kw:p[4]||'', t:p[5]||'a', ord:idx,
+      nTr:norm(p[0]), nEn:norm(p[1]), nKw:norm(p[4]||''), nCodes:codes.map(c=>c.toLowerCase()) };
+  });
+  const POPULAR = PLACES.slice(0,8);
+
+  function scorePlace(pl, q){
+    if (pl.nTr.startsWith(q) || pl.nEn.startsWith(q)) return 0;
+    if (pl.nCodes.includes(q)) return 0;
+    if (pl.nTr.split(/[\s\-]+/).some(w => w.startsWith(q)) || pl.nEn.split(/[\s\-]+/).some(w => w.startsWith(q))) return 1;
+    if (pl.nKw.split(/\s+/).some(w => w.startsWith(q))) return 2;
+    if (pl.nTr.includes(q) || pl.nEn.includes(q) || pl.nKw.includes(q)) return 3;
+    return -1;
+  }
+  function searchPlaces(q){
+    return PLACES.map(pl => ({pl, s:scorePlace(pl,q)})).filter(x => x.s >= 0)
+      .sort((a,b) => a.s - b.s || a.pl.ord - b.pl.ord).slice(0,12).map(x => x.pl);
+  }
+  function findExact(text){
+    const q = norm(text); if (!q) return null;
+    return PLACES.find(pl => pl.nTr === q || pl.nEn === q) || null;
+  }
+  function findByEn(en){ return PLACES.find(pl => pl.en === en) || null; }
+
+  /* ---------- ESCAPE / SLUG ---------- */
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function slugify(str){
+    return norm(str).replace(/[^a-z0-9\-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  }
+  function routeSlug(from, to){
+    if (from && to) return slugify(from.en) + '-to-' + slugify(to.en);
+    if (to) return slugify(to.en);
+    return '';
+  }
+
+  /* =====================================================================
+     OTOMATİK TAMAMLAMA (combobox)
+     ===================================================================== */
+  const sel = { from:null, to:null };           // seçilen yer nesneleri
+  const fromInput = document.getElementById('fromInput');
+  const toInput   = document.getElementById('toInput');
+
+  function highlight(name, q){
+    const n = norm(name); const i = n.indexOf(q);
+    if (!q || i < 0 || n.length !== name.length) return escapeHtml(name);
+    return escapeHtml(name.slice(0,i)) + '<mark>' + escapeHtml(name.slice(i, i+q.length)) + '</mark>' + escapeHtml(name.slice(i+q.length));
+  }
+
+  function makeCombo(key, input, dd, codesEl, onPick){
+    let items = [], act = -1;
+
+    function render(q){
+      let html = '';
+      if (!q) html += '<div class="dd-h">Popüler</div>';
+      items.forEach((it,i) => {
+        if (it.manual){
+          html += `<div class="opt man${i===act?' act':''}" role="option" data-i="${i}"><span class="nm">“${escapeHtml(it.tr)}” olarak elle ekle<span class="sb">Listede yoksa yazdığın ad aynen kullanılır</span></span></div>`;
+          return;
+        }
+        const matchedTr = norm(it.tr).includes(q);
+        const nameHtml = highlight(it.tr, q);
+        const enHtml = (q && !matchedTr && norm(it.en).includes(q)) ? ` <span class="sb" style="display:inline">· ${highlight(it.en,q)}</span>` : '';
+        const sub = it.t === 'g' ? `${escapeHtml(it.country)} · otobüs · tren` : `${escapeHtml(it.country)}${it.en !== it.tr ? ' · ' + escapeHtml(it.en) : ''}`;
+        const codes = it.codes.length ? `<span class="cd">${it.codes.join(' · ')}${it.codes.length>1?`<small>${it.codes.length} havalimanı</small>`:''}</span>` : '<span class="cd"><small>kara / ray</small></span>';
+        html += `<div class="opt${i===act?' act':''}" role="option" data-i="${i}" id="${dd.id}-o${i}"><span class="nm">${nameHtml}${enHtml}<span class="sb">${sub}</span></span>${codes}</div>`;
+      });
+      dd.innerHTML = html;
+    }
+    function update(){
+      const raw = input.value.trim(); const q = norm(raw);
+      items = q ? searchPlaces(q) : POPULAR.slice();
+      if (q.length >= 2 && !items.some(p => p.nTr === q || p.nEn === q)){
+        items.push({ manual:true, tr:raw });
+      }
+      act = items.length ? 0 : -1;
+      render(q);
+      open();
+    }
+    function open(){ dd.hidden = false; input.setAttribute('aria-expanded','true'); }
+    function close(){ dd.hidden = true; input.setAttribute('aria-expanded','false'); act = -1; }
+    function setAct(n){
+      if (!items.length) return;
+      act = (n + items.length) % items.length;
+      [...dd.querySelectorAll('.opt')].forEach((el,i) => el.classList.toggle('act', i === act));
+      const el = dd.querySelectorAll('.opt')[act]; if (el) el.scrollIntoView({block:'nearest'});
+    }
+    function pick(i){
+      const it = items[i]; if (!it) return;
+      const place = it.manual ? { tr:it.tr, en:it.tr, country:'', codes:[], t:'c', custom:true } : it;
+      sel[key] = place;
+      input.value = place.tr;
+      input.classList.remove('bad');
+      codesEl.textContent = place.custom ? 'elle girildi' : (place.codes.length ? place.codes.join(' · ') : 'kara / ray noktası');
+      close(); onPick(key);
+    }
+
+    input.addEventListener('input', () => { sel[key] = null; codesEl.textContent=''; input.classList.remove('bad'); update(); onPick(key); });
+    input.addEventListener('focus', update);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown'){ e.preventDefault(); if (dd.hidden) update(); else setAct(act+1); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); setAct(act-1); }
+      else if (e.key === 'Enter'){ if (!dd.hidden && act >= 0){ e.preventDefault(); pick(act); } }
+      else if (e.key === 'Escape'){ close(); }
+      else if (e.key === 'Tab'){ if (!dd.hidden && act >= 0 && input.value.trim()) pick(act); }
+    });
+    dd.addEventListener('mousedown', e => {
+      const el = e.target.closest('.opt'); if (!el) return;
+      e.preventDefault(); pick(+el.dataset.i);
+    });
+    document.addEventListener('click', e => { if (!dd.contains(e.target) && e.target !== input) close(); });
+
+    return { close, pick, setPlace(place){
+      sel[key] = place; input.value = place.tr; input.classList.remove('bad');
+      codesEl.textContent = place.codes.length ? place.codes.join(' · ') : 'kara / ray noktası';
+      close(); onPick(key);
+    }};
+  }
+
+  const comboFrom = makeCombo('from', fromInput, document.getElementById('fromDd'), document.getElementById('fromCodes'), afterPick);
+  const comboTo   = makeCombo('to',   toInput,   document.getElementById('toDd'),   document.getElementById('toCodes'),   afterPick);
+
+  function afterPick(key){
+    updateHint();
+    // seçimden sonra sıradaki alana geç
+    if (key === 'from' && sel.from && !sel.to && document.activeElement === fromInput) toInput.focus();
+    else if (key === 'to' && sel.to && document.activeElement === toInput) document.getElementById('dateGo').focus();
+  }
+  function resolve(key){
+    if (sel[key]) return sel[key];
+    const input = key === 'from' ? fromInput : toInput;
+    const txt = input.value.trim();
+    if (!txt) return null;
+    return findExact(txt) || { tr:txt, en:txt, country:'', codes:[], t:'c', custom:true };
+  }
+  function updateHint(){
+    const s = routeSlug(sel.from, sel.to);
+    document.getElementById('urlhint').innerHTML = s ? '→ <b>letsgoto.travel/' + escapeHtml(s) + '</b>' : '';
+  }
+
+  /* Çıkış ↔ varış değiştir */
+  document.getElementById('swap').addEventListener('click', () => {
+    const a = resolve('from'), b = resolve('to');
+    sel.from = null; sel.to = null; fromInput.value=''; toInput.value='';
+    document.getElementById('fromCodes').textContent=''; document.getElementById('toCodes').textContent='';
+    if (b) comboFrom.setPlace(b);
+    if (a) comboTo.setPlace(a);
+  });
+
+  /* Hazır rotalar */
+  document.getElementById('chips').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    const f = findByEn(c.dataset.from), t = findByEn(c.dataset.to);
+    if (f) comboFrom.setPlace(f);
+    if (t) comboTo.setPlace(t);
+    document.getElementById('dateGo').focus();
+  });
+
+  /* =====================================================================
+     TARİH / YOLCU / TİP / MOD
+     ===================================================================== */
+  const dateGo = document.getElementById('dateGo');
+  const dateBack = document.getElementById('dateBack');
+  const retFld = document.getElementById('retFld');
+  (function initDates(){
+    const t = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+    const mx = new Date(); mx.setFullYear(mx.getFullYear()+1);
+    const mxs = new Date(mx.getTime() - mx.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    dateGo.min = t; dateGo.max = mxs; dateBack.min = t; dateBack.max = mxs;
+  })();
+  dateGo.addEventListener('change', () => {
+    if (dateGo.value){ dateBack.min = dateGo.value; if (dateBack.value && dateBack.value < dateGo.value) dateBack.value = dateGo.value; }
+  });
+
+  let tripType = 'oneway';
+  document.querySelectorAll('.seg[data-trip]').forEach(b => b.addEventListener('click', () => {
+    tripType = b.dataset.trip;
+    document.querySelectorAll('.seg[data-trip]').forEach(x => x.classList.toggle('on', x === b));
+    retFld.classList.toggle('off', tripType !== 'round');
+    if (tripType !== 'round') dateBack.value = '';
+  }));
+
+  let pax = 1;
+  function paxUpd(){ document.getElementById('paxTxt').textContent = pax + ' yolcu' + (pax >= 10 ? ' · grup' : ''); }
+  document.getElementById('paxMinus').addEventListener('click', () => { pax = Math.max(1, pax-1); paxUpd(); });
+  document.getElementById('paxPlus').addEventListener('click', () => { pax = Math.min(200, pax+1); paxUpd(); });
+
+  const MODE_LIST = [['air','✈️ Uçak'],['rail','🚆 Tren'],['ferry','⛴️ Feribot'],['bus','🚌 Otobüs'],['road','🚗 Kara']];
+  let bookMode = 'air';
+  const bookModes = document.getElementById('bookModes');
+  MODE_LIST.forEach(([k,label]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'seg' + (k === bookMode ? ' on' : ''); b.textContent = label; b.dataset.mode = k;
+    b.addEventListener('click', () => { bookMode = k; [...bookModes.children].forEach(x => x.classList.toggle('on', x === b)); });
+    bookModes.appendChild(b);
+  });
+
+  /* =====================================================================
+     PARTNER / ENTEGRASYON KATMANI
+     Her partner için tek bir "adapter" yeterli. Anlaşma tamamlanınca:
+       status: 'live'  ve  search(req) → [{ price, currency, depart, arrive, deepLink }]
+     Şimdilik hepsi 'planned' (entegrasyon yakında). Arayüz canlı teklifleri
+     otomatik gösterir.
+     ===================================================================== */
+  const PARTNERS = {
+    air:[
+      { id:'thy', name:'Türk Hava Yolları', status:'planned' /*, search: async req => [...] */ },
+      { id:'ba',  name:'British Airways',   status:'planned' },
+      { id:'other-air', name:'Diğer havayolları', status:'planned' }
+    ],
+    rail:[{ id:'rail', name:'Demiryolu işletmecileri', status:'planned' }],
+    ferry:[{ id:'ferry', name:'Feribot şirketleri', status:'planned' }],
+    bus:[{ id:'bus', name:'Otobüs firmaları', status:'planned' }],
+    road:[{ id:'road', name:'Kara transfer ortakları', status:'planned' }]
+  };
+  async function loadOffers(req){
+    const out = [];
+    for (const p of (PARTNERS[req.mode] || [])){
+      if (p.status === 'live' && typeof p.search === 'function'){
+        try { (await p.search(req)).forEach(o => out.push({ partner:p.name, ...o })); } catch(e){}
+      }
+    }
+    return out;
+  }
+
+  /* =====================================================================
+     ARAMA → SONUÇ → TALEP
+     ===================================================================== */
+  const tiers = [[1,0],[5,6],[10,12],[20,18],[40,25],[75,32]];
+  function hash(s){ let h = 5381; for (let i=0;i<s.length;i++) h = ((h<<5)+h+s.charCodeAt(i))|0; return Math.abs(h); }
+  function fmtDate(d){
+    if (!d) return '';
+    const [y,m,dd] = d.split('-').map(Number);
+    return new Date(y, m-1, dd).toLocaleDateString('tr-TR', { day:'numeric', month:'long', year:'numeric' });
+  }
+  let lastReq = null;
+
+  function setMsg(t, err){ const m = document.getElementById('bookMsg'); m.textContent = t || ''; m.className = 'book-msg' + (err ? ' err' : ''); }
+
+  document.getElementById('book').addEventListener('submit', async e => {
+    e.preventDefault();
+    const from = resolve('from'), to = resolve('to');
+    if (!from){ fromInput.classList.add('bad'); fromInput.focus(); setMsg('Çıkış noktanı yaz ya da listeden seç.', true); return; }
+    if (!to){ toInput.classList.add('bad'); toInput.focus(); setMsg('Varış noktanı yaz ya da listeden seç.', true); return; }
+    if (norm(from.tr) === norm(to.tr)){ toInput.classList.add('bad'); setMsg('Çıkış ve varış için iki farklı nokta seçebilirsin.', true); return; }
+    if (!dateGo.value){ dateGo.focus(); setMsg('Gidiş tarihini seç. İleri bir tarih de olur.', true); return; }
+    if (tripType === 'round' && !dateBack.value){ dateBack.focus(); setMsg('Dönüş tarihini seç ya da tek yönü işaretle.', true); return; }
+    setMsg('');
+    sel.from = from; sel.to = to; updateHint();
+
+    lastReq = {
+      from: from.tr, fromEn: from.en, fromCodes: from.codes, to: to.tr, toEn: to.en, toCodes: to.codes,
+      date: dateGo.value, back: tripType === 'round' ? dateBack.value : '', pax,
+      flexible: document.getElementById('flex').checked, mode: bookMode,
+      slug: routeSlug(from, to)
+    };
+    if (window.posthog) window.posthog.capture('route_searched', { slug: lastReq.slug, date: lastReq.date, pax, mode: bookMode });
+    const offers = await loadOffers(lastReq);
+    renderResult(lastReq, offers);
+    const r = document.getElementById('results'); r.hidden = false;
+    r.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  function renderResult(req, offers){
+    const panel = document.getElementById('resPanel'); panel.hidden = false;
+    const n = 4 + hash(req.slug + req.date) % 118;
+    let idx = 0; tiers.forEach((t,i) => { if (n >= t[0]) idx = i; });
+    const d = tiers[idx][1], nx = tiers[idx+1];
+    const modeName = (MODE_LIST.find(m => m[0] === req.mode) || [,''])[1];
+    const partners = (PARTNERS[req.mode] || []).map(p =>
+      `<div class="partner"><b>${escapeHtml(p.name)}</b><span class="pst ${p.status==='live'?'live':''}">${p.status==='live'?'Canlı':'Entegrasyon yakında'}</span></div>`).join('');
+    const offerHtml = offers.map(o =>
+      `<div class="partner"><b>${escapeHtml(o.partner)}</b><span class="pst live">${escapeHtml(String(o.price))} ${escapeHtml(o.currency||'')}</span></div>`).join('');
+
+    panel.innerHTML = `
+      <div class="res-h">Rezervasyon talebi ${modeName ? '· ' + escapeHtml(modeName) : ''}</div>
+      <div class="res-route">${escapeHtml(req.from)} → ${escapeHtml(req.to)}</div>
+      <div class="res-meta">${fmtDate(req.date)}${req.back ? ' – ' + fmtDate(req.back) : ''} · ${req.pax} yolcu${req.flexible ? ' · ±3 gün esnek' : ''}</div>
+      <div class="res-url">letsgoto.travel/${escapeHtml(req.slug)}</div>
+
+      <div class="res-h" style="margin-bottom:8px">Talep havuzu <span class="tag-demo">ÖRNEK VERİ</span></div>
+      <div class="ppl"><span><b>${n}</b> kişi bu rotayı bekliyor</span><span>${d ? '%' + d + ' avantaj açıldı' : 'Havuz büyüdükçe fiyat düşer'}</span></div>
+      <div class="bar"><i style="width:${Math.min(100, n/75*100)}%"></i></div>
+      <div class="fine" style="margin-top:8px">${nx ? '%' + nx[1] + ' avantaj için ' + (nx[0]-n) + ' kişi daha' : 'En üst seviye açıldı'}. Havuza yeni katılanlar aynı rota ve yakın tarihlerle eşleştirilir.</div>
+
+      <div class="res-h" style="margin:20px 0 8px">Partnerler</div>
+      <div class="partners">${offerHtml}${partners}</div>
+      <div class="fine">Anlaşmalar tamamlandıkça canlı fiyat ve rezervasyon bu ekranda açılır. Şimdi talebini bırakırsan teklif geldiği an haberin olur.</div>
+
+      <div class="res-h" style="margin:22px 0 8px">Bu rota fikri nasıl?</div>
+      <div class="fb" id="fbRoute"></div>
+
+      <div class="res-form">
+        <input type="email" id="resEmail" placeholder="e-posta adresin" />
+        <button type="button" id="resSave">REZERVASYON TALEBİ OLUŞTUR</button>
+      </div>
+      <div class="book-msg" id="resMsg" role="status"></div>`;
+
+    mountFeedback(document.getElementById('fbRoute'), (req.slug || 'rota').slice(0,60), true);
+    document.getElementById('resSave').addEventListener('click', () => saveRequest(req));
+    document.getElementById('resEmail').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); saveRequest(req); } });
+  }
+
+  async function saveRequest(req){
+    const emailEl = document.getElementById('resEmail'), msg = document.getElementById('resMsg'), btn = document.getElementById('resSave');
+    const email = emailEl.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent = 'Geçerli bir e-posta adresi yazman yeterli.'; msg.className = 'book-msg err'; emailEl.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Kaydediliyor...';
+    const payload = { ...req, email, createdAt: new Date().toISOString() };
+    try {
+      const ok = await atlasRpc('join_waitlist', { p_platform: PLATFORM, p_email: email.toLowerCase(), p_source: (req.slug || 'rota').slice(0,40), p_lang: 'tr' });
+      if (ok !== true) throw new Error('server');
+      addTrip(payload);
+      let pts = '';
+      try { if (window.atlasDavetConfirm){ const c = await window.atlasDavetConfirm(email); if (c && c.ok) pts = ' Davet sayesinde ' + c.points + ' ' + (c.unit || 'Atlas Puan') + ' kazandın.'; } } catch(e){}
+      if (window.posthog) window.posthog.capture('reservation_requested', { slug: req.slug, date: req.date, pax: req.pax });
+      msg.textContent = 'Talebin havuza eklendi. Partner teklifi açıldığında sana haber veririz.' + pts; msg.className = 'book-msg';
+      btn.textContent = 'KAYDEDİLDİ ✓';
+    } catch(err){
+      msg.textContent = 'Bağlantı yenilenince tekrar deneyebilirsin.'; msg.className = 'book-msg err';
+      btn.disabled = false; btn.textContent = 'REZERVASYON TALEBİ OLUŞTUR';
+    }
+  }
+
+  /* ---------- Taleplerim (demo: tarayıcıda saklanır) ---------- */
+  const TRIPS_KEY = 'lgt-trips';
+  function getTrips(){ try { return JSON.parse(localStorage.getItem(TRIPS_KEY) || '[]'); } catch(e){ return []; } }
+  function setTrips(a){ try { localStorage.setItem(TRIPS_KEY, JSON.stringify(a)); } catch(e){} }
+  function addTrip(t){ const a = getTrips(); a.unshift(t); setTrips(a.slice(0,20)); renderTrips(); }
+  function renderTrips(){
+    const a = getTrips(); const panel = document.getElementById('tripsPanel'); const sec = document.getElementById('results');
+    if (!a.length){ panel.hidden = true; if (document.getElementById('resPanel').hidden) sec.hidden = true; return; }
+    sec.hidden = false; panel.hidden = false;
+    panel.innerHTML = `<div class="res-h" style="margin-bottom:6px">Taleplerim</div>` + a.map((t,i) => `
+      <div class="trip"><div><div class="tr">${escapeHtml(t.from)} → ${escapeHtml(t.to)}</div>
+      <div class="ts">${fmtDate(t.date)}${t.back ? ' – ' + fmtDate(t.back) : ''} · ${t.pax} yolcu · Havuzda bekliyor</div></div>
+      <button type="button" data-del="${i}">Kaldır</button></div>`).join('');
+  }
+  document.getElementById('tripsPanel').addEventListener('click', e => {
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    const a = getTrips(); a.splice(+b.dataset.del, 1); setTrips(a); renderTrips();
+  });
+  renderTrips();
+
+  /* =====================================================================
+     DEMO VERİSİ + TICKER
+     ===================================================================== */
+  const demoPools = [
+    { origin:'london', dest:'istanbul', count:214 },
+    { origin:'berlin', dest:'istanbul', count:89 },
+    { origin:'paris', dest:'tokyo', count:47 },
+    { origin:'amsterdam', dest:'istanbul', count:33 },
+    { origin:'new-york', dest:'istanbul', count:28 },
+    { origin:'dubai', dest:'london', count:19 },
+  ];
+  (function(){
+    const items = '<span><b>ÖRNEK VERİ</b> · gerçek havuzlar açıldıkça burada canlı görünür</span>' + demoPools.map(p =>
+      `<span>🔥 <b>${p.count}</b> kişi ${p.origin} → ${p.dest} için talep topluyor</span>`).join('');
+    document.getElementById('ticker').innerHTML = items + items;
+  })();
+
+  /* ---------- PRICE DROP SİMÜLATÖRÜ ---------- */
+  const BASE = 200;
+  const ladderEl = document.getElementById('ladder');
+  tiers.forEach((t,i) => {
+    const nx = tiers[i+1];
+    const label = nx ? `${t[0]} – ${nx[0]-1} kişi` : `${t[0]}+ kişi`;
+    const d = document.createElement('div');
+    d.className = 'rung';
+    d.innerHTML = `<span class="count">${label}</span><span class="pct">${t[1] ? '%'+t[1]+' avantaj' : 'Standart fiyat'}</span>`;
+    ladderEl.appendChild(d);
+  });
+  const sl = document.getElementById('slider');
+  function updPD(){
+    const n = +sl.value; let idx = 0;
+    tiers.forEach((t,i) => { if (n >= t[0]) idx = i; });
+    const d = tiers[idx][1];
+    document.getElementById('cnt').textContent = n;
+    document.getElementById('now').textContent = '€' + Math.round(BASE * (1 - d/100));
+    document.getElementById('old').style.visibility = d ? 'visible' : 'hidden';
+    const b = document.getElementById('badge');
+    b.textContent = d ? `%${d} avantaj açıldı` : 'Havuz büyüdükçe fiyat düşer';
+    b.className = 'badge' + (d ? '' : ' none');
+    const nx = tiers[idx+1];
+    document.getElementById('nextinfo').textContent = nx ? `%${nx[1]} için ${nx[0]-n} kişi daha` : 'En üst seviye açıldı';
+    document.getElementById('bar').style.width = Math.min(100, n/75*100) + '%';
+    [...ladderEl.children].forEach((el,i) => el.classList.toggle('on', i === idx));
+  }
+  sl.addEventListener('input', updPD); updPD();
+
+  /* ---------- ULAŞIM SEKMELERİ ---------- */
+  const modes = {
+    '✈️ Uçak':'En geniş ağ ve ilk açılış modu. Havayolu partnerleri ilk fiyat seviyelerini destekler.',
+    '🚆 Tren':'Şehir merkezinden şehir merkezine ray havuzları. Daha yeşil, kısa rotalarda çoğu zaman daha uygun.',
+    '⛴️ Feribot':'Deniz rotaları ve feribotlar. Yavaş seyahat, büyük tasarruf.',
+    '🚌 Otobüs':'Uzun yol otobüs havuzları, bütçe öncelikli yolcular için.',
+    '🚗 Kara':'Son etap için paylaşımlı kara ulaşımı ve transferler.'
+  };
+  const tabsEl = document.getElementById('tabs'), tp = document.getElementById('tpanel');
+  Object.keys(modes).forEach((k,i) => {
+    const b = document.createElement('button');
+    b.className = 'mode' + (i ? '' : ' on'); b.textContent = k; b.type = 'button';
+    b.onclick = () => { [...tabsEl.children].forEach(x => x.classList.remove('on')); b.classList.add('on'); tp.textContent = modes[k]; };
+    tabsEl.appendChild(b);
+  });
+  tp.textContent = modes['✈️ Uçak'];
+
+  /* ---------- LETSAI ---------- */
+  document.getElementById('qs').addEventListener('click', e => {
+    if (!e.target.classList.contains('chip')) return;
+    document.getElementById('aiq').value = e.target.textContent; askAI();
+  });
+  document.getElementById('aiq').addEventListener('keydown', e => { if (e.key === 'Enter') askAI(); });
+
+  async function askAI(){
+    const q = document.getElementById('aiq').value.trim();
+    const ans = document.getElementById('aians');
+    if (!q) { document.getElementById('aiq').focus(); return; }
+    ans.style.display = 'block'; ans.textContent = 'Düşünüyorum...';
+    if (window.posthog) window.posthog.capture('letsai_query', { q });
+    try {
+      if (LETSAI_ENDPOINT) {
+        const res = await fetch(LETSAI_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ query: q }) });
+        const j = await res.json();
+        ans.textContent = j.recommendation || 'Biraz sonra tekrar sorabilirsin.';
+      } else { await new Promise(r => setTimeout(r, 700)); ans.textContent = 'Örnek yanıt: ' + mockAI(q); }
+    } catch { ans.textContent = 'Biraz sonra tekrar sorabilirsin.'; }
+  }
+  function mockAI(q){
+    const lc = q.toLowerCase();
+    if (lc.includes('tren')) return 'Ray havuzları yeni büyümeye başladı. İlk seviyeyi geçen bir tren havuzu açıldığında sana haber veririz. Şimdilik uçak havuzları daha hızlı büyüyor. Let\'s go.';
+    if (lc.includes('tokyo') || lc.includes('japonya')) return 'Tokyo havuzu şu an 47 kişi, %25 avantaj seviyesinde. Paris → Tokyo en güçlü rota. Katılırsan fiyat düşünce haber veririz. Let\'s go.';
+    if (lc.includes('ucuz') || lc.includes('indirim') || lc.includes('fiyat')) return 'En güçlü talep İstanbul hattında. Londra → İstanbul havuzu 214 kişiye ulaştı, %32 avantaj seviyesinde. Uygun uçuş için bu rotayı takip et. Let\'s go.';
+    if (lc.includes('paris') || lc.includes('avrupa')) return 'Avrupa rotaları güçlü. Paris → Tokyo ve Berlin → İstanbul havuzları büyüyor. Hangi şehirden çıkmak istiyorsun? Let\'s go.';
+    return 'Talebi analiz ettim. Şu an en yüksek avantaj Londra → İstanbul hattında. Hedefini yaz, seni uygun havuza yönlendireyim. Let\'s go.';
+  }
+
+  /* ---------- YARDIMCILAR ---------- */
+  function focusSearch(e){
+    e.preventDefault();
+    window.scrollTo({ top:0, behavior:'smooth' });
+    setTimeout(() => (sel.from ? toInput : fromInput).focus(), 500);
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold:.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* =====================================================================
+     ATLASVERSE ORTAK API  (puan · davet · geri bildirim · bekleme listesi)
+     Yalnızca herkese açık (publishable) anahtar kullanılır.
+     ===================================================================== */
+  const ATLAS_RPC = 'https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/';
+  const ATLAS_KEY = 'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA';
+  const PLATFORM = 'letsgoto';
+  async function atlasRpc(fn, payload){
+    try{
+      const r = await fetch(ATLAS_RPC + fn, { method:'POST', headers:{'Content-Type':'application/json', apikey:ATLAS_KEY, Authorization:'Bearer ' + ATLAS_KEY}, body: JSON.stringify(payload) });
+      if (!r.ok) return null; return await r.json();
+    }catch(e){ return null; }
+  }
+  function myRef(){
+    const k = 'atlas_ref_' + PLATFORM; let r = null;
+    try{ r = localStorage.getItem(k); }catch(e){}
+    if (!r){ const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; r=''; for (let i=0;i<8;i++) r += ch[Math.floor(Math.random()*ch.length)]; try{ localStorage.setItem(k,r); }catch(e){} }
+    return r;
+  }
+
+  /* ---------- Geri bildirim (Süper / İyi + kısa yorum) ---------- */
+  function mountFeedback(host, subject, compact){
+    if (!host) return;
+    const voteKey = 'lgt-fb-' + subject; let mine = null; try{ mine = localStorage.getItem(voteKey); }catch(e){}
+    host.innerHTML = `
+      <div class="fb-top">
+        <button type="button" class="fb-btn" data-k="super">👍 Süper <small data-c="super"></small></button>
+        <button type="button" class="fb-btn" data-k="iyi">🙂 İyi <small data-c="iyi"></small></button>
+      </div>
+      <textarea maxlength="280" placeholder="${compact ? 'Kısa yorum (isteğe bağlı)' : 'Kısa yorumun (isteğe bağlı). Bağlantı, e-posta ve telefon yazma.'}"></textarea>
+      <div class="fb-row"><span class="cnt">0 / 280</span><button type="button" class="fb-send">Gönder</button></div>
+      <div class="fb-msg" role="status"></div>
+      <div class="fb-list"></div>
+      ${compact ? '' : '<p class="fb-note">Yorumlar anonimdir. Yorumunu istediğin an silmemizi isteyebilirsin. Toplu ve anonim özetler Atlasverse itibar altyapısıyla (NovaBank, Tam Teslim, Donedex) paylaşılabilir.</p>'}`;
+    const ta = host.querySelector('textarea'), cnt = host.querySelector('.cnt'), msg = host.querySelector('.fb-msg'), send = host.querySelector('.fb-send'), list = host.querySelector('.fb-list');
+    let kind = mine || null;
+    const mark = () => host.querySelectorAll('.fb-btn').forEach(b => b.classList.toggle('on', b.dataset.k === kind));
+    mark();
+    ta.addEventListener('input', () => { cnt.textContent = ta.value.length + ' / 280'; });
+    function show(r){
+      if (!r) return;
+      host.querySelector('[data-c="super"]').textContent = r.super ? '· ' + r.super : '';
+      host.querySelector('[data-c="iyi"]').textContent = r.iyi ? '· ' + r.iyi : '';
+      list.innerHTML = (r.comments || []).map(c => `<div class="fb-item"><i>${c.kind === 'super' ? '👍 Süper' : '🙂 İyi'} · ${new Date(c.at).toLocaleDateString('tr-TR')}</i>${escapeHtml(c.text)}</div>`).join('');
+    }
+    async function load(){ show(await atlasRpc('atlas_feedback_public', { p_platform: PLATFORM, p_subject: subject })); }
+    async function submit(){
+      if (!kind){ msg.textContent = 'Önce Süper ya da İyi seç.'; msg.className = 'fb-msg err'; return; }
+      send.disabled = true; msg.className = 'fb-msg'; msg.textContent = '…';
+      const r = await atlasRpc('atlas_send_feedback', { p_platform: PLATFORM, p_subject: subject, p_ref: myRef(), p_kind: kind, p_comment: ta.value.trim() || null });
+      send.disabled = false;
+      if (r && r.ok){
+        try{ localStorage.setItem(voteKey, kind); }catch(e){}
+        msg.textContent = 'Teşekkürler, görüşün kaydedildi ✓'; ta.value = ''; cnt.textContent = '0 / 280';
+        if (window.posthog) window.posthog.capture('feedback_sent', { subject, kind });
+        load();
+      } else {
+        const why = r && r.reason;
+        msg.className = 'fb-msg err';
+        msg.textContent = why === 'no_links_or_contacts' ? 'Yorumda bağlantı, e-posta ya da telefon olmasın.' : why === 'comment_length' ? 'Yorum en az 3 karakter olsun.' : why === 'cap_reached' ? 'Bugünlük sınıra ulaştın, yarın tekrar dene.' : 'Şu an kaydedilemedi, biraz sonra tekrar dene.';
+      }
+    }
+    host.querySelectorAll('.fb-btn').forEach(b => b.addEventListener('click', () => { kind = b.dataset.k; mark(); if (!ta.value.trim()) submit(); }));
+    send.addEventListener('click', submit);
+    load();
+  }
+  mountFeedback(document.getElementById('fbSite'), 'site', false);
+  document.getElementById('giftGo').addEventListener('click', () => {
+    const b = document.getElementById('atlasDavetBtn');
+    if (b) b.click(); else alert_free('Davet düğmesi birazdan hazır olur, sayfayı yenileyip tekrar dene.');
+  });
+  function alert_free(t){ const m = document.getElementById('bookMsg'); if (m){ m.textContent = t; m.className = 'book-msg'; window.scrollTo({top:0,behavior:'smooth'}); } }
+
+  /* ---------- Yasal çekmece ---------- */
+  const LEGAL = {
+    gizlilik: ['Gizlilik', `
+      <p><b>Veri sorumlusu:</b> AtlasVerse Digitalia Group Ltd (Şirket No: 17450225), 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, Birleşik Krallık.</p>
+      <h4>Hangi bilgiler?</h4><ul><li>E-posta adresin ve seçtiğin rota (talep bıraktığında).</li><li>Tarayıcında oluşan anonim kod (davet, puan ve geri bildirim için) ve tema/taleplerim gibi yerel ayarlar.</li><li>İsteğe bağlı yazdığın kısa yorum.</li></ul>
+      <h4>Ne için?</h4><p>Teklif ya da fiyat avantajı açıldığında sana haber vermek, davet puanlarını hesaplamak ve geri bildirimleri göstermek. Verilerin satılmaz.</p>
+      <h4>Kimlerle paylaşılır?</h4><p>Yalnızca altyapı sağlayıcılarıyla (barındırma ve veri tabanı). Geri bildirimler anonim ve toplu biçimde Atlasverse itibar altyapısıyla paylaşılabilir.</p>
+      <h4>Haklarım</h4><p>KVKK ve UK GDPR kapsamında verine erişme, düzeltme ve silme hakkın vardır. İstediğin an <a href="mailto:atlas@atlasverse.co.uk" style="color:inherit">atlas@atlasverse.co.uk</a> adresine yazabilirsin; abonelikten her e-postada çıkabilirsin.</p>`],
+    sartlar: ['Kullanım şartları', `
+      <p>LetsGoTo.travel, aynı rotaya gitmek isteyenlerin talebini bir araya getiren ve fırsat açıldığında haber veren bir hizmettir. <b>Seyahat acentesi ya da tur organizatörü değildir; bilet satmaz, rezervasyon yapmaz ve ödeme almaz.</b></p>
+      <ul><li>Katılım ücretsizdir.</li><li>Sayfadaki sayılar ve oranlar <b>örnektir</b>; gerçek avantaj partner tekliflerine bağlıdır ve garanti edilmez.</li><li>Bir talep bırakmak satın alma yükümlülüğü doğurmaz.</li><li>Yorumlar kullanıcıya aittir; bağlantı, kişisel iletişim bilgisi, hakaret ve yanıltıcı içerik kaldırılır.</li><li>Atlas Puan nakit değildir, devredilemez, kazanıldığı tarihten itibaren 12 ay geçerlidir; şartlar değişebilir.</li><li>Hizmet ve şartlar önceden haber verilmeden güncellenebilir. Uygulanacak hukuk: İngiltere ve Galler.</li></ul>`],
+    affiliate: ['Affiliate bilgisi', `<p>Bu sitedeki bazı bağlantılar ortaklık (affiliate) bağlantısı olabilir. Bağlantıdan bir satın alma yapılırsa partnerden komisyon alabiliriz; bu, senin ödediğin fiyatı artırmaz.</p><p>Partner entegrasyonları tamamlandıkça canlı teklifler bu sayfada partner adıyla gösterilir.</p>`],
+    puan: ['Puan şartları', `<p>Davet ettiğin kişi onaylı üyelik açınca ikiniz de 50 Atlas Puan kazanırsınız. Puanın nakit değeri yoktur, devredilemez, 12 ay geçerlidir. 350 puan = 1 ay, 1000 puan = 3 ay ücretsiz Atlasverse Pro üyeliği (hesaplar açılınca kullanıma geçer). Kötüye kullanım halinde puanlar iptal edilebilir.</p><p><a href="https://atlasverse.co.uk/puan-sartlari/" target="_blank" rel="noopener" style="color:inherit">Tam metin</a></p>`]
+  };
+  const lgOv = document.getElementById('lgOv'), lgSheet = document.getElementById('lgSheet');
+  function openLegal(k){
+    const d = LEGAL[k]; if (!d) return;
+    lgSheet.innerHTML = '<button type="button" class="lg-x" aria-label="Kapat">✕</button><h3>' + d[0] + '</h3>' + d[1];
+    lgOv.classList.add('open'); lgOv.setAttribute('aria-hidden','false');
+    lgSheet.querySelector('.lg-x').addEventListener('click', closeLegal);
+  }
+  function closeLegal(){ lgOv.classList.remove('open'); lgOv.setAttribute('aria-hidden','true'); }
+  lgOv.addEventListener('click', e => { if (e.target === lgOv) closeLegal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
+  document.querySelectorAll('[data-lg]').forEach(b => b.addEventListener('click', () => openLegal(b.dataset.lg)));
+
+  /* ---------- Adresten rota (letsgoto.travel/london-to-istanbul) ---------- */
+  (function routeFromUrl(){
+    const parts = location.pathname.split('/').filter(Boolean); if (parts[0] === 'letsgoto') parts.shift();
+    const slug = (parts[0] || new URLSearchParams(location.search).get('r') || '').toLowerCase();
+    if (!/^[a-z0-9-]{3,80}$/.test(slug) || /\.[a-z0-9]+$/.test(slug)) return;
+    const bySlug = x => PLACES.find(pl => slugify(pl.en) === x);
+    const i = slug.indexOf('-to-');
+    if (i > 0){ const f = bySlug(slug.slice(0,i)), t = bySlug(slug.slice(i+4)); if (f) comboFrom.setPlace(f); if (t) comboTo.setPlace(t); }
+    else { const t = bySlug(slug); if (t) comboTo.setPlace(t); }
+  })();
+
+  // Analytics: PostHog snippet'ini <head>'e eklersen olaylar otomatik gider.
+</script>
+<script src="https://atlasverse.co.uk/atlas-davet.js" data-platform="letsgoto" data-site="https://letsgoto.travel/" defer></script>
+<script src="https://atlasverse.co.uk/pwa.js" data-sw="sw.js" data-name="LetsGoTo" data-bg="#14592a" data-accent="#ffffff" data-accent-text="#14592a" defer></script>
+</body>
+</html>

@@ -26,7 +26,9 @@
     fOk:'Listeye eklendin ✓', fOkPts:function(n,u){return 'Listeye eklendin ✓ Davet sayesinde '+n+' '+u+' kazandın.';}, fBad:'Lütfen geçerli bir e-posta yaz.', fErr:'Şu an kaydedilemedi, biraz sonra tekrar dene.',
     fSmall:'E-postan yalnızca açılış haberi için kullanılır.', priv:'Gizlilik'
   };
-  var SITE_URL = 'https://atlasverse.co.uk/' + P + '/?davet=';
+  var SITE_BASE = (sc && sc.getAttribute('data-site')) || ('https://atlasverse.co.uk/' + P + '/');
+  if(!/^https:\/\/[a-z0-9.\/-]+\/$/.test(SITE_BASE)) SITE_BASE = 'https://atlasverse.co.uk/' + P + '/';
+  var SITE_URL = SITE_BASE + '?davet=';
   var ATLAS_URL = 'https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/';
   var ATLAS_KEY = 'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA';
   function getRef(){
