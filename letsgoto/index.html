@@ -1476,7 +1476,8 @@ Melbourne|Melbourne|Avustralya|MEL||a
       const m = document.getElementById('auMail'), v = m.value.trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { msg('Geçerli bir e-posta yaz.', 'err'); return; }
       go.disabled = true; msg('…');
-      const r = await authPost('otp', { email: v, create_user: signup, data: { platform: PLATFORM } });
+      try { await atlasRpc('atlas_mail_hint', { p_email: v, p_platform: PLATFORM }); } catch (_) { /* ipucu yoksa e-posta genel adla gider */ }
+      const r = await authPost('otp',{ email: v, create_user: signup, data: { platform: PLATFORM } });
       go.disabled = false;
       if (r.ok) { document.getElementById('auCodeBox').style.display = 'block'; msg('Kod e-postana gönderildi. Gelen kutunu (ve spam klasörünü) kontrol et.', 'ok'); document.getElementById('auCode').focus(); return; }
       if (!signup && (r.status === 400 || r.status === 422)) { msg('Bu e-postayla üyelik bulunamadı. "Üye ol" sekmesini dene.', 'err'); return; }
