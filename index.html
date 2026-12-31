@@ -257,6 +257,23 @@
   footer.ft, footer.ft > * { min-width: 0; max-width: 100%; }
   .ft-legal, .ft-legal > div { max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
   .ft-legal .m, .ft-legal a { font-size: .92em; letter-spacing: 0; }
+  /* kare kartlar: ana sayfa uzun olmasın (2026-12-31) */
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+  @media (min-width: 1280px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .grid .card, .grid .card.hero { aspect-ratio: 1 / 1; padding: 12px; border-radius: 16px; overflow: hidden; grid-column: auto !important; justify-content: space-between; }
+  .grid .card > div:first-child { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .grid .card-top { margin-bottom: 0; gap: 4px; flex-wrap: nowrap; align-items: center; }
+  .grid .card .id-badge { font-size: 9.5px; padding: 1px 6px; flex: none; }
+  .grid .card .badges-right { flex-wrap: nowrap; gap: 4px; }
+  .grid .card .badges-right .badge-stage, .grid .card .badges-right .badge-tag { display: none; }
+  .grid .card .badge { font-size: 9.5px; padding: 1px 6px; white-space: nowrap; }
+  .grid .card h3, .grid .card.hero h3 { font-size: clamp(14px, 3.7vw, 17px); line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .grid .card p.desc { font-size: 11.5px; line-height: 1.4; margin: 0; -webkit-line-clamp: 3; }
+  .grid .card-foot { margin-top: 6px; padding-top: 6px; font-size: 10.5px; flex-wrap: nowrap; }
+  .grid .card-foot .detay { display: none; }
+  .grid .card-foot > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 100%; }
   html, body { overflow-x: hidden; }
   .ft-links { display: flex; align-items: center; gap: 16px; margin-top: 8px; font-size: 11px; flex-wrap: wrap; justify-content: center; }
   .ft-links a { color: var(--text2); }
