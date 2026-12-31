@@ -61,7 +61,7 @@
   /* ---- görünüm ---- */
   var css = document.createElement('style');
   css.textContent =
-   '#atlasDavetBtn{position:fixed;left:16px;bottom:16px;z-index:999999;background:#1b1b1b;color:#fff;border:1px solid #444;border-radius:999px;padding:10px 16px;font:14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}'+
+   '#atlasDavetBtn{position:fixed;left:8px;bottom:12px;z-index:999999;animation:atlasGez 24s ease-in-out infinite alternate;background:#1b1b1b;color:#fff;border:1px solid #444;border-radius:999px;padding:10px 16px;font:14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}'+
    '#atlasDavetSheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:2147483644}'+
    '#atlasDavetSheet.open{display:flex}'+
    '#atlasDavetCard{background:#fff;color:#111;width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:18px;box-sizing:border-box;max-height:88vh;overflow:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}'+
@@ -70,6 +70,7 @@
    '#atlasDavetCard button.opt{border:1px solid #ddd;background:#f7f7f7;border-radius:12px;padding:12px;font-size:14px;cursor:pointer;color:#111}'+
    '#atlasDavetCard button.chan{display:block;width:100%;text-align:left;border:none;background:#f1f1f1;border-radius:10px;padding:12px;margin-bottom:8px;font-size:14px;cursor:pointer;color:#111}'+
    '#atlasDavetClose{float:right;border:none;background:none;font-size:18px;cursor:pointer;color:#888}'+
+   '@keyframes atlasGez{from{left:8px;transform:translateX(0)}to{left:calc(100% - 8px);transform:translateX(-100%)}}@media (prefers-reduced-motion:reduce){#atlasDavetBtn{animation:none!important}}#atlasDavetBtn:active{animation-play-state:paused}'+
    'html.davet-acik #atlasDavetBtn,html.davet-acik #av-wwu-btn{display:none!important}'+
    '#avErken{max-width:460px;margin:18px auto 0;text-align:left}'+
    '#avErken .bx{border:1px solid #2b3a5c;background:rgba(255,255,255,.04);border-radius:16px;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit}'+
