@@ -1622,7 +1622,7 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
   function ref() { var r = ''; try { r = localStorage.getItem('av_like_ref') || ''; if (r.length < 16) { var a = new Uint8Array(12); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; }); r = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem('av_like_ref', r); } } catch (e) { r = r || ('x' + Math.random().toString(36).slice(2) + Date.now().toString(36)); } return r; }
   function rpc(fn, b) { return fetch(RPC + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: PK, Authorization: 'Bearer ' + PK }, body: JSON.stringify(b) }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function showCnt(n) { var el = $('hlCnt'); if (el && n != null) el.textContent = '❤️ ' + Number(n).toLocaleString(lg() === 'en' ? 'en-GB' : 'tr-TR') + ' ' + G[lg()].cnt; }
-  function sendLike() { rpc('atlas_vault_like', { p_platform: 'atlasverse', p_ref: ref() }).then(function (r) { if (r && r.ok) showCnt(r.platform_toplam); }); }
+  function sendLike() { rpc('atlas_vault_like', { p_platform: 'atlasverse', p_ref: ref(), p_token: (function () { try { return localStorage.getItem('atlas_uye_token') || null; } catch (e) { return null; } })() }).then(function (r) { if (r && r.ok) showCnt(r.platform_toplam); }); }
   rpc('atlas_vault_total', { p_platform: 'atlasverse' }).then(function (r) { if (r) showCnt(r.platform_toplam); });
   function close() { $('hlOv').classList.remove('show'); }
   function open() {
@@ -1796,5 +1796,5 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
   })();
   try{ var m=document.getElementById('metaLine'); if(m&&!m.textContent&&typeof T!=='undefined'){ m.textContent=T[document.documentElement.lang==='en'?'en':'tr'].metaLine; } }catch(e){}
   </script>
-<script src="/pwa.js" data-sw="/sw.js" data-name="AtlasVerse" data-bg="#0b1426" data-accent="#e8c46a" data-accent-text="#0b1426"></script><!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--><!--av-kilodash--><script src="https://atlasverse.co.uk/atlas-kilodash.js" defer></script><!--/av-kilodash--></body>
+<script src="/pwa.js" data-sw="/sw.js" data-name="AtlasVerse" data-bg="#0b1426" data-accent="#e8c46a" data-accent-text="#0b1426"></script><!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--><!--av-kilodash--><script src="https://atlasverse.co.uk/atlas-kilodash.js" defer></script><!--/av-kilodash--><!--av-puan--><script src="https://atlasverse.co.uk/atlas-puan.js" defer></script><!--/av-puan--></body>
 </html>

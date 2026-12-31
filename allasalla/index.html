@@ -640,5 +640,5 @@ window.AS_VIZYON={
 new MutationObserver(ciz).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});ciz();
 if(!veri||Date.now()/1000>veri.time_next_update_unix)fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(v=>{if(v.result==='success'){veri={rates:v.rates,time_last_update_unix:v.time_last_update_unix,time_next_update_unix:v.time_next_update_unix};koy('allasalla_kur',veri);ciz()}}).catch(()=>{})})();
 </script>
-<!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--><!--av-kilodash--><script src="https://atlasverse.co.uk/atlas-kilodash.js" defer></script><!--/av-kilodash--></body>
+<!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--><!--av-kilodash--><script src="https://atlasverse.co.uk/atlas-kilodash.js" defer></script><!--/av-kilodash--><!--av-puan--><script src="https://atlasverse.co.uk/atlas-puan.js" defer></script><!--/av-puan--></body>
 </html>
