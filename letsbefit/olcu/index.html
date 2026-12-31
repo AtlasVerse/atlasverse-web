@@ -95,7 +95,9 @@ body.emb .top,body.emb .foot{display:none}
 </div>
 
 <h2><span class="tr">Kilodash eşleşmeleri</span><span class="en">Kilodash matches</span></h2>
+<div class="chips" id="mode" style="margin:6px 0 6px"></div>
 <div class="chips" style="margin:6px 0 10px"><button class="chip" type="button" id="flBtn"></button></div>
+<p class="hint" id="selInfo"></p>
 <div id="matches"></div><div id="more"></div>
 <p class="note"><span class="tr">Eşleşmeler <b>temsilî örnek profillerden</b> gelir; gerçek kişi değildir. Gerçek uygulamada kimlik ve kilo bilgisi iki tarafda da gizli kalır; burada yalnızca şehir, ülke ve beden uyumu görünür.</span><span class="en">Matches come from <b>illustrative sample profiles</b>, not real people. In the real app, identity and weight stay hidden on both sides; only city, country and body-shape fit are shown here.</span></p>
 
@@ -142,6 +144,8 @@ var T={tr:{nk:'Boyun',cf:'Baldır',
  proList:'Katılacak uzmanlar: diyetisyen · beslenme uzmanı · yaşam koçu',
  h:'Boy',w:'Kilo',sh:'Omuz',ch:'Göğüs',wa:'Bel',hi:'Kalça',cm:'cm',kg:'kg',shg:'omuz',wag:'bel',hig:'kalça',
  bh:'Boy',bs:'Omuz',bw:'Bel',bi:'Kalça',okW:'Kilo aralığı uyumlu',noW:'Kilo aralığı biraz farklı',
+ gF:'Kadın',gM:'Erkek',mGrp:'Grup (en çok 27)',mem:'üye · temsilî örnek grup',tr1:'Ücretli öncelik: Mentor',tr2:'Ücretli öncelik: Grup açan',joinSoon:'Katılma isteği: yakında',
+ selInfo:'<b>Seçim sırası:</b> 1) Ölçü uyumu (en iyi uyumdan en çok 15 puan geride olanlar havuza girer). 2) Nova Bank, Donedex ve NovaKasa puanları. 3) Son seçimi ücretli öncelik (mentor ya da grup açan) belirler; bu etiket kartta açıkça görünür. Puanlar ve ödeme bilgisi şimdilik temsilîdir; ödeme ve puan bağlantıları kurulunca gerçek olacak.',
  flBtn:'Ülke / şehir seç',flC:'Ülke',flCi:'Şehir',flAll:'Tümü',flN:'Bu seçime uyan {n} temsilî örnek profil var.',flMore:'{n} kişi daha göster',
  best:'Kilodash önerisi',sample:'Temsilî örnek profil',
  low:'Ölçülerin hafif tarafda görünüyor. Bu araç kilo verme önermez; Kilodash\u2019ınla sakin bir ritmi korumak için eşleşebilirsin. Kendini iyi hissetmiyorsan bir uzmana danış.',
@@ -163,6 +167,8 @@ en:{nk:'Neck',cf:'Calf',
  proList:'Experts to join: dietitian · nutrition specialist · life coach',
  h:'Height',w:'Weight',sh:'Shoulders',ch:'Chest',wa:'Waist',hi:'Hips',cm:'cm',kg:'kg',shg:'shoulders',wag:'waist',hig:'hips',
  bh:'Height',bs:'Shoulders',bw:'Waist',bi:'Hips',okW:'Weight range fits',noW:'Weight range a little different',
+ gF:'Woman',gM:'Man',mGrp:'Group (max 27)',mem:'members · illustrative sample group',tr1:'Paid priority: Mentor',tr2:'Paid priority: Group opener',joinSoon:'Join request: coming soon',
+ selInfo:'<b>Order of selection:</b> 1) Measurement fit (anyone within 15 points of the best fit joins the pool). 2) Nova Bank, Donedex and NovaKasa scores. 3) The final choice is decided by paid priority (mentor or group opener); this label is always shown on the card. Scores and payment details are illustrative for now; they become real once the payment and score connections are made.',
  flBtn:'Choose country / city',flC:'Country',flCi:'City',flAll:'All',flN:'{n} illustrative sample profiles match this choice.',flMore:'Show {n} more',
  best:'Suggested Kilodash',sample:'Illustrative sample profile',
  low:'Your measures look on the light side. This tool does not suggest losing weight; you can still pair with a Kilodash to keep a calm rhythm. If you do not feel well, talk to a professional.',
@@ -288,14 +294,38 @@ function sim(a,b,z){z=z||[];var fw=function(k){return z.indexOf(k)>=0?2:1};
  var d2=dH*dH+1.4*dW*dW+dS*dS+.7*fw('chest')*dC*dC+.9*fw('belly')*dA*dA+.8*Math.max(fw('hip'),fw('thigh')==2?1.5:1)*dI*dI;
  var e=function(z){return Math.round(100*Math.exp(-z*z/2))};
  return {pct:Math.round(100*Math.exp(-d2/12)),bh:e(dH),bs:e(dS),bw:e(dA),bi:e(dI),okW:Math.abs(a.w-b.w)<=5}}
+var MODE='same',MAXG=27;
+var GR=[
+['f','Cape Town · Kadınlar grubu','Cape Town','Güney Afrika','South Africa',166,75,37,95,81,105,{n:19,tier:2,nb:4.7,dx:64,nk:81}],
+['f','İstanbul · Kadınlar grubu','İstanbul','Türkiye','Türkiye',165,73,37,93,79,103,{n:27,tier:1,nb:4.4,dx:38,nk:66}],
+['f','Londra · Kadınlar grubu','Londra','Birleşik Krallık','United Kingdom',168,77,38,96,82,106,{n:11,tier:0,nb:4.1,dx:12,nk:40}],
+['x','Lagos · Karma grup','Lagos','Nijerya','Nigeria',170,80,40,98,85,107,{n:23,tier:2,nb:4.8,dx:90,nk:88}],
+['x','Berlin · Karma grup','Berlin','Almanya','Germany',172,79,41,99,86,104,{n:14,tier:1,nb:4.5,dx:51,nk:72}],
+['m','Dubai · Erkekler grubu','Dubai','BAE','UAE',178,90,45,103,93,103,{n:20,tier:1,nb:4.3,dx:44,nk:60}],
+['m','Kahire · Erkekler grubu','Kahire','Mısır','Egypt',176,92,44,104,96,104,{n:9,tier:0,nb:4.0,dx:7,nk:35}]
+];
+function hsh(str){var h=7;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h}
+function meta(name){var h=hsh(name),t=h%7;return {tier:t===6?2:(t>=4?1:0),nb:Math.round((3.6+(h%14)/10)*10)/10,dx:(h>>3)%110,nk:(h>>5)%100}}
+function repOf(q){return q.nb/5*40+Math.min(q.dx,100)/100*30+q.nk/100*30}
+function cand(){if(MODE==='group')return GR;var tg=MODE==='cross'?(V.g==='f'?'m':'f'):V.g;return S.filter(function(p){return p[0]===tg})}
 function match(){
- list=S.filter(function(p){return p[0]===V.g}).map(function(p){var q={g:p[0],name:p[1],city:p[2],ctr:p[3],cte:p[4],h:p[5],w:p[6],sh:p[7],ch:p[8],wa:p[9],hi:p[10]};var r=sim(V,q,ZN);for(var k in r)q[k]=r[k];return q}).filter(function(q){return (!FL.c||q.ctr===FL.c)&&(!FL.city||q.city===FL.city)}).sort(function(a,b){return b.pct-a.pct});
+ list=cand().map(function(p){var q={g:p[0]==='x'?V.g:p[0],name:p[1],city:p[2],ctr:p[3],cte:p[4],h:p[5],w:p[6],sh:p[7],ch:p[8],wa:p[9],hi:p[10]};var m=p[11]||meta(p[1]);for(var k0 in m)q[k0]=m[k0];q.rep=repOf(q);var r=sim(V,q,ZN);for(var k in r)q[k]=r[k];return q}).filter(function(q){return (!FL.c||q.ctr===FL.c)&&(!FL.city||q.city===FL.city)}).sort(function(a,b){return b.pct-a.pct});
+ // 1) uyum havuzu (en iyi uyumdan en çok 15 puan geride) 2) puan/itibar 3) son seçimi ödeme (öncelik katmanı) belirler
+ var best=list.length?list[0].pct:0,ok=list.filter(function(q){return q.pct>=best-15});if(ok.length<3)ok=list.slice(0,3);
+ ok.forEach(function(q){q.elig=1});
+ var rest=list.filter(function(q){return !q.elig});
+ ok.sort(function(a,b){return b.tier-a.tier||b.rep-a.rep||b.pct-a.pct});
+ list=ok.concat(rest);
  POOL=list.length;list=list.slice(0,NM);
  if(sel>=list.length)sel=0}
 var FL={c:null,city:null},NM=3,POOL=0;
-function pool(){return S.filter(function(p){return p[0]===V.g})}
+function pool(){return cand()}
 function flLabel(){var t=T[L];return t.flAll===undefined?'':(FL.city?FL.city+', ':'')+(FL.c?(L==='tr'?FL.c:(pool().filter(function(p){return p[3]===FL.c})[0]||[])[4]):t.flAll)}
 function drawFilter(){
+ var t=T[L];
+ var gl=V.g==='f'?t.gF:t.gM,ot=V.g==='f'?t.gM:t.gF;
+ document.getElementById('mode').innerHTML=[['same',gl+'–'+gl],['cross',gl+'–'+ot],['group',t.mGrp]].map(function(m){return '<button class="chip" type="button" data-md="'+m[0]+'" aria-pressed="'+(MODE===m[0])+'">'+m[1]+'</button>'}).join('');
+ document.getElementById('selInfo').innerHTML=t.selInfo;
  var t=T[L],pl=pool(),cs=[],seen={};
  pl.forEach(function(p){if(!seen[p[3]]){seen[p[3]]=1;cs.push([p[3],p[4]])}});
  document.getElementById('flBtn').textContent=t.flBtn+': '+flLabel();
@@ -311,6 +341,7 @@ function drawFilter(){
  document.getElementById('fN').textContent=t.flN.replace('{n}',POOL);
  var m=document.getElementById('more');m.innerHTML=POOL>NM?'<div class="chips" style="margin-top:8px"><button class="chip" type="button" id="moreBtn">'+t.flMore.replace('{n}',POOL-NM)+'</button></div>':''}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-md')){MODE=b.getAttribute('data-md');FL={c:null,city:null};NM=3;MODE='same';sel=0;all();return}
  if(b.id==='flBtn'){document.getElementById('fsheet').classList.add('open');document.getElementById('shadow').classList.add('open');return}
  if(b.id==='moreBtn'){NM+=5;all();return}
  if(b.hasAttribute('data-fc')){FL.c=b.getAttribute('data-fc')||null;FL.city=null;NM=3;sel=0;all();return}
@@ -343,9 +374,11 @@ function hexBadge(p){
 function drawMatches(){
  var t=T[L],h='';
  list.forEach(function(p,i){
-  h+='<button type="button" class="m" data-i="'+i+'" aria-pressed="'+(i===sel)+'">'+hexBadge(p.pct)+'<span style="flex:1;min-width:0"><span class="n">'+p.name+'</span> <span class="c">· '+p.city+', '+(L==='tr'?p.ctr:p.cte)+'</span><br><span class="c">'+t.sample+(i===0?' · <b style="color:#5eead4">'+t.best+'</b>':'')+'</span>'
+  h+='<button type="button" class="m" data-i="'+i+'" aria-pressed="'+(i===sel)+'">'+hexBadge(p.pct)+'<span style="flex:1;min-width:0"><span class="n">'+p.name+'</span> <span class="c">· '+p.city+', '+(L==='tr'?p.ctr:p.cte)+'</span><br><span class="c">'+(p.n?(p.n+'/'+MAXG+' '+t.mem):t.sample)+(i===0?' · <b style="color:#5eead4">'+t.best+'</b>':'')+'</span>'
   +'<span class="bars"><span>'+t.bh+'</span><span class="bar"><i style="width:'+p.bh+'%"></i></span><span>'+t.bs+'</span><span class="bar"><i style="width:'+p.bs+'%"></i></span><span>'+t.bw+'</span><span class="bar"><i style="width:'+p.bw+'%"></i></span><span>'+t.bi+'</span><span class="bar"><i style="width:'+p.bi+'%"></i></span></span>'
-  +'<span class="tag">'+(p.okW?t.okW:t.noW)+'</span></span></button>'});
+  +'<span class="c" style="display:block;margin-top:6px">\u2605 '+p.nb.toFixed(1)+' \u00b7 Nova Bank \u00b7 Donedex '+p.dx+' \u00b7 NovaKasa '+p.nk+'</span>'
+  +(p.tier?'<span class="tag" style="border-color:#f0c75e;color:#f0c75e">'+(p.tier===2?t.tr2:t.tr1)+'</span> ':'')
+  +(p.n?'<span class="tag">'+t.joinSoon+'</span>':'<span class="tag">'+(p.okW?t.okW:t.noW)+'</span>')+'</span></button>'});
  document.getElementById('matches').innerHTML=h}
 function drawPlan(){
  var t=T[L],H=V.h/100,bmi=V.w/(H*H),cap=r1(24.9*H*H),el=document.getElementById('plan');
@@ -422,7 +455,7 @@ function setVal(k,v){var r=RNG[k];v=parseFloat(String(v).replace(',','.'));if(is
 document.getElementById('rows').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;var k=b.dataset.k,s=RNG[k][2];setVal(k,V[k]+s*b.dataset.d);document.getElementById('i_'+k).value=V[k]});
 document.getElementById('rows').addEventListener('input',function(e){var k=e.target.dataset.k;if(k&&e.target.value!==''){var v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v)&&v>=RNG[k][0]&&v<=RNG[k][1]){V[k]=v;sel=0;all()}}});
 document.getElementById('rows').addEventListener('change',function(e){var k=e.target.dataset.k;if(k){setVal(k,e.target.value);e.target.value=V[k]}});
-document.getElementById('gender').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;V=Object.assign({g:b.dataset.g},DEF[b.dataset.g]);FL={c:null,city:null};NM=3;document.querySelectorAll('#gender .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});sel=0;drawRows();all()});
+document.getElementById('gender').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;V=Object.assign({g:b.dataset.g},DEF[b.dataset.g]);FL={c:null,city:null};NM=3;MODE='same';document.querySelectorAll('#gender .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});sel=0;drawRows();all()});
 document.getElementById('matches').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;sel=+b.dataset.i;drawFig();drawMatches()});
 var sheet=document.getElementById('sheet'),shadow=document.getElementById('shadow');
 function tog(o){sheet.classList.toggle('open',o);shadow.classList.toggle('open',o);if(!o)document.getElementById('fsheet').classList.remove('open')}
