@@ -18,8 +18,9 @@ html[lang=tr] .en,html[lang=en] .tr{display:none}
 .stage{position:sticky;top:0;z-index:5;background:#0b1426;padding:8px 0 6px;border-bottom:1px solid var(--line)}
 .stage svg{display:block;width:100%;height:42vh;max-height:430px;min-height:260px}
 .legend{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--mut);padding-top:2px}
+.chips.v{justify-content:center;margin:6px 0 2px}.chips.v .chip{padding:6px 14px;font-size:12px}
 .legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px;border-radius:2px}
-.k1{stroke:var(--gold);color:var(--gold)}.k2{stroke:var(--teal);color:var(--teal)}
+.k1{stroke:#7cc4ff;color:#7cc4ff}.k2{stroke:var(--teal);color:var(--teal)}
 h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -68,6 +69,7 @@ body.emb .top,body.emb .foot{display:none}
 </div>
 
 <div class="stage"><div class="wrap" style="padding-bottom:0">
+<div class="chips v" id="view"><button class="chip" type="button" data-v="m" aria-pressed="true"><span class="tr">Eşleşme</span><span class="en">Match</span></button><button class="chip" type="button" data-v="s" aria-pressed="false"><span class="tr">Kadın + erkek yan yana</span><span class="en">Woman + man side by side</span></button></div>
 <svg id="svg" viewBox="0 0 420 470" role="img" aria-label="Figure"></svg>
 <div class="legend"><span><i class="k1"></i><span class="tr">Sen</span><span class="en">You</span></span><span><i class="k2"></i><span class="tr">Kilodash önerisi</span><span class="en">Suggested Kilodash</span></span></div>
 </div></div>
@@ -160,7 +162,7 @@ en:{nk:'Neck',cf:'Calf',
  low:'Your measures look on the light side. This tool does not suggest losing weight; you can still pair with a Kilodash to keep a calm rhythm. If you do not feel well, talk to a professional.',
  ok:'Your measures look inside a healthy range. This tool does not suggest losing weight; you can pair with a Kilodash to keep your rhythm and habits.',
  go:function(a){return '<p>First stop together: <b>'+a.loss+' kg</b> (5% of your weight). At a calm pace of at most 1% of your weight a week, that takes about <b>'+a.weeks+' weeks</b>.</p><p>The upper edge of the healthy range (BMI 24.9) is around <b>'+a.cap+' kg</b>; after the first stop you look again together.</p><p>A short daily weigh-in, ready-made cheers for each other: no chat, no identity.</p>'}}};
-var V={g:'f',h:166,w:74,sh:37,ch:94,wa:80,hi:104,ar:29,th:56,nk:32,cf:36},ZN=[],OK=false,FP=null;
+var VW='m',V={g:'f',h:166,w:74,sh:37,ch:94,wa:80,hi:104,ar:29,th:56,nk:32,cf:36},ZN=[],OK=false,FP=null;
 var RNG={h:[140,205,1],w:[38,160,.5],sh:[30,56,1],ch:[70,140,1],wa:[55,135,1],hi:[80,150,1],ar:[18,50,1],th:[38,85,1],nk:[26,52,1],cf:[24,52,1]};
 var DEF={f:{h:166,w:74,sh:37,ch:94,wa:80,hi:104,ar:29,th:56,nk:32,cf:36},m:{h:177,w:89,sh:45,ch:103,wa:93,hi:103,ar:34,th:58,nk:38,cf:38}};
 var ZL=['arm','chest','belly','hip','thigh'],ZF={arm:.66,chest:.715,belly:.625,hip:.535,thigh:.40};
@@ -212,9 +214,9 @@ function fig(o){
  out.push('<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+r1(rx*K)+'" ry="'+r1(ry*K)+'"/>');
  both([P(nk*.98,.875),P(nk*1.03,.855),P(nk*1.08,.84)]);
  // omuz hattı
- both([P(nk*1.08,.84),P(sh/2-1.5,.826),P(sh/2,.812)]);
+ var tsh=[P(nk*1.08,.84),P(sh/2-1.5,.826),P(sh/2,.812)];both(tsh);
  // gövde yanı
- both([P(chH+.3,.745),P(chH,.715),P((chH+waH)/2+.2,.67),P(waH,.625),P((waH+hiH)/2+.4,.575),P(hiH,.535),P(hiH*.97,.5)]);
+ var tsd=[P(chH+.3,.745),P(chH,.715),P((chH+waH)/2+.2,.67),P(waH,.625),P((waH+hiH)/2+.4,.575),P(hiH,.535),P(hiH*.97,.5)];both(tsd);
  // kollar
  var uw=(o.ar||29)*.32,wr=.034*H*(.9+.25*w),hd=.05*H;
  var ac=[[.812,sh/2+.2],[.61,sh/2+2.8],[.465,sh/2+5.8],[.41,sh/2+6.8]],aw=[[.812,uw/2],[.61,uw*.4],[.465,wr/2],[.41,hd/2*.9]];
@@ -227,8 +229,7 @@ function fig(o){
  // bacaklar
  var gap=.8,thv=Math.min((hiH-gap)/2,(o.th||56)*.15),c0=gap+thv,th=thv,ck=hiH*.47,kh=Math.min(.03*H*m,(o.th||56)*.078),ca=hiH*.4,ah=.0165*H*(.9+.2*w);
  var cm=(c0+ck)/2,hm=(th+kh)/2+.3,cc=(ck+ca)/2,ch2=Math.max(ah+.6,(o.cf||36)*.145);
- both([P(hiH*.99,.52),P(cm+hm,.40),P(ck+kh,.28),P(cc+ch2,.16),P(ca+ah,.05)]);
- both([P(gap,.487),P(cm-hm,.40),P(ck-kh,.28),P(cc-ch2,.16),P(ca-ah,.05)]);
+ var legO=[P(hiH*.99,.52),P(cm+hm,.40),P(ck+kh,.28),P(cc+ch2,.16),P(ca+ah,.05)],legI=[P(gap,.487),P(cm-hm,.40),P(ck-kh,.28),P(cc-ch2,.16),P(ca-ah,.05)];both(legO);both(legI);
  // ayakkabı
  both([P(ca+ah*1.05,.05),P(ca+ah*1.5,.02),P(ca+ah*2.7,.008),P(ca+ah*2.6,0),P(ca-ah*1.1,0),P(ca-ah*1.05,.05)]);
  // giysi çizgileri
@@ -255,7 +256,20 @@ function fig(o){
   else if(z==='thigh'){[-1,1].forEach(function(sg){hl.push('<ellipse cx="'+X(sg*cm)+'" cy="'+Y(.40)+'" rx="'+r1((hm+1.2)*K)+'" ry="'+r1(.085*H*K)+'" '+st+'/>')});mx=X(-(cm+hm+5))}
   else{var hw=tH(f)+1.4;hl.push('<rect x="'+X(-hw)+'" y="'+Y(f+.026)+'" width="'+r1(2*hw*K)+'" height="'+r1(.052*H*K)+'" rx="8" '+st+'/>');mx=X(-(hw+5))}
   hl.push(hx(mx,Y(f),9))});
- return '<g>'+hl.join('')+'</g><g class="'+o.cls+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">'+out.join('')+'</g>'+(o.guides?guides(o,X,Y,tH,sh,hiH,waH):'');
+ var tone=o.cls==='k2'?'T':'B',fl=[];
+ function pg(pts,fill){return '<path d="'+sm(pts)+'Z" fill="'+fill+'" stroke="none"/>'}
+ var rt=tsh.concat(tsd);fl.push(pg(rt.concat(mir(rt).reverse()),'url(#g'+tone+')'));
+ fl.push(pg(arm,'url(#g'+tone+')'));fl.push(pg(mir(arm),'url(#g'+tone+')'));
+ var jt=[P(waH,.625),P((waH+hiH)/2+.4,.575),P(hiH,.535),P(hiH*.97,.5)],jr=[P(tH(.612)*1.03,.612)].concat(jt);fl.push(pg(jr.concat(mir(jr).reverse()),'url(#j'+tone+')'));
+ var lo=legO.concat(legI.slice().reverse());fl.push(pg(lo,'url(#j'+tone+')'));fl.push(pg(mir(lo),'url(#j'+tone+')'));
+ fl.push('<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+r1(rx*K)+'" ry="'+r1(ry*K)+'" fill="url(#g'+tone+')" stroke="none"/>');
+ // akciğer + bronş
+ var lg=[P(1.3,.778),P(chH*.55,.783),P(chH*.9,.752),P(chH*.93,.70),P(chH*.8,.664),P(2,.657),P(1.3,.70)];
+ fl.push('<path d="'+sm(lg)+'Z" fill="rgba(215,235,255,.22)" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><path d="'+sm(mir(lg))+'Z" fill="rgba(215,235,255,.22)" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>');
+ var br='<g fill="none" stroke="#ffb25b" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"><path d="M'+P(0,.87)[0]+' '+P(0,.87)[1]+'L'+P(0,.765)[0]+' '+P(0,.765)[1]+'"/>';
+ [-1,1].forEach(function(sg){var a=P(0,.765),b=P(sg*chH*.42,.725),c=P(sg*chH*.62,.70),d=P(sg*chH*.40,.745),e=P(sg*chH*.68,.738),f2=P(sg*chH*.5,.675);br+='<path d="M'+a[0]+' '+a[1]+'L'+b[0]+' '+b[1]+'L'+c[0]+' '+c[1]+'M'+b[0]+' '+b[1]+'L'+f2[0]+' '+f2[1]+'M'+d[0]+' '+d[1]+'L'+e[0]+' '+e[1]+'" stroke-width="1.6"/>'});
+ fl.push(br+'</g>');
+ return '<g>'+hl.join('')+'</g><g>'+fl.join('')+'</g><g class="'+o.cls+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">'+out.join('')+'</g>'+(o.guides?guides(o,X,Y,tH,sh,hiH,waH):'');
 }
 function guides(o,X,Y,tH,sh,hiH,waH){
  var t=T[L],cx=o.cx,s='';
@@ -271,7 +285,7 @@ function sim(a,b,z){z=z||[];var fw=function(k){return z.indexOf(k)>=0?2:1};
 function match(){
  list=S.filter(function(p){return p[0]===V.g}).map(function(p){var q={g:p[0],name:p[1],city:p[2],ctr:p[3],cte:p[4],h:p[5],w:p[6],sh:p[7],ch:p[8],wa:p[9],hi:p[10]};var r=sim(V,q,ZN);for(var k in r)q[k]=r[k];return q}).sort(function(a,b){return b.pct-a.pct}).slice(0,3);
  if(sel>=list.length)sel=0}
-var BG=(function(){var r=24,dx=1.5*r,dy=Math.sqrt(3)*r,o='<defs><filter id="glow" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="#c9893a" stroke-width="1" opacity=".28">';
+var BG=(function(){var r=24,dx=1.5*r,dy=Math.sqrt(3)*r,o='<defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa8f0" stop-opacity=".55"/><stop offset="1" stop-color="#2a62b8" stop-opacity=".30"/></linearGradient><linearGradient id="jB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f66b8" stop-opacity=".55"/><stop offset="1" stop-color="#173a78" stop-opacity=".30"/></linearGradient><linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity=".55"/><stop offset="1" stop-color="#1d8f86" stop-opacity=".30"/></linearGradient><linearGradient id="jT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa89c" stop-opacity=".55"/><stop offset="1" stop-color="#146a64" stop-opacity=".30"/></linearGradient><filter id="glow" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="#c9893a" stroke-width="1" opacity=".28">';
  for(var c=0;c<18;c++)for(var j=0;j<22;j++){var x=c*dx,y=j*dy+(c%2?dy/2:0);if(y>200||(x>120&&x<300))continue;var q=[];for(var i=0;i<6;i++){var a=Math.PI/3*i;q.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}o+='<polygon points="'+q.join(' ')+'"/>'}
  return o+'</g>'})();
 function drawFig(){
@@ -280,8 +294,14 @@ function drawFig(){
  var pf=fig({g:p.g,h:p.h,w:p.w,sh:p.sh,ch:p.ch,wa:p.wa,hi:p.hi,cx:330,cls:'k2'});
  // Kilodash bağı: iki altıgen arası kesikli çizgi
  var hx='<g fill="none" stroke="#f0c75e" stroke-width="1.6"><polygon points="228,36 220,50 204,50 196,36 204,22 220,22" transform="translate(-18 0)"/></g>';
+
+ if(VW==='s'){
+  var fm=V.g==='f',a=fig({g:'f',h:fm?V.h:DEF.f.h,w:fm?V.w:DEF.f.w,sh:fm?V.sh:DEF.f.sh,ch:fm?V.ch:DEF.f.ch,wa:fm?V.wa:DEF.f.wa,hi:fm?V.hi:DEF.f.hi,ar:fm?V.ar:DEF.f.ar,th:fm?V.th:DEF.f.th,nk:fm?V.nk:DEF.f.nk,cf:fm?V.cf:DEF.f.cf,cx:105,cls:'k1',guides:fm,regs:fm?ZN:[]});
+  var b=fig({g:'m',h:!fm?V.h:DEF.m.h,w:!fm?V.w:DEF.m.w,sh:!fm?V.sh:DEF.m.sh,ch:!fm?V.ch:DEF.m.ch,wa:!fm?V.wa:DEF.m.wa,hi:!fm?V.hi:DEF.m.hi,ar:!fm?V.ar:DEF.m.ar,th:!fm?V.th:DEF.m.th,nk:!fm?V.nk:DEF.m.nk,cf:!fm?V.cf:DEF.m.cf,cx:315,cls:'k1',guides:!fm,regs:!fm?ZN:[]});
+  svg.innerHTML=BG+a+b;return}
  svg.innerHTML=BG+pf+me;
 }
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#view .chip');if(!b)return;VW=b.getAttribute('data-v');document.querySelectorAll('#view .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});drawFig()});
 function drawRows(){
  var t=T[L],h='';
  ['h','w','nk','sh','ch','wa','hi','ar','th','cf'].forEach(function(k){
