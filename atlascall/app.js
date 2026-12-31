@@ -137,3 +137,5 @@ $('#inst').onclick=async()=>{if(ask){ask.prompt();await ask.userChoice;ask=null;
 const p=PW[lang],ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('#sheet').innerHTML=`<h3>${p[0]}</h3><p>${p[ios?2:1]}</p><p>${p[ios?1:2]}</p>`;$('#back').classList.add('open')};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const r1=render;render=()=>{r1();inst()};inst();
+const BIZ={tr:'Kurumsal başvuru',en:'Business application',ar:'طلب للمؤسسات',ku:'Serlêdana saziyan',es:'Solicitud para empresas',ka:'ბიზნეს განაცხადი'};
+const r2=render;render=()=>{r2();$('#biz').textContent=BIZ[lang]};$('#biz').textContent=BIZ[lang];
