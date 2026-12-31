@@ -50,6 +50,11 @@ details p{margin:6px 0}
 .btn{display:block;width:100%;margin-top:12px;padding:12px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:800;font-size:14px;cursor:pointer}
 .btn[aria-pressed=true]{background:var(--gold);color:#0b1426}
 .pro{font-size:13px;color:#cfd7e8}.pro ul{margin:8px 0;padding-left:18px}
+body.emb .top,body.emb .foot{display:none}
+.disc{max-width:560px;margin:0 auto;padding:16px 14px calc(26px + env(safe-area-inset-bottom));font-size:13px;line-height:1.55;color:#cfd7e8;text-align:center;border-top:1px solid var(--line)}
+.disc b{color:var(--gold)}
+.mono{font:12px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;color:#cfd7e8}
+.up{color:#f08a8a}.dn{color:#5eead4}
 #shadow{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
 #sheet{display:none;position:fixed;left:0;right:0;bottom:0;z-index:21;background:#101c36;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
 #sheet.open,#shadow.open{display:block}
@@ -91,6 +96,10 @@ details p{margin:6px 0}
 
 <h2><span class="tr">Birlikte yol</span><span class="en">Your shared path</span></h2>
 <div class="card plan" id="plan"></div>
+<h2><span class="tr">Başlangıçtan beri (cm hesabı)</span><span class="en">Since the start (cm tally)</span></h2>
+<div class="card" id="prog"></div>
+<h2><span class="tr">12 haftalık örnek yol</span><span class="en">12-week sample path</span></h2>
+<div class="card" id="wk"></div>
 <h2><span class="tr">Bölgesel veri</span><span class="en">Regional data</span></h2>
 <div class="card" id="reg"></div>
 <h2><span class="tr">Uzman programı</span><span class="en">Expert programme</span></h2>
@@ -100,6 +109,7 @@ details p{margin:6px 0}
 
 <div class="foot"><a href="/letsbefit/">← letsbefit.app</a> · <a href="/">AtlasVerse</a><br>© 2026 AtlasVerse Digitalia Group Ltd</div>
 <footer><!--av-talep-notu--><p class="av-talep" id="avTalep" style="display:block;max-width:720px;margin:14px auto 0;padding:0 16px 14px;text-align:center;font:inherit;font-size:12.5px;line-height:1.5;opacity:.78;color:inherit">(Uygulamalarımız talep toplama aşamasındadır. Tam işler hâle geldiğinde, mail yoluyla haber verilerek, bilgilendirilecektir)</p><script>(function(){var T={"tr":"(Uygulamalarımız talep toplama aşamasındadır. Tam işler hâle geldiğinde, mail yoluyla haber verilerek, bilgilendirilecektir)","en":"(Our apps are in the demand-collection stage. When they are fully operational, you will be notified by e-mail.)","es":"(Nuestras aplicaciones están en fase de recopilación de demanda. Cuando estén plenamente operativas, se te informará por correo electrónico.)","ar":"(تطبيقاتنا حاليًا في مرحلة جمع الطلب. عندما تعمل بالكامل، سيتم إبلاغك عبر البريد الإلكتروني.)","ku":"(Sepanên me di qonaxa berhevkirina daxwazê de ne. Gava bi tevahî dest bi xebatê bikin, hûn ê bi e-nameyê agahdar bibin.)","ka":"(ჩვენი აპლიკაციები მოთხოვნის შეგროვების ეტაპზეა. სრულად ამოქმედების შემდეგ ელფოსტით შეგატყობინებთ.)"},e=document.getElementById("avTalep");function u(){var l=(document.documentElement.lang||"tr").slice(0,2).toLowerCase();e.textContent=T[l]||T.tr;e.dir=l==="ar"?"rtl":"auto"}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();</script><!--/av-talep-notu--></footer>
+<div class="disc" id="disc"><span class="tr"><b>Önemli uyarı:</b> Bu sayfa bir <b>doktor, diyetisyen ya da herhangi bir sağlık uzmanının tavsiyesi değildir</b>; teşhis, tedavi veya beslenme programı yerine geçmez. Burada gösterilen eşleşmeler, oranlar ve hedefler temsilî bir simülasyondur. Kilo, beslenme ya da hareket kararlarından önce bir hekime veya diyetisyene danış. Kendini kötü hissedersen ya da sağlığından endişe edersen bir sağlık kuruluşuna başvur.</span><span class="en"><b>Important notice:</b> This page is <b>not advice from a doctor, dietitian or any other health professional</b>; it does not replace diagnosis, treatment or a nutrition programme. The matches, ratios and goals shown here are an illustrative simulation. Talk to a doctor or dietitian before making any decision about weight, food or exercise. If you feel unwell or worry about your health, contact a healthcare provider.</span></div>
 
 <div id="shadow"></div>
 <div id="sheet" role="dialog" aria-modal="true"><h3><span class="tr">Dil</span><span class="en">Language</span></h3>
@@ -110,7 +120,13 @@ details p{margin:6px 0}
 (function(){
 var K=2.2,GY=452;
 var L='tr';
-var T={tr:{ar:'Üst kol',th:'Uyluk',zarm:'Kol',zchest:'Göğüs',zbelly:'Karın / bel',zhip:'Kalça',zthigh:'Uyluk',
+var T={tr:{nk:'Boyun',cf:'Baldır',
+ prT:'Başlangıçtan beri',prNone:'Bugünkü ölçülerini başlangıç olarak kaydedersen, sonraki girişlerinde her bölgede kaç cm değiştiğini birlikte hesaplarız. Kayıt yalnızca bu cihazda saklanır.',
+ prSave:'Başlangıç ölçülerimi kaydet',prRe:'Başlangıcı bugüne güncelle',prDel:'Başlangıcı sil',prSaved:'Başlangıç kaydı',prTot:'Toplam çevre değişimi',prKg:'Kilo',
+ wkH:'Hafta',wkNote:'Kilo satırı yalnızca BMI 25 ve üzerinde değişir; çevre hedefleri en fazla %3\u2019tür. Gerçek ölçülerini sen girersin.',
+ shT:'Beden oranı tipi (bilgi amaçlı)',sh0:'Dikdörtgen',sh1:'Armut',sh2:'Elma',sh3:'Kum saati',
+ fpBtn:'Kayıt parmak izi oluştur (SHA-256)',fpNote:'Parmak izi ölçülerini ifşa etmez; yalnızca sonradan \u201Bu kayıt bende vardı\u201D diyebilmen içindir. Dorytimer\u2019a gönderme hazırlanıyor: Bitcoin onayı gelmeden kayıt \u201Cdamgalandı\u201D sayılmaz.',fpSalt:'Tuz (sakla)',fpHash:'Parmak izi',
+ ar:'Üst kol',th:'Uyluk',zarm:'Kol',zchest:'Göğüs',zbelly:'Karın / bel',zhip:'Kalça',zthigh:'Uyluk',
  regT:'Bölgesel izleme',regNone:'Yukarıdan bir ya da birkaç bölge seç; o bölgelerin çevre ölçülerini birlikte izleriz.',
  regWhtr:'Bel / boy oranı',regWhr:'Bel / kalça oranı',regWaist:'Bel çevresi için bilgi eşiği',
  regTip:'<b>Dürüst not:</b> Vücut yağı belirli bir bölgeden seçilerek eritilemez; kayıp bütün bedenden olur. Bölge seçimi, hangi çevreyi daha yakından izleyeceğimizi ve uzmanın nereye odaklanacağını belirler.',
@@ -124,7 +140,13 @@ var T={tr:{ar:'Üst kol',th:'Uyluk',zarm:'Kol',zchest:'Göğüs',zbelly:'Karın 
  low:'Ölçülerin hafif tarafda görünüyor. Bu araç kilo verme önermez; Kilodash\u2019ınla sakin bir ritmi korumak için eşleşebilirsin. Kendini iyi hissetmiyorsan bir uzmana danış.',
  ok:'Ölçülerin sağlıklı aralıkda görünüyor. Bu araç kilo verme önermez; Kilodash\u2019ınla ritmini ve alışkanlıklarını korumak için eşleşebilirsin.',
  go:function(a){return '<p>Birlikte ilk durak: <b>'+a.loss+' kg</b> (kilonun %5\u2019i). Haftada kilonun en çok %1\u2019i kadar, sakin bir hızla yaklaşık <b>'+a.weeks+' hafta</b> sürer.</p><p>Sağlıklı aralığın üst sınırı (BMI 24,9) yaklaşık <b>'+a.cap+' kg</b>; ilk durakdan sonra birlikte yeniden bakarsınız.</p><p>Her gün kısa bir tartı, birbirinize hazır cümlelerle alkış: yazışma yok, kimlik yok.</p>'}},
-en:{ar:'Upper arm',th:'Thigh',zarm:'Arms',zchest:'Chest',zbelly:'Belly / waist',zhip:'Hips',zthigh:'Thighs',
+en:{nk:'Neck',cf:'Calf',
+ prT:'Since the start',prNone:'If you save today\u2019s measures as your start, we tally how many cm each area changed at your next entries. The record stays on this device only.',
+ prSave:'Save my starting measures',prRe:'Update the start to today',prDel:'Delete the start',prSaved:'Start record',prTot:'Total circumference change',prKg:'Weight',
+ wkH:'Week',wkNote:'The weight row only moves for BMI 25 and above; circumference goals are at most 3%. You enter your real measures yourself.',
+ shT:'Body-ratio type (information only)',sh0:'Rectangle',sh1:'Pear',sh2:'Apple',sh3:'Hourglass',
+ fpBtn:'Create a record fingerprint (SHA-256)',fpNote:'The fingerprint does not reveal your measures; it only lets you say later \u201CI had this record\u201D. Sending it to Dorytimer is being prepared: a record is not \u201Cstamped\u201D until Bitcoin confirmation.',fpSalt:'Salt (keep it)',fpHash:'Fingerprint',
+ ar:'Upper arm',th:'Thigh',zarm:'Arms',zchest:'Chest',zbelly:'Belly / waist',zhip:'Hips',zthigh:'Thighs',
  regT:'Regional tracking',regNone:'Pick one or more areas above; we track those circumference measures together.',
  regWhtr:'Waist-to-height ratio',regWhr:'Waist-to-hip ratio',regWaist:'Information threshold for waist',
  regTip:'<b>An honest note:</b> body fat cannot be burned from a chosen spot; loss comes from the whole body. Choosing an area decides which measure we follow more closely and where an expert will focus.',
@@ -138,9 +160,9 @@ en:{ar:'Upper arm',th:'Thigh',zarm:'Arms',zchest:'Chest',zbelly:'Belly / waist',
  low:'Your measures look on the light side. This tool does not suggest losing weight; you can still pair with a Kilodash to keep a calm rhythm. If you do not feel well, talk to a professional.',
  ok:'Your measures look inside a healthy range. This tool does not suggest losing weight; you can pair with a Kilodash to keep your rhythm and habits.',
  go:function(a){return '<p>First stop together: <b>'+a.loss+' kg</b> (5% of your weight). At a calm pace of at most 1% of your weight a week, that takes about <b>'+a.weeks+' weeks</b>.</p><p>The upper edge of the healthy range (BMI 24.9) is around <b>'+a.cap+' kg</b>; after the first stop you look again together.</p><p>A short daily weigh-in, ready-made cheers for each other: no chat, no identity.</p>'}}};
-var V={g:'f',h:166,w:74,sh:37,ch:94,wa:80,hi:104,ar:29,th:56},ZN=[],OK=false;
-var RNG={h:[140,205,1],w:[38,160,.5],sh:[30,56,1],ch:[70,140,1],wa:[55,135,1],hi:[80,150,1],ar:[18,50,1],th:[38,85,1]};
-var DEF={f:{h:166,w:74,sh:37,ch:94,wa:80,hi:104,ar:29,th:56},m:{h:177,w:89,sh:45,ch:103,wa:93,hi:103,ar:34,th:58}};
+var V={g:'f',h:166,w:74,sh:37,ch:94,wa:80,hi:104,ar:29,th:56,nk:32,cf:36},ZN=[],OK=false,FP=null;
+var RNG={h:[140,205,1],w:[38,160,.5],sh:[30,56,1],ch:[70,140,1],wa:[55,135,1],hi:[80,150,1],ar:[18,50,1],th:[38,85,1],nk:[26,52,1],cf:[24,52,1]};
+var DEF={f:{h:166,w:74,sh:37,ch:94,wa:80,hi:104,ar:29,th:56,nk:32,cf:36},m:{h:177,w:89,sh:45,ch:103,wa:93,hi:103,ar:34,th:58,nk:38,cf:38}};
 var ZL=['arm','chest','belly','hip','thigh'],ZF={arm:.66,chest:.715,belly:.625,hip:.535,thigh:.40};
 // temsilî örnek profiller: g,ad,şehir,ülke(tr,en),h,w,sh,ch,wa,hi
 var S=[
@@ -179,7 +201,7 @@ function fig(o){
  var bmi=W/Math.pow(H/100,2),w=clamp((bmi-17)/19,0,1),m=.85+.55*w;
  var X=function(c){return r1(cx+c*K)},Y=function(f){return r1(GY-f*H*K)},P=function(c,f){return[X(c),Y(f)]};
  var mir=function(p){return p.map(function(q){return[r1(2*cx-q[0]),q[1]]})};
- var nk=(F?5:6)*(.95+.2*w),chH=o.ch*(F?.172:.176),waH=o.wa*.178,hiH=o.hi*.183;
+ var nk=(o.nk||(F?32:38))/6.4*(.97+.08*w),chH=o.ch*(F?.172:.176),waH=o.wa*.178,hiH=o.hi*.183;
  var out=[];
  function both(pts){out.push('<path d="'+sm(pts)+'"/>');out.push('<path d="'+sm(mir(pts))+'"/>')}
  function line(a,b){out.push('<path d="M'+a[0]+' '+a[1]+'L'+b[0]+' '+b[1]+'"/>')}
@@ -204,7 +226,7 @@ function fig(o){
  var arm=armO.concat(inn);both(arm);
  // bacaklar
  var gap=.8,thv=Math.min((hiH-gap)/2,(o.th||56)*.15),c0=gap+thv,th=thv,ck=hiH*.47,kh=Math.min(.03*H*m,(o.th||56)*.078),ca=hiH*.4,ah=.0165*H*(.9+.2*w);
- var cm=(c0+ck)/2,hm=(th+kh)/2+.3,cc=(ck+ca)/2,ch2=(kh+ah)/2+.2;
+ var cm=(c0+ck)/2,hm=(th+kh)/2+.3,cc=(ck+ca)/2,ch2=Math.max(ah+.6,(o.cf||36)*.145);
  both([P(hiH*.99,.52),P(cm+hm,.40),P(ck+kh,.28),P(cc+ch2,.16),P(ca+ah,.05)]);
  both([P(gap,.487),P(cm-hm,.40),P(ck-kh,.28),P(cc-ch2,.16),P(ca-ah,.05)]);
  // ayakkabı
@@ -254,7 +276,7 @@ var BG=(function(){var r=24,dx=1.5*r,dy=Math.sqrt(3)*r,o='<defs><filter id="glow
  return o+'</g>'})();
 function drawFig(){
  var p=list[sel],svg=document.getElementById('svg');
- var me=fig({g:V.g,h:V.h,w:V.w,sh:V.sh,ch:V.ch,wa:V.wa,hi:V.hi,ar:V.ar,th:V.th,cx:100,cls:'k1',guides:true,regs:ZN});
+ var me=fig({g:V.g,h:V.h,w:V.w,sh:V.sh,ch:V.ch,wa:V.wa,hi:V.hi,ar:V.ar,th:V.th,nk:V.nk,cf:V.cf,cx:100,cls:'k1',guides:true,regs:ZN});
  var pf=fig({g:p.g,h:p.h,w:p.w,sh:p.sh,ch:p.ch,wa:p.wa,hi:p.hi,cx:330,cls:'k2'});
  // Kilodash bağı: iki altıgen arası kesikli çizgi
  var hx='<g fill="none" stroke="#f0c75e" stroke-width="1.6"><polygon points="228,36 220,50 204,50 196,36 204,22 220,22" transform="translate(-18 0)"/></g>';
@@ -262,7 +284,7 @@ function drawFig(){
 }
 function drawRows(){
  var t=T[L],h='';
- ['h','w','sh','ch','wa','hi','ar','th'].forEach(function(k){
+ ['h','w','nk','sh','ch','wa','hi','ar','th','cf'].forEach(function(k){
   var u=k==='w'?t.kg:t.cm;
   h+='<div class="row"><label for="i_'+k+'">'+t[k]+'</label><button type="button" data-k="'+k+'" data-d="-1" aria-label="-">\u2212</button><input id="i_'+k+'" data-k="'+k+'" inputmode="decimal" value="'+V[k]+'"><button type="button" data-k="'+k+'" data-d="1" aria-label="+">+</button><span class="u">'+u+'</span></div>'});
  document.getElementById('rows').innerHTML=h}
@@ -289,7 +311,8 @@ function drawReg(){
  var whtr=V.wa/V.h,whr=V.wa/V.hi,th1=F?80:94;
  h+='<tr><td>'+t.regWhtr+'</td><td>'+nf(whtr,2)+'</td></tr>';
  h+='<tr><td>'+t.regWhr+' <span class="c" style="color:#93a0ba">('+(L==='tr'?'bilgi eşiği ':'info threshold ')+(F?'0,85':'0,90').replace(',',L==='tr'?',':'.')+')</span></td><td>'+nf(whr,2)+'</td></tr>';
- h+='<tr><td>'+t.regWaist+'</td><td>'+(F?'80':'94')+' cm</td></tr></table>';
+ h+='<tr><td>'+t.regWaist+'</td><td>'+(F?'80':'94')+' cm</td></tr>';
+ h+='<tr><td>'+t.shT+'</td><td>'+t['sh'+shape()]+'</td></tr></table>';
  if(!ZN.length)h+='<p class="hint">'+t.regNone+'</p>';
  else{h+='<p style="margin:12px 0 4px;font-weight:800;color:#f0c75e">'+t.regT+'</p><table class="dt">';ZN.forEach(function(z){var c=V[ZM[z]];h+='<tr><td colspan="2">'+t.regGoal(t['z'+z],c,Math.round(c*.97))+'</td></tr>'});h+='</table>'}
  h+='<p class="hint">'+t.regTip+'</p>';
@@ -299,8 +322,49 @@ function summary(){var t=T[L],p=list[sel]||{};
  return 'Letsbefit · '+t.proSum+' ('+(L==='tr'?'temsilî':'illustrative')+')\n'+(V.g==='f'?(L==='tr'?'Kadın':'Woman'):(L==='tr'?'Erkek':'Man'))+' · '+V.h+' cm · '+V.w+' kg\n'+t.sh+' '+V.sh+' · '+t.ch+' '+V.ch+' · '+t.wa+' '+V.wa+' · '+t.hi+' '+V.hi+' · '+t.ar+' '+V.ar+' · '+t.th+' '+V.th+' (cm)\n'+(L==='tr'?'Odak bölgeler: ':'Focus areas: ')+z+'\n'+t.regWhtr+' '+nf(V.wa/V.h,2)+' · '+t.regWhr+' '+nf(V.wa/V.hi,2)}
 function drawPro(){var t=T[L],h='<p><b style="color:#f0c75e">'+t.proT+'</b></p><p>'+t.proP+'</p><ul><li>'+t.proList+'</li></ul><button type="button" class="btn" id="okBtn" aria-pressed="'+OK+'">'+t.proBtn+'</button>';
  if(OK)h+='<pre style="white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;background:#0b1426;border:1px solid #2b3a5c;border-radius:12px;padding:10px;margin:12px 0 0;color:#cfd7e8">'+summary().replace(/</g,'&lt;')+'</pre><button type="button" class="btn" id="cpBtn">'+t.proCopy+'</button>';
+ h+='<button type="button" class="btn" id="fpBtn">'+t.fpBtn+'</button>';
+ if(FP)h+='<p class="hint">'+t.fpHash+':</p><div class="mono">'+FP.hash+'</div><p class="hint">'+t.fpSalt+': <span class="mono">'+FP.salt+'</span> · '+FP.at+'</p>';
+ h+='<p class="hint">'+t.fpNote+'</p>';
  document.getElementById('pro').innerHTML=h}
-function all(){match();drawFig();drawMatches();drawPlan();drawReg();drawPro()}
+
+function shape(){var F=V.g==='f',r=V.wa/V.hi;if(Math.abs(V.ch-V.hi)/V.hi<=.05&&r<=.75)return 3;if(V.hi>V.ch*1.05)return 1;if(r>(F?.85:.95)&&V.ch>=V.hi*.95)return 2;return 0}
+var MK=['h','w','nk','sh','ch','wa','hi','ar','th','cf'],CM=['nk','ch','wa','hi','ar','th','cf'];
+function getStart(){try{return JSON.parse(localStorage.getItem('av_kd_start')||'null')}catch(e){return null}}
+function putStart(v){try{if(v)localStorage.setItem('av_kd_start',JSON.stringify(v));else localStorage.removeItem('av_kd_start')}catch(e){}}
+function drawProg(){
+ var t=T[L],st=getStart(),h='';
+ if(!st){h='<p class="hint" style="margin-top:0">'+t.prNone+'</p><button type="button" class="btn" id="stSave">'+t.prSave+'</button>'}
+ else{
+  var tot=0;h+='<p style="margin:0 0 6px;font-weight:800;color:#f0c75e">'+t.prSaved+' · '+(st.at||'')+'</p><table class="dt">';
+  var w=V.w-st.w;h+='<tr><td>'+t.prKg+'</td><td class="'+(w<0?'dn':w>0?'up':'')+'">'+(w>0?'+':'')+nf(w,1)+' kg</td></tr>';
+  CM.forEach(function(k){var d=V[k]-st[k];tot+=d;h+='<tr><td>'+t[k]+' <span style="color:#93a0ba">('+st[k]+' \u2192 '+V[k]+')</span></td><td class="'+(d<0?'dn':d>0?'up':'')+'">'+(d>0?'+':'')+d+' cm</td></tr>'});
+  h+='<tr><td><b>'+t.prTot+'</b></td><td class="'+(tot<0?'dn':tot>0?'up':'')+'">'+(tot>0?'+':'')+tot+' cm</td></tr></table>';
+  h+='<button type="button" class="btn" id="stRe">'+t.prRe+'</button><button type="button" class="btn" id="stDel" style="border-color:#2b3a5c;color:#93a0ba">'+t.prDel+'</button>'}
+ document.getElementById('prog').innerHTML=h}
+function drawWk(){
+ var t=T[L],H=V.h/100,bmi=V.w/(H*H),cols=ZN.length?ZN:['belly'],h='<table class="dt"><tr><td style="font-weight:800">'+t.wkH+'</td><td style="font-weight:800;color:#cfd7e8">kg</td>';
+ cols.forEach(function(z){h+='<td style="font-weight:800;color:#cfd7e8">'+t['z'+z]+' (cm)</td>'});h+='</tr>';
+ [0,4,8,12].forEach(function(wk){var kg=bmi>=25?V.w*(1-.05*wk/12):V.w;h+='<tr><td>'+wk+'</td><td style="color:#e8edf7;font-weight:700">'+nf(kg,1)+'</td>';
+  cols.forEach(function(z){var c=V[ZM[z]];h+='<td style="color:#e8edf7;font-weight:700">'+nf(c*(1-.03*wk/12),1)+'</td>'});h+='</tr>'});
+ h+='</table><p class="hint">'+t.wkNote+'</p>';document.getElementById('wk').innerHTML=h}
+// ---- API / gömme
+var EMB=/[?&]embed=1/.test(location.search);if(EMB)document.body.classList.add('emb');
+var ALLOW=['atlasverse.co.uk','appliked.com','applikestore.com','novabank.ing','tamteslim.com','donedex.com','dorytimer.com','app4sale.app','letsbefit.app','localhost'];
+function okO(o){try{var h=new URL(o).hostname;return ALLOW.some(function(d){return h===d||h.endsWith('.'+d)})}catch(e){return false}}
+function parO(){try{return (location.ancestorOrigins&&location.ancestorOrigins[0])||(document.referrer?new URL(document.referrer).origin:'')}catch(e){return ''}}
+function payload(){var H=V.h/100,m={};MK.forEach(function(k){m[k]=V[k]});
+ return {schema:'atlas-kilodash/v1',gender:V.g,measures:m,focus:ZN.slice(),derived:{bmi:Math.round(V.w/(H*H)*10)/10,whtr:Math.round(V.wa/V.h*100)/100,whr:Math.round(V.wa/V.hi*100)/100,shape:['rectangle','pear','apple','hourglass'][shape()]},fingerprint:FP,disclaimer:'illustrative simulation; not medical or dietitian advice'}}
+function emit(ev){if(!EMB||window.parent===window)return;var o=parO();if(!okO(o))return;try{window.parent.postMessage({type:'atlas-kilodash',v:1,event:ev,data:payload()},o)}catch(e){}}
+window.addEventListener('message',function(e){if(!EMB||e.source!==window.parent||!okO(e.origin))return;var d=e.data;if(!d||d.type!=='atlas-kilodash:set')return;
+ if(d.gender==='f'||d.gender==='m'){V=Object.assign({g:d.gender},DEF[d.gender])}
+ var v=d.measures||{};MK.forEach(function(k){if(typeof v[k]==='number'&&isFinite(v[k])){var r=RNG[k];V[k]=clamp(Math.round(v[k]/r[2])*r[2],r[0],r[1])}});
+ if(Array.isArray(d.focus))ZN=d.focus.filter(function(z){return ZL.indexOf(z)>=0});
+ if(d.lang==='tr'||d.lang==='en')L=d.lang;
+ document.querySelectorAll('#gender .chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.g===V.g)});sel=0;setLang(L)});
+function mkFp(){var salt=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(8)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
+ var can=JSON.stringify([V.g,MK.map(function(k){return V[k]}),ZN.slice().sort()])+'|'+salt;
+ return crypto.subtle.digest('SHA-256',new TextEncoder().encode(can)).then(function(b){FP={hash:Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join(''),salt:salt,at:new Date().toISOString().slice(0,10)};drawPro();emit('fingerprint')})}
+function all(){match();drawFig();drawMatches();drawPlan();drawReg();drawProg();drawWk();drawPro();emit('change')}
 function setLang(l){L=l;document.documentElement.lang=l;drawRows();drawZones();all();
  document.querySelectorAll('#sheet [data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)})}
 function setVal(k,v){var r=RNG[k];v=parseFloat(String(v).replace(',','.'));if(isNaN(v))return;V[k]=clamp(Math.round(v/r[2])*r[2],r[0],r[1]);var e=document.getElementById('i_'+k);if(e&&document.activeElement!==e)e.value=V[k];sel=0;all()}
@@ -317,8 +381,12 @@ sheet.addEventListener('click',function(e){var b=e.target.closest('[data-l]');if
 document.getElementById('zones').addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(!b)return;var z=b.dataset.z,i=ZN.indexOf(z);if(i>=0)ZN.splice(i,1);else ZN.push(z);b.setAttribute('aria-pressed',i<0);sel=0;all()});
 document.getElementById('pro').addEventListener('click',function(e){
  if(e.target.id==='okBtn'){OK=!OK;drawPro();return}
+ if(e.target.id==='fpBtn'){mkFp();return}
  if(e.target.id==='cpBtn'){var b=e.target,t=T[L];try{navigator.clipboard.writeText(summary()).then(function(){b.textContent=t.proCopied})}catch(x){}}});
-setLang('tr');
+document.getElementById('prog').addEventListener('click',function(e){var id=e.target.id;
+ if(id==='stSave'||id==='stRe'){var o={at:new Date().toISOString().slice(0,10)};MK.forEach(function(k){o[k]=V[k]});putStart(o);drawProg();emit('start-saved')}
+ if(id==='stDel'){putStart(null);drawProg()}});
+var ql=location.search.match(/[?&]lang=(tr|en)/);setLang(ql?ql[1]:'tr');
 })();
 </script>
-<!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--></body></html>
+<!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--><!--av-kilodash--><script src="https://atlasverse.co.uk/atlas-kilodash.js" defer></script><!--/av-kilodash--></body></html>

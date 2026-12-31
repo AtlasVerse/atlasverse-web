@@ -87,4 +87,4 @@ function orders(){rpc('kuruyemish_sup_orders',{p_code:code}).then(function(r){
 function upd(id,st,tk){rpc('kuruyemish_sup_order_update',{p_code:code,p_item:id,p_status:st,p_tracking:tk}).then(function(ok){closeSheet();toast(ok?'Güncellendi.':'Bu değişiklik yapılamaz.');orders()}).catch(function(){toast('Olmadı.')})}
 if(code)enter();else loginForm();
 
-</script><!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--></body></html>
+</script><!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--><!--av-kilodash--><script src="https://atlasverse.co.uk/atlas-kilodash.js" defer></script><!--/av-kilodash--></body></html>

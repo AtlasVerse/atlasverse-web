@@ -12,7 +12,7 @@ ek = os.path.join(ROOT, 'tools', 'ek-platformlar.json')
 if os.path.exists(ek): kartlar += json.load(open(ek, encoding='utf-8'))
 E = lambda t: html.escape(str(t or ''), quote=True)
 
-import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import talep_notu as _talep; import fx_baglan as _fx
+import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import talep_notu as _talep; import fx_baglan as _fx; import kilodash_baglan as _kd
 
 def slug(k):
     if k.get('sub'): return k['sub'].split('.')[0]
@@ -98,14 +98,14 @@ for k in kartlar:
     if k.get('demo'): dugme += '<a class="b b2" href="%s/%s"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a>' % (BASE, k['demo'].strip('/') + '/')
     dugme += '<a class="b b2" href="%s/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>' % BASE
     os.makedirs(klasor, exist_ok=True)
-    open(yol, 'w', encoding='utf-8').write(_fx.inject(_talep.inject(SABLON % dict(
+    open(yol, 'w', encoding='utf-8').write(_kd.inject(_fx.inject(_talep.inject(SABLON % dict(
         ad=E(k['name']), adE=E(k['name']), aciklama=E(aciklama), robots='index,follow' if canli else 'noindex,follow',
         url='%s/%s/' % (BASE, ad), base=BASE, domain=E(k['domain']), slug=ad,
         detay_tr=E(det.get('tr') or tr), detay_en=E(det.get('en') or en),
         durum_tr='Yayında' if canli else 'Çok yakında hizmetinizde', durum_en='Live' if canli else 'Coming very soon',
         dugmeler=dugme, site_js=json.dumps((k.get('site') or '') if canli else ''), canli_js='true' if canli else 'false',
         erken='' if (canli or ad in ICERIDEN) else '<div id="avErken"></div>',
-        davet_js='' if (canli or ad in ICERIDEN) else '<script src="/atlas-davet.js" data-platform="%s" defer></script>' % ad))))
+        davet_js='' if (canli or ad in ICERIDEN) else '<script src="/atlas-davet.js" data-platform="%s" defer></script>' % ad)))))
     uretilen.append(ad)
 print('üretilen (%d): %s' % (len(uretilen), ', '.join(uretilen)))
 print('atlanan: %s' % ', '.join('%s (%s)' % a for a in atlanan))

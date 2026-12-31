@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kilodash API · Letsbefit · AtlasVerse</title>
+<meta name="robots" content="noindex,follow"><link rel="canonical" href="https://atlasverse.co.uk/letsbefit/olcu/api/">
+<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;padding:18px 16px 40px}
+main{max-width:640px;margin:0 auto}h1{font-size:22px;margin:6px 0}h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#f0c75e;margin:26px 0 8px}
+p{color:#cfd7e8;margin:8px 0}a{color:#f0c75e}pre{background:#101c36;border:1px solid #2b3a5c;border-radius:12px;padding:12px;overflow:auto;font:12.5px/1.55 ui-monospace,Menlo,monospace;color:#e8edf7}
+code{font:12.5px ui-monospace,Menlo,monospace;color:#5eead4}table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;border-top:1px solid #1b2a4a;vertical-align:top}td:last-child{text-align:right;color:#f0c75e;font-weight:700;white-space:nowrap}
+.disc{margin-top:28px;padding-top:14px;border-top:1px solid #2b3a5c;font-size:13px;text-align:center}.disc b{color:#f0c75e}
+</style></head><body><main>
+<a href="../">← Kilodash Ölçü Simülasyonu</a>
+<h1>Kilodash API</h1>
+<p>Ölçü simülasyonunu AtlasVerse'teki herhangi bir plâtforma gömmek için küçük bir betik. Veri yalnızca kullanıcının cihazında işlenir; betik hiçbir yere veri göndermez. Betik tüm AtlasVerse sayfalarında zaten yüklüdür.</p>
+
+<h2>1 · Düğme olarak ekle</h2>
+<pre>&lt;script src="https://atlasverse.co.uk/atlas-kilodash.js" defer&gt;&lt;/script&gt;
+&lt;div data-atlas-kilodash&gt;&lt;/div&gt;</pre>
+<p>Sayfada altıgen çerçeveli bir "Ölçü simülasyonu" düğmesi çıkar; dokununca alttan açılan bir pencerede simülasyon açılır. Sayfaya doğrudan gömmek için <code>data-atlas-kilodash="inline"</code> yaz.</p>
+
+<h2>2 · Veriyi oku</h2>
+<pre>AtlasKilodash.on(function (event, data) {
+  // event: "change" | "start-saved" | "fingerprint"
+  console.log(event, data);
+});
+var son = AtlasKilodash.get();</pre>
+
+<h2>3 · Değer gönder</h2>
+<pre>AtlasKilodash.set({
+  gender: "f",
+  measures: { h: 168, w: 75, sh: 38, ch: 95, wa: 80, hi: 104, ar: 29, th: 56, nk: 32, cf: 36 },
+  focus: ["belly", "hip"],      // arm, chest, belly, hip, thigh
+  lang: "tr"
+});</pre>
+
+<h2>Veri biçimi (atlas-kilodash/v1)</h2>
+<pre>{
+  "schema": "atlas-kilodash/v1",
+  "gender": "f",
+  "measures": { "h":166,"w":74,"nk":32,"sh":37,"ch":94,"wa":80,"hi":104,"ar":29,"th":56,"cf":36 },
+  "focus": ["belly","hip"],
+  "derived": { "bmi":26.9, "whtr":0.48, "whr":0.77, "shape":"rectangle" },
+  "fingerprint": { "hash":"…sha256…", "salt":"…", "at":"2026-12-31" } | null,
+  "disclaimer": "illustrative simulation; not medical or dietitian advice"
+}</pre>
+<p>Boy, omuz ve çevre ölçüleri cm, kilo kg cinsindendir. Gerçek değerleri üyeler kendileri girer.</p>
+
+<h2>Kayıt parmak izi</h2>
+<p>Kullanıcı isterse ölçülerinden bir SHA-256 parmak izi (rastgele tuzla) oluşturur. Parmak izi ölçüleri göstermez; yalnızca sonradan "bu kayıt bendeydi" diyebilmek içindir. Dorytimer'ın zaman damgası hattına bağlanması hazırlanıyor. Bitcoin onayı gelmeden hiçbir kayıt "damgalandı" sayılmaz.</p>
+
+<h2>Plâtform durumu</h2>
+<table>
+<tr><td>Appliked, Applikestore, NovaBank</td><td>API hazır · yerleşim bekliyor</td></tr>
+<tr><td>Donedex, Teslimdex, Fulldex</td><td>Olay biçimi hazır · bağlantı hazırlanıyor</td></tr>
+<tr><td>Dorytimer</td><td>Parmak izi hazır · gönderme hazırlanıyor</td></tr>
+<tr><td>App4Sale</td><td>Satılık bölümünde ilanlı</td></tr>
+</table>
+<p>"API hazır" ifadesi betiğin çalıştığı anlamına gelir; ilgili plâtformun sayfasına <code>&lt;div data-atlas-kilodash&gt;</code> satırı konulana kadar kullanıcı görmez.</p>
+
+<div class="disc"><b>Önemli uyarı:</b> Bu sayfa ve simülasyon <b>doktor, diyetisyen ya da herhangi bir sağlık uzmanının tavsiyesi değildir</b>; teşhis, tedavi veya beslenme programı yerine geçmez. Kararlarından önce bir hekime veya diyetisyene danış.</div>
+</main><!--av-talep-notu--><p class="av-talep" id="avTalep" style="display:block;max-width:720px;margin:14px auto 0;padding:0 16px 14px;text-align:center;font:inherit;font-size:12.5px;line-height:1.5;opacity:.78;color:inherit">(Uygulamalarımız talep toplama aşamasındadır. Tam işler hâle geldiğinde, mail yoluyla haber verilerek, bilgilendirilecektir)</p><script>(function(){var T={"tr":"(Uygulamalarımız talep toplama aşamasındadır. Tam işler hâle geldiğinde, mail yoluyla haber verilerek, bilgilendirilecektir)","en":"(Our apps are in the demand-collection stage. When they are fully operational, you will be notified by e-mail.)","es":"(Nuestras aplicaciones están en fase de recopilación de demanda. Cuando estén plenamente operativas, se te informará por correo electrónico.)","ar":"(تطبيقاتنا حاليًا في مرحلة جمع الطلب. عندما تعمل بالكامل، سيتم إبلاغك عبر البريد الإلكتروني.)","ku":"(Sepanên me di qonaxa berhevkirina daxwazê de ne. Gava bi tevahî dest bi xebatê bikin, hûn ê bi e-nameyê agahdar bibin.)","ka":"(ჩვენი აპლიკაციები მოთხოვნის შეგროვების ეტაპზეა. სრულად ამოქმედების შემდეგ ელფოსტით შეგატყობინებთ.)"},e=document.getElementById("avTalep");function u(){var l=(document.documentElement.lang||"tr").slice(0,2).toLowerCase();e.textContent=T[l]||T.tr;e.dir=l==="ar"?"rtl":"auto"}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();</script><!--/av-talep-notu--><!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--><!--av-kilodash--><script src="https://atlasverse.co.uk/atlas-kilodash.js" defer></script><!--/av-kilodash--></body></html>
