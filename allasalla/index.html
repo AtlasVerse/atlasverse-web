@@ -117,6 +117,14 @@
         </section>
 
         <!-- INTERACTIVE SHAKER STAGE -->
+        <section id="doviz" class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+          <div class="flex items-center justify-between gap-2 mb-2"><b id="dv-baslik" class="text-xs font-extrabold text-brand"></b><button id="dv-ulke" type="button" class="h-8 px-3 rounded-full bg-white border border-slate-200 text-xs font-bold"></button></div>
+          <div id="dv-kur" class="grid gap-1.5 text-center" style="grid-template-columns:repeat(3,minmax(0,1fr))" dir="ltr"></div>
+          <div id="dv-sec" class="hidden gap-1.5 mt-2" style="flex-wrap:wrap"></div>
+          <a id="dv-film" target="_blank" rel="noopener" class="block mt-2 py-2.5 rounded-xl bg-brand text-white text-center text-xs font-bold"></a>
+          <p class="mt-1.5 text-[10px] text-slate-500 text-center"><span id="dv-tarih"></span> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" class="underline">Rates By Exchange Rate API</a></p>
+        </section>
+
         <section id="shaker-stage" class="relative rounded-[28px] bg-gradient-to-br from-[#0e3f66] via-[#134e7c] to-[#08253d] text-white p-5 shadow-xl shadow-brand/20 overflow-hidden">
           <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl"></div>
           <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-sky-300/15 blur-xl"></div>
@@ -596,5 +604,32 @@ kopru.gonder('hazir');
   </script>
 <script src="https://atlasverse.co.uk/atlas-davet.js" data-platform="allasalla" defer></script>
 <script src="https://atlasverse.co.uk/atlas-kit.js" data-platform="allasalla" data-name="AllaSalla" data-parts="feedback" data-mode="sheet" data-accent="#2dd4bf" defer></script>
+<script>
+/* döviz (günlük) ve ülkeye göre vizyondakiler */
+(()=>{const g=i=>document.getElementById(i);
+const PARA={TR:'TRY',GB:'GBP',US:'USD',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',GE:'GEL',AZ:'AZN',SA:'SAR',AE:'AED',IQ:'IQD',EG:'EGP',CA:'CAD',AU:'AUD',MX:'MXN',AR:'ARS'};
+const DILIM={'Europe/Istanbul':'TR','Europe/London':'GB','Europe/Berlin':'DE','Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL','Asia/Tbilisi':'GE','Asia/Baku':'AZ','Asia/Riyadh':'SA','Asia/Dubai':'AE','Asia/Baghdad':'IQ','Africa/Cairo':'EG','America/Mexico_City':'MX','America/Toronto':'CA','America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Los_Angeles':'US'};
+const Y={tr:['💱 Güncel döviz','🎟️ Vizyondaki filmler','vizyondaki filmler','Kur alınamadı'],en:['💱 Exchange rates','🎟️ Films in cinemas','films in cinemas now','Rates unavailable'],ar:['💱 أسعار العملات','🎟️ أفلام في السينما','أفلام في السينما الآن','تعذر جلب الأسعار'],ku:['💱 Nirxê diravan','🎟️ Fîlmên di sînemayê de','fîlmên di sînemayê de','Nirx nehatin girtin'],es:['💱 Tipo de cambio','🎟️ Películas en cartelera','películas en cartelera','Sin datos de cambio'],ka:['💱 ვალუტის კურსი','🎟️ ფილმები კინოში','ფილმები კინოში ახლა','კურსი ვერ ჩაიტვირთა']};
+const al=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},koy=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+let ulke=al('allasalla_ulke')||DILIM[tz]||(tz.startsWith('Australia/')?'AU':tz.startsWith('America/Argentina')?'AR':(navigator.language||'').split('-')[1]);
+if(!PARA[ulke])ulke='US';
+let veri=al('allasalla_kur');
+const bayrak=k=>String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0)));
+function ciz(){const d=document.documentElement.lang||'tr',y=Y[d]||Y.tr;
+ let ad=k=>k;try{const n=new Intl.DisplayNames([d],{type:'region'});ad=k=>n.of(k)}catch(e){}
+ g('dv-baslik').textContent=y[0];g('dv-ulke').textContent=bayrak(ulke)+' '+ad(ulke)+' ▾';
+ g('dv-film').textContent=y[1]+' · '+ad(ulke);
+ g('dv-film').href='https://www.google.com/search?q='+encodeURIComponent(y[2]+' '+ad(ulke))+'&hl='+d+'&gl='+ulke;
+ const yerel=PARA[ulke],liste=['USD','EUR','GBP','TRY'].filter(x=>x!==yerel).slice(0,3),r=veri&&veri.rates;
+ g('dv-kur').innerHTML=r&&r[yerel]?liste.map(x=>`<div class="rounded-xl bg-white border border-slate-200 py-1.5"><small class="block text-[10px] text-slate-500">1 ${x}</small><b class="text-sm">${(r[yerel]/r[x]).toLocaleString('en-GB',{maximumFractionDigits:r[yerel]/r[x]<10?3:2})}</b> <small class="text-[10px]">${yerel}</small></div>`).join(''):`<p style="grid-column:1/-1" class="text-xs text-slate-500">${y[3]}</p>`;
+ g('dv-tarih').textContent=veri?new Date(veri.time_last_update_unix*1000).toLocaleDateString(d==='ku'?'tr':d):'';
+ g('dv-sec').innerHTML=Object.keys(PARA).map(k=>`<button type="button" data-u="${k}" class="px-2.5 py-1.5 rounded-full border text-xs font-bold ${k===ulke?'bg-brand text-white':'bg-white'}">${bayrak(k)} ${ad(k)}</button>`).join('')}
+const sec=ac=>{g('dv-sec').classList.toggle('hidden',!ac);g('dv-sec').classList.toggle('flex',ac)};
+g('dv-ulke').onclick=()=>sec(g('dv-sec').classList.contains('hidden'));
+g('dv-sec').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;ulke=b.dataset.u;koy('allasalla_ulke',ulke);sec(false);ciz()};
+new MutationObserver(ciz).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});ciz();
+if(!veri||Date.now()/1000>veri.time_next_update_unix)fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(v=>{if(v.result==='success'){veri={rates:v.rates,time_last_update_unix:v.time_last_update_unix,time_next_update_unix:v.time_next_update_unix};koy('allasalla_kur',veri);ciz()}}).catch(()=>{})})();
+</script>
 </body>
 </html>
