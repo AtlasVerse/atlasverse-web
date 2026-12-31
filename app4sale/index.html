@@ -32,6 +32,18 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:22px 16px;borde
 .box h2{font-size:18px;margin-bottom:6px}.box p{font-size:13px;color:var(--mut);margin-bottom:10px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .box input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;margin:6px 0}
 .res{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;margin:8px 0}.msg{font-size:13px;font-weight:700;color:var(--em);min-height:18px;margin-top:6px}
+/* filtreler tek satırlık kaydırılabilir şeritler: sayfa kısalsın (2026-12-31) */
+main{padding-top:14px}
+.lead{margin-bottom:10px}
+h1{font-size:clamp(24px,6vw,40px);margin:4px 0 6px}
+.search{margin:2px 0 6px;padding:9px 12px}
+.lab{display:none}
+#fType,#fStage{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:4px 0;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#fType::-webkit-scrollbar,#fStage::-webkit-scrollbar{display:none}
+#fType .pill,#fStage .pill{flex:none;padding:5px 11px;font-size:12px;white-space:nowrap}
+.bar:has(#sortBtn){margin:4px 0 0;gap:10px;align-items:center}
+#sortBtn{padding:5px 11px;font-size:12px}
+.grid{margin-top:8px}
 </style></head><body>
 <div class="comb"></div>
 <header><div class="brand">app4<span>sale</span>.app</div><div class="sp"></div>
