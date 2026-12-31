@@ -122,7 +122,7 @@
           <div id="dv-kur" class="grid gap-1.5 text-center" style="grid-template-columns:repeat(3,minmax(0,1fr))" dir="ltr"></div>
           <div id="dv-sec" class="hidden gap-1.5 mt-2" style="flex-wrap:wrap"></div>
           <a id="dv-film" target="_blank" rel="noopener" class="block mt-2 py-2.5 rounded-xl bg-brand text-white text-center text-xs font-bold"></a>
-          <p class="mt-1.5 text-[10px] text-slate-500 text-center"><span id="dv-tarih"></span> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" class="underline">Rates By Exchange Rate API</a></p>
+          <p id="dv-not" class="mt-1.5 text-[10px] text-slate-500 text-center"></p><p class="text-[10px] text-slate-500 text-center"><span id="dv-tarih"></span> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" class="underline">Rates By Exchange Rate API</a></p>
         </section>
 
         <section id="shaker-stage" class="relative rounded-[28px] bg-gradient-to-br from-[#0e3f66] via-[#134e7c] to-[#08253d] text-white p-5 shadow-xl shadow-brand/20 overflow-hidden">
@@ -616,7 +616,8 @@ let ulke=al('allasalla_ulke')||DILIM[tz]||(tz.startsWith('Australia/')?'AU':tz.s
 if(!PARA[ulke])ulke='US';
 let veri=al('allasalla_kur');
 const bayrak=k=>String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0)));
-function ciz(){const d=document.documentElement.lang||'tr',y=Y[d]||Y.tr;
+const NOT={tr:'Kurlar günde bir güncellenir, bilgi amaçlıdır.',en:'Rates update once a day, for information only.',ar:'تُحدَّث الأسعار مرة يومياً، للاطلاع فقط.',ku:'Nirx rojê carekê nû dibin, tenê ji bo agahiyê ne.',es:'El cambio se actualiza una vez al día, solo informativo.',ka:'კურსი დღეში ერთხელ ახლდება, მხოლოდ საინფორმაციოდ.'};
+function ciz(){const d=document.documentElement.lang||'tr',y=Y[d]||Y.tr;g('dv-not').textContent=NOT[d]||NOT.tr;
  let ad=k=>k;try{const n=new Intl.DisplayNames([d],{type:'region'});ad=k=>n.of(k)}catch(e){}
  g('dv-baslik').textContent=y[0];g('dv-ulke').textContent=bayrak(ulke)+' '+ad(ulke)+' ▾';
  g('dv-film').textContent=y[1]+' · '+ad(ulke);
