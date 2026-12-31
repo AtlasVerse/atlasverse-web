@@ -45,3 +45,4 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 0}
 body{padding-bottom:96px}#bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#0b2e18;padding:8px 4px calc(8px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
 #bar #b1{order:4}#bar>*{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#fff;font:600 12px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;min-width:0;text-align:center}
 #bar .hx{width:44px;height:38px;display:grid;place-items:center}#bar svg{width:20px;height:20px}#bar img{width:44px;height:38px;object-fit:contain}
+#inst{border:2px solid #16b928;background:transparent;color:inherit}

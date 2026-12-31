@@ -122,3 +122,18 @@ $('#b3').onclick=()=>{down();if(phase!=='idle'||role==='owner')return;$('#own').
 $('#b4').onclick=()=>{const url=location.origin+location.pathname;navigator.share?navigator.share({title:'AtlasCall',url}).catch(()=>{}):navigator.clipboard.writeText(url).then(()=>{down();status('copied')},()=>{down();$('#state').textContent=url})};
 const r0=render;render=()=>{r0();bar()};
 render();bar();
+/* Telefona indirme (PWA) */
+const PW={tr:['Telefona indir','Android: Chrome’da ⋮ menüsü → “Uygulamayı yükle” veya “Ana ekrana ekle”.','iPhone: Safari’de Paylaş düğmesi → “Ana Ekrana Ekle”.'],
+en:['Install on phone','Android: Chrome ⋮ menu → “Install app” or “Add to Home screen”.','iPhone: in Safari tap Share → “Add to Home Screen”.'],
+ar:['ثبّت على الهاتف','أندرويد: قائمة ⋮ في Chrome ← «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».','آيفون: في Safari اضغط مشاركة ← «إضافة إلى الشاشة الرئيسية».'],
+ku:['Li telefonê saz bike','Android: di Chrome de menuya ⋮ → “Sepanê saz bike” an “Li ekrana sereke zêde bike”.','iPhone: di Safari de Parve bike → “Li ekrana sereke zêde bike”.'],
+es:['Instalar en el móvil','Android: menú ⋮ de Chrome → “Instalar aplicación” o “Añadir a pantalla de inicio”.','iPhone: en Safari, Compartir → “Añadir a pantalla de inicio”.'],
+ka:['ტელეფონში დაყენება','Android: Chrome-ის ⋮ მენიუ → „აპის დაყენება“ ან „მთავარ ეკრანზე დამატება“.','iPhone: Safari-ში გაზიარება → „მთავარ ეკრანზე დამატება“.']};
+let ask=null;const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function inst(){const b=$('#inst');b.textContent='⬇ '+PW[lang][0];b.hidden=installed()}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+addEventListener('appinstalled',()=>{ask=null;$('#inst').hidden=true});
+$('#inst').onclick=async()=>{if(ask){ask.prompt();await ask.userChoice;ask=null;return}
+const p=PW[lang],ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('#sheet').innerHTML=`<h3>${p[0]}</h3><p>${p[ios?2:1]}</p><p>${p[ios?1:2]}</p>`;$('#back').classList.add('open')};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const r1=render;render=()=>{r1();inst()};inst();
