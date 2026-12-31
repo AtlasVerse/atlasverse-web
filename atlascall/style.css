@@ -46,3 +46,6 @@ body{padding-bottom:96px}#bar{position:fixed;left:0;right:0;bottom:0;z-index:5;d
 #bar #b1{order:4}#bar>*{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#fff;font:600 12px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;min-width:0;text-align:center}
 #bar .hx{width:44px;height:38px;display:grid;place-items:center}#bar svg{width:20px;height:20px}#bar img{width:44px;height:38px;object-fit:contain}
 #inst{border:2px solid #16b928;background:transparent;color:inherit}
+#tzb{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;text-align:center}
+#tzb svg{width:112px;height:97px;animation:tzp 2.8s ease-in-out infinite}#tz1{font-size:1.35rem}#tz2{opacity:.85}.tg{transform-origin:50px 34px;animation:tzt 2.8s ease-in-out infinite}
+@keyframes tzp{50%{transform:scale(1.07)}}@keyframes tzt{50%{transform:scaleY(1.14)}}@media (prefers-reduced-motion:reduce){#tzb svg,.tg{animation:none}}

@@ -152,3 +152,13 @@ $('#renew').onclick=async()=>{if(phase!=='idle'||role!=='owner')return;
 if(!sure){sure=setTimeout(()=>{sure=0;pr()},5000);return pr()}
 clearTimeout(sure);sure=0;pr();leave();myLine=rid();store.set('ac-line',myLine);await openLine();if(role==='owner'&&ch)$('#state').textContent=PR[lang][3]};
 const r3=render;render=()=>{r3();pr()};pr();
+
+/* Merak kartı */
+const TS={tr:['Peki sırada ne var?','Sesini duydun, yüzünü gördün…','Şimdilik sır. Dilimizin ucunda.'],
+en:['So what comes next?','You’ve heard them. You’ve seen them…','Still a secret. It’s on the tip of our tongue.'],
+ar:['وما التالي؟','سمعت صوته ورأيت وجهه…','ما زال سراً. إنه على طرف لساننا.'],
+ku:['Ya li dorê çi ye?','Te dengê wî bihîst, rûyê wî dît…','Hîn sir e. Li ser serê zimanê me ye.'],
+es:['¿Y ahora qué viene?','Ya has oído su voz y visto su cara…','Aún es secreto. Lo tenemos en la punta de la lengua.'],
+ka:['და შემდეგ რა იქნება?','ხმა გაიგონე, სახე ნახე…','ჯერ საიდუმლოა. ენის წვერზე გვადგას.']};
+let told=false;function tz(){$('#tz1').textContent=TS[lang][0];$('#tz2').textContent=TS[lang][told?2:1]}
+$('#tzb').onclick=()=>{told=!told;tz()};const r4=render;render=()=>{r4();tz()};tz();
