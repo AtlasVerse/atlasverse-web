@@ -836,7 +836,7 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
   <p class="he-hint" id="heHint"></p>
   <!-- av-hublogin -->
   <section class="hl" id="hubLogin" aria-label="Giriş">
-    <button type="button" class="hl-btn" id="hlBtn"></button>
+    <button type="button" class="hl-btn" id="hlBtn"></button><div id="hlCnt" style="text-align:center;font-size:12px;opacity:.8;margin-top:6px"></div>
     <button type="button" class="hl-alt" id="hlOut" hidden></button>
   </section>
   <div class="hl-ov" id="hlOv" role="dialog" aria-modal="true" aria-labelledby="hlTitle"><div class="hl-card" id="hlCard"></div></div>
@@ -1599,11 +1599,11 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
   var G = {
     tr: { btn: '❤️ Beğen, devam et', btnIn: '✓ Giriş yapıldı · Ekosistemi keşfet', title: 'E-posta adresinizle giriş yapın', ph: 'ornek@eposta.com',
       chk: 'E-posta adresimin, AtlasVerse ekosistemindeki plâtformlarda hesap kaydı oluşturmak için kullanılmasını ve açtığım plâtformla paylaşılmasını kabul ediyorum.',
-      note: 'Tek bir e-posta ile ekosistemdeki tüm plâtformlara giriş yaparsınız. Girdiğiniz adres, açtığınız plâtformda da hesabınız olarak kayıtlı olur.',
+      note: 'Tek bir e-posta ile ekosistemdeki tüm plâtformlara giriş yaparsınız. Girdiğiniz adres, açtığınız plâtformda da hesabınız olarak kayıtlı olur. Bu tıklama, AtlasVerse beğeni kasasına bir beğeni olarak eklenir (cihaz başına günde bir kez); e-posta adresiniz kasaya yazılmaz.',cnt: 'beğeni kasasında',
       go: 'Giriş yap ve devam et →', close: 'Kapat', eMail: 'Lütfen geçerli bir e-posta adresi yazın.', eChk: 'Devam etmek için onay kutusunu işaretleyin.', out: 'Farklı e-posta kullan', as: 'Giriş yapıldı:' },
     en: { btn: '❤️ Like it, continue', btnIn: '✓ Signed in · Explore the ecosystem', title: 'Sign in with your email', ph: 'name@example.com',
       chk: 'I agree that my email address is used to create my account on platforms in the AtlasVerse ecosystem and shared with the platform I open.',
-      note: 'One email signs you in across the whole ecosystem. The address you enter is also registered as your account on the platform you open.',
+      note: 'One email signs you in across the whole ecosystem. The address you enter is also registered as your account on the platform you open. This click is added to the AtlasVerse like vault as one like (once per device per day); your email address is not written to the vault.',cnt: 'in the like vault',
       go: 'Sign in and continue →', close: 'Close', eMail: 'Please enter a valid email address.', eChk: 'Please tick the box to continue.', out: 'Use a different email', as: 'Signed in:' }
   };
   var $ = function (id) { return document.getElementById(id); };
@@ -1618,6 +1618,12 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
   function explore() {
     var t = $('tabs') || $('grid'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
+  var RPC = 'https://wnlskzjsyaxmgiakvwop.supabase.co/rest/v1/rpc/', PK = 'sb_publishable_tc_F3JEaRh2fmW4Ybj879g_Xet1thxA';
+  function ref() { var r = ''; try { r = localStorage.getItem('av_like_ref') || ''; if (r.length < 16) { var a = new Uint8Array(12); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; }); r = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem('av_like_ref', r); } } catch (e) { r = r || ('x' + Math.random().toString(36).slice(2) + Date.now().toString(36)); } return r; }
+  function rpc(fn, b) { return fetch(RPC + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: PK, Authorization: 'Bearer ' + PK }, body: JSON.stringify(b) }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function showCnt(n) { var el = $('hlCnt'); if (el && n != null) el.textContent = '❤️ ' + Number(n).toLocaleString(lg() === 'en' ? 'en-GB' : 'tr-TR') + ' ' + G[lg()].cnt; }
+  function sendLike() { rpc('atlas_vault_like', { p_platform: 'atlasverse', p_ref: ref() }).then(function (r) { if (r && r.ok) showCnt(r.platform_toplam); }); }
+  rpc('atlas_vault_total', { p_platform: 'atlasverse' }).then(function (r) { if (r) showCnt(r.platform_toplam); });
   function close() { $('hlOv').classList.remove('show'); }
   function open() {
     var g = G[lg()];
@@ -1637,11 +1643,11 @@ body::before, :root[data-theme="night"] body::before, :root[data-theme="day"] bo
       try { localStorage.setItem('av_email', em); localStorage.setItem('av_email_ok', '1'); localStorage.setItem('av_email_at', new Date().toISOString()); localStorage.setItem('av_like_eco', '1'); } catch (e) {}
       var ep = window.AV_SSO_ENDPOINT;
       if (ep) { try { fetch(ep, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: em, platform: 'AtlasVerse', lang: lg(), consent: true, like: true }), keepalive: true }).catch(function () {}); } catch (e) {} }
-      close(); paint(); explore();
+      sendLike(); close(); paint(); explore();
     });
     setTimeout(function () { var m = $('hlMail'); if (m) m.focus({ preventScroll: true }); }, 50);
   }
-  $('hlBtn').addEventListener('click', function () { if (saved()) explore(); else open(); });
+  $('hlBtn').addEventListener('click', function () { if (saved()) { sendLike(); explore(); } else open(); });
   $('hlOut').addEventListener('click', function () { try { localStorage.removeItem('av_email_ok'); } catch (e) {} paint(); open(); });
   $('hlOv').addEventListener('click', function (e) { if (e.target === $('hlOv')) close(); });
   new MutationObserver(function () { paint(); if ($('hlOv').classList.contains('show')) open(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
