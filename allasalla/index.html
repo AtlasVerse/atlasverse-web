@@ -121,7 +121,7 @@
           <div class="flex items-center justify-between gap-2 mb-2"><b id="dv-baslik" class="text-xs font-extrabold text-brand"></b><button id="dv-ulke" type="button" class="h-8 px-3 rounded-full bg-white border border-slate-200 text-xs font-bold"></button></div>
           <div id="dv-kur" class="grid gap-1.5 text-center" style="grid-template-columns:repeat(3,minmax(0,1fr))" dir="ltr"></div>
           <div id="dv-sec" class="hidden gap-1.5 mt-2" style="flex-wrap:wrap"></div>
-          <a id="dv-film" target="_blank" rel="noopener" class="block mt-2 py-2.5 rounded-xl bg-brand text-white text-center text-xs font-bold"></a>
+          
           <p id="dv-tarih" class="mt-2 text-xs font-extrabold text-brand text-center"></p><p class="text-[10px] text-slate-500 text-center"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" class="underline">Rates By Exchange Rate API</a></p>
         </section>
 
@@ -452,7 +452,7 @@ function kart(e,t,d,x=''){$('result-emoji').textContent=e;$('result-title').text
 const BTN='mt-1 mx-1 px-4 py-2 rounded-xl text-xs font-bold ';
 function goster(cat,r){nefesDur();let e='✨',t='',d='',x='',h=[],dugme=[];
  if(cat==='food'){e='🍽️';t=r;d=T('{0} kategorisinden bir öneri.',T(activeFoodSub));h=['Yemek ({0})',activeFoodSub]}
- else if(cat==='movie'){e='🍿';t=r.title;d=r.genre.split(' • ').map(g=>T(g)).join(' • ')+' • '+T('{0} dk',parseInt(r.duration));h=['Sinema']}
+ else if(cat==='movie'){e='🍿';t=r.title;d=r.viz?AS_VIZYON.yazi():r.genre.split(' • ').map(g=>T(g)).join(' • ')+' • '+T('{0} dk',parseInt(r.duration));h=['Sinema']}
  else if(cat==='drink'){e='🥤';t=r.name;d=r.note;h=['İçecek']}
  else if(cat==='dance'){e='💃';t=r.title;d=r.desc;h=['Popo/Omuz']}
  else if(cat==='breath'||cat==='doit'){e=r.e;t=r.t;d=r.d;h=[cat==='breath'?'Nefes':'Ne Yapalım'];
@@ -465,7 +465,7 @@ function goster(cat,r){nefesDur();let e='✨',t='',d='',x='',h=[],dugme=[];
  kart(e,t,d,x);
  dugme.forEach(([y,cl,f,b])=>{const el=document.createElement(b&&!GOMULU?'a':'button');el.textContent=T(y);el.className=BTN+cl+' inline-block';
    if(el.tagName==='A'){el.href=kopru.adres(b);if(/^https?:/.test(CFG.duru)){el.target='_blank';el.rel='noopener'}}else{el.type='button';el.onclick=f}$('result-extra').append(el)});
- ekoDugmesi(cat);if(cat==='gift'){const a=document.createElement('a');a.id='btn-kart';a.textContent=T('💐 Hediye kartı oluştur');a.className=BTN+'bg-brand text-white inline-block';a.href='https://atlasverse.co.uk/casanovagift/hediye-karti/?olay='+r.o+'&dil='+dil+'&kaynak=allasalla';a.target='_blank';a.rel='noopener';$('result-extra').append(a)}
+ if(cat==='movie'&&window.AS_VIZYON)AS_VIZYON.dugme(r);ekoDugmesi(cat);if(cat==='gift'){const a=document.createElement('a');a.id='btn-kart';a.textContent=T('💐 Hediye kartı oluştur');a.className=BTN+'bg-brand text-white inline-block';a.href='https://atlasverse.co.uk/casanovagift/hediye-karti/?olay='+r.o+'&dil='+dil+'&kaynak=allasalla';a.target='_blank';a.rel='noopener';$('result-extra').append(a)}
  if(cat==='custom')$('result-title').textContent=['Arkadaşla kahve','Sahil yürüyüşü','Film gecesi'].includes(r)?T(r):r;return {h,t}}
 function git(b){kopru.gonder('git',{bolum:b})}
 function nefes(tur){nefesDur();let s=0;const x=$('result-extra');
@@ -476,7 +476,8 @@ function nefes(tur){nefesDur();let s=0;const x=$('result-extra');
    if((k===0||k===4)&&!AZ){n.style.transition=`transform ${al?4:6}s linear`;n.style.transform=`scale(${al?1.35:1})`}s++};
  ciz();nefesTimer=setInterval(ciz,1000)}
 
-function havuz(){return activeCategory==='food'?FOOD_SUBCATEGORIES[activeFoodSub]:{movie:MOVIES,drink:DRINKS,dance:DANCE_CHALLENGES,breath:NEFESLER,doit:ISLER,travel:GEZILER,world:kita<0?DUNYA:DUNYA.filter(x=>x.k===kita),gift:HEDIYELER}[activeCategory]}
+function havuz(){if(activeCategory==='movie'){const v=window.AS_VIZYON&&AS_VIZYON.liste();if(v)return v}
+ return activeCategory==='food'?FOOD_SUBCATEGORIES[activeFoodSub]:{movie:MOVIES,drink:DRINKS,dance:DANCE_CHALLENGES,breath:NEFESLER,doit:ISLER,travel:GEZILER,world:kita<0?DUNYA:DUNYA.filter(x=>x.k===kita),gift:HEDIYELER}[activeCategory]}
 const cikan={},sonuncu={};
 function torba(anahtar,a){const ad=x=>typeof x==='string'?x:x.title||x.name||x.t;let g=cikan[anahtar]||(cikan[anahtar]=new Set()),kalan=a.filter(x=>!g.has(ad(x)));
  if(!kalan.length){g.clear();kalan=a.length>1?a.filter(x=>ad(x)!==sonuncu[anahtar]):a}
@@ -620,8 +621,6 @@ const TARIH={tr:'Kur tarihi',en:'Rates date',ar:'تاريخ السعر',ku:'Dîr
 function ciz(){const d=document.documentElement.lang||'tr',y=Y[d]||Y.tr;
  let ad=k=>k;try{const n=new Intl.DisplayNames([d],{type:'region'});ad=k=>n.of(k)}catch(e){}
  g('dv-baslik').textContent=y[0];g('dv-ulke').textContent=bayrak(ulke)+' '+ad(ulke)+' ▾';
- g('dv-film').textContent=y[1]+' · '+ad(ulke);
- g('dv-film').href='https://www.google.com/search?q='+encodeURIComponent(y[2]+' '+ad(ulke))+'&hl='+d+'&gl='+ulke;
  const yerel=PARA[ulke],liste=['USD','EUR','GBP','TRY'].filter(x=>x!==yerel).slice(0,3),r=veri&&veri.rates;
  g('dv-kur').innerHTML=r&&r[yerel]?liste.map(x=>`<div class="rounded-xl bg-white border border-slate-200 py-1.5"><small class="block text-[10px] text-slate-500">1 ${x}</small><b class="text-sm">${(r[yerel]/r[x]).toLocaleString('en-GB',{maximumFractionDigits:r[yerel]/r[x]<10?3:2})}</b> <small class="text-[10px]">${yerel}</small></div>`).join(''):`<p style="grid-column:1/-1" class="text-xs text-slate-500">${y[3]}</p>`;
  g('dv-tarih').textContent=veri?'📅 '+(TARIH[d]||TARIH.tr)+': '+new Date(veri.time_last_update_unix*1000).toLocaleDateString(d==='ku'?'tr':d,{day:'numeric',month:'long',year:'numeric'}):'';
@@ -629,6 +628,15 @@ function ciz(){const d=document.documentElement.lang||'tr',y=Y[d]||Y.tr;
 const sec=ac=>{g('dv-sec').classList.toggle('hidden',!ac);g('dv-sec').classList.toggle('flex',ac)};
 g('dv-ulke').onclick=()=>sec(g('dv-sec').classList.contains('hidden'));
 g('dv-sec').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;ulke=b.dataset.u;koy('allasalla_ulke',ulke);sec(false);ciz()};
+let vz={};fetch('vizyon.json').then(r=>r.json()).then(v=>{vz=v}).catch(()=>{});
+const V={tr:['Vizyonda: bu filme git!','🎟️ Seans bul','seans'],en:['In cinemas now: go see it!','🎟️ Find showtimes','showtimes'],ar:['في السينما الآن: اذهب لمشاهدته!','🎟️ ابحث عن المواعيد','مواعيد العرض'],ku:['Niha di sînemayê de: here bibîne!','🎟️ Demên nîşandanê','demên nîşandanê'],es:['En cartelera: ¡ve a verla!','🎟️ Ver horarios','horarios'],ka:['ახლა კინოშია: ნახე!','🎟️ სეანსები','სეანსები']};
+window.AS_VIZYON={
+ liste(){const l=vz[ulke];return l&&Date.now()-Date.parse(l.tarih)<10*864e5?l.filmler.map(f=>({title:f,viz:true})):null},
+ yazi(){return (V[document.documentElement.lang]||V.tr)[0]},
+ dugme(r){const d=document.documentElement.lang||'tr',v=V[d]||V.tr,y=Y[d]||Y.tr;let n=ulke;try{n=new Intl.DisplayNames([d],{type:'region'}).of(ulke)}catch(e){}
+  const a=document.createElement('a');a.id='btn-seans';a.target='_blank';a.rel='noopener';a.className='mt-1 mx-1 px-4 py-2 rounded-xl text-xs font-bold inline-block bg-brand text-white';
+  a.textContent=r.viz?v[1]:y[1]+' · '+n;a.href='https://www.google.com/search?q='+encodeURIComponent((r.viz?r.title+' '+v[2]:y[2])+' '+n)+'&hl='+d+'&gl='+ulke;
+  document.getElementById('result-extra').append(a)}};
 new MutationObserver(ciz).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});ciz();
 if(!veri||Date.now()/1000>veri.time_next_update_unix)fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(v=>{if(v.result==='success'){veri={rates:v.rates,time_last_update_unix:v.time_last_update_unix,time_next_update_unix:v.time_next_update_unix};koy('allasalla_kur',veri);ciz()}}).catch(()=>{})})();
 </script>
