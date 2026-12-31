@@ -127,7 +127,7 @@ var T={tr:{nk:'Boyun',cf:'Baldır',
  prSave:'Başlangıç ölçülerimi kaydet',prRe:'Başlangıcı bugüne güncelle',prDel:'Başlangıcı sil',prSaved:'Başlangıç kaydı',prTot:'Toplam çevre değişimi',prKg:'Kilo',
  wkH:'Hafta',wkNote:'Kilo satırı yalnızca BMI 25 ve üzerinde değişir; çevre hedefleri en fazla %3\u2019tür. Gerçek ölçülerini sen girersin.',
  shT:'Beden oranı tipi (bilgi amaçlı)',sh0:'Dikdörtgen',sh1:'Armut',sh2:'Elma',sh3:'Kum saati',
- fpBtn:'Kayıt parmak izi oluştur (SHA-256)',fpNote:'Parmak izi ölçülerini ifşa etmez; yalnızca sonradan \u201Bu kayıt bende vardı\u201D diyebilmen içindir. Dorytimer\u2019a gönderme hazırlanıyor: Bitcoin onayı gelmeden kayıt \u201Cdamgalandı\u201D sayılmaz.',fpSalt:'Tuz (sakla)',fpHash:'Parmak izi',
+ fpRef:'kayıt mühür kodu (13 karakter, SHA-256 ile türetilir; damga değildir)',fpBtn:'Kayıt parmak izi oluştur (SHA-256)',fpNote:'Parmak izi ölçülerini ifşa etmez; yalnızca sonradan \u201Cbu kayıt bende vardı\u201D diyebilmen içindir. Dorytimer\u2019a gönderme hazırlanıyor: Bitcoin onayı gelmeden kayıt \u201Cdamgalandı\u201D sayılmaz.',fpSalt:'Tuz (sakla)',fpHash:'Parmak izi',
  ar:'Üst kol',th:'Uyluk',zarm:'Kol',zchest:'Göğüs',zbelly:'Karın / bel',zhip:'Kalça',zthigh:'Uyluk',
  regT:'Bölgesel izleme',regNone:'Yukarıdan bir ya da birkaç bölge seç; o bölgelerin çevre ölçülerini birlikte izleriz.',
  regWhtr:'Bel / boy oranı',regWhr:'Bel / kalça oranı',regWaist:'Bel çevresi için bilgi eşiği',
@@ -147,7 +147,7 @@ en:{nk:'Neck',cf:'Calf',
  prSave:'Save my starting measures',prRe:'Update the start to today',prDel:'Delete the start',prSaved:'Start record',prTot:'Total circumference change',prKg:'Weight',
  wkH:'Week',wkNote:'The weight row only moves for BMI 25 and above; circumference goals are at most 3%. You enter your real measures yourself.',
  shT:'Body-ratio type (information only)',sh0:'Rectangle',sh1:'Pear',sh2:'Apple',sh3:'Hourglass',
- fpBtn:'Create a record fingerprint (SHA-256)',fpNote:'The fingerprint does not reveal your measures; it only lets you say later \u201CI had this record\u201D. Sending it to Dorytimer is being prepared: a record is not \u201Cstamped\u201D until Bitcoin confirmation.',fpSalt:'Salt (keep it)',fpHash:'Fingerprint',
+ fpRef:'record seal code (13 chars, derived from SHA-256; not a timestamp)',fpBtn:'Create a record fingerprint (SHA-256)',fpNote:'The fingerprint does not reveal your measures; it only lets you say later \u201CI had this record\u201D. Sending it to Dorytimer is being prepared: a record is not \u201Cstamped\u201D until Bitcoin confirmation.',fpSalt:'Salt (keep it)',fpHash:'Fingerprint',
  ar:'Upper arm',th:'Thigh',zarm:'Arms',zchest:'Chest',zbelly:'Belly / waist',zhip:'Hips',zthigh:'Thighs',
  regT:'Regional tracking',regNone:'Pick one or more areas above; we track those circumference measures together.',
  regWhtr:'Waist-to-height ratio',regWhr:'Waist-to-hip ratio',regWaist:'Information threshold for waist',
@@ -343,7 +343,7 @@ function summary(){var t=T[L],p=list[sel]||{};
 function drawPro(){var t=T[L],h='<p><b style="color:#f0c75e">'+t.proT+'</b></p><p>'+t.proP+'</p><ul><li>'+t.proList+'</li></ul><button type="button" class="btn" id="okBtn" aria-pressed="'+OK+'">'+t.proBtn+'</button>';
  if(OK)h+='<pre style="white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;background:#0b1426;border:1px solid #2b3a5c;border-radius:12px;padding:10px;margin:12px 0 0;color:#cfd7e8">'+summary().replace(/</g,'&lt;')+'</pre><button type="button" class="btn" id="cpBtn">'+t.proCopy+'</button>';
  h+='<button type="button" class="btn" id="fpBtn">'+t.fpBtn+'</button>';
- if(FP)h+='<p class="hint">'+t.fpHash+':</p><div class="mono">'+FP.hash+'</div><p class="hint">'+t.fpSalt+': <span class="mono">'+FP.salt+'</span> · '+FP.at+'</p>';
+ if(FP)h+='<p class="hint">REF-13 · '+t.fpRef+':</p><div class="mono" style="font-size:18px;letter-spacing:.08em">'+FP.ref13+'</div><p class="hint">'+t.fpHash+':</p><div class="mono">'+FP.hash+'</div><p class="hint">'+t.fpSalt+': <span class="mono">'+FP.salt+'</span> · '+FP.at+'</p>';
  h+='<p class="hint">'+t.fpNote+'</p>';
  document.getElementById('pro').innerHTML=h}
 
@@ -381,9 +381,10 @@ window.addEventListener('message',function(e){if(!EMB||e.source!==window.parent|
  if(Array.isArray(d.focus))ZN=d.focus.filter(function(z){return ZL.indexOf(z)>=0});
  if(d.lang==='tr'||d.lang==='en')L=d.lang;
  document.querySelectorAll('#gender .chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.g===V.g)});sel=0;setLang(L)});
+function ref13(hex){var n=BigInt('0x'+hex.slice(0,14)),p=n.toString(36).toUpperCase().padStart(11,'0').slice(-11),v=0n;for(var i=0;i<p.length;i++)v=v*36n+BigInt(parseInt(p[i],36));var c=98n-((v*100n)%97n);return p+('0'+c).slice(-2)}
 function mkFp(){var salt=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(8)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
  var can=JSON.stringify([V.g,MK.map(function(k){return V[k]}),ZN.slice().sort()])+'|'+salt;
- return crypto.subtle.digest('SHA-256',new TextEncoder().encode(can)).then(function(b){FP={hash:Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join(''),salt:salt,at:new Date().toISOString().slice(0,10)};drawPro();emit('fingerprint')})}
+ return crypto.subtle.digest('SHA-256',new TextEncoder().encode(can)).then(function(b){var hx=Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');FP={hash:hx,ref13:ref13(hx),salt:salt,at:new Date().toISOString().slice(0,10)};drawPro();emit('fingerprint')})}
 function all(){match();drawFig();drawMatches();drawPlan();drawReg();drawProg();drawWk();drawPro();emit('change')}
 function setLang(l){L=l;document.documentElement.lang=l;drawRows();drawZones();all();
  document.querySelectorAll('#sheet [data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)})}
