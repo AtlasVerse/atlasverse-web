@@ -13,9 +13,14 @@
   function rpc(fn, body) {
     var k = fn + JSON.stringify(body);
     if (cache[k]) return cache[k];
+    // Kurlar günde bir güncellenir: tarayıcıda 6 saat saklanır (milyonlarca ziyaretçide sunucuya binen yükü keser); sunucu yanıt vermezse eski kayıt kullanılır.
+    var sk = 'atlas_fx_' + k, TTL = 6 * 3600 * 1000, old = null;
+    try { old = JSON.parse(localStorage.getItem(sk) || 'null'); } catch (e) {}
+    if (old && Date.now() - old.t < TTL) { cache[k] = Promise.resolve(old.d); return cache[k]; }
     cache[k] = fetch(URL_ + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error('fx ' + r.status); return r.json(); })
-      .catch(function (e) { delete cache[k]; throw e; });
+      .then(function (d) { try { localStorage.setItem(sk, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} return d; })
+      .catch(function (e) { if (old) return old.d; delete cache[k]; throw e; });
     return cache[k];
   }
   function up(x) { return String(x || '').toUpperCase(); }
