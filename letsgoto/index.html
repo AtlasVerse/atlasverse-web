@@ -550,7 +550,7 @@
         </div>
         <div class="ppl" style="margin-top:14px"><span><b id="exN">1</b> / 100 kişi havuzda</span><span id="exNext"></span></div>
         <div class="price" style="margin-top:12px"><span class="now" id="exNow"></span><span class="old" id="exOld"></span></div>
-        <span class="badge none" id="exBadge"></span>
+        <p class="fine" id="exFx" style="margin:8px 0 0"></p><span class="badge none" id="exBadge"></span>
         <p class="fine" id="exWhy"></p>
       </div>
       <div class="panel">
@@ -1595,7 +1595,7 @@ Melbourne|Melbourne|Avustralya|MEL||a
 (function(){
   var tiers=[[1,0],[5,6],[10,12],[20,18],[40,25],[75,32]];
   var R=[{k:'ist',l:'İstanbul → Londra',p:300,c:'£',w:'Doğrudan uçuş çok olduğu için havuz hızlı dolar.'},{k:'cpt',l:'Londra → Cape Town',p:600,c:'£',w:'Uzun rota; İstanbul üzerinden gelenler de bu ayağın havuzuna yazılır.'}];
-  var cur=R[0],n=1;
+  var cur=R[0],n=1,fxT=0;
   var rt=document.getElementById('exRoutes'),gr=document.getElementById('exGrid');
   if(!rt||!gr)return;
   for(var i=0;i<100;i++)gr.appendChild(document.createElement('i'));
@@ -1609,11 +1609,12 @@ Melbourne|Melbourne|Avustralya|MEL||a
     var o=document.getElementById('exOld');o.textContent=d?cur.c+cur.p:'';
     var b=document.getElementById('exBadge');b.textContent=d?('%'+d+' indirim (temsili)'):'Havuz büyüdükçe fiyat düşer';b.className='badge'+(d?'':' none');
     document.getElementById('exNext').textContent=nx?('Sonraki seviye: '+nx[0]+' kişi (%'+nx[1]+')'):'En üst seviye';
+    if(window.AtlasFX){var fe=document.getElementById('exFx'),tk=++fxT;Promise.all([AtlasFX.convert(p,'GBP','TRY'),AtlasFX.convert(p,'GBP','USD')]).then(function(v){if(tk!==fxT||v[0]==null)return;var f=function(x){return Math.round(x).toLocaleString('tr-TR')};fe.textContent='≈ '+f(v[0])+' TRY · '+f(v[1])+' USD (günlük referans kur, bilgi amaçlı)'}).catch(function(){})}
     document.getElementById('exWhy').textContent=cur.l+': liste fiyatı '+cur.c+cur.p+' (temsili). '+n+' kişi olunca '+cur.c+p+'. '+cur.w;
   }
   document.querySelector('#ornek .exbtns').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     if(b.dataset.add)n=Math.min(100,n+Number(b.dataset.add));else if(b.dataset.set)n=Number(b.dataset.set);draw()});
-  draw();
+  draw();window.addEventListener('load',draw);
 })();
 </script>
 <!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--></body>
