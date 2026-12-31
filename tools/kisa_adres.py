@@ -50,7 +50,7 @@ SABLON = '''<!doctype html>
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(ad)s · AtlasVerse"><meta name="twitter:description" content="%(aciklama)s"><meta name="twitter:image" content="%(base)s/og.png">
 <meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
 <style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
+*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
 .c{width:100%%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
 .t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
 h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
@@ -72,7 +72,7 @@ html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:
  var site=%(site_js)s;
  function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','%(slug)s');return x.toString()}catch(e){return u}}
  var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&%(canli_js)s){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},1200);}
+ if(site&&%(canli_js)s){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},0);}
 })();
 </script>%(davet_js)s</body></html>
 '''
