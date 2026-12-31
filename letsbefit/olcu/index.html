@@ -305,7 +305,7 @@ var GR=[
 ['m','Kahire · Erkekler grubu','Kahire','Mısır','Egypt',176,92,44,104,96,104,{n:9,tier:0,nb:4.0,dx:7,nk:35}]
 ];
 function hsh(str){var h=7;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h}
-function meta(name){var h=hsh(name),t=h%7;return {tier:t===6?2:(t>=4?1:0),nb:Math.round((3.6+(h%14)/10)*10)/10,dx:(h>>3)%110,nk:(h>>5)%100}}
+function meta(name){var h=hsh(name),t=h%7;return {tier:t===6?2:(t>=4?1:0),nb:Math.round((3.6+(h%14)/10)*10)/10,dx:(h>>>3)%110,nk:(h>>>5)%100}}
 function repOf(q){return q.nb/5*40+Math.min(q.dx,100)/100*30+q.nk/100*30}
 function cand(){if(MODE==='group')return GR;var tg=MODE==='cross'?(V.g==='f'?'m':'f'):V.g;return S.filter(function(p){return p[0]===tg})}
 function match(){
