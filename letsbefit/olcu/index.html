@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kilodash Ölçü Simülasyonu · Letsbefit</title>
+<meta name="description" content="Letsbefit: kilonu ve beden ölçülerini gir, çizgisel figürünü gör, benzer ölçülerdeki yol arkadaşınla (Kilodash) eşleş. Temsili simülasyon.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://atlasverse.co.uk/letsbefit/olcu/">
+<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
+:root{--gold:#f0c75e;--teal:#5eead4;--card:#101c36;--line:#2b3a5c;--mut:#93a0ba}
+html[lang=tr] .en,html[lang=en] .tr{display:none}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0b1426}
+.top .t{flex:1;min-width:0;font-weight:800;font-size:15px;line-height:1.2}.top .t small{display:block;font-weight:600;font-size:11px;color:var(--mut)}
+.lang{border:1px solid var(--line);background:transparent;color:var(--gold);border-radius:999px;font-weight:800;font-size:12px;padding:6px 12px;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 28px}
+.stage{position:sticky;top:0;z-index:5;background:#0b1426;padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:42vh;max-height:430px;min-height:260px}
+.legend{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--mut);padding-top:2px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px;border-radius:2px}
+.k1{stroke:var(--gold);color:var(--gold)}.k2{stroke:var(--teal);color:var(--teal)}
+h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;color:#cfd7e8;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#0b1426;border-color:var(--gold)}
+.row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #1b2a4a}.row:first-child{border-top:0}
+.row label{flex:1;font-size:14px}.row .u{width:26px;font-size:12px;color:var(--mut)}
+.row button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#0b1426;color:var(--gold);font-size:22px;font-weight:800;cursor:pointer;line-height:1}
+.row input{width:76px;height:40px;text-align:center;border-radius:10px;border:1px solid var(--line);background:#0b1426;color:#fff;font-size:17px;font-weight:700}
+.hint{font-size:12px;color:var(--mut);margin:10px 0 0}
+details{margin-top:10px;font-size:13px;color:#cfd7e8}summary{cursor:pointer;color:var(--gold);font-weight:700}
+details p{margin:6px 0}
+.m{display:flex;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer;font:inherit}
+.m[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.pct{flex:none;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#0b1426}
+.pctw svg{position:absolute;left:0;top:0}.pctw{position:relative;flex:none;width:58px;height:58px;display:flex;align-items:center;justify-content:center}
+.pctw b{position:relative;font-size:15px;color:#0b1426}
+.m .n{font-weight:800}.m .c{font-size:12px;color:var(--mut)}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin-top:6px;font-size:11px;color:var(--mut)}
+.bar{height:6px;background:#1b2a4a;border-radius:3px;align-self:center;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.tag{display:inline-block;margin-top:6px;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:#cfd7e8}
+.plan b{color:var(--gold)}.plan p{margin:6px 0}
+.note{font-size:12px;color:var(--mut);margin-top:14px}
+.foot{max-width:560px;margin:0 auto;padding:6px 14px 30px;text-align:center;font-size:12px;color:var(--mut)}
+.foot a{color:var(--gold)}
+.zn{margin-top:12px;font-size:13px;color:#cfd7e8}.zn .chips{margin-top:8px}.zn .chip{padding:8px 13px;font-size:13px}
+.dt{width:100%;border-collapse:collapse;font-size:13px}.dt td{padding:7px 4px;border-top:1px solid #1b2a4a;vertical-align:top}.dt td:last-child{text-align:right;font-weight:800;color:var(--gold);white-space:nowrap}
+.btn{display:block;width:100%;margin-top:12px;padding:12px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:800;font-size:14px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--gold);color:#0b1426}
+.pro{font-size:13px;color:#cfd7e8}.pro ul{margin:8px 0;padding-left:18px}
+#shadow{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
+#sheet{display:none;position:fixed;left:0;right:0;bottom:0;z-index:21;background:#101c36;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+#sheet.open,#shadow.open{display:block}
+#sheet h3{margin:0 0 10px;font-size:14px;color:var(--gold)}
+#sheet p{font-size:12px;color:var(--mut);margin:12px 0 0}
+</style></head><body>
+<div class="top">
+<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><polygon points="30,16 23,28.12 9,28.12 2,16 9,3.88 23,3.88" fill="#101c36" stroke="#f0c75e" stroke-width="2"/><circle cx="12.5" cy="12" r="2.2" fill="none" stroke="#f0c75e" stroke-width="1.6"/><path d="M12.5 14.4v6.2M12.5 20.6l-2.2 4M12.5 20.6l2.2 4" fill="none" stroke="#f0c75e" stroke-width="1.6" stroke-linecap="round"/><circle cx="19.5" cy="12" r="2.2" fill="none" stroke="#5eead4" stroke-width="1.6"/><path d="M19.5 14.4v6.2M19.5 20.6l-2.2 4M19.5 20.6l2.2 4" fill="none" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round"/></svg>
+<div class="t"><span class="tr">Kilodash Ölçü Simülasyonu</span><span class="en">Kilodash Body-Measure Simulation</span><small>Letsbefit · <span class="tr">temsilî önizleme</span><span class="en">illustrative preview</span></small></div>
+<button class="lang" id="langBtn" type="button" aria-label="Language">TR · EN</button>
+</div>
+
+<div class="stage"><div class="wrap" style="padding-bottom:0">
+<svg id="svg" viewBox="0 0 420 470" role="img" aria-label="Figure"></svg>
+<div class="legend"><span><i class="k1"></i><span class="tr">Sen</span><span class="en">You</span></span><span><i class="k2"></i><span class="tr">Kilodash önerisi</span><span class="en">Suggested Kilodash</span></span></div>
+</div></div>
+
+<div class="wrap">
+<h2><span class="tr">Sen</span><span class="en">You</span></h2>
+<div class="card">
+<div class="chips" id="gender">
+<button class="chip" type="button" data-g="f" aria-pressed="true"><span class="tr">Kadın</span><span class="en">Woman</span></button>
+<button class="chip" type="button" data-g="m" aria-pressed="false"><span class="tr">Erkek</span><span class="en">Man</span></button>
+</div>
+<div id="rows" style="margin-top:8px"></div>
+<div class="zn"><b><span class="tr">Kilo aldığım / odaklanmak istediğim bölgeler</span><span class="en">Areas where I gained weight / want to focus</span></b>
+<div class="chips" id="zones"></div>
+<p class="hint"><span class="tr">Birden fazla seçebilirsin. Figürde altıgenle işaretlenir.</span><span class="en">You can pick several. They are marked with a hexagon on the figure.</span></p></div>
+<details><summary><span class="tr">Nasıl ölçerim?</span><span class="en">How do I measure?</span></summary>
+<p class="tr"><b>Omuz:</b> iki omuz ucu arası, sırtdan düz çizgi. <b>Göğüs:</b> en geniş yerden çevre. <b>Bel:</b> göbek hizasının biraz üstünden çevre. <b>Kalça:</b> en geniş yerden çevre. Mezuranı sıkma, rahat bırak.</p>
+<p class="en"><b>Shoulders:</b> straight line across the back between the two shoulder tips. <b>Chest:</b> around the fullest part. <b>Waist:</b> around, just above the navel. <b>Hips:</b> around the widest part. Keep the tape snug but not tight.</p>
+</details>
+<p class="hint"><span class="tr">Girdiğin ölçüler yalnızca bu cihazda işlenir; hiçbir yere gönderilmez.</span><span class="en">The measures you enter are processed on this device only; nothing is sent anywhere.</span></p>
+</div>
+
+<h2><span class="tr">Kilodash eşleşmeleri</span><span class="en">Kilodash matches</span></h2>
+<div id="matches"></div>
+<p class="note"><span class="tr">Eşleşmeler <b>temsilî örnek profillerden</b> gelir; gerçek kişi değildir. Gerçek uygulamada kimlik ve kilo bilgisi iki tarafda da gizli kalır; burada yalnızca şehir, ülke ve beden uyumu görünür.</span><span class="en">Matches come from <b>illustrative sample profiles</b>, not real people. In the real app, identity and weight stay hidden on both sides; only city, country and body-shape fit are shown here.</span></p>
+
+<h2><span class="tr">Birlikte yol</span><span class="en">Your shared path</span></h2>
+<div class="card plan" id="plan"></div>
+<h2><span class="tr">Bölgesel veri</span><span class="en">Regional data</span></h2>
+<div class="card" id="reg"></div>
+<h2><span class="tr">Uzman programı</span><span class="en">Expert programme</span></h2>
+<div class="card pro" id="pro"></div>
+<p class="note"><span class="tr">Bu simülasyon temsilîdir ve tıbbi tavsiye yerine geçmez. Kararların için bir hekim veya diyetisyenle görüşmeni öneririz.</span><span class="en">This simulation is illustrative and does not replace medical advice. We recommend talking to a doctor or dietitian before making decisions.</span></p>
+</div>
+
+<div class="foot"><a href="/letsbefit/">← letsbefit.app</a> · <a href="/">AtlasVerse</a><br>© 2026 AtlasVerse Digitalia Group Ltd</div>
+<footer><!--av-talep-notu--><p class="av-talep" id="avTalep" style="display:block;max-width:720px;margin:14px auto 0;padding:0 16px 14px;text-align:center;font:inherit;font-size:12.5px;line-height:1.5;opacity:.78;color:inherit">(Uygulamalarımız talep toplama aşamasındadır. Tam işler hâle geldiğinde, mail yoluyla haber verilerek, bilgilendirilecektir)</p><script>(function(){var T={"tr":"(Uygulamalarımız talep toplama aşamasındadır. Tam işler hâle geldiğinde, mail yoluyla haber verilerek, bilgilendirilecektir)","en":"(Our apps are in the demand-collection stage. When they are fully operational, you will be notified by e-mail.)","es":"(Nuestras aplicaciones están en fase de recopilación de demanda. Cuando estén plenamente operativas, se te informará por correo electrónico.)","ar":"(تطبيقاتنا حاليًا في مرحلة جمع الطلب. عندما تعمل بالكامل، سيتم إبلاغك عبر البريد الإلكتروني.)","ku":"(Sepanên me di qonaxa berhevkirina daxwazê de ne. Gava bi tevahî dest bi xebatê bikin, hûn ê bi e-nameyê agahdar bibin.)","ka":"(ჩვენი აპლიკაციები მოთხოვნის შეგროვების ეტაპზეა. სრულად ამოქმედების შემდეგ ელფოსტით შეგატყობინებთ.)"},e=document.getElementById("avTalep");function u(){var l=(document.documentElement.lang||"tr").slice(0,2).toLowerCase();e.textContent=T[l]||T.tr;e.dir=l==="ar"?"rtl":"auto"}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();</script><!--/av-talep-notu--></footer>
+
+<div id="shadow"></div>
+<div id="sheet" role="dialog" aria-modal="true"><h3><span class="tr">Dil</span><span class="en">Language</span></h3>
+<div class="chips"><button class="chip" type="button" data-l="tr">Türkçe</button><button class="chip" type="button" data-l="en">English</button></div>
+<p><span class="tr">Diğer diller (Arapça, Kürtçe, İspanyolca, Gürcüce) yakında eklenecek.</span><span class="en">More languages (Arabic, Kurdish, Spanish, Georgian) are coming soon.</span></p></div>
+
+<script>
+(function(){
+var K=2.2,GY=452;
+var L='tr';
+var T={tr:{ar:'Üst kol',th:'Uyluk',zarm:'Kol',zchest:'Göğüs',zbelly:'Karın / bel',zhip:'Kalça',zthigh:'Uyluk',
+ regT:'Bölgesel izleme',regNone:'Yukarıdan bir ya da birkaç bölge seç; o bölgelerin çevre ölçülerini birlikte izleriz.',
+ regWhtr:'Bel / boy oranı',regWhr:'Bel / kalça oranı',regWaist:'Bel çevresi için bilgi eşiği',
+ regTip:'<b>Dürüst not:</b> Vücut yağı belirli bir bölgeden seçilerek eritilemez; kayıp bütün bedenden olur. Bölge seçimi, hangi çevreyi daha yakından izleyeceğimizi ve uzmanın nereye odaklanacağını belirler.',
+ regGoal:function(n,c,g){return n+': şimdi '+c+' cm \u2192 12 haftalık sakin örnek hedef '+g+' cm'},
+ proT:'Uzman programı (yakında)',proP:'Diyetisyen, beslenme uzmanı ve yaşam koçları plâtforma katıldığında, aşağıdaki özeti <b>yalnızca senin onayınla</b> paylaşabileceksin. Şu an hiçbir uzman bağlı değil ve hiçbir veri gönderilmiyor.',
+ proBtn:'Uzmanla paylaşmaya hazırım (örnek)',proCopy:'Özeti kopyala',proCopied:'Kopyalandı',proSum:'Paylaşım özeti',
+ proList:'Katılacak uzmanlar: diyetisyen · beslenme uzmanı · yaşam koçu',
+ h:'Boy',w:'Kilo',sh:'Omuz',ch:'Göğüs',wa:'Bel',hi:'Kalça',cm:'cm',kg:'kg',shg:'omuz',wag:'bel',hig:'kalça',
+ bh:'Boy',bs:'Omuz',bw:'Bel',bi:'Kalça',okW:'Kilo aralığı uyumlu',noW:'Kilo aralığı biraz farklı',
+ best:'Kilodash önerisi',sample:'Temsilî örnek profil',
+ low:'Ölçülerin hafif tarafda görünüyor. Bu araç kilo verme önermez; Kilodash\u2019ınla sakin bir ritmi korumak için eşleşebilirsin. Kendini iyi hissetmiyorsan bir uzmana danış.',
+ ok:'Ölçülerin sağlıklı aralıkda görünüyor. Bu araç kilo verme önermez; Kilodash\u2019ınla ritmini ve alışkanlıklarını korumak için eşleşebilirsin.',
+ go:function(a){return '<p>Birlikte ilk durak: <b>'+a.loss+' kg</b> (kilonun %5\u2019i). Haftada kilonun en çok %1\u2019i kadar, sakin bir hızla yaklaşık <b>'+a.weeks+' hafta</b> sürer.</p><p>Sağlıklı aralığın üst sınırı (BMI 24,9) yaklaşık <b>'+a.cap+' kg</b>; ilk durakdan sonra birlikte yeniden bakarsınız.</p><p>Her gün kısa bir tartı, birbirinize hazır cümlelerle alkış: yazışma yok, kimlik yok.</p>'}},
+en:{ar:'Upper arm',th:'Thigh',zarm:'Arms',zchest:'Chest',zbelly:'Belly / waist',zhip:'Hips',zthigh:'Thighs',
+ regT:'Regional tracking',regNone:'Pick one or more areas above; we track those circumference measures together.',
+ regWhtr:'Waist-to-height ratio',regWhr:'Waist-to-hip ratio',regWaist:'Information threshold for waist',
+ regTip:'<b>An honest note:</b> body fat cannot be burned from a chosen spot; loss comes from the whole body. Choosing an area decides which measure we follow more closely and where an expert will focus.',
+ regGoal:function(n,c,g){return n+': now '+c+' cm \u2192 calm 12-week sample goal '+g+' cm'},
+ proT:'Expert programme (coming soon)',proP:'When dietitians, nutrition specialists and life coaches join the platform, you will be able to share the summary below <b>only with your consent</b>. No expert is connected yet and no data is sent.',
+ proBtn:'I am ready to share with an expert (sample)',proCopy:'Copy summary',proCopied:'Copied',proSum:'Sharing summary',
+ proList:'Experts to join: dietitian · nutrition specialist · life coach',
+ h:'Height',w:'Weight',sh:'Shoulders',ch:'Chest',wa:'Waist',hi:'Hips',cm:'cm',kg:'kg',shg:'shoulders',wag:'waist',hig:'hips',
+ bh:'Height',bs:'Shoulders',bw:'Waist',bi:'Hips',okW:'Weight range fits',noW:'Weight range a little different',
+ best:'Suggested Kilodash',sample:'Illustrative sample profile',
+ low:'Your measures look on the light side. This tool does not suggest losing weight; you can still pair with a Kilodash to keep a calm rhythm. If you do not feel well, talk to a professional.',
+ ok:'Your measures look inside a healthy range. This tool does not suggest losing weight; you can pair with a Kilodash to keep your rhythm and habits.',
+ go:function(a){return '<p>First stop together: <b>'+a.loss+' kg</b> (5% of your weight). At a calm pace of at most 1% of your weight a week, that takes about <b>'+a.weeks+' weeks</b>.</p><p>The upper edge of the healthy range (BMI 24.9) is around <b>'+a.cap+' kg</b>; after the first stop you look again together.</p><p>A short daily weigh-in, ready-made cheers for each other: no chat, no identity.</p>'}}};
+var V={g:'f',h:166,w:74,sh:37,ch:94,wa:80,hi:104,ar:29,th:56},ZN=[],OK=false;
+var RNG={h:[140,205,1],w:[38,160,.5],sh:[30,56,1],ch:[70,140,1],wa:[55,135,1],hi:[80,150,1],ar:[18,50,1],th:[38,85,1]};
+var DEF={f:{h:166,w:74,sh:37,ch:94,wa:80,hi:104,ar:29,th:56},m:{h:177,w:89,sh:45,ch:103,wa:93,hi:103,ar:34,th:58}};
+var ZL=['arm','chest','belly','hip','thigh'],ZF={arm:.66,chest:.715,belly:.625,hip:.535,thigh:.40};
+// temsilî örnek profiller: g,ad,şehir,ülke(tr,en),h,w,sh,ch,wa,hi
+var S=[
+['f','Thandi','Cape Town','Güney Afrika','South Africa',168,78,38,96,82,106],
+['f','Lerato','Johannesburg','Güney Afrika','South Africa',162,70,37,92,76,102],
+['f','Ayşe','İstanbul','Türkiye','Türkiye',165,72,37,93,78,103],
+['f','Zeynep','Ankara','Türkiye','Türkiye',170,80,39,98,84,107],
+['f','Emma','London','Birleşik Krallık','United Kingdom',167,75,38,94,80,104],
+['f','Sophie','Manchester','Birleşik Krallık','United Kingdom',160,65,36,90,72,98],
+['f','Chidinma','Lagos','Nijerya','Nigeria',172,85,40,100,86,110],
+['f','Mariana','São Paulo','Brezilya','Brazil',164,68,37,91,74,100],
+['f','Anna','Berlin','Almanya','Germany',175,82,40,97,83,106],
+['f','Nino','Tbilisi','Gürcistan','Georgia',166,70,37,92,76,101],
+['f','Lucía','Madrid','İspanya','Spain',163,66,36,89,73,99],
+['f','Mariam','Kahire','Mısır','Egypt',160,74,36,95,82,104],
+['f','Layla','Dubai','BAE','UAE',168,77,38,95,81,105],
+['m','Thabo','Cape Town','Güney Afrika','South Africa',180,95,46,108,98,106],
+['m','Sipho','Johannesburg','Güney Afrika','South Africa',177,90,45,104,94,103],
+['m','Mehmet','İstanbul','Türkiye','Türkiye',176,90,45,104,95,104],
+['m','Ali','Ankara','Türkiye','Türkiye',174,88,45,103,93,102],
+['m','James','London','Birleşik Krallık','United Kingdom',182,98,47,109,100,107],
+['m','Emeka','Lagos','Nijerya','Nigeria',178,92,46,105,94,103],
+['m','Lucas','São Paulo','Brezilya','Brazil',175,86,45,102,91,101],
+['m','Daniel','Madrid','İspanya','Spain',178,88,45,103,92,102],
+['m','Giorgi','Tbilisi','Gürcistan','Georgia',181,94,46,107,97,105],
+['m','Omar','Kahire','Mısır','Egypt',172,84,44,101,90,100],
+['m','Jonas','Berlin','Almanya','Germany',185,100,48,110,102,108],
+['m','Khalid','Dubai','BAE','UAE',179,93,46,106,96,104]];
+var sel=0,list=[];
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function r1(x){return Math.round(x*10)/10}
+function sm(p){if(p.length<2)return'';var d='M'+p[0][0]+' '+p[0][1];for(var i=0;i<p.length-1;i++){var a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=' C'+r1(b[0]+(c[0]-a[0])/6)+' '+r1(b[1]+(c[1]-a[1])/6)+' '+r1(c[0]-(e[0]-b[0])/6)+' '+r1(c[1]-(e[1]-b[1])/6)+' '+r1(c[0])+' '+r1(c[1])}return d}
+function lerp(tab,f){for(var i=0;i<tab.length-1;i++){var a=tab[i],b=tab[i+1];if(f<=a[0]&&f>=b[0]){var t=(a[0]-f)/(a[0]-b[0]);return a[1]+(b[1]-a[1])*t}}return f>tab[0][0]?tab[0][1]:tab[tab.length-1][1]}
+function fig(o){
+ var g=o.g,H=o.h,W=o.w,sh=o.sh,cx=o.cx,F=g==='f';
+ var bmi=W/Math.pow(H/100,2),w=clamp((bmi-17)/19,0,1),m=.85+.55*w;
+ var X=function(c){return r1(cx+c*K)},Y=function(f){return r1(GY-f*H*K)},P=function(c,f){return[X(c),Y(f)]};
+ var mir=function(p){return p.map(function(q){return[r1(2*cx-q[0]),q[1]]})};
+ var nk=(F?5:6)*(.95+.2*w),chH=o.ch*(F?.172:.176),waH=o.wa*.178,hiH=o.hi*.183;
+ var out=[];
+ function both(pts){out.push('<path d="'+sm(pts)+'"/>');out.push('<path d="'+sm(mir(pts))+'"/>')}
+ function line(a,b){out.push('<path d="M'+a[0]+' '+a[1]+'L'+b[0]+' '+b[1]+'"/>')}
+ var tor=[[.84,nk],[.745,chH+.3],[.715,chH],[.67,(chH+waH)/2+.2],[.625,waH],[.575,(waH+hiH)/2+.4],[.535,hiH]];
+ var tH=function(f){return lerp(tor,f)};
+ // baş, boyun
+ var hh=.13*H,ry=hh/2,rx=ry*.78,cy=Y(.935);
+ out.push('<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+r1(rx*K)+'" ry="'+r1(ry*K)+'"/>');
+ both([P(nk*.98,.875),P(nk*1.03,.855),P(nk*1.08,.84)]);
+ // omuz hattı
+ both([P(nk*1.08,.84),P(sh/2-1.5,.826),P(sh/2,.812)]);
+ // gövde yanı
+ both([P(chH+.3,.745),P(chH,.715),P((chH+waH)/2+.2,.67),P(waH,.625),P((waH+hiH)/2+.4,.575),P(hiH,.535),P(hiH*.97,.5)]);
+ // kollar
+ var uw=(o.ar||29)*.32,wr=.034*H*(.9+.25*w),hd=.05*H;
+ var ac=[[.812,sh/2+.2],[.61,sh/2+2.8],[.465,sh/2+5.8],[.41,sh/2+6.8]],aw=[[.812,uw/2],[.61,uw*.4],[.465,wr/2],[.41,hd/2*.9]];
+ var fs=[.812,.70,.61,.535,.465,.43],o1=[],i1=[];
+ fs.forEach(function(f){o1.push(P(lerp(ac,f)+lerp(aw,f),f))});
+ var armO=o1.concat([P(lerp(ac,.41)+hd*.4,.405),P(lerp(ac,.41),.397),P(lerp(ac,.41)-hd*.4,.405)]);
+ var inn=[.43,.465,.535,.61,.70].map(function(f){return P(lerp(ac,f)-lerp(aw,f),f)});
+ inn.push(P(chH+.3,.745));
+ var arm=armO.concat(inn);both(arm);
+ // bacaklar
+ var gap=.8,thv=Math.min((hiH-gap)/2,(o.th||56)*.15),c0=gap+thv,th=thv,ck=hiH*.47,kh=Math.min(.03*H*m,(o.th||56)*.078),ca=hiH*.4,ah=.0165*H*(.9+.2*w);
+ var cm=(c0+ck)/2,hm=(th+kh)/2+.3,cc=(ck+ca)/2,ch2=(kh+ah)/2+.2;
+ both([P(hiH*.99,.52),P(cm+hm,.40),P(ck+kh,.28),P(cc+ch2,.16),P(ca+ah,.05)]);
+ both([P(gap,.487),P(cm-hm,.40),P(ck-kh,.28),P(cc-ch2,.16),P(ca-ah,.05)]);
+ // ayakkabı
+ both([P(ca+ah*1.05,.05),P(ca+ah*1.5,.02),P(ca+ah*2.7,.008),P(ca+ah*2.6,0),P(ca-ah*1.1,0),P(ca-ah*1.05,.05)]);
+ // giysi çizgileri
+ line(P(ca-ah*1.05,.06),P(ca+ah*1.05,.06));line(P(-(ca-ah*1.05),.06),P(-(ca+ah*1.05),.06));
+ var bf=.612,bw=tH(bf)*1.03,bt=.012;
+ out.push('<path d="M'+X(-bw)+' '+Y(bf+bt)+'L'+X(bw)+' '+Y(bf+bt)+'M'+X(-bw)+' '+Y(bf-bt)+'L'+X(bw)+' '+Y(bf-bt)+'"/>');
+ out.push('<rect x="'+r1(cx-2.4*K)+'" y="'+Y(bf+bt*1.1)+'" width="'+r1(4.8*K)+'" height="'+r1(bt*2.2*H*K)+'" rx="1.5"/>');
+ both([P(hiH*.55,.575),P(hiH*.5,.555),P(hiH*.28,.54)]);
+ line(P(0,bf-bt),P(0,.50));
+ var sl=.70;for(var s=-1;s<=1;s+=2){var c=lerp(ac,sl),hw2=lerp(aw,sl)+.25;line(P(s*(c-hw2),sl),P(s*(c+hw2),sl))}
+ if(F)out.push('<path d="'+sm([P(-nk*1.05,.84),P(0,.80),P(nk*1.05,.84)])+'"/>');
+ else out.push('<path d="'+sm([P(-nk*1.05,.84),P(0,.826),P(nk*1.05,.84)])+'"/>');
+ // saç
+ var hr=rx;
+ if(F){both([P(hr*.98,.955),P(hr+2.6,.905),P(hr+4.2,.835),P(hr+3,.775)]);both([P(hr*.55,.992),P(hr*.2,.99),P(-hr*.6,.972)].slice(0,3));
+  out.push('<path d="'+sm([P(-hr*1.02,.945),P(-hr*.4,.995),P(hr*.5,.99),P(hr*1.0,.95)])+'"/>')}
+ else out.push('<path d="'+sm([P(-hr*1.02,.945),P(-hr*.7,.99),P(0,1.004),P(hr*.7,.99),P(hr*1.02,.945)])+'"/><path d="'+sm([P(-hr*.9,.965),P(-hr*.1,.975),P(hr*.8,.962)])+'"/>');
+ // zemin
+ out.push('<path d="M'+(cx-70)+' '+(GY+3)+'H'+(cx+70)+'" stroke-dasharray="3 5" opacity=".5"/>');
+ var hl=[];
+ function hx(x,y,r){var q=[];for(var i=0;i<6;i++){var a=Math.PI/3*i;q.push(r1(x+r*Math.cos(a))+','+r1(y+r*Math.sin(a)))}return '<polygon points="'+q.join(' ')+'" fill="#0b1426" stroke="#f0c75e" stroke-width="1.6"/>'}
+ (o.regs||[]).forEach(function(z){var f=ZF[z],st='fill="rgba(240,199,94,.16)" stroke="#f0c75e" stroke-width="1.2" stroke-dasharray="4 3"',mx;
+  if(z==='arm'){[-1,1].forEach(function(sg){var c=lerp(ac,.66),a2=lerp(aw,.66);hl.push('<ellipse cx="'+X(sg*c)+'" cy="'+Y(.66)+'" rx="'+r1((a2+1.6)*K)+'" ry="'+r1(.085*H*K)+'" '+st+'/>')});mx=X(-(lerp(ac,.66)+lerp(aw,.66)+5))}
+  else if(z==='thigh'){[-1,1].forEach(function(sg){hl.push('<ellipse cx="'+X(sg*cm)+'" cy="'+Y(.40)+'" rx="'+r1((hm+1.2)*K)+'" ry="'+r1(.085*H*K)+'" '+st+'/>')});mx=X(-(cm+hm+5))}
+  else{var hw=tH(f)+1.4;hl.push('<rect x="'+X(-hw)+'" y="'+Y(f+.026)+'" width="'+r1(2*hw*K)+'" height="'+r1(.052*H*K)+'" rx="8" '+st+'/>');mx=X(-(hw+5))}
+  hl.push(hx(mx,Y(f),9))});
+ return '<g>'+hl.join('')+'</g><g class="'+o.cls+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">'+out.join('')+'</g>'+(o.guides?guides(o,X,Y,tH,sh,hiH,waH):'');
+}
+function guides(o,X,Y,tH,sh,hiH,waH){
+ var t=T[L],cx=o.cx,s='';
+ function gl(f,half,txt){var y=Y(f),x1=X(-half-2),x2=X(half+2);
+  s+='<g stroke="#f0c75e" stroke-width="1" stroke-dasharray="3 3" opacity=".75"><path d="M'+(cx-100)+' '+y+'H'+x1+'M'+x2+' '+y+'H'+(cx+100)+'"/></g><text x="'+(cx+102)+'" y="'+(y+4)+'" fill="#f0c75e" font-size="11" font-weight="700" opacity=".9">'+txt+'</text>'}
+ gl(.812,sh/2+1,t.shg+' '+o.sh);gl(.625,waH,t.wag+' '+o.wa);gl(.535,hiH,t.hig+' '+o.hi);
+ return s}
+function sim(a,b,z){z=z||[];var fw=function(k){return z.indexOf(k)>=0?2:1};
+ var dH=(a.h-b.h)/6,dW=(a.w-b.w)/5,dS=(a.sh-b.sh)/2.5,dC=(a.ch-b.ch)/7,dA=(a.wa-b.wa)/7,dI=(a.hi-b.hi)/6;
+ var d2=dH*dH+1.4*dW*dW+dS*dS+.7*fw('chest')*dC*dC+.9*fw('belly')*dA*dA+.8*Math.max(fw('hip'),fw('thigh')==2?1.5:1)*dI*dI;
+ var e=function(z){return Math.round(100*Math.exp(-z*z/2))};
+ return {pct:Math.round(100*Math.exp(-d2/12)),bh:e(dH),bs:e(dS),bw:e(dA),bi:e(dI),okW:Math.abs(a.w-b.w)<=5}}
+function match(){
+ list=S.filter(function(p){return p[0]===V.g}).map(function(p){var q={g:p[0],name:p[1],city:p[2],ctr:p[3],cte:p[4],h:p[5],w:p[6],sh:p[7],ch:p[8],wa:p[9],hi:p[10]};var r=sim(V,q,ZN);for(var k in r)q[k]=r[k];return q}).sort(function(a,b){return b.pct-a.pct}).slice(0,3);
+ if(sel>=list.length)sel=0}
+var BG=(function(){var r=24,dx=1.5*r,dy=Math.sqrt(3)*r,o='<defs><filter id="glow" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="#c9893a" stroke-width="1" opacity=".28">';
+ for(var c=0;c<18;c++)for(var j=0;j<22;j++){var x=c*dx,y=j*dy+(c%2?dy/2:0);if(y>200||(x>120&&x<300))continue;var q=[];for(var i=0;i<6;i++){var a=Math.PI/3*i;q.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}o+='<polygon points="'+q.join(' ')+'"/>'}
+ return o+'</g>'})();
+function drawFig(){
+ var p=list[sel],svg=document.getElementById('svg');
+ var me=fig({g:V.g,h:V.h,w:V.w,sh:V.sh,ch:V.ch,wa:V.wa,hi:V.hi,ar:V.ar,th:V.th,cx:100,cls:'k1',guides:true,regs:ZN});
+ var pf=fig({g:p.g,h:p.h,w:p.w,sh:p.sh,ch:p.ch,wa:p.wa,hi:p.hi,cx:330,cls:'k2'});
+ // Kilodash bağı: iki altıgen arası kesikli çizgi
+ var hx='<g fill="none" stroke="#f0c75e" stroke-width="1.6"><polygon points="228,36 220,50 204,50 196,36 204,22 220,22" transform="translate(-18 0)"/></g>';
+ svg.innerHTML=BG+pf+me;
+}
+function drawRows(){
+ var t=T[L],h='';
+ ['h','w','sh','ch','wa','hi','ar','th'].forEach(function(k){
+  var u=k==='w'?t.kg:t.cm;
+  h+='<div class="row"><label for="i_'+k+'">'+t[k]+'</label><button type="button" data-k="'+k+'" data-d="-1" aria-label="-">\u2212</button><input id="i_'+k+'" data-k="'+k+'" inputmode="decimal" value="'+V[k]+'"><button type="button" data-k="'+k+'" data-d="1" aria-label="+">+</button><span class="u">'+u+'</span></div>'});
+ document.getElementById('rows').innerHTML=h}
+function hexBadge(p){
+ return '<span class="pctw"><svg width="58" height="58" viewBox="0 0 58 58"><polygon points="56,29 42.5,52.4 15.5,52.4 2,29 15.5,5.6 42.5,5.6" fill="'+(p<50?'#93a0ba':'#5eead4')+'"/></svg><b>%'+p+'</b></span>'}
+function drawMatches(){
+ var t=T[L],h='';
+ list.forEach(function(p,i){
+  h+='<button type="button" class="m" data-i="'+i+'" aria-pressed="'+(i===sel)+'">'+hexBadge(p.pct)+'<span style="flex:1;min-width:0"><span class="n">'+p.name+'</span> <span class="c">· '+p.city+', '+(L==='tr'?p.ctr:p.cte)+'</span><br><span class="c">'+t.sample+(i===0?' · <b style="color:#5eead4">'+t.best+'</b>':'')+'</span>'
+  +'<span class="bars"><span>'+t.bh+'</span><span class="bar"><i style="width:'+p.bh+'%"></i></span><span>'+t.bs+'</span><span class="bar"><i style="width:'+p.bs+'%"></i></span><span>'+t.bw+'</span><span class="bar"><i style="width:'+p.bw+'%"></i></span><span>'+t.bi+'</span><span class="bar"><i style="width:'+p.bi+'%"></i></span></span>'
+  +'<span class="tag">'+(p.okW?t.okW:t.noW)+'</span></span></button>'});
+ document.getElementById('matches').innerHTML=h}
+function drawPlan(){
+ var t=T[L],H=V.h/100,bmi=V.w/(H*H),cap=r1(24.9*H*H),el=document.getElementById('plan');
+ if(bmi<18.5)el.innerHTML='<p>'+t.low+'</p>';
+ else if(bmi<25)el.innerHTML='<p>'+t.ok+'</p>';
+ else{var loss=r1(V.w*.05),weeks=Math.ceil(.05/.01*1.6);el.innerHTML=t.go({loss:loss,weeks:Math.max(8,weeks),cap:cap})}
+}
+function nf(x,d){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.',L==='tr'?',':'.')}
+function drawZones(){var t=T[L],h='';ZL.forEach(function(z){h+='<button type="button" class="chip" data-z="'+z+'" aria-pressed="'+(ZN.indexOf(z)>=0)+'">'+t['z'+z]+'</button>'});document.getElementById('zones').innerHTML=h}
+var ZM={arm:'ar',chest:'ch',belly:'wa',hip:'hi',thigh:'th'};
+function drawReg(){
+ var t=T[L],F=V.g==='f',h='<table class="dt">';
+ var whtr=V.wa/V.h,whr=V.wa/V.hi,th1=F?80:94;
+ h+='<tr><td>'+t.regWhtr+'</td><td>'+nf(whtr,2)+'</td></tr>';
+ h+='<tr><td>'+t.regWhr+' <span class="c" style="color:#93a0ba">('+(L==='tr'?'bilgi eşiği ':'info threshold ')+(F?'0,85':'0,90').replace(',',L==='tr'?',':'.')+')</span></td><td>'+nf(whr,2)+'</td></tr>';
+ h+='<tr><td>'+t.regWaist+'</td><td>'+(F?'80':'94')+' cm</td></tr></table>';
+ if(!ZN.length)h+='<p class="hint">'+t.regNone+'</p>';
+ else{h+='<p style="margin:12px 0 4px;font-weight:800;color:#f0c75e">'+t.regT+'</p><table class="dt">';ZN.forEach(function(z){var c=V[ZM[z]];h+='<tr><td colspan="2">'+t.regGoal(t['z'+z],c,Math.round(c*.97))+'</td></tr>'});h+='</table>'}
+ h+='<p class="hint">'+t.regTip+'</p>';
+ document.getElementById('reg').innerHTML=h}
+function summary(){var t=T[L],p=list[sel]||{};
+ var z=ZN.map(function(k){return t['z'+k]}).join(', ')||'-';
+ return 'Letsbefit · '+t.proSum+' ('+(L==='tr'?'temsilî':'illustrative')+')\n'+(V.g==='f'?(L==='tr'?'Kadın':'Woman'):(L==='tr'?'Erkek':'Man'))+' · '+V.h+' cm · '+V.w+' kg\n'+t.sh+' '+V.sh+' · '+t.ch+' '+V.ch+' · '+t.wa+' '+V.wa+' · '+t.hi+' '+V.hi+' · '+t.ar+' '+V.ar+' · '+t.th+' '+V.th+' (cm)\n'+(L==='tr'?'Odak bölgeler: ':'Focus areas: ')+z+'\n'+t.regWhtr+' '+nf(V.wa/V.h,2)+' · '+t.regWhr+' '+nf(V.wa/V.hi,2)}
+function drawPro(){var t=T[L],h='<p><b style="color:#f0c75e">'+t.proT+'</b></p><p>'+t.proP+'</p><ul><li>'+t.proList+'</li></ul><button type="button" class="btn" id="okBtn" aria-pressed="'+OK+'">'+t.proBtn+'</button>';
+ if(OK)h+='<pre style="white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;background:#0b1426;border:1px solid #2b3a5c;border-radius:12px;padding:10px;margin:12px 0 0;color:#cfd7e8">'+summary().replace(/</g,'&lt;')+'</pre><button type="button" class="btn" id="cpBtn">'+t.proCopy+'</button>';
+ document.getElementById('pro').innerHTML=h}
+function all(){match();drawFig();drawMatches();drawPlan();drawReg();drawPro()}
+function setLang(l){L=l;document.documentElement.lang=l;drawRows();drawZones();all();
+ document.querySelectorAll('#sheet [data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)})}
+function setVal(k,v){var r=RNG[k];v=parseFloat(String(v).replace(',','.'));if(isNaN(v))return;V[k]=clamp(Math.round(v/r[2])*r[2],r[0],r[1]);var e=document.getElementById('i_'+k);if(e&&document.activeElement!==e)e.value=V[k];sel=0;all()}
+document.getElementById('rows').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;var k=b.dataset.k,s=RNG[k][2];setVal(k,V[k]+s*b.dataset.d);document.getElementById('i_'+k).value=V[k]});
+document.getElementById('rows').addEventListener('input',function(e){var k=e.target.dataset.k;if(k&&e.target.value!==''){var v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v)&&v>=RNG[k][0]&&v<=RNG[k][1]){V[k]=v;sel=0;all()}}});
+document.getElementById('rows').addEventListener('change',function(e){var k=e.target.dataset.k;if(k){setVal(k,e.target.value);e.target.value=V[k]}});
+document.getElementById('gender').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;V=Object.assign({g:b.dataset.g},DEF[b.dataset.g]);document.querySelectorAll('#gender .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});sel=0;drawRows();all()});
+document.getElementById('matches').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;sel=+b.dataset.i;drawFig();drawMatches()});
+var sheet=document.getElementById('sheet'),shadow=document.getElementById('shadow');
+function tog(o){sheet.classList.toggle('open',o);shadow.classList.toggle('open',o)}
+document.getElementById('langBtn').addEventListener('click',function(){tog(true)});
+shadow.addEventListener('click',function(){tog(false)});
+sheet.addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(b){setLang(b.dataset.l);tog(false)}});
+document.getElementById('zones').addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(!b)return;var z=b.dataset.z,i=ZN.indexOf(z);if(i>=0)ZN.splice(i,1);else ZN.push(z);b.setAttribute('aria-pressed',i<0);sel=0;all()});
+document.getElementById('pro').addEventListener('click',function(e){
+ if(e.target.id==='okBtn'){OK=!OK;drawPro();return}
+ if(e.target.id==='cpBtn'){var b=e.target,t=T[L];try{navigator.clipboard.writeText(summary()).then(function(){b.textContent=t.proCopied})}catch(x){}}});
+setLang('tr');
+})();
+</script>
+<!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--></body></html>
