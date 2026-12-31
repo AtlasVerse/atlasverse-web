@@ -8,7 +8,7 @@ function chips(id,list,cur,pick){$('#'+id).innerHTML=list.map(([v,l])=>`<button 
 function render(){const x=X[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=x[e.dataset.t]);document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=e.ariaLabel=x[e.dataset.p]);
 chips('team',['1-5','6-20','21-50','50+'].map(v=>[v,v]),team,v=>team=v);chips('need',[['musteri',x.n1],['ekip',x.n2],['ikisi',x.n3]],need,v=>need=v);
-$('#langBtn').textContent=L[lang][0]+' '+lang.toUpperCase();$('#st').textContent=st?x[st]:''}
+$('#langBtn').textContent=L[lang][0]+' '+lang.toUpperCase();$('#st').textContent=st?x[st]:'';$('#pv').textContent={tr:'Numaran özel kalsın.',en:'Keep your number private.',ar:'أبقِ رقمك خاصاً.',ku:'Bila hejmara te taybet bimîne.',es:'Tu número, en privado.',ka:'შენი ნომერი პირადი რჩება.'}[lang]}
 $('#langBtn').onclick=()=>{$('#sheet').innerHTML=`<div class="chips">${Object.entries(L).map(([k,v])=>`<button data-l="${k}" class="${k===lang?'on':''}">${v[0]} ${v[1]}</button>`).join('')}</div>`;$('#back').classList.add('open');document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;set('ac-lang',lang);$('#back').classList.remove('open');render()})};
 $('#back').onclick=e=>{if(e.target.id==='back')$('#back').classList.remove('open')};
 $('#f').onsubmit=async e=>{e.preventDefault();if($('#web').value)return;const v=i=>$('#'+i).value.trim(),btn=$('#f .btn.pri');

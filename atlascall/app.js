@@ -139,3 +139,16 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 const r1=render;render=()=>{r1();inst()};inst();
 const BIZ={tr:'Kurumsal başvuru',en:'Business application',ar:'طلب للمؤسسات',ku:'Serlêdana saziyan',es:'Solicitud para empresas',ka:'ბიზნეს განაცხადი'};
 const r2=render;render=()=>{r2();$('#biz').textContent=BIZ[lang]};$('#biz').textContent=BIZ[lang];
+/* Slogan + bağlantı yenileme */
+const PR={tr:['Numaran özel kalsın.','Bağlantımı yenile','Emin misin? Eski bağlantı çalışmayacak','Yeni bağlantın hazır'],
+en:['Keep your number private.','Renew my link','Sure? The old link will stop working','Your new link is ready'],
+ar:['أبقِ رقمك خاصاً.','جدّد رابطي','متأكد؟ لن يعمل الرابط القديم','رابطك الجديد جاهز'],
+ku:['Bila hejmara te taybet bimîne.','Girêdana min nû bike','Tu bawer î? Girêdana kevn dê nexebite','Girêdana te ya nû amade ye'],
+es:['Tu número, en privado.','Renovar mi enlace','¿Seguro? El enlace anterior dejará de funcionar','Tu nuevo enlace está listo'],
+ka:['შენი ნომერი პირადი რჩება.','ბმულის განახლება','დარწმუნებული ხართ? ძველი ბმული გაუქმდება','ახალი ბმული მზადაა']};
+let sure=0,renewed=false;
+function pr(){$('#priv').textContent=PR[lang][0];$('#renew').textContent=PR[lang][sure?2:1]}
+$('#renew').onclick=async()=>{if(phase!=='idle'||role!=='owner')return;
+if(!sure){sure=setTimeout(()=>{sure=0;pr()},5000);return pr()}
+clearTimeout(sure);sure=0;pr();leave();myLine=rid();store.set('ac-line',myLine);await openLine();if(role==='owner'&&ch)$('#state').textContent=PR[lang][3]};
+const r3=render;render=()=>{r3();pr()};pr();
