@@ -122,7 +122,7 @@
           <div id="dv-kur" class="grid gap-1.5 text-center" style="grid-template-columns:repeat(3,minmax(0,1fr))" dir="ltr"></div>
           <div id="dv-sec" class="hidden gap-1.5 mt-2" style="flex-wrap:wrap"></div>
           <a id="dv-film" target="_blank" rel="noopener" class="block mt-2 py-2.5 rounded-xl bg-brand text-white text-center text-xs font-bold"></a>
-          <p id="dv-not" class="mt-1.5 text-[10px] text-slate-500 text-center"></p><p class="text-[10px] text-slate-500 text-center"><span id="dv-tarih"></span> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" class="underline">Rates By Exchange Rate API</a></p>
+          <p id="dv-tarih" class="mt-2 text-xs font-extrabold text-brand text-center"></p><p class="text-[10px] text-slate-500 text-center"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" class="underline">Rates By Exchange Rate API</a></p>
         </section>
 
         <section id="shaker-stage" class="relative rounded-[28px] bg-gradient-to-br from-[#0e3f66] via-[#134e7c] to-[#08253d] text-white p-5 shadow-xl shadow-brand/20 overflow-hidden">
@@ -616,15 +616,15 @@ let ulke=al('allasalla_ulke')||DILIM[tz]||(tz.startsWith('Australia/')?'AU':tz.s
 if(!PARA[ulke])ulke='US';
 let veri=al('allasalla_kur');
 const bayrak=k=>String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0)));
-const NOT={tr:'Kurlar günde bir güncellenir, bilgi amaçlıdır.',en:'Rates update once a day, for information only.',ar:'تُحدَّث الأسعار مرة يومياً، للاطلاع فقط.',ku:'Nirx rojê carekê nû dibin, tenê ji bo agahiyê ne.',es:'El cambio se actualiza una vez al día, solo informativo.',ka:'კურსი დღეში ერთხელ ახლდება, მხოლოდ საინფორმაციოდ.'};
-function ciz(){const d=document.documentElement.lang||'tr',y=Y[d]||Y.tr;g('dv-not').textContent=NOT[d]||NOT.tr;
+const TARIH={tr:'Kur tarihi',en:'Rates date',ar:'تاريخ السعر',ku:'Dîroka nirxê',es:'Fecha del cambio',ka:'კურსის თარიღი'};
+function ciz(){const d=document.documentElement.lang||'tr',y=Y[d]||Y.tr;
  let ad=k=>k;try{const n=new Intl.DisplayNames([d],{type:'region'});ad=k=>n.of(k)}catch(e){}
  g('dv-baslik').textContent=y[0];g('dv-ulke').textContent=bayrak(ulke)+' '+ad(ulke)+' ▾';
  g('dv-film').textContent=y[1]+' · '+ad(ulke);
  g('dv-film').href='https://www.google.com/search?q='+encodeURIComponent(y[2]+' '+ad(ulke))+'&hl='+d+'&gl='+ulke;
  const yerel=PARA[ulke],liste=['USD','EUR','GBP','TRY'].filter(x=>x!==yerel).slice(0,3),r=veri&&veri.rates;
  g('dv-kur').innerHTML=r&&r[yerel]?liste.map(x=>`<div class="rounded-xl bg-white border border-slate-200 py-1.5"><small class="block text-[10px] text-slate-500">1 ${x}</small><b class="text-sm">${(r[yerel]/r[x]).toLocaleString('en-GB',{maximumFractionDigits:r[yerel]/r[x]<10?3:2})}</b> <small class="text-[10px]">${yerel}</small></div>`).join(''):`<p style="grid-column:1/-1" class="text-xs text-slate-500">${y[3]}</p>`;
- g('dv-tarih').textContent=veri?new Date(veri.time_last_update_unix*1000).toLocaleDateString(d==='ku'?'tr':d):'';
+ g('dv-tarih').textContent=veri?'📅 '+(TARIH[d]||TARIH.tr)+': '+new Date(veri.time_last_update_unix*1000).toLocaleDateString(d==='ku'?'tr':d,{day:'numeric',month:'long',year:'numeric'}):'';
  g('dv-sec').innerHTML=Object.keys(PARA).map(k=>`<button type="button" data-u="${k}" class="px-2.5 py-1.5 rounded-full border text-xs font-bold ${k===ulke?'bg-brand text-white':'bg-white'}">${bayrak(k)} ${ad(k)}</button>`).join('')}
 const sec=ac=>{g('dv-sec').classList.toggle('hidden',!ac);g('dv-sec').classList.toggle('flex',ac)};
 g('dv-ulke').onclick=()=>sec(g('dv-sec').classList.contains('hidden'));
