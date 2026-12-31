@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiDoS · DORYDOS koruma katmanı (minyatür)</title>
+<meta name="description" content="DiDoS: DORYDOS içinde yığılmaya karşı küçük koruma katmanı. Minyatür model.">
+<meta name="theme-color" content="#0b1426">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1426;color:#e8edf7;font:16px/1.6 system-ui,sans-serif;padding:22px 16px 60px}
+.w{max-width:560px;margin:0 auto}h1{font-size:26px;margin:6px 0}.k{font-size:11px;letter-spacing:.18em;color:#f0c75e;font-weight:800}
+.c{border:1px solid #2b3a5c;background:#101c36;border-radius:18px;padding:16px;margin:14px 0}
+.hx{display:flex;gap:12px;align-items:flex-start;margin:12px 0}.hx svg{flex:none}
+.n{font-size:30px;font-weight:800;color:#5eead4}.s{color:#93a0ba;font-size:13px}
+b{color:#f0c75e}a{color:#f0c75e}
+</style></head><body><div class="w">
+<div class="k">DORYDOS</div><h1>DiDoS</h1>
+<p>Siteye aynı anda çok kişi girdiğinde sistemin çökmemesi için koruma katmanı. Şimdilik <b>minyatür</b>: gerçek DDoS kalkanının küçük bir modeli.</p>
+<div class="c">
+<div class="hx"><svg width="40" height="40" viewBox="0 0 58 58"><polygon points="56,29 42.5,52.4 15.5,52.4 2,29 15.5,5.6 42.5,5.6" fill="#5eead4"/></svg><div><b>1 · Tarayıcı kısıcı</b><br><span class="s">Bir ziyaretçi kısa sürede çok istek atarsa yavaşlatılır.</span></div></div>
+<div class="hx"><svg width="40" height="40" viewBox="0 0 58 58"><polygon points="56,29 42.5,52.4 15.5,52.4 2,29 15.5,5.6 42.5,5.6" fill="#5eead4"/></svg><div><b>2 · Sigorta</b><br><span class="s">Sunucu üst üste hata verirse 30 saniye denemeyi bırakır, sunucuyu boğmaz.</span></div></div>
+<div class="hx"><svg width="40" height="40" viewBox="0 0 58 58"><polygon points="56,29 42.5,52.4 15.5,52.4 2,29 15.5,5.6 42.5,5.6" fill="#5eead4"/></svg><div><b>3 · Sunucu sayacı</b><br><span class="s">Atlas sunucusunda anahtar başına dakikalık sayaç tutulur; sınırı aşan "yavaşlat" kaydı alır.</span></div></div>
+<div class="hx"><svg width="40" height="40" viewBox="0 0 58 58"><polygon points="56,29 42.5,52.4 15.5,52.4 2,29 15.5,5.6 42.5,5.6" fill="#93a0ba"/></svg><div><b>4 · Cloudflare kalkanı</b><br><span class="s">Gerçek DDoS koruması. Henüz bağlı değil; bağlanınca burada "açık" görünecek.</span></div></div>
+</div>
+<div class="c"><div class="s">Son 24 saatte yavaşlatılan istek</div><div class="n" id="a">…</div><div class="s" id="b"></div></div>
+<p class="s">Bu sayfa bilgi amaçlıdır. DiDoS minyatürü saldırıya karşı garanti vermez; tam koruma için 4. katman gerekir.</p>
+<p><a href="../">← Dorydat</a></p>
+</div>
+<script src="/atlas-didos.js"></script>
+<script>AtlasDiDoS.durum().then(function(d){document.getElementById('a').textContent=d?d.son_24s_yavaslatilan:'—';document.getElementById('b').textContent=d?('Son saat: '+d.son_saat_yavaslatilan+' · Aktif ziyaretçi anahtarı: '+d.aktif_anahtar):'Durum şu an okunamadı.'})</script>
+</body></html>
