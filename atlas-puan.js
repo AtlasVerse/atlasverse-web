@@ -98,3 +98,7 @@
   function go(){if(q.get('embed')==='1')return;fab()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+
+/* Alt düğmeleri tek kaydırılabilir şeritte toplayan ortak dosya */
+(function(){try{var cs=document.currentScript;var u=(cs&&cs.src)?cs.src.replace(/atlas-puan\.js(\?.*)?$/,'atlas-dock.js'):'https://atlasverse.co.uk/atlas-dock.js';
+var q=new URLSearchParams(location.search);if(q.get('embed')==='1'||window.__atlasDock)return;var d=document.createElement('script');d.src=u;d.defer=true;document.head.appendChild(d)}catch(e){}})();
