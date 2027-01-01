@@ -437,6 +437,7 @@ function okO(o){try{var h=new URL(o).hostname;return ALLOW.some(function(d){retu
 function parO(){try{return (location.ancestorOrigins&&location.ancestorOrigins[0])||(document.referrer?new URL(document.referrer).origin:'')}catch(e){return ''}}
 function payload(){var H=V.h/100,m={};MK.forEach(function(k){m[k]=V[k]});
  return {schema:'atlas-kilodash/v1',schema_revision:'(rev 11)',gender:V.g,measures:m,focus:ZN.slice(),derived:{bmi:Math.round(V.w/(H*H)*10)/10,whtr:Math.round(V.wa/V.h*100)/100,whr:Math.round(V.wa/V.hi*100)/100,shape:['rectangle','pear','apple','hourglass'][shape()]},fingerprint:FP,disclaimer:'illustrative simulation; not medical or dietitian advice'}}
+if(EMB&&window.parent!==window){var _hh=0;var sendH=function(){var o=parO();if(!okO(o))return;var h=Math.ceil(document.body.scrollHeight);if(h===_hh)return;_hh=h;try{window.parent.postMessage({type:'atlas-kilodash-h',v:1,h:h},o)}catch(e){}};if(window.ResizeObserver)new ResizeObserver(sendH).observe(document.body);setInterval(sendH,800);window.addEventListener('load',sendH)}
 function emit(ev){if(!EMB||window.parent===window)return;var o=parO();if(!okO(o))return;try{window.parent.postMessage({type:'atlas-kilodash',v:1,event:ev,data:payload()},o)}catch(e){}}
 window.addEventListener('message',function(e){if(!EMB||e.source!==window.parent||!okO(e.origin))return;var d=e.data;if(!d||d.type!=='atlas-kilodash:set')return;
  if(d.gender==='f'||d.gender==='m'){V=Object.assign({g:d.gender},DEF[d.gender])}

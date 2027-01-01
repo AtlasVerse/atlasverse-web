@@ -7,11 +7,11 @@
 (function(){
   if(window.AtlasKilodash)return;
   var BASE='https://atlasverse.co.uk/letsbefit/olcu/',ORIGIN='https://atlasverse.co.uk';
-  var last=null,subs=[],frame=null,sheet=null;
+  var last=null,subs=[],frame=null,sheet=null,inl=null;
   function url(o){o=o||{};return BASE+'?embed=1&lang='+(o.lang==='en'?'en':'tr')}
   function lang(){return (document.documentElement.lang||'tr').slice(0,2)==='en'?'en':'tr'}
   window.addEventListener('message',function(e){
-    if(e.origin!==ORIGIN)return;var d=e.data;if(!d||d.type!=='atlas-kilodash')return;
+    if(e.origin!==ORIGIN)return;var d=e.data;if(d&&d.type==='atlas-kilodash-h'&&inl&&e.source===inl.contentWindow&&d.h>0){inl.style.height=Math.max(620,Math.min(d.h,9000))+'px';return}if(!d||d.type!=='atlas-kilodash')return;
     last=d.data;subs.forEach(function(f){try{f(d.event,d.data)}catch(x){}})});
   function mk(o){var f=document.createElement('iframe');f.src=url(o);f.title='Kilodash';f.setAttribute('loading','lazy');
     f.style.cssText='border:0;width:100%;height:100%;display:block;background:#0b1426';frame=f;return f}
@@ -24,7 +24,7 @@
     x.style.cssText='position:absolute;right:10px;top:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid #2b3a5c;background:#101c36;color:#f0c75e;font-size:16px;cursor:pointer';
     x.onclick=close;sheet.onclick=function(e){if(e.target===sheet)close()};
     box.appendChild(mk(o));box.appendChild(x);sheet.appendChild(box);document.body.appendChild(sheet)}
-  function embed(el,o){el.innerHTML='';el.style.minHeight='620px';var f=mk(o||{lang:lang()});f.style.height='620px';el.appendChild(f)}
+  function embed(el,o){el.innerHTML='';el.style.minHeight='620px';var f=mk(o||{lang:lang()});f.style.height='620px';inl=f;el.appendChild(f)}
   function button(el){var tr=lang()==='tr';el.innerHTML='<button type="button" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #f0c75e;background:#0b1426;color:#f0c75e;border-radius:999px;padding:10px 18px;font:700 14px system-ui,sans-serif;cursor:pointer">'+hex()+'<span>'+(tr?'Ölçü simülasyonu':'Body-measure simulation')+'</span></button>';
     el.firstChild.onclick=function(){open({lang:lang()})}}
   function init(){var n=document.querySelectorAll('[data-atlas-kilodash]');for(var i=0;i<n.length;i++){var el=n[i];if(el.__kd)continue;el.__kd=1;
