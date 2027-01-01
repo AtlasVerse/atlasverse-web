@@ -444,6 +444,8 @@ window.addEventListener('message',function(e){if(!EMB||e.source!==window.parent|
  var v=d.measures||{};MK.forEach(function(k){if(typeof v[k]==='number'&&isFinite(v[k])){var r=RNG[k];V[k]=clamp(Math.round(v[k]/r[2])*r[2],r[0],r[1])}});
  if(Array.isArray(d.focus))ZN=d.focus.filter(function(z){return ZL.indexOf(z)>=0});
  if(d.lang==='tr'||d.lang==='en')L=d.lang;
+ if(d.view==='m'||d.view==='s'){VW=d.view;document.querySelectorAll('#view .chip').forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-v')===VW)})}
+ if(d.mode==='same'){MODE='same';FL={c:null,city:null};NM=3}
  document.querySelectorAll('#gender .chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.g===V.g)});sel=0;setLang(L)});
 function ref13(hex){var d=new Date(),z=function(n){return ('0'+n).slice(-2)};return '(ref 13)-'+d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'-'+z(d.getUTCHours())+z(d.getUTCMinutes())+z(d.getUTCSeconds())+'-'+hex.slice(0,6).toUpperCase()}
 function mkFp(){var salt=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(8)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');

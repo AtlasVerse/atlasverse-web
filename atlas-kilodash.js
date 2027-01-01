@@ -24,13 +24,34 @@
     x.style.cssText='position:absolute;right:10px;top:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid #2b3a5c;background:#101c36;color:#f0c75e;font-size:16px;cursor:pointer';
     x.onclick=close;sheet.onclick=function(e){if(e.target===sheet)close()};
     box.appendChild(mk(o));box.appendChild(x);sheet.appendChild(box);document.body.appendChild(sheet)}
-  function embed(el,o){el.innerHTML='';el.style.minHeight='620px';var f=mk(o||{lang:lang()});f.style.height='620px';inl=f;el.appendChild(f)}
+  var pend=null;
+  function sendSet(v){if(inl&&inl.__ok&&inl.contentWindow)inl.contentWindow.postMessage(Object.assign({type:'atlas-kilodash:set'},v),ORIGIN);else pend=v}
+  function pick(){var tr=lang()==='tr';
+    var bg=document.createElement('div');bg.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center';
+    var bx=document.createElement('div');bx.style.cssText='position:relative;width:100%;max-width:560px;background:#fff;color:#1b2333;border-radius:22px 22px 0 0;padding:20px 18px 28px;font:16px system-ui,sans-serif';
+    var ch='border:1px solid #c9d1e0;background:#f4f6fa;color:#1b2333;border-radius:999px;padding:14px 20px;font:700 16px system-ui,sans-serif;cursor:pointer';
+    bx.innerHTML='<button type="button" aria-label="'+(tr?'Kapat':'Close')+'" style="position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#eef0f4;font-size:18px;cursor:pointer">\u2715</button>'+
+      '<div style="font:800 20px system-ui,sans-serif;margin:2px 44px 6px 0">'+(tr?'Kilodaş eşleş':'Find a Kilodash')+'</div>'+
+      '<div style="color:#4a5570;margin-bottom:14px">'+(tr?'Kiminle eşleşelim? Seçimine göre çizim açılır.':'Who should we match you with? The drawing opens for your choice.')+'</div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" data-g="f" style="'+ch+'">'+(tr?'Kadın – Kadın':'Woman – Woman')+'</button><button type="button" data-g="m" style="'+ch+'">'+(tr?'Erkek – Erkek':'Man – Man')+'</button></div>'+
+      '<div style="color:#6b7692;font-size:13px;margin-top:14px">'+(tr?'Simülasyon temsilîdir; doktor veya diyetisyen tavsiyesi değildir.':'The simulation is illustrative; it is not doctor or dietitian advice.')+'</div>';
+    function kapat(){bg.remove()}
+    bg.onclick=function(e){if(e.target===bg)kapat()};
+    bx.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(!b.getAttribute('data-g')){kapat();return}
+      kapat();sendSet({gender:b.getAttribute('data-g'),view:'m',mode:'same',lang:lang()});
+      if(inl&&inl.scrollIntoView)inl.scrollIntoView({behavior:'smooth',block:'start'})};
+    bg.appendChild(bx);document.body.appendChild(bg)}
+  function embed(el,o){el.innerHTML='';el.style.minHeight='620px';
+    var row=document.createElement('div');row.style.cssText='display:flex;justify-content:center;margin:0 0 14px';
+    var tr=lang()==='tr';row.innerHTML='<button type="button" data-kd-match style="display:inline-flex;align-items:center;gap:8px;border:0;background:#f0c75e;color:#1b1500;border-radius:999px;padding:13px 24px;font:800 16px system-ui,sans-serif;cursor:pointer">'+hex()+'<span>'+(tr?'Kilodaş eşleş':'Find a Kilodash')+'</span></button>';
+    row.firstChild.onclick=pick;el.appendChild(row);
+    var f=mk(o||{lang:lang()});f.style.height='620px';f.addEventListener('load',function(){f.__ok=1;if(pend){var v=pend;pend=null;setTimeout(function(){sendSet(v)},150)}});inl=f;el.appendChild(f)}
   function button(el){var tr=lang()==='tr';el.innerHTML='<button type="button" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #f0c75e;background:#0b1426;color:#f0c75e;border-radius:999px;padding:10px 18px;font:700 14px system-ui,sans-serif;cursor:pointer">'+hex()+'<span>'+(tr?'Ölçü simülasyonu':'Body-measure simulation')+'</span></button>';
     el.firstChild.onclick=function(){open({lang:lang()})}}
   function init(){var n=document.querySelectorAll('[data-atlas-kilodash]');for(var i=0;i<n.length;i++){var el=n[i];if(el.__kd)continue;el.__kd=1;
     if(el.getAttribute('data-atlas-kilodash')==='inline')embed(el);else button(el)}}
   window.AtlasKilodash={version:1,url:BASE,open:open,close:close,embed:embed,
     on:function(f){if(typeof f==='function')subs.push(f)},get:function(){return last},
-    set:function(v){if(frame&&frame.contentWindow)frame.contentWindow.postMessage(Object.assign({type:'atlas-kilodash:set'},v||{}),ORIGIN)}};
+    set:function(v){if(frame&&frame.contentWindow)frame.contentWindow.postMessage(Object.assign({type:'atlas-kilodash:set'},v||{}),ORIGIN)},match:function(){pick()}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
