@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jüri başvuruları — yönetim</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#0b1426">
+<link rel="icon" href="https://atlasverse.co.uk/icons/icon-192.png">
+<link rel="stylesheet" href="../../tf.css"></head><body>
+<header class="tfh"><span class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 20.66,7 20.66,17 12,22 3.34,17 3.34,7" fill="none" stroke="#f0c75e" stroke-width="2" stroke-linejoin="round"/></svg>Jüri yönetimi</span></header>
+<main>
+<section id="giris"><h1>Yönetici girişi</h1>
+<p class="mut">Yalnızca site sahibi. Kod, sahibin e-posta adresine gider.</p>
+<p><button class="btn" id="iste">Kod gönder</button></p>
+<div id="kodk" class="hide"><input class="i code" id="kod" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"><p><button class="btn" id="gir">Giriş</button></p></div>
+<div class="msg e" id="me"></div><div class="msg g" id="mg"></div></section>
+
+<section id="liste" class="hide"><h1>Başvurular</h1>
+<div class="chips" id="fl">
+<button class="chip on" data-d="inceleme">İncelemede</button><button class="chip" data-d="ek_belge">Ek belge</button><button class="chip" data-d="onaylandi">Onaylı</button><button class="chip" data-d="reddedildi">Reddedilen</button><button class="chip" data-d="">Hepsi</button></div>
+<div id="kartlar"></div></section>
+</main>
+
+<div class="sheet-bg" id="sbg"></div>
+<div class="sheet" id="sh"><button class="x" id="shx" aria-label="Kapat">×</button><h3 id="sht"></h3><div id="shb"></div></div>
+
+<script>
+(function(){
+var API='https://wnlskzjsyaxmgiakvwop.supabase.co/functions/v1/tf-juri';
+var $=function(i){return document.getElementById(i)};
+var TK=sessionStorage.getItem('tfj-yt')||'';var veri=[],filtre='inceleme',secili=null;
+var HT={cok_fazla:'Çok fazla deneme. Biraz bekleyin.',kod_yanlis:'Kod yanlış.',kod_suresi:'Kodun süresi doldu; yeni kod isteyin.',yetkisiz:'Oturum bitti, yeniden giriş yapın.',ag:'Bağlantı kurulamadı.',sunucu:'Bir sorun oluştu.',durum:'Bu başvuru artık bu durumda değil.'};
+function api(b){b.token=TK;return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).catch(function(){return{ok:false,hata:'ag'}})}
+function m(id,s){var e=$(id);e.textContent=s||'';e.classList.toggle('show',!!s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ac(){$('giris').classList.add('hide');$('liste').classList.remove('hide');yukle()}
+$('iste').onclick=function(){m('me','');m('mg','');api({islem:'yonetim_kod_iste'}).then(function(r){if(!r.ok)m('me',HT[r.hata]||HT.sunucu);else{m('mg','Kod gönderildi.');$('kodk').classList.remove('hide')}})};
+$('gir').onclick=function(){m('me','');api({islem:'yonetim_giris',kod:$('kod').value}).then(function(r){if(!r.ok){m('me',HT[r.hata]||HT.sunucu);return}TK=r.token;sessionStorage.setItem('tfj-yt',TK);ac()})};
+$('fl').onclick=function(e){var b=e.target.closest('button');if(!b)return;filtre=b.dataset.d;document.querySelectorAll('#fl .chip').forEach(function(c){c.classList.toggle('on',c===b)});ciz()};
+var DT={dogrulama_bekliyor:['Kod bekliyor','y'],belge_bekliyor:['Belge bekliyor','y'],inceleme:['İncelemede','y'],ek_belge:['Ek belge istendi','y'],onaylandi:['Onaylı','g'],reddedildi:['Reddedildi','r'],geri_cekildi:['Süresi doldu','r']};
+var TUR={universite:'Üniversite',konservatuvar:'Konservatuvar',sanat_okulu:'Sanat okulu',meslek_lisesi:'Meslek lisesi',diger:'Diğer'};
+function yukle(){api({islem:'yonetim_liste'}).then(function(r){if(!r.ok){if(r.hata==='yetkisiz'){TK='';sessionStorage.removeItem('tfj-yt');$('giris').classList.remove('hide');$('liste').classList.add('hide');m('me',HT.yetkisiz)}return}veri=r.liste;ciz()})}
+function ciz(){
+ var l=veri.filter(function(x){return !filtre||x.durum===filtre});
+ $('kartlar').innerHTML=l.length?l.map(function(x){var d=DT[x.durum]||[x.durum,''];
+  return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(x.ad_soyad)+'</b><span class="tag '+d[1]+'">'+d[0]+'</span></div>'+
+  '<div class="mut" style="font-size:14px">'+esc(x.unvan)+' · '+esc(x.bolum)+'<br>'+esc(x.kurum_adi)+' ('+TUR[x.kurum_turu]+')<br>'+esc(x.kurum_eposta)+' '+(x.alan_adi_guvenilir?'<span class="tag g">kurumsal alan adı</span>':'<span class="tag y">alan adını kontrol et</span>')+
+  (x.kurum_sayfa_url?'<br><a style="color:#f0c75e" target="_blank" rel="noopener noreferrer" href="'+esc(x.kurum_sayfa_url)+'">Kurum sayfası</a>':'')+
+  (x.uzmanlik?'<br>'+esc(x.uzmanlik):'')+(x.juri_kodu?'<br>Kod: '+esc(x.juri_kodu):'')+'</div>'+
+  ((x.durum==='inceleme'||x.durum==='ek_belge')?'<p><button class="btn ghost" data-i="'+x.id+'">İncele ('+x.belge_sayisi+' belge)</button></p>':'')+'</div>'}).join(''):'<p class="mut">Bu durumda başvuru yok.</p>'}
+$('kartlar').onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;incele(b.dataset.i)};
+function sheet(ac){$('sbg').classList.toggle('open',ac);$('sh').classList.toggle('open',ac)}
+$('sbg').onclick=$('shx').onclick=function(){sheet(false)};
+function incele(id){
+ secili=veri.filter(function(x){return x.id===id})[0];$('sht').textContent=secili.ad_soyad;
+ $('shb').innerHTML='<p>Belgeler yükleniyor…</p>';sheet(true);
+ api({islem:'yonetim_belge',id:id}).then(function(r){
+  var h='<p><b>'+esc(secili.unvan)+'</b>, '+esc(secili.kurum_adi)+'<br>'+esc(secili.kurum_eposta)+'</p>';
+  h+=(r.urls&&r.urls.length)?'<ul>'+r.urls.map(function(u,i){return '<li><a target="_blank" rel="noopener noreferrer" href="'+esc(u.url)+'">Belge '+(i+1)+' ('+esc(u.ad.split('.').pop())+')</a></li>'}).join('')+'</ul><p style="font-size:13px">Bağlantılar 10 dakika geçerlidir.</p>':'<p>Belge bulunamadı.</p>';
+  h+='<label class="f" for="nt">Not (ret / ek belge için adaya gider)</label><textarea class="i" id="nt" maxlength="500"></textarea><div class="msg e" id="mk"></div>'+
+  '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ok" data-k="onayla">Onayla</button><button class="btn ghost" style="color:#8a6a10;border-color:#8a6a10" data-k="ek_belge">Ek belge iste</button><button class="btn bad" data-k="reddet">Reddet</button></p>';
+  $('shb').innerHTML=h});
+}
+$('shb').onclick=function(e){var b=e.target.closest('button[data-k]');if(!b||!secili)return;
+ var k=b.dataset.k,not=$('nt').value;
+ if((k==='reddet'||k==='ek_belge')&&!not.trim()){var mk=$('mk');mk.textContent='Bu işlem için kısa bir not yazın.';mk.classList.add('show');return}
+ b.disabled=true;api({islem:'yonetim_karar',id:secili.id,karar:k,not:not}).then(function(r){
+  if(!r.ok){var mk=$('mk');mk.textContent=HT[r.hata]||HT.sunucu;mk.classList.add('show');b.disabled=false;return}
+  sheet(false);yukle()})};
+if(TK)ac();
+})();
+</script></body></html>
