@@ -3,7 +3,7 @@
 <title>AtlasCall — İleri tarihe bırak</title><link rel="icon" href="fav.png"><link rel="stylesheet" href="style.css">
 <style>.w{max-width:480px;margin:0 auto 24px;display:flex;flex-direction:column;gap:12px;text-align:center}.w[hidden],.w [hidden]{display:none!important}
 .ch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ch button,.cal button{padding:10px 14px;border-radius:999px;border:1px solid #16b928;background:none;color:inherit;font:inherit;cursor:pointer}.ch button.on,.cal button.on{background:#16b928;color:#fff}
-.w textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #16b92866;background:#fff;color:#111;font:inherit}.w video,.w audio{width:100%;border-radius:16px}.w video{max-height:360px;background:#000}
+.w #mbox input:not([type=checkbox]),#mname,#mto{width:100%;padding:13px;border-radius:12px;border:1px solid #16b92866;background:#fff;color:#111;font:inherit}.w textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #16b92866;background:#fff;color:#111;font:inherit}.w video,.w audio{width:100%;border-radius:16px}.w video{max-height:360px;background:#000}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:ltr}.cal button{padding:9px 0;border-radius:10px}.cal button:disabled{opacity:.25;border-color:transparent}.nav{display:flex;justify-content:space-between;align-items:center;direction:ltr}.nav button{padding:8px 16px;border-radius:999px;border:1px solid #16b928;background:none;color:inherit;font:inherit}
 .big{font-size:2rem;font-weight:800}.txt{white-space:pre-wrap;overflow-wrap:anywhere;text-align:start;border:1px solid #16b92866;border-radius:14px;padding:16px}.small{font-size:.85rem;opacity:.75}</style></head>
 <body><div class="shell">
@@ -17,6 +17,8 @@
 <div id="calbox" hidden><div class="nav"><button type="button" id="pm" aria-label="<">‹</button><b id="mon"></b><button type="button" id="nx" aria-label=">">›</button></div><div class="cal" id="cal"></div></div>
 <b data-t="hour"></b><div class="ch" id="hours" dir="ltr"></div>
 <p><span data-t="opens"></span> <b id="at"></b></p>
+<b data-t="how"></b><div class="ch" id="how"></div>
+<div id="mbox" class="w" hidden><input id="mname" maxlength="30" autocomplete="name" data-p="yname"><input id="mto" type="email" maxlength="120" autocomplete="off" data-p="tmail"><label style="display:flex;gap:10px;text-align:start"><input type="checkbox" id="ok" style="width:22px;height:22px;flex:none"><span data-t="agree"></span></label></div>
 <button class="btn pri" id="lock" data-t="lock"></button><div id="mine" class="w"></div></section>
 <section class="w" id="done" hidden><h2 data-t="done"></h2><p class="big" id="dat"></p><button class="btn pri" id="share" data-t="share"></button><button class="btn" id="copy" data-t="copy"></button><button class="btn" id="del" data-t="del"></button><button class="btn" id="again" data-t="new"></button></section>
 <section class="w" id="get" hidden><h1 data-t="sealed"></h1><p id="wait" hidden><span data-t="left"></span></p><p class="big" id="count" dir="ltr"></p><p id="odate"></p><button class="btn pri" id="openb" data-t="open" hidden></button><div id="out"></div></section>
