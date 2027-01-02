@@ -1,38 +1,785 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--av-kisa-adres: bu sayfa tools/kisa_adres.py ile otomatik üretilir; elle değiştirme-->
-<title>Bijuteria · AtlasVerse</title>
-<meta name="description" content="Çok satıcılı takı pazaryeri. Prototip ya da açılış sayfası hazır.">
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://atlasverse.co.uk/bijuteria/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AtlasVerse">
-<meta property="og:title" content="Bijuteria · AtlasVerse"><meta property="og:description" content="Çok satıcılı takı pazaryeri. Prototip ya da açılış sayfası hazır.">
-<meta property="og:url" content="https://atlasverse.co.uk/bijuteria/"><meta property="og:image" content="https://atlasverse.co.uk/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bijuteria · AtlasVerse"><meta name="twitter:description" content="Çok satıcılı takı pazaryeri. Prototip ya da açılış sayfası hazır."><meta name="twitter:image" content="https://atlasverse.co.uk/og.png">
-<meta name="theme-color" content="#0b1426"><link rel="icon" href="/icons/icon-192.png">
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>bijuteria.vip — Gümüş &amp; Takı Alışveriş Plâtformu</title>
+<meta name="description" content="bijuteria.vip: gümüş, çelik ve bijuteri ürünlerinde mağaza ve tedarikçileri bir araya getiren ekosistem.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b1426;color:#e8edf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
-.c{width:100%;max-width:460px;border:1px solid #2b3a5c;background:#101c36;border-radius:20px;padding:28px 22px;text-align:center}
-.t{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0c75e;text-transform:uppercase}
-h1{margin:12px 0 6px;font-size:26px;overflow-wrap:anywhere}.d{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93a0ba}
-p{line-height:1.6;color:#cfd7e8;margin:14px 0 0}.s{margin-top:16px;font-weight:700;color:#f0c75e}
-.b{display:block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#f0c75e;color:#0b1426;text-decoration:none;font-weight:800}
-.b2{background:transparent;color:#f0c75e;border:1px solid #f0c75e}
-html[lang=tr] .en,html[lang=en] .tr{display:none}small{display:block;margin-top:16px;color:#93a0ba}
-</style></head><body>
-<div class="c"><div class="t">AtlasVerse</div><h1>Bijuteria</h1><div class="d">bijuteria.vip</div>
-<p><span class="tr">Çok satıcılı takı pazaryeri. Prototip ya da açılış sayfası hazır.</span><span class="en">A multi-vendor jewelry marketplace. A prototype or landing page is ready.</span></p>
-<div class="s" id="durum"><span class="tr">Çok yakında hizmetinizde</span><span class="en">Coming very soon</span></div>
-<a class="b b2" href="https://atlasverse.co.uk/demo/bijuteria/"><span class="tr">Demoyu gör</span><span class="en">See the demo</span></a><a class="b b2" href="https://atlasverse.co.uk/"><span class="tr">AtlasVerse ana sayfa</span><span class="en">AtlasVerse home</span></a>
-<small id="gec"></small></div>
-<div id="avErken"></div>
+:root{
+  --bg-color:#0B1220; --card-bg:#162033; --text-color:#F1F5F9; --muted:#94A3B8;
+  --accent-color:#94A3B8; --accent-ink:#0B1220; --border-color:#2A374D;
+  --badge-bg:#64748B; --badge-text:#fff;
+  --warn-bg:#3B2508; --warn-border:#F59E0B; --warn-text:#FCD34D;
+  --ok-color:#34D399; --danger-color:#F87171;
+}
+[data-theme="light"]{
+  --bg-color:#F5F7FA; --card-bg:#FFFFFF; --text-color:#0F172A; --muted:#64748B;
+  --accent-color:#64748B; --accent-ink:#FFFFFF; --border-color:#E2E8F0;
+  --badge-bg:#E2E8F0; --badge-text:#334155;
+  --warn-bg:#FFFBEB; --warn-border:#F59E0B; --warn-text:#92400E;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{background:var(--bg-color);color:var(--text-color);padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent-color)}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 14px;background:var(--bg-color);border-bottom:1px solid var(--border-color)}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer;text-decoration:none;color:var(--text-color)}
+.brand img{width:36px;height:36px;border-radius:9px;flex:0 0 auto}
+.brand span{font-size:17px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
+.brand b{color:var(--accent-color)}
+.controls{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border-color);background:var(--card-bg);
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;padding:0}
+.icon-btn.primary{background:var(--accent-color);color:var(--accent-ink);border-color:transparent}
+
+/* Buttons & fields */
+.btn{background:var(--card-bg);border:1px solid var(--border-color);padding:9px 14px;border-radius:10px;font-weight:700;font-size:13px}
+.btn.primary{background:var(--accent-color);color:var(--accent-ink);border-color:transparent}
+.btn.ok{background:var(--ok-color);color:#052e16;border-color:transparent}
+.btn.danger{background:var(--danger-color);color:#fff;border-color:transparent}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn.block{width:100%;padding:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.field-label{display:block;font-size:11px;color:var(--muted);margin:10px 0 4px}
+.field{width:100%;padding:11px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-color);color:var(--text-color);font-size:14px}
+textarea.field{min-height:70px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.45;background:var(--bg-color);border:1px solid var(--border-color);border-radius:10px;padding:10px;margin:12px 0}
+.check input{margin-top:2px;flex:0 0 auto}
+.notice{font-size:11px;line-height:1.5;color:var(--muted);background:var(--bg-color);border:1px dashed var(--border-color);border-radius:10px;padding:9px 10px;margin:10px 0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);font-size:11px;line-height:1.5;padding:10px;border-radius:10px;margin:10px 0}
+.pill{display:inline-block;font-size:10px;font-weight:800;padding:3px 9px;border-radius:12px;border:1px solid var(--border-color)}
+.pill.pending{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border)}
+.pill.approved,.pill.paid,.pill.delivered{background:rgba(52,211,153,.14);color:var(--ok-color);border-color:var(--ok-color)}
+.pill.rejected,.pill.cancelled{background:rgba(248,113,113,.14);color:var(--danger-color);border-color:var(--danger-color)}
+.pill.suspended,.pill.shipped,.pill.awaiting{background:rgba(148,163,184,.15);color:var(--muted);border-color:var(--muted)}
+
+/* Categories */
+.categories{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--border-color);scrollbar-width:none;width:100%}
+.categories::-webkit-scrollbar{display:none}
+.cat-chip{flex:0 0 auto;background:var(--card-bg);border:1px solid var(--border-color);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.cat-chip.active{border-color:var(--accent-color);color:var(--accent-color)}
+
+/* Layout */
+.container{padding:16px 14px;max-width:1100px;margin:0 auto;width:100%}
+.view{display:none}.view.active{display:block}
+.hero{text-align:center;margin-bottom:18px}
+.hero .badge-logo{width:112px;height:112px;margin:0 auto 10px;border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.hero h1{font-size:21px;line-height:1.25;margin-bottom:6px}
+.hero p{color:var(--muted);font-size:12px;line-height:1.5}
+.section-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin:4px 0 12px}
+.section-title .count{font-weight:500;font-size:12px;color:var(--muted)}
+.panel{background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;padding:14px;margin-bottom:14px}
+.panel h3{font-size:14px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
+.list-item{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--border-color);border-radius:10px;padding:10px;margin-bottom:8px;font-size:12px}
+.list-item .grow{flex:1 1 160px;min-width:0;word-break:break-word}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .btn{flex:0 0 auto}
+.tabs .btn.on{background:var(--accent-color);color:var(--accent-ink);border-color:transparent}
+.empty{text-align:center;padding:36px 10px;color:var(--muted)}
+.empty .emoji{font-size:34px;margin-bottom:8px}
+
+/* Product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.media{position:relative;height:150px;background:#000;overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);
+  transform:translateX(-120%);animation:shimmer 5s ease-in-out infinite;pointer-events:none}
+@keyframes shimmer{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.media::after{animation:none}}
+.tag{position:absolute;top:6px;left:6px;max-width:75%;background:var(--badge-bg);color:var(--badge-text);padding:3px 7px;border-radius:6px;font-size:9px;font-weight:800;z-index:2}
+.tag.right{left:auto;right:6px;background:#0284C7;color:#fff}
+.tag.sup{background:#7C3AED;color:#fff}
+.timer{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.7);color:#FFD700;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:800;z-index:2}
+.play{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:5px;font-size:9px;z-index:2}
+.card-body{padding:10px;display:flex;flex-direction:column;flex:1}
+.card-title{font-size:13px;font-weight:700;line-height:1.3;margin-bottom:2px}
+.seller{font-size:10px;color:var(--muted);margin-bottom:6px}
+.price{font-size:16px;font-weight:800;color:var(--accent-color);margin-top:auto;margin-bottom:8px}
+.bundle{margin-top:22px;border:1px dashed var(--accent-color);border-radius:14px;padding:14px;background:var(--card-bg);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bundle h4{font-size:14px}.bundle p{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Category cards */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cat-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;padding:20px 10px;text-align:center;cursor:pointer}
+.cat-card .ic{font-size:28px;margin-bottom:6px}.cat-card .lb{font-size:13px;font-weight:700}
+
+/* Cart */
+.cart-item{display:flex;gap:12px;align-items:center;background:var(--card-bg);border:1px solid var(--border-color);border-radius:12px;padding:10px;margin-bottom:10px}
+.cart-item img{width:68px;height:68px;border-radius:8px;object-fit:cover;flex:0 0 auto}
+.cart-item .info{flex:1;min-width:0}
+.cart-item .t{font-size:13px;font-weight:700;margin-bottom:3px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button.q{width:28px;height:28px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-color);font-weight:800}
+.link-btn{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:11px}
+.total-row{border-top:1px solid var(--border-color);padding-top:10px;margin-top:4px;font-size:16px;font-weight:800}
+
+/* Chips pick */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 14px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-color);font-size:13px;font-weight:600}
+.chip.sel{border-color:var(--accent-color);color:var(--accent-color);background:var(--card-bg)}
+.swatches{display:flex;gap:10px}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid transparent;padding:0}
+.sw.sel{border-color:var(--text-color)}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;justify-content:space-around;
+  background:var(--card-bg);border-top:1px solid var(--border-color);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.nav-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);cursor:pointer;min-width:64px;background:none;border:none}
+.nav-item .e{font-size:18px}
+.nav-item.active{color:var(--accent-color);font-weight:800}
+.nav-badge{position:absolute;top:-4px;right:10px;background:#EF4444;color:#fff;font-size:9px;font-weight:800;border-radius:10px;padding:1px 5px;display:none}
+
+/* Sheet & toast */
+.sheet-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.sheet-ov.open{display:flex}
+.sheet{width:100%;max-height:72vh;overflow:auto;background:var(--card-bg);border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--border-color)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-title{font-size:15px;font-weight:800}
+.sheet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.opt{display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-color);text-align:start;font-size:13px;font-weight:600}
+.opt.sel{border-color:var(--accent-color);color:var(--accent-color)}
+.opt .ic{font-size:18px;min-width:22px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;
+  background:var(--text-color);color:var(--bg-color);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:400;transition:.25s;max-width:92vw;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 14px 6px;line-height:1.7}
+footer a{color:var(--muted)}
+[dir="rtl"] .brand,[dir="rtl"] .controls{direction:rtl}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" onclick="go('home')" aria-label="bijuteria.vip">
+    <img src="assets/logo-mark.png" width="36" height="36" alt="bijuteria.vip logo">
+    <span>bijuteria<b>.vip</b></span>
+  </a>
+  <div class="controls">
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Tema">☀️</button>
+    <button class="icon-btn" id="langBtn" onclick="openLangSheet()" aria-label="Dil">🇹🇷</button>
+    <button class="icon-btn primary" id="accountBtn" onclick="go('account')" aria-label="Hesap">👤</button>
+  </div>
+</header>
+
+<div class="categories" id="categoryBar"></div>
+
+<main class="container">
+
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <img class="badge-logo" src="assets/logo-badge.png" width="112" height="112" alt="bijuteria.vip — Elegance starts with you">
+      <h1 data-i18n="heroTitle"></h1>
+      <p data-i18n="heroSub"></p>
+    </div>
+    <div class="section-title"><span id="gridTitle"></span><span class="count" id="gridCount"></span></div>
+    <div class="grid" id="productGrid"></div>
+    <div class="bundle">
+      <div><h4 data-i18n="bundleTitle"></h4><p data-i18n="bundleSub"></p></div>
+      <button class="btn primary" data-i18n="bundleBtn" onclick="addToCart('bundle')"></button>
+    </div>
+    <p class="notice" data-i18n="previewNote"></p>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="view" id="view-categories">
+    <div class="section-title" data-i18n="categories"></div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <!-- CART -->
+  <section class="view" id="view-cart">
+    <div class="section-title" data-i18n="cart"></div>
+    <div id="cartBody"></div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="view" id="view-checkout">
+    <div class="section-title" data-i18n="checkoutTitle"></div>
+    <div id="checkoutBody"></div>
+  </section>
+
+  <!-- ORDER DONE -->
+  <section class="view" id="view-orderdone">
+    <div id="orderDoneBody"></div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section class="view" id="view-account">
+    <div id="accountBody"></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="view" id="view-admin">
+    <div id="adminBody"></div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 bijuteria.vip · AtlasVerse Digitalia Grup LTD
+</footer>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="home" onclick="go('home')"><span class="e">🏠</span><span data-i18n="home"></span></button>
+  <button class="nav-item" data-view="categories" onclick="go('categories')"><span class="e">📂</span><span data-i18n="categories"></span></button>
+  <button class="nav-item" data-view="cart" onclick="go('cart')"><span class="e">🛒</span><span data-i18n="cart"></span><span class="nav-badge" id="cartBadge">0</span></button>
+  <button class="nav-item" data-view="account" onclick="go('account')"><span class="e">👤</span><span data-i18n="profile"></span></button>
+</nav>
+
+<div class="sheet-ov" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet">
+    <div class="sheet-head"><span class="sheet-title" id="sheetTitle"></span><button class="icon-btn" onclick="closeSheet()" aria-label="Kapat">✕</button></div>
+    <div class="sheet-grid" id="sheetGrid"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<noscript><p style="padding:20px">Bu sayfanın çalışması için JavaScript gerekir.</p></noscript>
+
 <script>
-(function(){
- var l=((navigator.language||'tr').slice(0,2)==='tr')?'tr':'en';document.documentElement.lang=l;
- var q=new URLSearchParams(location.search);var kaynak=q.get('kaynak')||q.get('k')||q.get('utm_source')||'sosyal';
- var site="";
- function hedef(u){try{var x=new URL(u);['ref','utm_source','utm_medium','utm_campaign'].forEach(function(a){x.searchParams.delete(a)});x.searchParams.set('utm_source',kaynak);x.searchParams.set('utm_medium','kisa-adres');x.searchParams.set('utm_campaign','bijuteria');return x.toString()}catch(e){return u}}
- var a=document.getElementById('git');if(a&&site)a.href=hedef(site);
- if(site&&false){document.getElementById('gec').textContent=(l==='tr'?'Yönlendiriliyorsun…':'Redirecting…');setTimeout(function(){location.replace(hedef(site))},0);}
-})();
-</script><script src="/atlas-davet.js" data-platform="bijuteria" defer></script><!--av-talep-notu--><p class="av-talep" id="avTalep" style="display:block;max-width:720px;margin:14px auto 0;padding:0 16px 14px;text-align:center;font:inherit;font-size:12.5px;line-height:1.5;opacity:.78;color:inherit">(Uygulamalarımız talep toplama aşamasındadır. Tam işler hâle geldiğinde, mail yoluyla haber verilerek, bilgilendirilecektir)</p><script>(function(){var T={"tr":"(Uygulamalarımız talep toplama aşamasındadır. Tam işler hâle geldiğinde, mail yoluyla haber verilerek, bilgilendirilecektir)","en":"(Our apps are in the demand-collection stage. When they are fully operational, you will be notified by e-mail.)","es":"(Nuestras aplicaciones están en fase de recopilación de demanda. Cuando estén plenamente operativas, se te informará por correo electrónico.)","ar":"(تطبيقاتنا حاليًا في مرحلة جمع الطلب. عندما تعمل بالكامل، سيتم إبلاغك عبر البريد الإلكتروني.)","ku":"(Sepanên me di qonaxa berhevkirina daxwazê de ne. Gava bi tevahî dest bi xebatê bikin, hûn ê bi e-nameyê agahdar bibin.)","ka":"(ჩვენი აპლიკაციები მოთხოვნის შეგროვების ეტაპზეა. სრულად ამოქმედების შემდეგ ელფოსტით შეგატყობინებთ.)"},e=document.getElementById("avTalep");function u(){var l=(document.documentElement.lang||"tr").slice(0,2).toLowerCase();e.textContent=T[l]||T.tr;e.dir=l==="ar"?"rtl":"auto"}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();</script><!--/av-talep-notu--><!--av-fx--><script src="https://atlasverse.co.uk/atlas-fx.js" defer></script><!--/av-fx--><!--av-kilodash--><script src="https://atlasverse.co.uk/atlas-kilodash.js" defer></script><!--/av-kilodash--><!--av-puan--><script src="https://atlasverse.co.uk/atlas-puan.js" defer></script><!--/av-puan--><!--av-kaynak--><script src="https://atlasverse.co.uk/atlas-kaynak.js" defer></script><!--/av-kaynak--></body></html>
+/* ================= Yardımcılar ================= */
+const LS='bjv1_';
+const store={
+  get(k,d){try{const v=localStorage.getItem(LS+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}}
+};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'₺'+(Math.round(n*100)/100).toFixed(2);
+const $=id=>document.getElementById(id);
+function svgImg(bg,emoji){
+  const s="<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='"+bg+"'/><text x='50%' y='54%' font-size='96' text-anchor='middle' dominant-baseline='middle'>"+emoji+"</text></svg>";
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(s);
+}
+async function sha(text){
+  try{
+    if(window.crypto&&crypto.subtle){
+      const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+      return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  let h=5381;for(let i=0;i<text.length;i++){h=((h<<5)+h+text.charCodeAt(i))|0}
+  return 'f'+(h>>>0).toString(16);
+}
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ================= Çeviri (TR, EN, AR, KU, ES, KA) ================= */
+const LANGS=[
+  {id:'tr',flag:'🇹🇷',name:'Türkçe'},{id:'en',flag:'🇬🇧',name:'English'},
+  {id:'ar',flag:'🇸🇦',name:'العربية',rtl:true},{id:'ku',flag:'KU',name:'Kurdî'},
+  {id:'es',flag:'🇪🇸',name:'Español'},{id:'ka',flag:'🇬🇪',name:'ქართული'}
+];
+const ORDER=['tr','en','ar','ku','es','ka'];
+const RAW={
+home:['Anasayfa','Home','الرئيسية','Mal','Inicio','მთავარი'],
+categories:['Kategoriler','Categories','الفئات','Kategorî','Categorías','კატეგორიები'],
+cart:['Sepetim','Cart','السلة','Selik','Cesta','კალათა'],
+profile:['Profilim','Profile','حسابي','Profîl','Perfil','პროფილი'],
+heroTitle:['Trend Takı & Bijuteri Ekosistemi','Trending Jewellery & Accessories','مجوهرات وإكسسوارات عصرية','Cewher û Aksesûarên Modayê','Joyería y Accesorios de Tendencia','ტრენდული სამკაულები და აქსესუარები'],
+heroSub:['%0 Faiz Şeffaflığı • 49 Saniyelik Video Sunumu • Dorytimer Güvencesi','0% Interest Transparency • 49-Second Video Showcase • Dorytimer Secured','شفافية بلا فوائد • عرض فيديو لمدة 49 ثانية • بضمان دوريتايمر','Şefafiya bê Faîz • Pêşandana Vîdyoyê ya 49 Çirkeyî • Bi Garantiya Dorytimer','0 % de intereses • Vídeo de 49 segundos • Garantía Dorytimer','0% პროცენტის გამჭვირვალობა • 49-წამიანი ვიდეო პრეზენტაცია • Dorytimer-ის გარანტია'],
+previewNote:['Vitrindeki ürünler ve fiyatlar temsilidir; mağaza açılışında güncellenecektir.','Showcase products and prices are illustrative and will be updated at store launch.','المنتجات والأسعار المعروضة توضيحية وسيتم تحديثها عند افتتاح المتجر.','Berhem û bihayên li vîtrînê nimûneyî ne û dê di vekirina dikanê de werin nûkirin.','Los productos y precios de la vitrina son ilustrativos y se actualizarán en el lanzamiento.','ვიტრინაზე მოცემული პროდუქტები და ფასები საილუსტრაციოა და მაღაზიის გახსნისას განახლდება.'],
+allProducts:['Tüm Ürünler','All Products','جميع المنتجات','Hemû Berhem','Todos los productos','ყველა პროდუქტი'],
+noProducts:['Bu kategoride ürün bulunamadı.','No products found in this category.','لا توجد منتجات في هذه الفئة.','Di vê kategoriyê de berhem nehat dîtin.','No hay productos en esta categoría.','ამ კატეგორიაში პროდუქტი ვერ მოიძებნა.'],
+addCart:['Sepete Ekle','Add to Cart','أضف إلى السلة','Têxe Selikê','Añadir a la cesta','კალათაში დამატება'],
+badgeOwn:['Özgün Stok','Original Stock','مخزون أصلي','Stoka Resen','Stock propio','ორიგინალი მარაგი'],
+badgeDrop:['Dropshipping','Dropshipping','Dropshipping','Dropshipping','Dropshipping','Dropshipping'],
+badgeSupplier:['Tedarikçi Satışı','Seller Listing','عرض بائع','Firotina Pêşkêşkar','Venta de proveedor','მიმწოდებლის პროდუქტი'],
+badgeOfficial:['Ekosistem Markası ✅','Ecosystem Brand ✅','علامة المنظومة ✅','Marqeya Ekosîstemê ✅','Marca del ecosistema ✅','ეკოსისტემის ბრენდი ✅'],
+soldBy:['Satıcı:','Sold by:','البائع:','Firoşkar:','Vendido por:','გამყიდველი:'],
+bundleTitle:['🔥 Günün Özel Kombini','🔥 Bundle of the Day','🔥 كومبو اليوم','🔥 Kombînaya Rojê','🔥 Combo del día','🔥 დღის კომბო'],
+bundleSub:['Çelik Kolye + Küpe Birlikte %10 İndirimli','Steel Necklace + Earrings together, 10% off','قلادة ستانلس + أقراط معًا بخصم 10%','Gerdana Pola + Guharçe bi hev re, %10 daxistin','Collar de acero + pendientes juntos, 10 % de descuento','ფოლადის ყელსაბამი + საყურეები ერთად, 10% ფასდაკლებით'],
+bundleBtn:['Kombini Sepete Ekle','Add Bundle to Cart','أضف الكومبو إلى السلة','Kombînê Têxe Selikê','Añadir combo a la cesta','კომბოს კალათაში დამატება'],
+added:['Sepete eklendi','Added to cart','تمت الإضافة إلى السلة','Hat têxistin selikê','Añadido a la cesta','დაემატა კალათაში'],
+/* hesap */
+login:['Giriş Yap','Log in','تسجيل الدخول','Têketin','Iniciar sesión','შესვლა'],
+register:['Kayıt Ol','Register','إنشاء حساب','Tomar bibe','Registrarse','რეგისტრაცია'],
+memberTab:['Üye','Member','عضو','Endam','Cliente','მომხმარებელი'],
+supplierTab:['Tedarikçi','Supplier','مورّد','Pêşkêşkar','Proveedor','მიმწოდებელი'],
+email:['E-posta','Email','البريد الإلكتروني','E-name','Correo electrónico','ელფოსტა'],
+password:['Şifre','Password','كلمة المرور','Şîfre','Contraseña','პაროლი'],
+fullName:['Ad Soyad','Full name','الاسم الكامل','Navê tevahî','Nombre completo','სახელი და გვარი'],
+phone:['Telefon','Phone','الهاتف','Telefon','Teléfono','ტელეფონი'],
+storeName:['Mağaza / Tedarikçi Adı','Store / Supplier name','اسم المتجر / المورّد','Navê Dikan / Pêşkêşkar','Nombre de la tienda / proveedor','მაღაზიის / მიმწოდებლის სახელი'],
+registerMemberBtn:['Üye Ol','Create member account','إنشاء حساب عضو','Bibe Endam','Crear cuenta','ანგარიშის შექმნა'],
+registerSupplierBtn:['Tedarikçi Başvurusu Yap','Apply as supplier','التقديم كمورّد','Wekî Pêşkêşkar Serlêdan Bike','Solicitar ser proveedor','მიმწოდებლად განაცხადი'],
+oathMember:['Nikel/alerjen içermeyen şeffaf ürün politikasını ve Dorytimer Etik Alışveriş Yeminini onaylıyorum.','I accept the transparent nickel/allergen-free product policy and the Dorytimer Ethical Shopping Oath.','أوافق على سياسة المنتجات الشفافة الخالية من النيكل ومسببات الحساسية وعلى ميثاق دوريتايمر للتسوق الأخلاقي.','Siyaseta berhemên bê nîkel/alerjen û Sondxwarina Kirîna Exlaqî ya Dorytimer qebûl dikim.','Acepto la política de productos transparentes sin níquel/alérgenos y el Juramento de Compra Ética de Dorytimer.','ვეთანხმები ნიკელისა და ალერგენებისგან თავისუფალი გამჭვირვალე პროდუქტების პოლიტიკას და Dorytimer-ის ეთიკური შოპინგის ფიცს.'],
+oathSupplier:['Tedarikçi Yemini: Sattığım ürünlerin açıklamalarının doğru olduğunu, sahte/taklit ürün satmayacağımı, teslimat ve iade süreçlerine tam uyum göstereceğimi beyan ederim.','Supplier Oath: I declare that my product descriptions are accurate, that I will not sell fake or counterfeit products, and that I will fully comply with delivery and return processes.','ميثاق المورّد: أُقرّ بأن أوصاف منتجاتي دقيقة، وأنني لن أبيع منتجات مقلّدة أو مزيّفة، وسألتزم التزامًا كاملًا بعمليات التسليم والإرجاع.','Sondxwarina Pêşkêşkar: Daxuyan dikim ku danasînên berhemên min rast in, ez ê berhemên sexte/teqlîd nefiroşim û ez ê bi tevahî bi pêvajoyên radestkirin û vegerandinê re lihevhatî bim.','Juramento del proveedor: Declaro que las descripciones de mis productos son exactas, que no venderé productos falsificados y que cumpliré plenamente los procesos de entrega y devolución.','მიმწოდებლის ფიცი: ვაცხადებ, რომ ჩემი პროდუქტების აღწერა ზუსტია, არ გავყიდი ყალბ პროდუქტებს და სრულად დავიცავ მიწოდებისა და დაბრუნების პროცესებს.'],
+previewAuth:['Önizleme sürümü: hesaplar ve siparişler şimdilik bu cihazda saklanır.','Preview version: accounts and orders are stored on this device for now.','نسخة تجريبية: تُحفظ الحسابات والطلبات حاليًا على هذا الجهاز.','Guhertoya pêşdîtinê: hesab û ferman niha li ser vê cîhazê têne tomarkirin.','Versión de vista previa: las cuentas y los pedidos se guardan por ahora en este dispositivo.','გადახედვის ვერსია: ანგარიშები და შეკვეთები ამჟამად ინახება ამ მოწყობილობაზე.'],
+logout:['Çıkış Yap','Log out','تسجيل الخروج','Derkeve','Cerrar sesión','გასვლა'],
+errFill:['Lütfen tüm alanları doldur.','Please fill in all fields.','يرجى ملء جميع الحقول.','Ji kerema xwe hemû qadan tije bike.','Completa todos los campos.','გთხოვთ, შეავსოთ ყველა ველი.'],
+errEmail:['Geçerli bir e-posta gir.','Enter a valid email.','أدخل بريدًا إلكترونيًا صالحًا.','E-nameyeke derbasdar binivîse.','Introduce un correo válido.','შეიყვანეთ სწორი ელფოსტა.'],
+errPw:['Şifre en az 8 karakter olmalı.','Password must be at least 8 characters.','يجب ألا تقل كلمة المرور عن 8 أحرف.','Şîfre divê herî kêm 8 tîp be.','La contraseña debe tener al menos 8 caracteres.','პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.'],
+errExists:['Bu e-posta ile zaten bir hesap var.','An account with this email already exists.','يوجد حساب بهذا البريد بالفعل.','Bi vê e-nameyê jixwe hesabek heye.','Ya existe una cuenta con este correo.','ამ ელფოსტით ანგარიში უკვე არსებობს.'],
+errBad:['E-posta veya şifre hatalı.','Incorrect email or password.','البريد أو كلمة المرور غير صحيحة.','E-name an şîfre şaş e.','Correo o contraseña incorrectos.','ელფოსტა ან პაროლი არასწორია.'],
+errOath:['Devam etmek için yemini onaylaman gerekiyor.','You need to accept the oath to continue.','عليك الموافقة على الميثاق للمتابعة.','Ji bo berdewamiyê divê sondxwarinê qebûl bikî.','Debes aceptar el juramento para continuar.','გასაგრძელებლად ფიცი უნდა დაადასტურო.'],
+errRoleSupplier:['Bu bir tedarikçi hesabı; Tedarikçi sekmesinden giriş yap.','This is a supplier account; log in from the Supplier tab.','هذا حساب مورّد؛ سجّل الدخول من تبويب المورّد.','Ev hesabeke pêşkêşkar e; ji tabloya Pêşkêşkar têkeve.','Es una cuenta de proveedor; inicia sesión en la pestaña Proveedor.','ეს მიმწოდებლის ანგარიშია; შედი მიმწოდებლის ჩანართიდან.'],
+errRoleMember:['Bu bir üye hesabı; Üye sekmesinden giriş yap.','This is a member account; log in from the Member tab.','هذا حساب عضو؛ سجّل الدخول من تبويب العضو.','Ev hesabeke endam e; ji tabloya Endam têkeve.','Es una cuenta de cliente; inicia sesión en la pestaña Cliente.','ეს მომხმარებლის ანგარიშია; შედი მომხმარებლის ჩანართიდან.'],
+welcome:['Hoş geldin,','Welcome,','مرحبًا،','Bi xêr hatî,','Bienvenido/a,','კეთილი იყოს შენი მობრძანება,'],
+accountTitle:['Hesabım','My account','حسابي','Hesabê Min','Mi cuenta','ჩემი ანგარიში'],
+needLogin:['Devam etmek için üye girişi yap.','Please log in to continue.','يرجى تسجيل الدخول للمتابعة.','Ji bo berdewamiyê têkeve.','Inicia sesión para continuar.','გასაგრძელებლად გაიარე ავტორიზაცია.'],
+/* sepet & ödeme */
+emptyCart:['Sepetin Boş','Your cart is empty','سلتك فارغة','Selika te vala ye','Tu cesta está vacía','კალათა ცარიელია'],
+emptySub:['Beğendiğin ürünleri sepete ekleyerek başla.','Add products you like to get started.','ابدأ بإضافة المنتجات التي تعجبك.','Berhemên ku ji te re xweş in têxe selikê.','Empieza añadiendo los productos que te gusten.','დაიწყე შენთვის სასურველი პროდუქტების დამატებით.'],
+browse:['Ürünlere Göz At','Browse products','تصفّح المنتجات','Li berheman binêre','Ver productos','პროდუქტების დათვალიერება'],
+subtotal:['Ara Toplam','Subtotal','المجموع الفرعي','Bihayê Nîvco','Subtotal','შუალედური ჯამი'],
+shipping:['Kargo','Shipping','الشحن','Barkirin','Envío','მიწოდება'],
+free:['Ücretsiz','Free','مجاني','Belaş','Gratis','უფასო'],
+total:['Toplam','Total','الإجمالي','Giştî','Total','ჯამი'],
+checkout:['Ödemeye Geç','Proceed to checkout','المتابعة إلى الدفع','Biçe Pêdana Pereyê','Ir al pago','გადახდაზე გადასვლა'],
+remove:['Kaldır','Remove','إزالة','Rake','Quitar','წაშლა'],
+items:['ürün','item(s)','منتج','berhem','artículo(s)','პროდუქტი'],
+checkoutTitle:['Ödeme','Checkout','الدفع','Dayîna Pereyê','Pago','გადახდა'],
+deliveryInfo:['Teslimat Bilgileri','Delivery details','بيانات التسليم','Agahiyên Radestkirinê','Datos de entrega','მიწოდების დეტალები'],
+address:['Adres','Address','العنوان','Navnîşan','Dirección','მისამართი'],
+city:['Şehir','City','المدينة','Bajar','Ciudad','ქალაქი'],
+payMethod:['Ödeme Yöntemi','Payment method','طريقة الدفع','Rêbaza Dayînê','Método de pago','გადახდის მეთოდი'],
+payCard:['Kredi / Banka Kartı','Credit / debit card','بطاقة ائتمان / خصم','Karta Krediyê / Bankayê','Tarjeta de crédito / débito','საკრედიტო / სადებეტო ბარათი'],
+payTransfer:['Havale / EFT','Bank transfer','تحويل مصرفي','Veguhastina Bankayê','Transferencia bancaria','საბანკო გადარიცხვა'],
+payNote:['Ödeme altyapısı (iyzico) bağlanana kadar siparişin ödeme bekliyor durumunda kaydedilir; kartından çekim yapılmaz.','Until the payment gateway (iyzico) is connected, your order is saved as awaiting payment and your card is not charged.','إلى حين ربط بوابة الدفع (iyzico)، يُحفظ طلبك بحالة بانتظار الدفع ولا يتم خصم أي مبلغ من بطاقتك.','Heta ku binesaziya dayînê (iyzico) were girêdan, fermana te wekî li benda dayînê tê tomarkirin û ji kartê te tiştek nayê kişandin.','Hasta que se conecte la pasarela de pago (iyzico), tu pedido se guarda como pendiente de pago y no se realiza ningún cargo en tu tarjeta.','სანამ გადახდის სისტემა (iyzico) არ დაერთვება, შეკვეთა ინახება როგორც გადახდის მოლოდინში და ბარათიდან თანხა არ ჩამოიჭრება.'],
+placeOrder:['Siparişi Onayla','Place order','تأكيد الطلب','Fermanê Pejirîne','Confirmar pedido','შეკვეთის დადასტურება'],
+consent:['Ön bilgilendirme ve mesafeli satış koşullarını okudum, onaylıyorum.','I have read and accept the pre-contract information and distance-sales terms.','لقد قرأت شروط البيع عن بُعد والمعلومات المسبقة وأوافق عليها.','Agahiya pêşîn û mercên firotina ji dûr ve xwendin û qebûl dikim.','He leído y acepto la información precontractual y las condiciones de venta a distancia.','გავეცანი და ვეთანხმები წინასწარ ინფორმაციასა და დისტანციური გაყიდვის პირობებს.'],
+orderDone:['Siparişin alındı','Order received','تم استلام طلبك','Fermana te hat wergirtin','Pedido recibido','შეკვეთა მიღებულია'],
+orderNo:['Sipariş No','Order no.','رقم الطلب','Hejmara Fermanê','N.º de pedido','შეკვეთის №'],
+orderDoneSub:['Siparişin kaydedildi. Ödeme adımı etkinleştiğinde seninle iletişime geçilecek.','Your order has been saved. You will be contacted when the payment step is active.','تم حفظ طلبك. سنتواصل معك عند تفعيل خطوة الدفع.','Fermana te hat tomarkirin. Dema gava dayînê çalak bibe dê têkilî bi te re bê danîn.','Tu pedido se ha guardado. Te contactaremos cuando el paso de pago esté activo.','შენი შეკვეთა შენახულია. გადახდის ეტაპის გააქტიურებისას დაგიკავშირდებით.'],
+stAwaiting:['Ödeme bekliyor','Awaiting payment','بانتظار الدفع','Li benda dayînê','Pendiente de pago','გადახდის მოლოდინში'],
+stPaid:['Ödendi','Paid','مدفوع','Hat dayîn','Pagado','გადახდილია'],
+stShipped:['Kargoda','Shipped','تم الشحن','Hat şandin','Enviado','გაგზავნილია'],
+stDelivered:['Teslim edildi','Delivered','تم التسليم','Hat radest kirin','Entregado','მიტანილია'],
+stCancelled:['İptal','Cancelled','ملغى','Hat betalkirin','Cancelado','გაუქმებულია'],
+myOrders:['Siparişlerim','My orders','طلباتي','Fermanên Min','Mis pedidos','ჩემი შეკვეთები'],
+noOrders:['Henüz siparişin yok.','You have no orders yet.','لا توجد طلبات بعد.','Hê fermana te tune ye.','Aún no tienes pedidos.','შეკვეთები ჯერ არ გაქვს.'],
+/* görünüm */
+appearance:['Görünüm','Appearance','المظهر','Xuyang','Apariencia','იერსახე'],
+theme:['Tema','Theme','السمة','Tema','Tema','თემა'],
+language:['Dil','Language','اللغة','Ziman','Idioma','ენა'],
+colourLabel:['Renk','Colour','اللون','Reng','Color','ფერი'],
+darkMode:['Koyu','Dark','داكن','Tarî','Oscuro','მუქი'],
+lightMode:['Açık','Light','فاتح','Ronî','Claro','ღია'],
+chooseLang:['Dil Seç','Choose language','اختر اللغة','Ziman hilbijêre','Elegir idioma','აირჩიე ენა']
+};
+const CATS=['kolye','kupe','bileklik','gumus','yuzuk','sac','kombin'];
+const CATICON={kolye:'📿',kupe:'💎',bileklik:'⌚',gumus:'🥈',yuzuk:'💍',sac:'🎀',kombin:'🎁'};
+const CATBG={kolye:'#0EA5B0',kupe:'#C084FC',bileklik:'#64748B',gumus:'#94A3B8',yuzuk:'#A3A3A3',sac:'#F472B6',kombin:'#38BDF8'};
+const CATNAME={
+ kolye:['Çelik Kolye','Steel Necklaces','قلادات الستانلس','Gerdanên Pola','Collares de acero','ფოლადის ყელსაბამები'],
+ kupe:['Küpe','Earrings','أقراط','Guharçe','Pendientes','საყურეები'],
+ bileklik:['Bileklik','Bracelets','أساور','Bazin','Pulseras','სამაჯურები'],
+ gumus:['Gümüş','Silver','فضة','Zîv','Plata','ვერცხლი'],
+ yuzuk:['Yüzük','Rings','خواتم','Gustîlk','Anillos','ბეჭდები'],
+ sac:['Saç Aksesuarı','Hair Accessories','إكسسوارات الشعر','Aksesûarên Porê','Accesorios para el pelo','თმის აქსესუარები'],
+ kombin:['Kombin Setler','Bundle Sets','أطقم مجمّعة','Setên Kombînê','Sets combinados','კომბო ნაკრებები']
+};
+let lang=store.get('lang','tr');
+if(!ORDER.includes(lang))lang='tr';
+function T(k){const a=RAW[k];if(!a)return k;const i=ORDER.indexOf(lang);return a[i]||a[1]||a[0]}
+function catName(c){const a=CATNAME[c];const i=ORDER.indexOf(lang);return a[i]||a[1]||a[0]}
+const trName=c=>CATNAME[c][0];
+
+/* ================= Veri ================= */
+const DEFAULT_RATES={kolye:10,kupe:10,bileklik:10,sac:10,gumus:8,yuzuk:8,kombin:12};
+const SEED_PRODUCTS=[
+ {id:'p1',cat:'kolye',tr:'Kararmaz Çelik Zincir Kolye',en:'Tarnish-Proof Steel Necklace',price:349,type:'own'},
+ {id:'p2',cat:'kupe',tr:'Hipoalerjenik Halka Küpe Seti',en:'Hypoallergenic Hoop Earrings',price:199,type:'drop'},
+ {id:'p3',cat:'yuzuk',tr:'925 Ayar Gümüş Baget Yüzük',en:'925 Silver Baguette Ring',price:589,type:'own'},
+ {id:'p4',cat:'kolye',tr:'Minimalist Çelik Vücut Zinciri',en:'Minimalist Steel Body Chain',price:279,type:'drop'},
+ {id:'p5',cat:'bileklik',tr:'Zarif Gümüş Bileklik',en:'Elegant Silver Bracelet',price:249,type:'own'},
+ {id:'p6',cat:'gumus',tr:'Parlak Gümüş İnce Kolye',en:'Polished Silver Chain Necklace',price:459,type:'own'},
+ {id:'p7',cat:'sac',tr:'İnci Detaylı Saç Tokası Seti',en:'Pearl-Detail Hair Clip Set',price:149,type:'drop'},
+ {id:'bundle',cat:'kombin',tr:'Özel Kombin Set (Kolye + Küpe)',en:'Special Bundle Set (Necklace + Earrings)',price:493.2,type:'own'}
+].map(p=>Object.assign(p,{supplierId:'s0',status:'approved'}));
+
+let users=store.get('users',[]);
+let suppliers=store.get('suppliers',{s0:{id:'s0',name:'bijuteria.app',status:'approved',official:true}});
+let products=store.get('products',SEED_PRODUCTS);
+let orders=store.get('orders',[]);
+let payouts=store.get('payouts',[]);
+let rates=store.get('rates',DEFAULT_RATES);
+let cart=store.get('cart',{});
+let session=store.get('session',null);
+let activeCat=null,view='home',authMode='login',authRole='member',adminAuthed=false,adminTab='suppliers',afterLogin=null,pay='card';
+let draft={title:'',cat:'kolye',price:'',purity:''};
+const save=()=>{store.set('users',users);store.set('suppliers',suppliers);store.set('products',products);store.set('orders',orders);store.set('payouts',payouts);store.set('rates',rates);store.set('cart',cart);store.set('session',session)};
+const me=()=>session?users.find(u=>u.id===session.userId)||null:null;
+const prodTitle=p=>lang==='tr'?p.tr:(p.en||p.tr);
+const prodImg=p=>svgImg(CATBG[p.cat]||'#334155',CATICON[p.cat]||'💎');
+const visible=p=>p.status==='approved'&&suppliers[p.supplierId]&&suppliers[p.supplierId].status==='approved';
+
+/* ================= Tema / Dil ================= */
+const COLOURS={gumus:{a:'#94A3B8',b:'#64748B',sw:'#B4BCC7'},altin:{a:'#D4AF37',b:'#B8860B',sw:'#D4AF37'},bordo:{a:'#E11D48',b:'#9F1239',sw:'#9F1239'},zumrut:{a:'#10B981',b:'#047857',sw:'#10B981'}};
+let theme=store.get('theme','dark'),colour=store.get('colour','gumus');
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',theme);
+  $('themeBtn').textContent=theme==='dark'?'☀️':'🌙';
+  const c=COLOURS[colour]||COLOURS.gumus;
+  document.documentElement.style.setProperty('--accent-color',c.a);
+  document.documentElement.style.setProperty('--badge-bg',c.b);
+  document.documentElement.style.setProperty('--accent-ink',(colour==='bordo'||colour==='zumrut')&&theme==='dark'?'#fff':(theme==='dark'?'#0B1220':'#fff'));
+}
+function toggleTheme(){theme=theme==='dark'?'light':'dark';store.set('theme',theme);applyTheme();if(view==='account')renderAccount()}
+function setColour(k){colour=k;store.set('colour',k);applyTheme();if(view==='account')renderAccount()}
+function applyLang(){
+  const L=LANGS.find(l=>l.id===lang);
+  document.documentElement.lang=lang;document.documentElement.dir=L.rtl?'rtl':'ltr';
+  $('langBtn').textContent=L.flag;
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=T(el.dataset.i18n));
+  renderCategoryBar();
+}
+function setLang(id){lang=id;store.set('lang',id);applyLang();render()}
+function openLangSheet(){
+  openSheet(T('chooseLang'),LANGS.map(l=>({id:l.id,icon:l.flag,label:l.name})),lang,setLang);
+}
+function openSheet(title,opts,current,onPick){
+  $('sheetTitle').textContent=title;
+  const g=$('sheetGrid');
+  g.innerHTML=opts.map((o,i)=>'<button class="opt '+(o.id===current?'sel':'')+'" data-i="'+i+'"><span class="ic">'+esc(o.icon||'')+'</span><span>'+esc(o.label)+'</span></button>').join('');
+  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{closeSheet();onPick(opts[+b.dataset.i].id)});
+  $('sheet').classList.add('open');
+}
+function closeSheet(){$('sheet').classList.remove('open')}
+
+/* ================= Gezinme ================= */
+function go(v){
+  if(v==='checkout'&&!me()){afterLogin='checkout';toast(T('needLogin'));v='account'}
+  view=v;
+  document.querySelectorAll('.view').forEach(s=>s.classList.remove('active'));
+  $('view-'+v).classList.add('active');
+  const navMap={checkout:'cart',orderdone:'cart',admin:'account'};
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===(navMap[v]||v)));
+  $('categoryBar').style.display=v==='home'?'flex':'none';
+  render();
+  window.scrollTo({top:0});
+}
+function render(){
+  ({home:renderHome,categories:renderCategories,cart:renderCart,checkout:renderCheckout,orderdone:renderOrderDone,account:renderAccount,admin:renderAdmin}[view])();
+  updateBadge();
+}
+function updateBadge(){
+  const n=Object.values(cart).reduce((a,b)=>a+b,0),b=$('cartBadge');
+  b.textContent=n;b.style.display=n>0?'block':'none';
+}
+
+/* ================= Vitrin ================= */
+function renderCategoryBar(){
+  $('categoryBar').innerHTML=CATS.map(c=>'<button class="cat-chip '+(activeCat===c?'active':'')+'" onclick="selectCat(\''+c+'\')">'+esc(catName(c))+'</button>').join('');
+}
+function selectCat(c){
+  activeCat=activeCat===c?null:c;
+  renderCategoryBar();
+  if(view!=='home')go('home');else renderHome();
+  setTimeout(()=>$('productGrid').scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+function renderHome(){
+  const list=products.filter(p=>p.cat!=='kombin'&&visible(p)&&(!activeCat||p.cat===activeCat));
+  $('gridTitle').textContent=activeCat?catName(activeCat):T('allProducts');
+  $('gridCount').textContent='('+list.length+')';
+  if(!list.length){$('productGrid').innerHTML='<div class="empty" style="grid-column:1/-1"><div class="emoji">🔍</div>'+esc(T('noProducts'))+'</div>';return}
+  $('productGrid').innerHTML=list.map(p=>{
+    const s=suppliers[p.supplierId];
+    const off=s&&s.official;
+    return '<div class="card"><div class="media"><img src="'+prodImg(p)+'" alt="'+esc(prodTitle(p))+'" loading="lazy">'
+      +'<span class="tag">'+esc(p.type==='own'?T('badgeOwn'):T('badgeDrop'))+'</span>'
+      +'<span class="tag right '+(off?'':'sup')+'" style="top:26px">'+esc(off?T('badgeOfficial'):T('badgeSupplier'))+'</span>'
+      +'<span class="play">▶ 49-Sec</span><span class="timer">⏱ <span class="cd">49</span>s</span></div>'
+      +'<div class="card-body"><div class="card-title">'+esc(prodTitle(p))+'</div>'
+      +'<div class="seller">'+esc(T('soldBy'))+' '+esc(s.name)+'</div>'
+      +'<div class="price">'+money(p.price)+'</div>'
+      +'<button class="btn primary" onclick="addToCart(\''+p.id+'\')">'+esc(T('addCart'))+'</button></div></div>';
+  }).join('');
+}
+function renderCategories(){
+  $('catGrid').innerHTML=CATS.map(c=>'<div class="cat-card" onclick="activeCat=null;selectCat(\''+c+'\')"><div class="ic">'+CATICON[c]+'</div><div class="lb">'+esc(catName(c))+'</div></div>').join('');
+}
+
+/* ================= Sepet ================= */
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();toast(T('added'));go('cart')}
+function qty(id,d){if(!cart[id])return;cart[id]+=d;if(cart[id]<=0)delete cart[id];save();renderCart();updateBadge()}
+function rmItem(id){delete cart[id];save();renderCart();updateBadge()}
+function cartLines(){return Object.keys(cart).map(id=>({p:products.find(x=>x.id===id),q:cart[id]})).filter(l=>l.p)}
+function cartTotal(){return cartLines().reduce((s,l)=>s+l.p.price*l.q,0)}
+function renderCart(){
+  const lines=cartLines();
+  if(!lines.length){$('cartBody').innerHTML='<div class="empty"><div class="emoji">🛒</div><p style="font-weight:800;margin-bottom:4px">'+esc(T('emptyCart'))+'</p><p style="font-size:12px;margin-bottom:14px">'+esc(T('emptySub'))+'</p><button class="btn primary" onclick="go(\'home\')">'+esc(T('browse'))+'</button></div>';return}
+  const n=lines.reduce((s,l)=>s+l.q,0);
+  $('cartBody').innerHTML=lines.map(l=>'<div class="cart-item"><img src="'+prodImg(l.p)+'" alt=""><div class="info"><div class="t">'+esc(prodTitle(l.p))+'</div><div class="price" style="margin:0;font-size:14px">'+money(l.p.price)+'</div>'
+    +'<div class="qty"><button class="q" onclick="qty(\''+l.p.id+'\',-1)">−</button><span>'+l.q+'</span><button class="q" onclick="qty(\''+l.p.id+'\',1)">+</button><button class="link-btn" onclick="rmItem(\''+l.p.id+'\')">'+esc(T('remove'))+'</button></div></div></div>').join('')
+    +'<div class="panel"><div class="row"><span>'+esc(T('subtotal'))+' ('+n+' '+esc(T('items'))+')</span><span>'+money(cartTotal())+'</span></div>'
+    +'<div class="row"><span>'+esc(T('shipping'))+'</span><span>'+esc(T('free'))+'</span></div>'
+    +'<div class="row total-row"><span>'+esc(T('total'))+'</span><span>'+money(cartTotal())+'</span></div>'
+    +'<button class="btn primary block" style="margin-top:10px" onclick="go(\'checkout\')">'+esc(T('checkout'))+'</button></div>';
+}
+
+/* ================= Ödeme ================= */
+let ckDraft={name:'',phone:'',city:'',address:''};
+function renderCheckout(){
+  const u=me();if(!u){go('account');return}
+  const lines=cartLines();
+  if(!lines.length){go('cart');return}
+  if(!ckDraft.name)ckDraft.name=u.name||'';
+  if(!ckDraft.phone)ckDraft.phone=u.phone||'';
+  $('checkoutBody').innerHTML=
+   '<div class="panel"><h3>'+esc(T('deliveryInfo'))+'</h3>'
+   +'<label class="field-label">'+esc(T('fullName'))+'</label><input class="field" value="'+esc(ckDraft.name)+'" oninput="ckDraft.name=this.value" autocomplete="name">'
+   +'<label class="field-label">'+esc(T('phone'))+'</label><input class="field" type="tel" value="'+esc(ckDraft.phone)+'" oninput="ckDraft.phone=this.value" autocomplete="tel">'
+   +'<label class="field-label">'+esc(T('city'))+'</label><input class="field" value="'+esc(ckDraft.city)+'" oninput="ckDraft.city=this.value" autocomplete="address-level1">'
+   +'<label class="field-label">'+esc(T('address'))+'</label><textarea class="field" oninput="ckDraft.address=this.value" autocomplete="street-address">'+esc(ckDraft.address)+'</textarea></div>'
+   +'<div class="panel"><h3>'+esc(T('payMethod'))+'</h3><div class="chips">'
+   +'<button class="chip '+(pay==='card'?'sel':'')+'" onclick="pay=\'card\';renderCheckout()">💳 '+esc(T('payCard'))+'</button>'
+   +'<button class="chip '+(pay==='transfer'?'sel':'')+'" onclick="pay=\'transfer\';renderCheckout()">🏦 '+esc(T('payTransfer'))+'</button></div>'
+   +'<p class="notice">'+esc(T('payNote'))+'</p></div>'
+   +'<div class="panel">'+lines.map(l=>'<div class="row"><span>'+esc(prodTitle(l.p))+' × '+l.q+'</span><span>'+money(l.p.price*l.q)+'</span></div>').join('')
+   +'<div class="row total-row"><span>'+esc(T('total'))+'</span><span>'+money(cartTotal())+'</span></div>'
+   +'<label class="check"><input type="checkbox" id="ckConsent"><span>'+esc(T('consent'))+'</span></label>'
+   +'<button class="btn primary block" onclick="placeOrder()">'+esc(T('placeOrder'))+'</button></div>';
+}
+function placeOrder(){
+  const u=me();if(!u)return go('account');
+  if(!ckDraft.name.trim()||!ckDraft.phone.trim()||!ckDraft.city.trim()||!ckDraft.address.trim())return toast(T('errFill'));
+  if(!$('ckConsent').checked)return toast(T('errOath'));
+  const lines=cartLines();if(!lines.length)return go('cart');
+  const o={id:uid('o'),no:'BJV-'+String(orders.length+1001),userId:u.id,name:ckDraft.name.trim(),phone:ckDraft.phone.trim(),city:ckDraft.city.trim(),address:ckDraft.address.trim(),
+    pay,status:'awaiting',createdAt:Date.now(),
+    items:lines.map(l=>({pid:l.p.id,title:l.p.tr,qty:l.q,price:l.p.price,supplierId:l.p.supplierId,payoutId:null}))};
+  o.total=o.items.reduce((s,i)=>s+i.price*i.qty,0);
+  orders.push(o);cart={};ckDraft.address='';save();lastOrder=o.id;go('orderdone');
+}
+let lastOrder=null;
+function renderOrderDone(){
+  const o=orders.find(x=>x.id===lastOrder);
+  if(!o){go('home');return}
+  $('orderDoneBody').innerHTML='<div class="empty" style="padding-top:20px"><div class="emoji">✅</div><h2 style="font-size:19px;margin-bottom:6px;color:var(--text-color)">'+esc(T('orderDone'))+'</h2>'
+   +'<p style="font-size:13px;margin-bottom:4px">'+esc(T('orderNo'))+': <b style="color:var(--text-color)">'+esc(o.no)+'</b></p>'
+   +'<p style="font-size:13px;margin-bottom:12px">'+money(o.total)+' · '+esc(statusLabel(o.status))+'</p>'
+   +'<p class="notice">'+esc(T('orderDoneSub'))+'</p>'
+   +'<button class="btn primary" onclick="go(\'home\')">'+esc(T('browse'))+'</button></div>';
+}
+const statusLabel=s=>T({awaiting:'stAwaiting',paid:'stPaid',shipped:'stShipped',delivered:'stDelivered',cancelled:'stCancelled'}[s]||'stAwaiting');
+
+/* ================= Hesap: giriş / kayıt ================= */
+function renderAccount(){
+  const u=me();
+  if(!u){renderAuth();return}
+  const sup=u.role==='supplier'?suppliers[u.supplierId]:null;
+  let h='<div class="panel" style="text-align:center"><div style="font-size:30px">👤</div><p style="font-weight:800;margin:4px 0">'+esc(T('welcome'))+' '+esc(u.name)+'</p>'
+   +'<p style="font-size:12px;color:var(--muted);margin-bottom:10px">'+esc(u.email)+' · '+esc(u.role==='supplier'?T('supplierTab'):T('memberTab'))+'</p>'
+   +'<button class="btn" onclick="logout()">'+esc(T('logout'))+'</button></div>';
+  h+='<div class="panel"><h3>'+esc(T('appearance'))+'</h3>'
+   +'<div class="row"><span>'+esc(T('theme'))+'</span><button class="btn sm" onclick="toggleTheme()">'+esc(theme==='dark'?T('lightMode'):T('darkMode'))+'</button></div>'
+   +'<div class="row"><span>'+esc(T('language'))+'</span><button class="btn sm" onclick="openLangSheet()">'+esc(LANGS.find(l=>l.id===lang).flag+' '+LANGS.find(l=>l.id===lang).name)+'</button></div>'
+   +'<div class="row"><span>'+esc(T('colourLabel'))+'</span><div class="swatches">'+Object.keys(COLOURS).map(k=>'<button class="sw '+(k===colour?'sel':'')+'" style="background:'+COLOURS[k].sw+'" onclick="setColour(\''+k+'\')" aria-label="'+k+'"></button>').join('')+'</div></div></div>';
+  h+='<div class="panel"><h3>'+esc(T('myOrders'))+'</h3>'+myOrdersHtml(u)+'</div>';
+  if(sup)h+=sellerPanel(u,sup);
+  $('accountBody').innerHTML=h;
+}
+function myOrdersHtml(u){
+  const mine=orders.filter(o=>o.userId===u.id).sort((a,b)=>b.createdAt-a.createdAt);
+  if(!mine.length)return '<p style="font-size:12px;color:var(--muted)">'+esc(T('noOrders'))+'</p>';
+  return mine.map(o=>'<div class="list-item"><div class="grow"><b>'+esc(o.no)+'</b> · '+money(o.total)+'<br><span style="color:var(--muted)">'+esc(o.items.map(i=>i.title+' ×'+i.qty).join(', '))+'</span></div><span class="pill '+o.status+'">'+esc(statusLabel(o.status))+'</span></div>').join('');
+}
+function renderAuth(){
+  const isSup=authRole==='supplier',isReg=authMode==='register';
+  let h='<div class="tabs"><button class="btn '+(authMode==='login'?'on':'')+'" onclick="authMode=\'login\';renderAuth()">'+esc(T('login'))+'</button><button class="btn '+(authMode==='register'?'on':'')+'" onclick="authMode=\'register\';renderAuth()">'+esc(T('register'))+'</button></div>';
+  h+='<div class="tabs"><button class="btn '+(!isSup?'on':'')+'" onclick="authRole=\'member\';renderAuth()">'+esc(T('memberTab'))+'</button><button class="btn '+(isSup?'on':'')+'" onclick="authRole=\'supplier\';renderAuth()">'+esc(T('supplierTab'))+'</button></div>';
+  h+='<div class="panel">';
+  if(isReg){
+    h+='<label class="field-label">'+esc(T('fullName'))+'</label><input class="field" id="a_name" autocomplete="name">';
+    if(isSup)h+='<label class="field-label">'+esc(T('storeName'))+'</label><input class="field" id="a_store">';
+    h+='<label class="field-label">'+esc(T('phone'))+'</label><input class="field" id="a_phone" type="tel" autocomplete="tel">';
+  }
+  h+='<label class="field-label">'+esc(T('email'))+'</label><input class="field" id="a_email" type="email" autocomplete="email">'
+   +'<label class="field-label">'+esc(T('password'))+'</label><input class="field" id="a_pw" type="password" autocomplete="'+(isReg?'new-password':'current-password')+'">';
+  if(isReg)h+='<label class="check"><input type="checkbox" id="a_oath"><span>'+esc(isSup?T('oathSupplier'):T('oathMember'))+'</span></label>';
+  h+='<button class="btn primary block" style="margin-top:12px" onclick="'+(isReg?'doRegister()':'doLogin()')+'">'+esc(isReg?(isSup?T('registerSupplierBtn'):T('registerMemberBtn')):T('login'))+'</button>'
+   +'<p class="notice">'+esc(T('previewAuth'))+'</p></div>';
+  $('accountBody').innerHTML=h;
+}
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+async function doRegister(){
+  const isSup=authRole==='supplier';
+  const name=($('a_name').value||'').trim(),email=($('a_email').value||'').trim().toLowerCase(),phone=($('a_phone').value||'').trim(),pw=$('a_pw').value||'';
+  const store_=isSup?($('a_store').value||'').trim():'';
+  if(!name||!email||!phone||!pw||(isSup&&!store_))return toast(T('errFill'));
+  if(!validEmail(email))return toast(T('errEmail'));
+  if(pw.length<8)return toast(T('errPw'));
+  if(!$('a_oath').checked)return toast(T('errOath'));
+  if(users.some(u=>u.email===email))return toast(T('errExists'));
+  const salt=uid('s'),u={id:uid('u'),role:authRole,name,email,phone,salt,hash:await sha(salt+':'+pw),createdAt:Date.now()};
+  if(isSup){const sid=uid('s');suppliers[sid]={id:sid,name:store_,status:'pending',userId:u.id};u.supplierId=sid}
+  users.push(u);session={userId:u.id};save();afterAuth();
+}
+async function doLogin(){
+  const email=($('a_email').value||'').trim().toLowerCase(),pw=$('a_pw').value||'';
+  if(!email||!pw)return toast(T('errFill'));
+  const u=users.find(x=>x.email===email);
+  if(!u||(await sha(u.salt+':'+pw))!==u.hash)return toast(T('errBad'));
+  if(authRole==='supplier'&&u.role!=='supplier')return toast(T('errRoleMember'));
+  if(authRole==='member'&&u.role==='supplier')return toast(T('errRoleSupplier'));
+  session={userId:u.id};save();afterAuth();
+}
+function afterAuth(){const n=afterLogin;afterLogin=null;go(n||'account')}
+function logout(){session=null;save();go('account')}
+
+/* ================= Tedarikçi paneli (TR) ================= */
+function eligible(sid){
+  const out=[];
+  orders.forEach(o=>{if(['paid','shipped','delivered'].includes(o.status))o.items.forEach((it,i)=>{if(it.supplierId===sid&&!it.payoutId)out.push({o,it,i})})});
+  return out;
+}
+function net(it){const p=products.find(x=>x.id===it.pid);const r=rates[p?p.cat:'kolye'];return it.price*it.qty*(1-(r==null?10:r)/100)}
+function sellerPanel(u,s){
+  let h='<div class="panel"><h3>🏪 Satıcı Paneli — '+esc(s.name)+' <span class="pill '+s.status+'">'+esc({pending:'İncelemede',approved:'Onaylı',rejected:'Reddedildi',suspended:'Askıda'}[s.status])+'</span></h3>';
+  if(s.status==='pending')return h+'<p style="font-size:12px;color:var(--muted)">Başvurun inceleniyor. Onaylandığında ürün ekleyebilirsin.</p></div>';
+  if(s.status==='rejected')return h+'<p style="font-size:12px;color:var(--muted)">Başvurun onaylanmadı. Ayrıntı için bizimle iletişime geçebilirsin.</p></div>';
+  if(s.status==='suspended')return h+'<p style="font-size:12px;color:var(--muted)">Mağazan geçici olarak askıya alındı; ürünlerin vitrinde görünmüyor.</p></div>';
+  h+='</div>';
+  const mine=products.filter(p=>p.supplierId===s.id);
+  const needPurity=draft.cat==='gumus'||draft.cat==='yuzuk';
+  h+='<div class="panel"><h3>➕ Yeni Ürün Ekle</h3>'
+   +'<label class="field-label">Ürün Adı</label><input class="field" value="'+esc(draft.title)+'" oninput="draft.title=this.value">'
+   +'<label class="field-label">Kategori</label><button class="btn block" style="text-align:start" onclick="pickDraftCat()">'+CATICON[draft.cat]+' '+esc(trName(draft.cat))+' ▾</button>'
+   +'<label class="field-label">Fiyat (₺)</label><input class="field" type="number" inputmode="decimal" min="1" step="0.01" value="'+esc(draft.price)+'" oninput="draft.price=this.value">';
+  if(needPurity)h+='<label class="field-label">Beyan Edilen Ayar (örn. 925)</label><input class="field" value="'+esc(draft.purity)+'" oninput="draft.purity=this.value">'
+   +'<p class="notice">🎥 Video ile yapay zekâ destekli görsel doğrulama modülü yakında etkinleşecek; ürün videosu bu adımda istenecek.</p>'
+   +'<div class="warn">⚠️ <b>Doğrulama Uyarısı:</b> Yapay zekâ destekli görsel doğrulama yalnızca ön değerlendirmedir; metal ayarını (saflık oranını) ölçmez. Kesin ayar tespiti ancak asit testi, elektronik ayar ölçer veya XRF cihazıyla yapılır. bijuteria.vip ve Dorydat Technologies bu değerlendirmenin doğruluğunu garanti etmez ve ayar beyanından doğacak uyuşmazlıklardan sorumlu tutulamaz. Beyan edilen ayarın doğruluğundan tedarikçi sorumludur.</div>';
+  h+='<button class="btn primary block" onclick="addMyProduct()">Onaya Gönder</button></div>';
+  h+='<div class="panel"><h3>📦 Ürünlerim ('+mine.length+')</h3>'+(mine.length?mine.map(p=>'<div class="list-item"><span class="grow">'+esc(p.tr)+' — '+money(p.price)+'</span><span class="pill '+p.status+'">'+esc({approved:'Yayında',pending:'İncelemede',rejected:'Reddedildi'}[p.status])+'</span></div>').join(''):'<p style="font-size:12px;color:var(--muted)">Henüz ürün eklemedin.</p>')+'</div>';
+  const mySales=[];orders.forEach(o=>{if(['paid','shipped','delivered'].includes(o.status))o.items.forEach(it=>{if(it.supplierId===s.id)mySales.push({o,it})})});
+  h+='<div class="panel"><h3>🧾 Siparişlerim</h3>'+(mySales.length?mySales.map(x=>'<div class="list-item"><div class="grow"><b>'+esc(x.o.no)+'</b> · '+esc(x.it.title)+' ×'+x.it.qty+'<br><span style="color:var(--muted)">'+esc(x.o.name)+' · '+esc(x.o.phone)+' · '+esc(x.o.city)+'<br>'+esc(x.o.address)+'</span></div><span class="pill '+x.o.status+'">'+esc(statusLabel(x.o.status))+'</span></div>').join(''):'<p style="font-size:12px;color:var(--muted)">Ödemesi alınmış sipariş olduğunda burada görünür.</p>')+'</div>';
+  const ready=eligible(s.id).length,myPay=payouts.filter(p=>p.supplierId===s.id).sort((a,b)=>b.createdAt-a.createdAt);
+  h+='<div class="panel"><h3>💸 Ödeme Talebi</h3><p style="font-size:12px;color:var(--muted);margin-bottom:10px">Ödeme talep edilebilir satış: <b style="color:var(--text-color)">'+ready+'</b></p>'
+   +'<button class="btn primary block" '+(ready?'':'disabled')+' onclick="requestPayout()">Ödeme Talep Et</button>'
+   +(myPay.length?'<div style="margin-top:10px">'+myPay.map(p=>'<div class="list-item"><span class="grow">'+new Date(p.createdAt).toLocaleDateString('tr-TR')+(p.status==='paid'?' — '+money(p.amount):'')+'</span><span class="pill '+({pending:'pending',paid:'paid',rejected:'rejected'}[p.status])+'">'+esc({pending:'Beklemede',paid:'Ödendi',rejected:'Reddedildi'}[p.status])+'</span></div>').join('')+'</div>':'')+'</div>';
+  return h;
+}
+function pickDraftCat(){openSheet('Kategori',CATS.filter(c=>c!=='kombin').map(c=>({id:c,icon:CATICON[c],label:trName(c)})),draft.cat,c=>{draft.cat=c;renderAccount()})}
+function addMyProduct(){
+  const u=me(),s=u&&suppliers[u.supplierId];if(!s||s.status!=='approved')return;
+  const price=parseFloat(draft.price);
+  if(!draft.title.trim()||!(price>0))return toast('Ürün adı ve geçerli bir fiyat gir.');
+  products.push({id:uid('p'),cat:draft.cat,tr:draft.title.trim(),en:draft.title.trim(),price,type:'own',supplierId:s.id,status:'pending',purity:draft.purity||''});
+  draft={title:'',cat:draft.cat,price:'',purity:''};save();toast('Ürünün onaya gönderildi.');renderAccount();
+}
+function requestPayout(){
+  const u=me(),s=u&&suppliers[u.supplierId];if(!s)return;
+  const items=eligible(s.id);if(!items.length)return;
+  const id=uid('y'),amount=items.reduce((a,x)=>a+net(x.it),0);
+  items.forEach(x=>x.it.payoutId=id);
+  payouts.push({id,supplierId:s.id,amount:Math.round(amount*100)/100,status:'pending',createdAt:Date.now()});
+  save();toast('Ödeme talebin alındı.');renderAccount();
+}
+
+/* ================= Yönetim paneli (TR) ================= */
+const adminStore={get:()=>store.get('admin',null),set:v=>store.set('admin',v)};
+function renderAdmin(){
+  const body=$('adminBody'),cfg=adminStore.get();
+  if(!adminAuthed){
+    body.innerHTML='<div class="section-title">⚙️ Yönetim</div><div class="panel"><p style="font-size:12px;color:var(--muted);margin-bottom:8px">'
+      +(cfg?'Yönetici şifreni gir.':'İlk kurulum: yönetici şifresi belirle (en az 8 karakter).')+'</p>'
+      +'<input class="field" id="adm_pw" type="password" autocomplete="'+(cfg?'current-password':'new-password')+'">'
+      +'<button class="btn primary block" style="margin-top:10px" onclick="adminEnter()">'+(cfg?'Giriş':'Şifreyi Kaydet')+'</button>'
+      +'<p class="notice">Önizleme sürümünde yönetim verisi bu cihazda tutulur. Tüm cihazlardan ortak yönetim, veritabanı bağlandığında etkinleşir.</p></div>';
+    return;
+  }
+  const tabs=[['suppliers','Tedarikçiler'],['products','Ürün Onayları'],['prices','Fiyatlar'],['orders','Siparişler'],['payouts','Ödeme İstekleri'],['rates','Komisyon'],['members','Üyeler']];
+  let h='<div class="section-title">⚙️ Yönetim Paneli <span class="count">(bijuteria.vip)</span></div><div class="tabs">'+tabs.map(t=>'<button class="btn '+(adminTab===t[0]?'on':'')+'" onclick="adminTab=\''+t[0]+'\';renderAdmin()">'+t[1]+'</button>').join('')+'</div>';
+  h+=adminTabHtml()+'<button class="btn" style="margin-top:6px" onclick="adminAuthed=false;renderAdmin()">Yönetimden Çık</button>';
+  body.innerHTML=h;
+}
+async function adminEnter(){
+  const pw=$('adm_pw').value||'',cfg=adminStore.get();
+  if(!cfg){if(pw.length<8)return toast('Şifre en az 8 karakter olmalı.');const salt=uid('a');adminStore.set({salt,hash:await sha(salt+':'+pw)});adminAuthed=true;return renderAdmin()}
+  if((await sha(cfg.salt+':'+pw))!==cfg.hash)return toast('Şifre hatalı.');
+  adminAuthed=true;renderAdmin();
+}
+const sName=id=>suppliers[id]?suppliers[id].name:'—';
+const statusTR={approved:'Onaylı',pending:'İncelemede',rejected:'Reddedildi',suspended:'Askıda'};
+function adminTabHtml(){
+  if(adminTab==='suppliers'){
+    const list=Object.values(suppliers);
+    return '<div class="panel"><h3>Tedarikçiler — Tam Kontrol</h3>'+list.map(s=>{
+      const u=users.find(x=>x.id===s.userId);
+      return '<div class="list-item" style="flex-direction:column;align-items:stretch"><div><b>'+(s.official?'🏛️ ':'')+esc(s.name)+'</b> <span class="pill '+s.status+'">'+statusTR[s.status]+'</span>'+(s.official?' <span style="color:var(--muted);font-size:10px">(Ekosistem Markası)</span>':'')
+        +(u?'<br><span style="color:var(--muted)">'+esc(u.name)+' · '+esc(u.email)+' · '+esc(u.phone)+'</span>':'')+'</div>'
+        +'<div style="display:flex;gap:6px;margin-top:8px"><input class="field" style="margin:0" id="sn_'+s.id+'" value="'+esc(s.name)+'"><button class="btn sm" onclick="renameSup(\''+s.id+'\')">Kaydet</button></div>'
+        +'<div class="actions" style="margin-top:8px">'+(s.status!=='approved'?'<button class="btn sm ok" onclick="setSup(\''+s.id+'\',\'approved\')">Onayla</button>':'')
+        +(s.status==='approved'?'<button class="btn sm" onclick="setSup(\''+s.id+'\',\'suspended\')">Askıya Al</button>':'')
+        +(s.status!=='rejected'?'<button class="btn sm danger" onclick="setSup(\''+s.id+'\',\'rejected\')">Reddet</button>':'')
+        +'<button class="btn sm danger" onclick="delSup(\''+s.id+'\')">Sil</button></div></div>';
+    }).join('')+'</div>';
+  }
+  if(adminTab==='products'){
+    const pend=products.filter(p=>p.status==='pending');
+    return '<div class="panel"><h3>Onay Bekleyen Ürünler</h3>'+(pend.length?pend.map(p=>'<div class="list-item"><div class="grow"><b>'+esc(p.tr)+'</b> — '+money(p.price)+'<br><span style="color:var(--muted)">'+esc(sName(p.supplierId))+' · '+esc(trName(p.cat))+(p.purity?' · Ayar beyanı: '+esc(p.purity):'')+'</span></div><div class="actions"><button class="btn sm ok" onclick="setProd(\''+p.id+'\',\'approved\')">Onayla</button><button class="btn sm danger" onclick="setProd(\''+p.id+'\',\'rejected\')">Reddet</button></div></div>').join(''):'<p style="font-size:12px;color:var(--muted)">Onay bekleyen ürün yok.</p>')+'</div>';
+  }
+  if(adminTab==='prices'){
+    return '<div class="panel"><h3>Fiyat Yönetimi</h3>'+products.map(p=>'<div class="list-item"><div class="grow">'+esc(p.tr)+'<br><span style="color:var(--muted)">'+esc(sName(p.supplierId))+'</span></div><div class="actions"><input class="field" style="width:100px;margin:0" type="number" step="0.01" id="pr_'+p.id+'" value="'+p.price+'"><button class="btn sm ok" onclick="setPrice(\''+p.id+'\')">Güncelle</button><button class="btn sm danger" onclick="delProd(\''+p.id+'\')">Sil</button></div></div>').join('')+'</div>';
+  }
+  if(adminTab==='orders'){
+    const list=orders.slice().sort((a,b)=>b.createdAt-a.createdAt);
+    return '<div class="panel"><h3>Siparişler</h3>'+(list.length?list.map(o=>'<div class="list-item" style="flex-direction:column;align-items:stretch"><div><b>'+esc(o.no)+'</b> · '+money(o.total)+' · '+(o.pay==='card'?'Kart':'Havale/EFT')+' <span class="pill '+o.status+'">'+esc(statusLabel(o.status))+'</span><br><span style="color:var(--muted)">'+esc(o.name)+' · '+esc(o.phone)+' · '+esc(o.city)+'<br>'+esc(o.address)+'<br>'+esc(o.items.map(i=>i.title+' ×'+i.qty+' ('+sName(i.supplierId)+')').join(', '))+'</span></div>'
+      +'<div class="actions" style="margin-top:8px"><button class="btn sm ok" onclick="setOrder(\''+o.id+'\',\'paid\')">Ödeme alındı</button><button class="btn sm" onclick="setOrder(\''+o.id+'\',\'shipped\')">Kargoya verildi</button><button class="btn sm" onclick="setOrder(\''+o.id+'\',\'delivered\')">Teslim edildi</button><button class="btn sm danger" onclick="setOrder(\''+o.id+'\',\'cancelled\')">İptal</button></div></div>').join(''):'<p style="font-size:12px;color:var(--muted)">Henüz sipariş yok.</p>')+'</div>';
+  }
+  if(adminTab==='payouts'){
+    const list=payouts.slice().sort((a,b)=>b.createdAt-a.createdAt);
+    return '<div class="panel"><h3>Tedarikçi Ödeme İstekleri</h3>'+(list.length?list.map(p=>'<div class="list-item"><div class="grow"><b>'+esc(sName(p.supplierId))+'</b> — '+money(p.amount)+'<br><span style="color:var(--muted)">'+new Date(p.createdAt).toLocaleString('tr-TR')+'</span></div><div class="actions"><span class="pill '+({pending:'pending',paid:'paid',rejected:'rejected'}[p.status])+'">'+{pending:'Beklemede',paid:'Ödendi',rejected:'Reddedildi'}[p.status]+'</span>'+(p.status==='pending'?'<button class="btn sm ok" onclick="setPayout(\''+p.id+'\',\'paid\')">Ödendi</button><button class="btn sm danger" onclick="setPayout(\''+p.id+'\',\'rejected\')">Reddet</button>':'')+'</div></div>').join(''):'<p style="font-size:12px;color:var(--muted)">Ödeme isteği yok.</p>')+'</div>';
+  }
+  if(adminTab==='rates'){
+    return '<div class="panel"><h3>Komisyon Oranları (yalnızca yönetici görür)</h3>'+CATS.map(c=>'<div class="list-item"><span class="grow">'+CATICON[c]+' '+esc(trName(c))+'</span><div class="actions"><input class="field" style="width:80px;margin:0" type="number" min="0" max="100" step="0.5" id="rt_'+c+'" value="'+rates[c]+'"><button class="btn sm ok" onclick="setRate(\''+c+'\')">Kaydet</button></div></div>').join('')+'</div>';
+  }
+  if(adminTab==='members'){
+    return '<div class="panel"><h3>Üyeler ('+users.length+')</h3>'+(users.length?users.map(u=>'<div class="list-item"><div class="grow"><b>'+esc(u.name)+'</b> <span class="pill">'+(u.role==='supplier'?'Tedarikçi':'Üye')+'</span><br><span style="color:var(--muted)">'+esc(u.email)+' · '+esc(u.phone)+'</span></div><button class="btn sm danger" onclick="delUser(\''+u.id+'\')">Sil</button></div>').join(''):'<p style="font-size:12px;color:var(--muted)">Kayıtlı üye yok.</p>')+'</div>';
+  }
+  return '';
+}
+function setSup(id,s){if(suppliers[id]){suppliers[id].status=s;save();renderAdmin()}}
+function renameSup(id){const v=($('sn_'+id).value||'').trim();if(!v)return toast('İsim boş olamaz.');suppliers[id].name=v;save();toast('Kaydedildi.');renderAdmin()}
+function delSup(id){
+  if(suppliers[id]&&suppliers[id].official)return toast('Ekosistem Markası silinemez.');
+  if(!confirm('Bu tedarikçi ve tüm ürünleri silinsin mi? Geri alınamaz.'))return;
+  products=products.filter(p=>p.supplierId!==id);
+  users=users.filter(u=>u.supplierId!==id);
+  delete suppliers[id];save();renderAdmin();
+}
+function setProd(id,s){const p=products.find(x=>x.id===id);if(p){p.status=s;save();renderAdmin()}}
+function setPrice(id){const p=products.find(x=>x.id===id),v=parseFloat($('pr_'+id).value);if(p&&v>=0){p.price=v;save();toast('Fiyat güncellendi.');renderAdmin()}}
+function delProd(id){if(!confirm('Ürün silinsin mi?'))return;products=products.filter(p=>p.id!==id);delete cart[id];save();renderAdmin()}
+function setOrder(id,s){const o=orders.find(x=>x.id===id);if(o){o.status=s;save();renderAdmin()}}
+function setPayout(id,s){
+  const p=payouts.find(x=>x.id===id);if(!p)return;
+  p.status=s;
+  if(s==='rejected')orders.forEach(o=>o.items.forEach(it=>{if(it.payoutId===id)it.payoutId=null}));
+  save();renderAdmin();
+}
+function setRate(c){const v=parseFloat($('rt_'+c).value);if(v>=0&&v<=100){rates[c]=v;save();toast('Kaydedildi.')}}
+function delUser(id){
+  if(!confirm('Üye silinsin mi?'))return;
+  const u=users.find(x=>x.id===id);
+  if(u&&u.supplierId){products=products.filter(p=>p.supplierId!==u.supplierId);delete suppliers[u.supplierId]}
+  users=users.filter(x=>x.id!==id);if(session&&session.userId===id)session=null;save();renderAdmin();
+}
+
+/* ================= Sayaç & başlangıç ================= */
+let cd=49;
+setInterval(()=>{cd=cd<=1?49:cd-1;document.querySelectorAll('.cd').forEach(e=>e.textContent=cd)},1000);
+applyTheme();applyLang();
+function routeFromHash(){go(/pentadbir/i.test(location.hash)?'admin':'home')}
+window.addEventListener('hashchange',routeFromHash);
+routeFromHash();
+</script>
+</body>
+</html>
