@@ -71,7 +71,6 @@ body.emb .top,body.emb .foot{display:none}
 </div>
 
 <div class="stage"><div class="wrap" style="padding-bottom:0">
-<div class="chips v" id="view"><button class="chip" type="button" data-v="m" aria-pressed="true"><span class="tr">Eşleşme</span><span class="en">Match</span></button><button class="chip" type="button" data-v="s" aria-pressed="false"><span class="tr">Kadın + erkek yan yana</span><span class="en">Woman + man side by side</span></button></div>
 <svg id="svg" viewBox="0 0 420 470" role="img" aria-label="Figure"></svg>
 <div class="legend"><span><i class="k1"></i><span class="tr">Sen</span><span class="en">You</span></span><span><i class="k2"></i><span class="tr">Kilodash önerisi</span><span class="en">Suggested Kilodash</span></span></div>
 </div></div>
@@ -324,7 +323,7 @@ function flLabel(){var t=T[L];return t.flAll===undefined?'':(FL.city?FL.city+', 
 function drawFilter(){
  var t=T[L];
  var gl=V.g==='f'?t.gF:t.gM,ot=V.g==='f'?t.gM:t.gF;
- document.getElementById('mode').innerHTML=[['same',gl+'–'+gl],['cross',gl+'–'+ot],['group',t.mGrp]].map(function(m){return '<button class="chip" type="button" data-md="'+m[0]+'" aria-pressed="'+(MODE===m[0])+'">'+m[1]+'</button>'}).join('');
+ document.getElementById('mode').innerHTML=[['same',gl+'–'+gl]].map(function(m){return '<button class="chip" type="button" data-md="'+m[0]+'" aria-pressed="'+(MODE===m[0])+'">'+m[1]+'</button>'}).join('');
  document.getElementById('selInfo').innerHTML=t.selInfo;
  var t=T[L],pl=pool(),cs=[],seen={};
  pl.forEach(function(p){if(!seen[p[3]]){seen[p[3]]=1;cs.push([p[3],p[4]])}});
@@ -356,13 +355,8 @@ function drawFig(){
  // Kilodash bağı: iki altıgen arası kesikli çizgi
  var hx='<g fill="none" stroke="#f0c75e" stroke-width="1.6"><polygon points="228,36 220,50 204,50 196,36 204,22 220,22" transform="translate(-18 0)"/></g>';
 
- if(VW==='s'){
-  var fm=V.g==='f',a=fig({g:'f',h:fm?V.h:DEF.f.h,w:fm?V.w:DEF.f.w,sh:fm?V.sh:DEF.f.sh,ch:fm?V.ch:DEF.f.ch,wa:fm?V.wa:DEF.f.wa,hi:fm?V.hi:DEF.f.hi,ar:fm?V.ar:DEF.f.ar,th:fm?V.th:DEF.f.th,nk:fm?V.nk:DEF.f.nk,cf:fm?V.cf:DEF.f.cf,cx:105,cls:'k1',guides:fm,regs:fm?ZN:[]});
-  var b=fig({g:'m',h:!fm?V.h:DEF.m.h,w:!fm?V.w:DEF.m.w,sh:!fm?V.sh:DEF.m.sh,ch:!fm?V.ch:DEF.m.ch,wa:!fm?V.wa:DEF.m.wa,hi:!fm?V.hi:DEF.m.hi,ar:!fm?V.ar:DEF.m.ar,th:!fm?V.th:DEF.m.th,nk:!fm?V.nk:DEF.m.nk,cf:!fm?V.cf:DEF.m.cf,cx:315,cls:'k1',guides:!fm,regs:!fm?ZN:[]});
-  svg.innerHTML=BG+a+b;return}
  svg.innerHTML=BG+pf+me;
 }
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#view .chip');if(!b)return;VW=b.getAttribute('data-v');document.querySelectorAll('#view .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});drawFig()});
 function drawRows(){
  var t=T[L],h='';
  ['h','w','nk','sh','ch','wa','hi','ar','th','cf'].forEach(function(k){
@@ -444,8 +438,7 @@ window.addEventListener('message',function(e){if(!EMB||e.source!==window.parent|
  var v=d.measures||{};MK.forEach(function(k){if(typeof v[k]==='number'&&isFinite(v[k])){var r=RNG[k];V[k]=clamp(Math.round(v[k]/r[2])*r[2],r[0],r[1])}});
  if(Array.isArray(d.focus))ZN=d.focus.filter(function(z){return ZL.indexOf(z)>=0});
  if(d.lang==='tr'||d.lang==='en')L=d.lang;
- if(d.view==='m'||d.view==='s'){VW=d.view;document.querySelectorAll('#view .chip').forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-v')===VW)})}
- if(d.mode==='same'){MODE='same';FL={c:null,city:null};NM=3}
+  if(d.mode==='same'){MODE='same';FL={c:null,city:null};NM=3}
  document.querySelectorAll('#gender .chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.g===V.g)});sel=0;setLang(L)});
 function ref13(hex){var d=new Date(),z=function(n){return ('0'+n).slice(-2)};return '(ref 13)-'+d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'-'+z(d.getUTCHours())+z(d.getUTCMinutes())+z(d.getUTCSeconds())+'-'+hex.slice(0,6).toUpperCase()}
 function mkFp(){var salt=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(8)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
