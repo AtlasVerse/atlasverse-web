@@ -4347,9 +4347,21 @@ async function bekleyenKayitIsle(){
   }catch(e){}
 }
 
+async function sbHazir(){
+  if(sb) return true;
+  try{
+    if(!window.supabase){
+      await new Promise((ok,hata)=>{ const x=document.createElement('script');
+        x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; x.onload=ok; x.onerror=hata; document.head.appendChild(x); });
+    }
+    sb = window.supabase.createClient(BACKEND.url, BACKEND.anonKey);
+    sb.auth.onAuthStateChange((o,t)=>{ oturumDegisti(t && t.user); });
+  }catch(e){ sb=null; }
+  return !!sb;
+}
 function girisHata(){ return bMsg('Bu sürüm henüz demo modunda: üyelik sistemi bağlanınca giriş ve kayıt çalışacak.','This build is still in demo mode: sign-in and registration will work once the membership backend is connected.','此版本仍为演示模式：会员系统接入后即可登录与注册。'); }
 async function girisYap(){
-  if(!backendAktif() || !sb) return girisHata();
+  if(!backendAktif() || !(await sbHazir())) return girisHata();
   const pane = document.getElementById('pane-giris');
   const [e,s] = pane.querySelectorAll('input');
   if(!e.value.trim() || !s.value) return bMsg('E-posta ve şifre gerekli.','Email and password are required.','请填写邮箱和密码。');
@@ -4358,7 +4370,7 @@ async function girisYap(){
   s.value=''; closeAuth(); bMsg('Hoş geldin! Kokpite giriş yapıldı.','Welcome aboard! You are signed in.','欢迎登机！您已登录。');
 }
 async function kayitGonder(){
-  if(!backendAktif() || !sb) return girisHata();
+  if(!backendAktif() || !(await sbHazir())) return girisHata();
   const pane = document.getElementById('pane-kayit');
   const girdiler = pane.querySelectorAll(':scope > input');            // ad, e-posta, telefon, şifre
   const [ad,eposta,tel,sifre] = [...girdiler].map(x=>x.value.trim());
