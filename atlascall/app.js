@@ -162,3 +162,6 @@ es:['¿Y ahora qué viene?','Ya has oído su voz y visto su cara…','Aún es se
 ka:['და შემდეგ რა იქნება?','ხმა გაიგონე, სახე ნახე…','ჯერ საიდუმლოა. ენის წვერზე გვადგას.']};
 let told=false;function tz(){$('#tz1').textContent=TS[lang][0];$('#tz2').textContent=TS[lang][told?2:1]}
 $('#tzb').onclick=()=>{told=!told;tz()};const r4=render;render=()=>{r4();tz()};tz();
+
+const LT={tr:'İleri tarihe bırak',en:'Leave it for later',ar:'اتركها لوقت لاحق',ku:'Ji bo paşê bihêle',es:'Dejar para más tarde',ka:'დატოვე მომავლისთვის'};
+const r9=render;render=()=>{r9();$('#later').textContent='🕰️ '+LT[lang]};$('#later').textContent='🕰️ '+LT[lang];

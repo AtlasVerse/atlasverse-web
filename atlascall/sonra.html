@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16b928"><meta name="referrer" content="no-referrer">
+<title>AtlasCall — İleri tarihe bırak</title><link rel="icon" href="fav.png"><link rel="stylesheet" href="style.css">
+<style>.w{max-width:480px;margin:0 auto 24px;display:flex;flex-direction:column;gap:12px;text-align:center}.w[hidden],.w [hidden]{display:none!important}
+.ch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ch button,.cal button{padding:10px 14px;border-radius:999px;border:1px solid #16b928;background:none;color:inherit;font:inherit;cursor:pointer}.ch button.on,.cal button.on{background:#16b928;color:#fff}
+.w textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #16b92866;background:#fff;color:#111;font:inherit}.w video,.w audio{width:100%;border-radius:16px}.w video{max-height:360px;background:#000}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:ltr}.cal button{padding:9px 0;border-radius:10px}.cal button:disabled{opacity:.25;border-color:transparent}.nav{display:flex;justify-content:space-between;align-items:center;direction:ltr}.nav button{padding:8px 16px;border-radius:999px;border:1px solid #16b928;background:none;color:inherit;font:inherit}
+.big{font-size:2rem;font-weight:800}.txt{white-space:pre-wrap;overflow-wrap:anywhere;text-align:start;border:1px solid #16b92866;border-radius:14px;padding:16px}.small{font-size:.85rem;opacity:.75}</style></head>
+<body><div class="shell">
+<header class="top"><img src="logo.webp" alt="AtlasCall" class="logoimg"><div class="word" dir="ltr">Atlas<b>Call</b></div><button class="tool" id="langBtn" aria-label="Dil / Language"></button></header>
+<main>
+<section class="w" id="make" hidden><h1 data-t="title"></h1><p data-t="lead"></p>
+<div class="ch" id="kind"></div>
+<textarea id="text" rows="5" maxlength="3000" data-p="write"></textarea>
+<div id="media" hidden><video id="live" autoplay playsinline muted hidden></video><div id="prev"></div><p class="big" id="clock" dir="ltr"></p><button class="btn pri" id="rec"></button></div>
+<b data-t="when"></b><div class="ch" id="when"></div>
+<div id="calbox" hidden><div class="nav"><button type="button" id="pm" aria-label="<">‹</button><b id="mon"></b><button type="button" id="nx" aria-label=">">›</button></div><div class="cal" id="cal"></div></div>
+<b data-t="hour"></b><div class="ch" id="hours" dir="ltr"></div>
+<p><span data-t="opens"></span> <b id="at"></b></p>
+<button class="btn pri" id="lock" data-t="lock"></button><div id="mine" class="w"></div></section>
+<section class="w" id="done" hidden><h2 data-t="done"></h2><p class="big" id="dat"></p><button class="btn pri" id="share" data-t="share"></button><button class="btn" id="copy" data-t="copy"></button><button class="btn" id="del" data-t="del"></button><button class="btn" id="again" data-t="new"></button></section>
+<section class="w" id="get" hidden><h1 data-t="sealed"></h1><p id="wait" hidden><span data-t="left"></span></p><p class="big" id="count" dir="ltr"></p><p id="odate"></p><button class="btn pri" id="openb" data-t="open" hidden></button><div id="out"></div></section>
+<p class="c" id="st" aria-live="polite" style="text-align:center"></p>
+<div class="w"><p class="small" data-t="priv"></p><a class="btn" href="./" data-t="back"></a></div>
+</main></div>
+<div class="back" id="back"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+<script src="sonra.js"></script></body></html>
