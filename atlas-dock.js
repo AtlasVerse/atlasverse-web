@@ -4,7 +4,7 @@
 (function(){
   if(window.__atlasDock) return; window.__atlasDock=1;
   var q=new URLSearchParams(location.search); if(q.get('embed')==='1') return;
-  var SEL=[['#atlasDavetBtn',1],['[data-atlas-puan-fab]',2],['.avk-fab',3],['.pwa-bar',4]];
+  var SEL=[['#atlasDavetBtn',1],['[data-atlas-puan-fab]',2],['#atlasKodBtn',3],['.avk-fab',4],['.pwa-bar',5]];
   var HANDLE=52, dock=null, x=0, moved=false, drag=null, lastDrag=0;
   function css(){
     var s=document.createElement('style');
@@ -61,8 +61,10 @@
     });
     if(dock){ dock.style.display=dock.children.length?'flex':'none'; layout(); }
   }
+  function kodYukle(){try{if(window.__atlasKod)return;var cs=DS;var u=(cs&&cs.src)?cs.src.replace(/atlas-dock\.js(\?.*)?$/,'atlas-kod.js'):'https://atlasverse.co.uk/atlas-kod.js';var d=document.createElement('script');d.src=u;d.defer=true;document.head.appendChild(d)}catch(e){}}
+  var DS=document.currentScript;
   function go(){
-    css(); collect();
+    css(); collect(); kodYukle();
     new MutationObserver(function(){collect()}).observe(document.body,{childList:true});
     window.addEventListener('resize',layout);
     // Davet/Görüş yüklendiğinde ekranda kalan son düğmeyi de yakalamak için kısa bir süre yoklama
