@@ -62,9 +62,10 @@
     if(dock){ dock.style.display=dock.children.length?'flex':'none'; layout(); }
   }
   function kodYukle(){try{if(window.__atlasKod)return;var cs=DS;var u=(cs&&cs.src)?cs.src.replace(/atlas-dock\.js(\?.*)?$/,'atlas-kod.js'):'https://atlasverse.co.uk/atlas-kod.js';var d=document.createElement('script');d.src=u;d.defer=true;document.head.appendChild(d)}catch(e){}}
+  function girisYukle(){try{if(window.__atlasGiris)return;var cs=DS;var u=(cs&&cs.src)?cs.src.replace(/atlas-dock\.js(\?.*)?$/,'atlas-giris.js'):'https://atlasverse.co.uk/atlas-giris.js';var d=document.createElement('script');d.src=u;d.defer=true;document.head.appendChild(d)}catch(e){}}
   var DS=document.currentScript;
   function go(){
-    css(); collect(); kodYukle();
+    css(); collect(); kodYukle(); girisYukle();
     new MutationObserver(function(){collect()}).observe(document.body,{childList:true});
     window.addEventListener('resize',layout);
     // Davet/Görüş yüklendiğinde ekranda kalan son düğmeyi de yakalamak için kısa bir süre yoklama
