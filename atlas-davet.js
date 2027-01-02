@@ -147,3 +147,7 @@
     });
   }
 })();
+
+/* Alt düğmeleri tek sürüklenebilir şeritte toplayan ortak dosya (atlas-puan.js olmayan platformlar için) */
+(function(){try{var cs=document.currentScript;var u=(cs&&cs.src)?cs.src.replace(/atlas-davet\.js(\?.*)?$/,"atlas-dock.js"):"https://atlasverse.co.uk/atlas-dock.js";
+var q=new URLSearchParams(location.search);if(q.get("embed")==="1"||window.__atlasDock)return;var d=document.createElement("script");d.src=u;d.defer=true;document.head.appendChild(d)}catch(e){}})();
