@@ -25,6 +25,7 @@
    es:{t:function(n){return '¿Cómo te enteraste de '+n+'?'},s:'Selecciona todo lo que corresponda.',skip:'Omitir',go:'Continuar',ph:'Escribe brevemente…',th:'¡Gracias!',x:'Cerrar',o:{ai:'Asistente de IA',blog:'Blog',facebook:'Facebook',linkedin:'LinkedIn',tiktok:'TikTok',podcast:'Podcast',instagram:'Instagram',inceleme:'Sitio de reseñas',arkadas:'Amigo o colega',google:'Búsqueda en Google',youtube:'YouTube',etkinlik:'Evento',whatsapp:'WhatsApp',diger:'Otro'}},
    ka:{t:function(n){return 'საიდან გაიგე '+n+'-ის შესახებ?'},s:'აირჩიე ყველა შესაბამისი.',skip:'გამოტოვება',go:'გაგრძელება',ph:'დაწერე მოკლედ…',th:'მადლობა!',x:'დახურვა',o:{ai:'AI ასისტენტი',blog:'ბლოგი',facebook:'Facebook',linkedin:'LinkedIn',tiktok:'TikTok',podcast:'პოდკასტი',instagram:'Instagram',inceleme:'მიმოხილვის საიტი',arkadas:'მეგობარი ან კოლეგა',google:'Google ძიება',youtube:'YouTube',etkinlik:'ღონისძიება',whatsapp:'WhatsApp',diger:'სხვა'}}
   };
+  function modalAcik(){var n=document.querySelectorAll('[role=dialog][aria-modal=true]');for(var i=0;i<n.length;i++){var e=n[i];if(e.closest&&e.closest('[aria-hidden=true],[hidden]'))continue;var r=e.getBoundingClientRect(),c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0||r.width<2||r.height<2)continue;if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)continue;return true}return false}
   function lang(){var l=(document.documentElement.lang||'tr').slice(0,2).toLowerCase();return L[l]?l:'tr'}
   var HEX='<svg class="avk-h" viewBox="0 0 32 32" aria-hidden="true"><polygon points="30,16 23,28.12 9,28.12 2,16 9,3.88 23,3.88"/></svg>';
   var ART='<svg viewBox="0 0 260 300" aria-hidden="true"><g fill="none" stroke-width="2.2" stroke-linejoin="round"><polygon points="130,22 190,56 190,124 130,158 70,124 70,56" stroke="#0f7a63" fill="#d7efe7"/><polygon points="190,104 236,130 236,182 190,208 144,182 144,130" stroke="#c9a227" fill="#fbf0c9"/><polygon points="90,150 136,176 136,228 90,254 44,228 44,176" stroke="#12304f" fill="#dfe8f2"/><polygon points="176,196 206,213 206,247 176,264 146,247 146,213" stroke="#0f7a63" fill="#0f7a63"/></g><circle cx="130" cy="90" r="16" fill="#12304f"/><circle cx="64" cy="70" r="5" fill="#c9a227"/><circle cx="222" cy="86" r="4" fill="#0f7a63"/><path d="M40 284h180" stroke="#12304f" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -47,7 +48,7 @@
   function close(flag){if(bg){bg.remove();bg=null}document.removeEventListener('keydown',key);if(flag)save(flag)}
   function key(e){if(e.key==='Escape')close('skip')}
   function open(){
-    if(shown||document.querySelector('[role=dialog][aria-modal=true]'))return false;shown=true;
+    if(shown||modalAcik())return false;shown=true;
     var lg=lang(),T=L[lg];
     if(!document.getElementById('avk-css')){var st=document.createElement('style');st.id='avk-css';st.textContent=css;document.head.appendChild(st)}
     bg=document.createElement('div');bg.className='avk-bg';bg.dir=lg==='ar'?'rtl':'ltr';
