@@ -13,7 +13,7 @@
   if(!id&&REG.N[seg])id=seg;
   var name=window.AV_KAYNAK_AD||(id==='atlasverse'?'AtlasVerse':REG.N[id]);
   if(!name||!id) return;
-  if(/\/(panel|pentadbir|yonetim|tedarikci|aricipaneli|olcu|tools|api)(\/|$)/i.test(loc.pathname)) return;
+  if(/\/(panel|pentadbir|yonetim|tedarikci|aricipaneli|olcu|belediye|tools|api)(\/|$)/i.test(loc.pathname)) return;
   var KEYLS='av-kaynak:'+id,force=/[?&]kaynak=1/.test(loc.search);
   try{if(!force&&localStorage.getItem(KEYLS))return}catch(e){}
   var O=[['ai','✦'],['blog','✎'],['facebook','f'],['linkedin','in'],['tiktok','♪'],['podcast','◉'],['instagram','◎'],['inceleme','★'],['arkadas','☺'],['google','⌕'],['youtube','▶'],['etkinlik','▦'],['whatsapp','✆'],['diger','…']];
