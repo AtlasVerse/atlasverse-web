@@ -16,7 +16,10 @@
   if(/\/(panel|pentadbir|yonetim|tedarikci|aricipaneli|olcu|belediye|tools|api)(\/|$)/i.test(loc.pathname)) return;
   var KEYLS='av-kaynak:'+id,force=/[?&]kaynak=1/.test(loc.search);
   try{if(!force&&localStorage.getItem(KEYLS))return}catch(e){}
-  var O=[['ai','✦'],['blog','✎'],['facebook','f'],['linkedin','in'],['tiktok','♪'],['podcast','◉'],['instagram','◎'],['inceleme','★'],['arkadas','☺'],['google','⌕'],['youtube','▶'],['etkinlik','▦'],['whatsapp','✆'],['diger','…']];
+  var O=[['ai','✦'],['blog','✎'],['facebook','f'],['linkedin','in'],['tiktok','♪'],['podcast','◉'],['instagram','◎'],['inceleme','★'],['arkadas','☺'],['google','⌕'],['youtube','▶'],['etkinlik','▦'],['whatsapp','✆'],['pl_atlasverse','A'],['pl_thefilmistan','F'],['pl_talentube','T'],['pl_danakoyun','D'],['pl_allasalla','A'],['pl_app4sale','4'],['pl_talentology','T'],['pl_treniyakala','T'],['pl_duruzihin','Z'],['diger','…']];
+  var BR={pl_atlasverse:'AtlasVerse',pl_thefilmistan:'TheFilmİstan',pl_talentube:'Talentube.Live',pl_danakoyun:'DanaKoyun',pl_allasalla:'AllaSalla.app',pl_app4sale:'App4Sale',pl_talentology:'Talentology',pl_treniyakala:'TreniYakala',pl_duruzihin:'DuruZihin'};
+  var HIDE={};HIDE['pl_'+id]=1;if(id==='thefilmistan')HIDE.pl_talentube=1;
+  O=O.filter(function(o){return !HIDE[o[0]]});
   var L={
    tr:{t:function(n){return n+' hakkında nereden duydun?'},s:'Uygun olanların hepsini seç.',skip:'Atla',go:'Devam',ph:'Kısaca yaz…',th:'Teşekkürler!',x:'Kapat',o:{ai:'Yapay zekâ asistanı',blog:'Blog',facebook:'Facebook',linkedin:'LinkedIn',tiktok:'TikTok',podcast:'Podcast',instagram:'Instagram',inceleme:'İnceleme sitesi',arkadas:'Arkadaş veya iş arkadaşı',google:'Google araması',youtube:'YouTube',etkinlik:'Etkinlik',whatsapp:'WhatsApp',diger:'Diğer'}},
    en:{t:function(n){return 'How did you hear about '+n+'?'},s:'Select all that apply.',skip:'Skip',go:'Continue',ph:'Write briefly…',th:'Thank you!',x:'Close',o:{ai:'AI assistant',blog:'Blog',facebook:'Facebook',linkedin:'LinkedIn',tiktok:'TikTok',podcast:'Podcast',instagram:'Instagram',inceleme:'Review site',arkadas:'Friend or colleague',google:'Google Search',youtube:'YouTube',etkinlik:'Event',whatsapp:'WhatsApp',diger:'Other'}},
@@ -52,7 +55,7 @@
     var lg=lang(),T=L[lg];
     if(!document.getElementById('avk-css')){var st=document.createElement('style');st.id='avk-css';st.textContent=css;document.head.appendChild(st)}
     bg=document.createElement('div');bg.className='avk-bg';bg.dir=lg==='ar'?'rtl':'ltr';
-    var chips=O.map(function(o){return '<button type="button" data-k="'+o[0]+'" aria-pressed="false"><span class="avk-i">'+HEX+'<span>'+h(o[1])+'</span></span>'+h(T.o[o[0]])+'</button>'}).join('');
+    var chips=O.map(function(o){return '<button type="button" data-k="'+o[0]+'" aria-pressed="false"><span class="avk-i">'+HEX+'<span>'+h(o[1])+'</span></span>'+h(BR[o[0]]||T.o[o[0]])+'</button>'}).join('');
     bg.innerHTML='<div class="avk" role="dialog" aria-modal="true" aria-labelledby="avk-t"><button type="button" class="avk-x" aria-label="'+h(T.x)+'">✕</button>'+
       '<div class="avk-m"><h2 id="avk-t">'+h(T.t(name))+'</h2><p class="avk-sub">'+h(T.s)+'</p><div class="avk-c">'+chips+'</div>'+
       '<input type="text" maxlength="120" placeholder="'+h(T.ph)+'" style="display:none" aria-label="'+h(T.o.diger)+'">'+
